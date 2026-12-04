@@ -85,7 +85,10 @@ def expand_checks(step_spec: dict, shared: dict) -> tuple[list[dict], list[str]]
             if not entry:
                 errors.append(f"shared checks not found for artifact '{artifact}'")
                 continue
-            checks.extend(entry.get("checks", []))
+            for item in entry.get("checks", []):
+                if check.get("bind"):
+                    item = {**item, "artifact": check["bind"]}
+                checks.append(item)
         else:
             checks.append(check)
     return checks, errors
@@ -344,6 +347,46 @@ def check_values(text: str, spec: dict, mode: str) -> list[str]:
     return errors
 
 
+def check_invariants(text: str) -> list[str]:
+    """Validate the domain invariants table: stable ids, unique and ascending."""
+    table = section_table(text, "Invariants")
+    if table is None:
+        return ["section 'Invariants' or its table not found"]
+    header, rows = table
+    position = column_index(header, "#")
+    if position is None:
+        return ["column '#' not found in section 'Invariants'"]
+    ids: list[int] = []
+    for index, row in enumerate(rows, start=1):
+        raw = row[position].strip().strip("`") if position < len(row) else ""
+        match = re.fullmatch(r"I(\d+)", raw)
+        if not match:
+            return [f"row {index}: invalid invariant id '{raw}'"]
+        ids.append(int(match.group(1)))
+    if not ids:
+        return ["section 'Invariants' has no rows"]
+    duplicates = sorted({item for item in ids if ids.count(item) > 1})
+    if duplicates:
+        return [f"duplicate invariant ids: {', '.join(f'I{i}' for i in duplicates)}"]
+    if ids != sorted(ids):
+        return ["invariant ids are not in ascending order"]
+
+    retired = section_table(text, "Retired or Unassigned Identifiers")
+    if retired is not None:
+        retired_header, retired_rows = retired
+        retired_position = column_index(retired_header, "#")
+        if retired_position is not None:
+            reused = []
+            for row in retired_rows:
+                raw = row[retired_position].strip().strip("`") if retired_position < len(row) else ""
+                match = re.fullmatch(r"I(\d+)", raw)
+                if match and int(match.group(1)) in ids:
+                    reused.append(raw)
+            if reused:
+                return [f"retired ids reused in the active table: {', '.join(reused)}"]
+    return []
+
+
 def resolve_ref(ref, domain_dir: Path, lines: list[str], fields: dict, default_file: Path | None):
     if not ref or ref == "self":
         return default_file
@@ -463,6 +506,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     files: list[Path] = [Path(item) for item in args.file]
+    explicit = bool(files)
     if not files and step_spec.get("artifact"):
         resolved = artifact_path(domain_dir, state["lines"], step_spec["artifact"], fields)
         if resolved is None:
@@ -478,6 +522,22 @@ def main(argv: list[str] | None = None) -> int:
         kind = check.get("kind")
         check_errors: list[str] = []
         check_warnings: list[str] = []
+
+        targets = files
+        if not explicit and check.get("artifact"):
+            resolved = artifact_path(domain_dir, state["lines"], check["artifact"], fields)
+            if resolved is None:
+                check_errors.append(
+                    f"artifact '{check['artifact']}' has unresolved placeholders; pass --file"
+                )
+                targets = []
+            else:
+                targets = [resolved]
+        elif explicit and check.get("artifact") and check["artifact"] != step_spec.get("artifact"):
+            results.append(
+                {"kind": kind, "ok": True, "errors": [], "warnings": [], "skipped": check["artifact"]}
+            )
+            continue
 
         if kind == "all_persisted":
             check_errors, check_warnings = check_all_persisted(parse_artifacts(state["lines"]), check)
@@ -506,10 +566,10 @@ def main(argv: list[str] | None = None) -> int:
             default_file = files[0] if files else None
             check_errors = check_reconcile(check, domain_dir, state["lines"], fields, default_file)
         elif kind in ("table_rows", "allowed_values", "forbid_values", "row_value"):
-            if not files:
+            if not targets:
                 check_errors.append(f"check '{kind}' needs an artifact file; pass --file")
             else:
-                for file in files:
+                for file in targets:
                     if not file.is_file():
                         check_errors.append(f"file not found: {file}")
                         continue
@@ -522,10 +582,10 @@ def main(argv: list[str] | None = None) -> int:
                         check_errors.extend(f"{file.name}: {item}" for item in check_values(content, check, "forbidden"))
                     else:
                         check_errors.extend(f"{file.name}: {item}" for item in check_row_value(content, check))
-        elif not files:
+        elif not targets:
             check_errors.append(f"check '{kind}' needs an artifact file; pass --file")
         else:
-            for file in files:
+            for file in targets:
                 if not file.is_file():
                     check_errors.append(f"file not found: {file}")
                     continue
@@ -542,6 +602,8 @@ def main(argv: list[str] | None = None) -> int:
                     check_errors.extend(f"{file.name}: {item}" for item in check_optional_section(text, check))
                 elif kind == "links":
                     check_errors.extend(f"{file.name}: {item}" for item in check_links(text, file, check))
+                elif kind == "invariants_table":
+                    check_errors.extend(f"{file.name}: {item}" for item in check_invariants(text))
                 else:
                     check_errors.append(f"unknown check kind '{kind}'")
 

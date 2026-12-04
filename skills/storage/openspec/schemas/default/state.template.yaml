@@ -61,6 +61,20 @@ artifacts:
       refined_at_steps: []
       depends_on: [Glossary]
 
+    - id: Domain Semantics
+      path: 01 Business Modeling/Domain Semantics.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Domain Model, Glossary]
+
+    - id: Domain Invariants
+      path: 01 Business Modeling/Domain Invariants.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Domain Model, Domain Rules]
+
   02 Requirements:
     - id: Glossary
       path: 02 Requirements/glosary.md

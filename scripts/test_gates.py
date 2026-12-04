@@ -132,6 +132,10 @@ def main() -> int:
         "## Conceptual Model\n\n"
         "```plantuml\n@startuml\nclass A\n@enduml\n```\n\n"
         "## Sub-domain Diagrams\n\n"
+        "## Trace to Use Cases\n\n"
+        "| Use Case | Concepts | Invariants | Semantics |\n"
+        "| :--- | :--- | :--- | :--- |\n"
+        "| UC01 | `A` | I1 | Admin |\n\n"
         "## Validation Checklist\n",
     )
     record(

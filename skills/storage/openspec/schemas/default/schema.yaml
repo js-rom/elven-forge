@@ -94,6 +94,18 @@ artifacts:
     template: domain-model.md
     instruction: INVOKE this link -> "./instructions/domain-model.md"
     requires: [vision, use-case-model, supplementary-specification, glosary]
+  - id: Domain Semantics
+    path: 01 Business Modeling/Domain Semantics.md
+    description: Single owner of the meaning of domain concepts, lifecycles and business behavior in plain language.
+    template: domain-semantics.md
+    instruction: INVOKE this link -> "./instructions/domain-semantics.md"
+    requires: [domain-model, glosary]
+  - id: Domain Invariants
+    path: 01 Business Modeling/Domain Invariants.md
+    description: Single owner of the testable domain constraints, with stable ids traced to domain rules and use cases.
+    template: domain-invariants.md
+    instruction: INVOKE this link -> "./instructions/domain-invariants.md"
+    requires: [domain-model, domain-rules]
   - id: Use Case Model
     path: 02 Requirements/Use Case Model.md
     description: Use case diagram and catalog.

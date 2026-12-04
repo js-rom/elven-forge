@@ -4,7 +4,11 @@
   "elaboration": {
     "2": {
       "artifact": "Domain Model",
-      "checks": [{ "use": "Domain Model" }]
+      "checks": [
+        { "use": "Domain Model", "bind": "Domain Model" },
+        { "use": "Domain Semantics", "bind": "Domain Semantics" },
+        { "use": "Domain Invariants", "bind": "Domain Invariants" }
+      ]
     },
     "3": {
       "artifact": "System Sequence Diagram",

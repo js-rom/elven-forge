@@ -5,6 +5,18 @@ Create or update a Domain Model for the current iteration.
 
 The Domain Model is a conceptual model of real-world domain concepts, not software classes.
 
+## Artifact Boundaries (MUST)
+
+The domain knowledge is split into three artifacts with a single owner each. Do not duplicate statements across them:
+
+| Artifact | Owns | Does NOT contain |
+| :--- | :--- | :--- |
+| Domain Model | Conceptual classes, attributes, associations, multiplicities, sub-domain decomposition | Meaning narratives, invariants, use case steps |
+| Domain Semantics | Meaning, identity, lifecycle and business behavior in plain language | Class lists, associations, restated invariants |
+| Domain Invariants | Testable constraints with stable ids (`I##`) | Use case flow, UI, persistence choices |
+
+When a statement already exists as an invariant, cite the id (`I##`) instead of restating it.
+
 ## Required Inputs
 - Iteration requirements (vision, supplementary specification, use cases).
 - Existing Domain Model artifact (if it exists).
@@ -114,6 +126,8 @@ The produced artifact MUST:
 - Include sub-domain diagrams when applicable.
 - If large domain: place sub-domain diagrams after the global/general diagram.
 - Follow the external class prefix format exactly for cross-sub-domain links.
+- Include a `Trace to Use Cases` matrix: use case, concepts, invariant ids and semantics section.
+- Link the Domain Semantics and Domain Invariants artifacts; never inline their content.
 
 ## Validation Checklist (MUST run before finish)
 1. Did I use both concept discovery techniques?
@@ -133,3 +147,5 @@ SubdomainName
 9. Are multiplicities and association names meaningful?
 10. Are derived attributes marked with `/` when needed?
 11. Is the model traceable to current iteration requirements?
+12. Does the trace matrix point to invariant ids and semantics sections instead of restating them?
+13. Is every invariant, lifecycle narrative and constraint left to the Domain Invariants or Domain Semantics artifacts?

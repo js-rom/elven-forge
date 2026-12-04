@@ -118,11 +118,63 @@
         {
           "kind": "headings",
           "level": 2,
-          "require": ["Sub-domain Diagrams", "Validation Checklist"],
+          "require": ["Sub-domain Diagrams", "Trace to Use Cases", "Validation Checklist"],
           "any_of": [["General Model", "Conceptual Model"]],
-          "optional": ["Workflow Trace", "Trace to Use Cases"]
+          "optional": ["Workflow Trace"]
         },
-        { "kind": "plantuml", "min": 1 }
+        { "kind": "plantuml", "min": 1 },
+        {
+          "kind": "table_columns",
+          "require": ["Use Case", "Concepts", "Invariants", "Semantics"]
+        },
+        { "kind": "links" }
+      ]
+    },
+    "Domain Semantics": {
+      "checks": [
+        {
+          "kind": "headings",
+          "level": 2,
+          "require": ["Related Invariants", "Revision History", "Validation Checklist"]
+        },
+        {
+          "kind": "pattern",
+          "regex": "(?m)^## .+ Semantics\\s*$",
+          "min": 1
+        },
+        { "kind": "links" }
+      ]
+    },
+    "Domain Invariants": {
+      "checks": [
+        {
+          "kind": "headings",
+          "level": 2,
+          "require": ["Revision History", "Invariants", "Validation Checklist"]
+        },
+        {
+          "kind": "table_columns",
+          "require": ["#", "Invariant", "Scope", "Source", "Verification", "Status"]
+        },
+        {
+          "kind": "table_rows",
+          "section": "Invariants",
+          "columns": ["#", "Invariant", "Scope", "Source", "Verification", "Status"]
+        },
+        {
+          "kind": "allowed_values",
+          "section": "Invariants",
+          "column": "Status",
+          "values": ["Active", "Retired"]
+        },
+        {
+          "kind": "allowed_values",
+          "section": "Invariants",
+          "column": "Verification",
+          "values": ["unit", "integration", "acceptance", "static", "audit"]
+        },
+        { "kind": "invariants_table" },
+        { "kind": "links" }
       ]
     },
     "Architectural Analysis": {

@@ -1,5 +1,24 @@
 # Domain Model
 
+## Related Artifacts
+
+- [Domain Semantics](./Domain%20Semantics.md) — meaning, lifecycles and business behavior
+- [Domain Invariants](./Domain%20Invariants.md) — testable constraints with stable ids
+
+> This file owns **structure only**: conceptual classes, attributes, associations and multiplicities.
+> Meaning lives in the Domain Semantics; constraints live in the Domain Invariants. Do not restate
+> either of them here.
+
+## Revision History
+
+| Version | Date | Description | Author |
+| :--- | :--- | :--- | :--- |
+| {{iteration}} draft | {{date}} | <Added, changed or removed concepts.> | <author> |
+
+## Modeling Goal
+
+<What the active model represents for this iteration and which decisions shaped it.>
+
 ## General Model
 
 ```plantuml
@@ -18,7 +37,7 @@
 
 <!-- mandatory when the domain is split into sub-domains; one diagram per sub-domain -->
 {for sub-domain in sub-domains}
-# Sub-domain {{sub-domain-name}}
+## Sub-domain {{sub-domain-name}}
 ```plantuml
 /' Keep local classes inside {{sub-domain-name}} package. '/
 /' Cross-sub-domain associations must be outside the package. '/
@@ -27,6 +46,12 @@
 /' .ClassName '/
 ```
 {end sub-domain}
+
+## Trace to Use Cases
+
+| Use Case | Concepts | Invariants | Semantics |
+| :--- | :--- | :--- | :--- |
+| UC.. | `<Concept>`, `<Concept>` | I.. | <Section name> |
 
 ## Validation Checklist
 
