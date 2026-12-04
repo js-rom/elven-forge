@@ -96,7 +96,9 @@ def check_headings(text: str, spec: dict) -> list[str]:
     optional = {heading.lower() for heading in spec.get("optional", [])}
 
     def present(name: str) -> bool:
-        escaped = re.sub(r"[—–-]", "[-—–]", re.escape(name))
+        # re.escape may emit an escaped hyphen ("\-"); replace the whole token so
+        # the dash variant class does not end up behind a stray backslash.
+        escaped = re.sub(r"\\?-|[—–]", "[-—–]", re.escape(name))
         for level in levels:
             prefix = "#" * int(level)
             if re.search(rf"(?mi)^{re.escape(prefix)}\s+{escaped}\s*$", text):

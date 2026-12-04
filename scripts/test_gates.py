@@ -126,6 +126,22 @@ def main() -> int:
             "--file", str(missing), "--state", str(state_elaboration(base, "14D"))),
     )
 
+    hyphenated = write(
+        base / "hyphenated.md",
+        "# Domain Model\n\n"
+        "## Conceptual Model\n\n"
+        "```plantuml\n@startuml\nclass A\n@enduml\n```\n\n"
+        "## Sub-domain Diagrams\n\n"
+        "## Validation Checklist\n",
+    )
+    record(
+        "hyphenated heading",
+        0,
+        run("validate_step.py", "--phase", "elaboration", "--step", "2",
+            "--file", str(hyphenated), "--state", str(state_elaboration(base, "14D"))),
+        "required heading 'Sub-domain Diagrams' must match despite the escaped hyphen",
+    )
+
     headings = "\n".join(
         [
             "# UCR", "", "## Revision History", "", "## Goal", "", "## Inputs and References", "",
