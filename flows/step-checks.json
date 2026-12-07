@@ -25,6 +25,14 @@
         { "kind": "pattern", "regex": "(?m)^## Operation Contract:", "min": 1 }
       ]
     },
+    "7": {
+      "artifact": "Architectural Analysis",
+      "checks": [
+        { "use": "Architectural Analysis", "bind": "Architectural Analysis" },
+        { "use": "Architectural Decisions", "bind": "Architectural Decisions" },
+        { "use": "Architectural Analysis History", "bind": "Architectural Analysis History" }
+      ]
+    },
     "10": {
       "artifact": "Use Case Realization",
       "checks": [

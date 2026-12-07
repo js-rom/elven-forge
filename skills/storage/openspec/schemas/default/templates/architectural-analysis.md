@@ -1,154 +1,62 @@
 # Architectural Analysis
 
+> Current state only: drivers with measures, priorities, over/under-engineering risks and open issues.
+> Decisions live in `Architectural Decisions.md`; per-iteration evidence lives in
+> `Architectural Analysis History.md`. Do not append iteration blocks here.
+
+- [Architectural Decisions](./Architectural%20Decisions.md)
+- [Architectural Analysis History](./Architectural%20Analysis%20History.md)
+
 ## Revision History
 
 | Version | Date | Description | Author |
 | :--- | :--- | :--- | :--- |
-| Initial draft | {{date}} | First draft of the architectural analysis. | {{author}} |
-| | | | |
-
----
+| {{iteration}} draft | {{date}} | <Drivers added or revised, priorities changed.> | <author> |
 
 ## References
 
-- [Vision](../../02%20Requirements/vision.md)
-- [Use Case Model](../../02%20Requirements/Use%20Case%20Model.md)
-- [Supplementary Specification](../../02%20Requirements/supplementary-specification.md)
-
----
+| Input | Path | Status |
+| :--- | :--- | :--- |
+| <artifact> | `<path>` | <Persisted / updated in this iteration> |
 
 ## Scope and Objectives
 
-<Describe the iteration scope and the architectural objectives addressed by this analysis.>
+<Scope of the current iteration and the architectural objectives it must satisfy.>
 
----
+## Architecture Drivers
 
-## FURPS+ Factor Tables
+| ID | Driver | FURPS+ | Measure / quality scenario | Since | Status | AD refs |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Drv-01 | <driver statement> | <Functionality / Usability / Security / Reliability / Performance / Supportability> | <measurable scenario> | <E##> | Active | AD-0.. |
 
-### Functionality
+## Prioritized Drivers
 
-| Factor | Measures and Quality Scenarios | Variability | Impact on Stakeholders and Other Factors | Priority for Success | Difficulty / Risk |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| <factor> | <measure + scenario> | <variation/evolution notes> | <stakeholder + cross-factor impact> | <critical/high/medium/low> | <high/medium/low + reason> |
-| | | | | | |
-
-### Usability
-
-| Factor | Measures and Quality Scenarios | Variability | Impact on Stakeholders and Other Factors | Priority for Success | Difficulty / Risk |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| <factor> | <measure + scenario> | <variation/evolution notes> | <stakeholder + cross-factor impact> | <critical/high/medium/low> | <high/medium/low + reason> |
-| | | | | | |
-
-### Reliability
-
-| Factor | Measures and Quality Scenarios | Variability | Impact on Stakeholders and Other Factors | Priority for Success | Difficulty / Risk |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| <factor> | <measure + scenario> | <variation/evolution notes> | <stakeholder + cross-factor impact> | <critical/high/medium/low> | <high/medium/low + reason> |
-| | | | | | |
-
-### Performance
-
-| Factor | Measures and Quality Scenarios | Variability | Impact on Stakeholders and Other Factors | Priority for Success | Difficulty / Risk |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| <factor> | <measure + scenario> | <variation/evolution notes> | <stakeholder + cross-factor impact> | <critical/high/medium/low> | <high/medium/low + reason> |
-| | | | | | |
-
-### Supportability
-
-| Factor | Measures and Quality Scenarios | Variability | Impact on Stakeholders and Other Factors | Priority for Success | Difficulty / Risk |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| <factor> | <measure + scenario> | <variation/evolution notes> | <stakeholder + cross-factor impact> | <critical/high/medium/low> | <high/medium/low + reason> |
-| | | | | | |
-
-### Implementation Constraints
-
-| Factor | Measures and Quality Scenarios | Variability | Impact on Stakeholders and Other Factors | Priority for Success | Difficulty / Risk |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| <factor> | <measure + scenario> | <variation/evolution notes> | <stakeholder + cross-factor impact> | <critical/high/medium/low> | <high/medium/low + reason> |
-| | | | | | |
-
-### Interfaces
-
-| Factor | Measures and Quality Scenarios | Variability | Impact on Stakeholders and Other Factors | Priority for Success | Difficulty / Risk |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| <factor> | <measure + scenario> | <variation/evolution notes> | <stakeholder + cross-factor impact> | <critical/high/medium/low> | <high/medium/low + reason> |
-| | | | | | |
-
-### Design Constraints
-
-| Factor | Measures and Quality Scenarios | Variability | Impact on Stakeholders and Other Factors | Priority for Success | Difficulty / Risk |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| <factor> | <measure + scenario> | <variation/evolution notes> | <stakeholder + cross-factor impact> | <critical/high/medium/low> | <high/medium/low + reason> |
-| | | | | | |
-
-### Physical Constraints
-
-| Factor | Measures and Quality Scenarios | Variability | Impact on Stakeholders and Other Factors | Priority for Success | Difficulty / Risk |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| <factor> | <measure + scenario> | <variation/evolution notes> | <stakeholder + cross-factor impact> | <critical/high/medium/low> | <high/medium/low + reason> |
-| | | | | | |
-
----
-
-## Prioritized Factors
-
-<Priority-ordered list of the most architecturally significant factors across all FURPS+ categories.>
-
-1. <critical factor 1> — Priority: Critical
-2. <high factor 2> — Priority: High
-3. <high factor 3> — Priority: High
-4. <medium factor 4> — Priority: Medium
-5. <medium factor 5> — Priority: Medium
-
----
-
-## Architectural Decisions
-
-| Decision ID | Decision | Rationale | Trade-offs | Rejected Alternatives | References |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| AD-001 | <decision> | <rationale> | <trade-offs> | <rejected alternative + reason> | <related technical memo or artifact> |
-| AD-002 | <decision> | <rationale> | <trade-offs> | <rejected alternative + reason> | <related technical memo or artifact> |
-| | | | | | |
-
----
-
-## Variation Points
-
-<Existing variability in requirements, integrations, or deployment contexts. Trace each point to its source.>
-
-- **VP-001:** <description> — Source: <artifact>
-- **VP-002:** <description> — Source: <artifact>
-
----
-
-## Evolution Points
-
-<Likely future variability not yet required. Include expected trigger or timeline if known.>
-
-- **EP-001:** <description> — Trigger: <condition> — Expected: <timeline>
-- **EP-002:** <description> — Trigger: <condition> — Expected: <timeline>
-
----
+1. **Drv-..** <why it is first>
+2. **Drv-.. / Drv-..** <why>
 
 ## Over-Engineering / Under-Engineering Risks
 
-| Risk | Type | Affected Factor | Mitigation |
+| Risk | Type | Driver | Mitigation |
 | :--- | :--- | :--- | :--- |
-| <risk description> | Over-engineering | <factor> | <mitigation> |
-| <risk description> | Under-engineering | <factor> | <mitigation> |
-| | | | |
-
----
+| <risk> | Over | Drv-.. | <decision or deferral> |
+| <risk> | Under | Drv-.. | <decision> |
 
 ## Unresolved Issues
 
-- <pending issue or open question>
-- <TBD item>
+| Issue | Target | Ref |
+| :--- | :--- | :--- |
+| <open question> | <iteration or step> | <EP-## / AD-##> |
 
----
+## Iteration Index
 
-## Decision Hierarchy Applied
+| Iteration | Scope | Decisions | Evolution points | Memos | History |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| E## | <scope> | AD-0.. | VP-0.. / EP-0.. | <n> | `E## Architectural Analysis` |
 
-1. Inflexible constraints (safety, legal, compliance).
-2. Business goals (profitability, market impact, competitive advantage).
-3. Other indirect business goals.
+## Validation Checklist
+
+- [ ] Every driver has a measure, a source iteration and at least one decision
+- [ ] Driver ids (`Drv-##`) are unique and never reused; iteration factor ids are not used here
+- [ ] Decisions, variation points and evolution points are only in `Architectural Decisions.md`
+- [ ] Per-iteration factor tables and narratives are only in `Architectural Analysis History.md`
+- [ ] Every open issue names a target and a reference

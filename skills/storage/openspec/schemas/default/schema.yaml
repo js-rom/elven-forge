@@ -59,11 +59,23 @@ artifacts:
     instruction: INVOKE this link -> "./instructions/Vision.md"
     requires: []
   - id: Architectural Analysis
-    path: 02 Requirements/Architectural Analysis.md
-    description: FURPS+ factor tables, prioritized factors, architectural decisions with trade-offs and rationale, variation/evolution points, unresolved issues. Excludes technical memos.
+    path: 02 Requirements/Architectural Analysis/Architectural Analysis.md
+    description: Current architecture drivers with measures, priorities, over/under-engineering risks and open issues. Links the decision registry and the iteration history.
     template: architectural-analysis.md
     instruction: INVOKE this link -> "./instructions/architectural-analysis.md"
-    requires: [vision, use-case-model, supplementary-specification]
+    requires: [vision, use-case-model, supplementary-specification, domain-model]
+  - id: Architectural Decisions
+    path: 02 Requirements/Architectural Analysis/Architectural Decisions.md
+    description: Single registry of architectural decisions (AD-##), variation points (VP-##) and evolution points (EP-##) with status and supersession.
+    template: architectural-decisions.md
+    instruction: INVOKE this link -> "./instructions/architectural-decisions.md"
+    requires: [architectural-analysis]
+  - id: Architectural Analysis History
+    path: 02 Requirements/Architectural Analysis/Architectural Analysis History.md
+    description: Append-only per-iteration architectural analysis (FURPS+ factor tables, priorities, risks, memos and watch lists).
+    template: architectural-analysis-history.md
+    instruction: INVOKE this link -> "./instructions/architectural-analysis-history.md"
+    requires: [architectural-analysis]
   - id: Technical Memo
     path: 02 Requirements/Technical memos/Issue - {{FURPS+ category}} - {{issue.name}}.md
     description: One memo per significant architectural decision (quality attribute, issue title, solution summary, factors, detailed solution, motivation, unresolved issues, rejected alternatives).

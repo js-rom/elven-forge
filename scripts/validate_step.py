@@ -130,10 +130,13 @@ def check_plantuml(text: str, spec: dict) -> list[str]:
 
 def check_pattern(text: str, spec: dict) -> list[str]:
     regex = spec.get("regex", "")
-    minimum = int(spec.get("min", 1))
+    minimum = int(spec.get("min", 0 if "max" in spec else 1))
     count = len(re.findall(regex, text))
     if count < minimum:
         return [f"pattern '{regex}' matched {count} times, expected at least {minimum}"]
+    maximum = spec.get("max")
+    if maximum is not None and count > int(maximum):
+        return [f"pattern '{regex}' matched {count} times, expected at most {int(maximum)}"]
     return []
 
 
@@ -347,43 +350,60 @@ def check_values(text: str, spec: dict, mode: str) -> list[str]:
     return errors
 
 
-def check_invariants(text: str) -> list[str]:
-    """Validate the domain invariants table: stable ids, unique and ascending."""
-    table = section_table(text, "Invariants")
+def check_registry(text: str, spec: dict) -> list[str]:
+    """Validate a registry table: stable ids, unique, ascending and allowed status values."""
+    section = spec.get("section", "Invariants")
+    table = section_table(text, section)
     if table is None:
-        return ["section 'Invariants' or its table not found"]
+        return [f"section '{section}' or its table not found"]
     header, rows = table
-    position = column_index(header, "#")
+    column = spec.get("column", "#")
+    position = column_index(header, column)
     if position is None:
-        return ["column '#' not found in section 'Invariants'"]
+        return [f"column '{column}' not found in section '{section}'"]
+    pattern = re.compile(spec.get("id_pattern", r"I(\d+)"))
     ids: list[int] = []
     for index, row in enumerate(rows, start=1):
         raw = row[position].strip().strip("`") if position < len(row) else ""
-        match = re.fullmatch(r"I(\d+)", raw)
+        match = pattern.fullmatch(raw)
         if not match:
-            return [f"row {index}: invalid invariant id '{raw}'"]
+            return [f"row {index}: invalid id '{raw}'"]
         ids.append(int(match.group(1)))
     if not ids:
-        return ["section 'Invariants' has no rows"]
+        return [f"section '{section}' has no rows"]
     duplicates = sorted({item for item in ids if ids.count(item) > 1})
     if duplicates:
-        return [f"duplicate invariant ids: {', '.join(f'I{i}' for i in duplicates)}"]
-    if ids != sorted(ids):
-        return ["invariant ids are not in ascending order"]
+        return [f"duplicate ids: {', '.join(str(item) for item in duplicates)}"]
+    if spec.get("ascending", True) and ids != sorted(ids):
+        return ["ids are not in ascending order"]
 
-    retired = section_table(text, "Retired or Unassigned Identifiers")
-    if retired is not None:
-        retired_header, retired_rows = retired
-        retired_position = column_index(retired_header, "#")
-        if retired_position is not None:
-            reused = []
-            for row in retired_rows:
-                raw = row[retired_position].strip().strip("`") if retired_position < len(row) else ""
-                match = re.fullmatch(r"I(\d+)", raw)
-                if match and int(match.group(1)) in ids:
-                    reused.append(raw)
-            if reused:
-                return [f"retired ids reused in the active table: {', '.join(reused)}"]
+    status_column = spec.get("status_column")
+    if status_column:
+        status_position = column_index(header, status_column)
+        if status_position is None:
+            return [f"column '{status_column}' not found in section '{section}'"]
+        allowed = {str(value).strip().lower() for value in spec.get("status_values", [])}
+        if allowed:
+            for index, row in enumerate(rows, start=1):
+                value = row[status_position].strip().strip("`") if status_position < len(row) else ""
+                if value.lower() not in allowed:
+                    return [f"row {index}: status '{value}' is not allowed"]
+
+    retired_section = spec.get("retired_section")
+    if retired_section:
+        retired = section_table(text, retired_section)
+        if retired is not None:
+            retired_header, retired_rows = retired
+            retired_position = column_index(retired_header, "#")
+            if retired_position is not None:
+                reused = []
+                for row in retired_rows:
+                    raw = row[retired_position].strip().strip("`") if retired_position < len(row) else ""
+                    match = pattern.fullmatch(raw)
+                    if match and int(match.group(1)) in ids:
+                        reused.append(raw)
+                if reused:
+                    return [f"retired ids reused in the active table: {', '.join(reused)}"]
     return []
 
 
@@ -603,7 +623,9 @@ def main(argv: list[str] | None = None) -> int:
                 elif kind == "links":
                     check_errors.extend(f"{file.name}: {item}" for item in check_links(text, file, check))
                 elif kind == "invariants_table":
-                    check_errors.extend(f"{file.name}: {item}" for item in check_invariants(text))
+                    check_errors.extend(f"{file.name}: {item}" for item in check_registry(text, {"section": "Invariants"}))
+                elif kind == "registry_table":
+                    check_errors.extend(f"{file.name}: {item}" for item in check_registry(text, check))
                 else:
                     check_errors.append(f"unknown check kind '{kind}'")
 

@@ -173,7 +173,15 @@
           "column": "Verification",
           "values": ["unit", "integration", "acceptance", "static", "audit"]
         },
-        { "kind": "invariants_table" },
+        {
+          "kind": "registry_table",
+          "section": "Invariants",
+          "column": "#",
+          "id_pattern": "I(\\d+)",
+          "status_column": "Status",
+          "status_values": ["Active", "Retired"],
+          "retired_section": "Retired or Unassigned Identifiers"
+        },
         { "kind": "links" }
       ]
     },
@@ -186,16 +194,85 @@
             "Revision History",
             "References",
             "Scope and Objectives",
-            "FURPS+ Factor Tables",
-            "Prioritized Factors",
-            "Architectural Decisions",
-            "Variation Points",
-            "Evolution Points",
+            "Architecture Drivers",
+            "Prioritized Drivers",
             "Over-Engineering / Under-Engineering Risks",
             "Unresolved Issues",
-            "Decision Hierarchy Applied"
+            "Iteration Index",
+            "Validation Checklist"
           ]
-        }
+        },
+        {
+          "kind": "table_columns",
+          "require": ["ID", "Driver", "FURPS+", "Measure / quality scenario", "Since", "Status", "AD refs"]
+        },
+        {
+          "kind": "registry_table",
+          "section": "Architecture Drivers",
+          "column": "ID",
+          "id_pattern": "Drv-(\\d+)",
+          "status_column": "Status",
+          "status_values": ["Active", "Retired"]
+        },
+        { "kind": "pattern", "regex": "(?m)^## \\d+\\. ", "max": 0 },
+        { "kind": "links" }
+      ]
+    },
+    "Architectural Decisions": {
+      "checks": [
+        {
+          "kind": "headings",
+          "level": 2,
+          "require": ["Revision History", "Decisions", "Variation Points", "Evolution Points", "Validation Checklist"]
+        },
+        {
+          "kind": "table_columns",
+          "require": [
+            "ID",
+            "Decision",
+            "Rationale",
+            "Trade-offs",
+            "Rejected Alternatives",
+            "Iteration",
+            "Status",
+            "Superseded by",
+            "References"
+          ]
+        },
+        {
+          "kind": "registry_table",
+          "section": "Decisions",
+          "column": "ID",
+          "id_pattern": "AD-(\\d+)",
+          "status_column": "Status",
+          "status_values": ["Active", "Superseded", "Retired"]
+        },
+        {
+          "kind": "registry_table",
+          "section": "Variation Points",
+          "column": "ID",
+          "id_pattern": "VP-(\\d+)",
+          "status_column": "Status",
+          "status_values": ["Active", "Superseded", "Retired"]
+        },
+        {
+          "kind": "registry_table",
+          "section": "Evolution Points",
+          "column": "ID",
+          "id_pattern": "EP-(\\d+)",
+          "status_column": "Status",
+          "status_values": ["Active", "Superseded", "Retired"]
+        },
+        { "kind": "links" }
+      ]
+    },
+    "Architectural Analysis History": {
+      "checks": [
+        { "kind": "headings", "level": 2, "require": ["Revision History"] },
+        { "kind": "pattern", "regex": "(?m)^## E\\d+ Architectural Analysis", "min": 5 },
+        { "kind": "pattern", "regex": "(?m)^### .*FURPS\\+", "min": 5 },
+        { "kind": "pattern", "regex": "(?m)^### .*Over/Under Engineering Check", "min": 5 },
+        { "kind": "links" }
       ]
     }
   }
