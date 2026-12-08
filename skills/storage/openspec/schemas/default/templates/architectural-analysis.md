@@ -1,11 +1,11 @@
 # Architectural Analysis
 
 > Current state only: drivers with measures, priorities, over/under-engineering risks and open issues.
-> Decisions live in `Architectural Decisions.md`; per-iteration evidence lives in
-> `Architectural Analysis History.md`. Do not append iteration blocks here.
+> Decisions live in `Architectural Decisions.md`; per-iteration evidence lives in one file per
+> iteration under `History/`. Do not append iteration blocks here.
 
 - [Architectural Decisions](./Architectural%20Decisions.md)
-- [Architectural Analysis History](./Architectural%20Analysis%20History.md)
+- Historical per iteration: see `Iteration Index`; one file per iteration under `History/`
 
 ## Revision History
 
@@ -51,7 +51,7 @@
 
 | Iteration | Scope | Decisions | Evolution points | Memos | History |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| E## | <scope> | AD-0.. | VP-0.. / EP-0.. | <n> | `E## Architectural Analysis` |
+| E## | <scope> | AD-0.. | VP-0.. / EP-0.. | <n> | [E##](History/E##%20Architectural%20Analysis.md) |
 
 ## Validation Checklist
 

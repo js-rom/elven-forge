@@ -71,8 +71,8 @@ artifacts:
     instruction: INVOKE this link -> "./instructions/architectural-decisions.md"
     requires: [architectural-analysis]
   - id: Architectural Analysis History
-    path: 02 Requirements/Architectural Analysis/Architectural Analysis History.md
-    description: Append-only per-iteration architectural analysis (FURPS+ factor tables, priorities, risks, memos and watch lists).
+    path: 02 Requirements/Architectural Analysis/History/{Iteration} Architectural Analysis.md
+    description: Append-only per-iteration architectural analysis, one file per iteration (FURPS+ factor tables, priorities, risks, memos and watch lists).
     template: architectural-analysis-history.md
     instruction: INVOKE this link -> "./instructions/architectural-analysis-history.md"
     requires: [architectural-analysis]

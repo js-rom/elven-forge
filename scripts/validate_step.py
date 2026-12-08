@@ -407,6 +407,39 @@ def check_registry(text: str, spec: dict) -> list[str]:
     return []
 
 
+def check_history_folder(folder: Path) -> list[str]:
+    """Validate every per-iteration history file in the folder."""
+    files = sorted(folder.glob("*.md"))
+    if not files:
+        return [f"no history files found in {folder}"]
+    required = [
+        ("Scope and Objectives or Inputs", r"(?m)^## (?:Scope and Objectives|Inputs)$"),
+        ("FURPS+ factor tables", r"(?m)^## .*FURPS\+"),
+        ("Prioritized factors", r"(?m)^## .*Prioritized"),
+        ("Over/Under engineering check", r"(?m)^## .*Over/Under"),
+        ("Technical memo set", r"(?m)^## .*Technical Memo Set"),
+        ("Summary", r"(?m)^## .*Summary$"),
+    ]
+    errors: list[str] = []
+    for path in files:
+        text = path.read_text(encoding="utf-8")
+        titles = re.findall(r"(?m)^# E(\d+) Architectural Analysis", text)
+        if len(titles) != 1:
+            errors.append(
+                f"{path.name}: expected exactly one '# E## Architectural Analysis' title, found {len(titles)}"
+            )
+            continue
+        match = re.match(r"^E0*(\d+) ", path.name)
+        if not match or int(match.group(1)) != int(titles[0]):
+            errors.append(f"{path.name}: filename iteration does not match the title E{titles[0]}")
+        for label, pattern in required:
+            if not re.search(pattern, text):
+                errors.append(f"{path.name}: missing subsection '{label}'")
+        if re.search(r"(?m)^## \d+(?:\.\d+)?\. ", text):
+            errors.append(f"{path.name}: numbered subsection headings are not allowed")
+    return errors
+
+
 def resolve_ref(ref, domain_dir: Path, lines: list[str], fields: dict, default_file: Path | None):
     if not ref or ref == "self":
         return default_file
@@ -626,6 +659,12 @@ def main(argv: list[str] | None = None) -> int:
                     check_errors.extend(f"{file.name}: {item}" for item in check_registry(text, {"section": "Invariants"}))
                 elif kind == "registry_table":
                     check_errors.extend(f"{file.name}: {item}" for item in check_registry(text, check))
+                elif kind == "history_folder":
+                    folder = file.parent
+                    if not folder.is_dir():
+                        check_errors.append(f"history folder not found: {folder}")
+                    else:
+                        check_errors.extend(check_history_folder(folder))
                 else:
                     check_errors.append(f"unknown check kind '{kind}'")
 

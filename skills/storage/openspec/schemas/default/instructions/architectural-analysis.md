@@ -17,7 +17,7 @@ artifact is the entry point for architecture work; it does not store history or 
 | :--- | :--- | :--- |
 | Architectural Analysis | Current drivers with measures, priorities, over/under risks, open issues | Decision rationale, per-iteration factor tables, memos |
 | Architectural Decisions | `AD-##`, `VP-##`, `EP-##` with status and supersession | Drivers, iteration narratives |
-| Architectural Analysis History | One full block per iteration (FURPS+ tables, priorities, risks, memos, watch list) | Current state, decision registry |
+| Architectural Analysis History | One file per iteration under `History/` (FURPS+ tables, priorities, risks, memos, watch list) | Current state, decision registry |
 
 One statement has exactly one owner. A driver appears once, with a stable `Drv-##` id; a decision
 appears once, in the registry; an iteration's factor table appears once, in the history.
@@ -26,10 +26,10 @@ appears once, in the registry; an iteration's factor table appears once, in the 
 The agent MUST execute this flow and MUST NOT reorder or skip steps unless the user explicitly requests it:
 
 1. Identify the architectural drivers of the iteration scope.
-2. Write the iteration's full block (factor tables, priorities, risks, memos, watch list, summary) into `Architectural Analysis History.md`.
+2. Create `History/<Iteration> Architectural Analysis.md` with the iteration's full block (factor tables, priorities, risks, memos, watch list, summary).
 3. Fold the still-relevant drivers into the curated `Architecture Drivers` table, with measure, `Since` and `AD refs`.
 4. Register new or superseded decisions, variation points and evolution points in `Architectural Decisions.md`.
-5. Update priorities, risks and open issues in the master.
+5. Update priorities, risks, open issues and the `Iteration Index` (with the link to the new history file) in the master.
 6. Ask/record navigator feedback before closing the step.
 
 ### Execution Mode (MANDATORY)
@@ -42,6 +42,7 @@ The agent MUST execute this flow and MUST NOT reorder or skip steps unless the u
 - MUST keep `Since` as the iteration that introduced the driver and `Status` in `Active | Retired`.
 - MUST reference at least one `AD-##` per driver and keep those ids resolvable in the registry.
 - MUST append the iteration block to the history; MUST NOT create per-iteration sections in the master.
+- MUST create the history file for the current iteration; MUST NOT edit a previous iteration's file.
 - MUST NOT restate decision rationale in the master; link the `AD-##`.
 - MUST NOT reuse an iteration-local factor id (`F1`, `S1`, `R1`) as a global identifier.
 
@@ -51,7 +52,7 @@ The produced artifact MUST:
   `Prioritized Drivers`, `Over-Engineering / Under-Engineering Risks`, `Unresolved Issues`,
   `Iteration Index` and `Validation Checklist`.
 - Link `Architectural Decisions.md` and `Architectural Analysis History.md`.
-- Keep the iteration index in sync with the history blocks.
+- Keep the iteration index in sync with the history files.
 
 ## Validation Checklist (MUST run before finish)
 1. Does every driver have a measure, a `Since`, a `Status` and at least one `AD` reference?
