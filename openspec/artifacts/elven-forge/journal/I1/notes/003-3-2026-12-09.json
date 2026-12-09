@@ -1,0 +1,13 @@
+{
+  "chars": 718,
+  "date": "2026-12-09",
+  "domain": "elven-forge",
+  "iteration": "I1",
+  "order_newest_first": 1,
+  "phase": "inception",
+  "raw": "PASO 3 aprobado con 'OK PASO 3'. Tabla actor-objetivo fijada: 7 actores y 18 casos (UC01-UC18). Decisiones de nombrado registradas: comando vs objetivo (UC03), mecanismo vs objetivo (UC06), implementacion vs objetivo (UC07), CRUD agrupado (UC08), artefacto vs objetivo (UC12), formato vs objetivo (UC18). Correccion de actor: el Contribuidor pasa a primario, aunque la Vision lo listaba entre los no usuarios. Decisiones provisionales: UC04 y UC05 (construccion y transicion) entran en el modelo sin implementacion; UC17 y UC18 se tratan como actores secundarios que consultan artefactos; UC10 y UC11 se mantienen separados por tener contratos de operacion distintos. Sin persistencia de artefacto: lote en el paso 10.",
+  "source": "gate.py + state.yaml",
+  "step": "3",
+  "token": "OK 3",
+  "type": "step-note"
+}
