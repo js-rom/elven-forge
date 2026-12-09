@@ -270,7 +270,8 @@ def main(argv: list[str] | None = None) -> int:
 
     result = normalize(args.token, gates, phase)
     result.update({"input": collapse(args.token), "phase_source": "arguments" if args.phase else "state",
-                   "state": str(state_path)})
+                   "state": str(state_path),
+                   "domain": parse_scalar(fields.get("domain", "")).strip().strip('"')})
     warnings: list[str] = []
 
     manifest_path = REPO_ROOT / ".agents" / "flows" / f"{phase}.checks.json"

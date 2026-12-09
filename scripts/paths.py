@@ -7,12 +7,19 @@ it. A domain may therefore live outside `openspec/` (for example inside a git
 submodule), which is how elven-forge documents itself.
 
 Resolution rules:
-  1. domain dir = dirname(config_path). When the router omits `config_path`, it
+  1. domain = --domain, then UP_DOMAIN, then the session binding, then the only
+     `in_progress` domain. Several domains may be active at once; a session pins
+     the one it works on, so concurrent sessions do not collide.
+  2. domain dir = dirname(config_path). When the router omits `config_path`, it
      defaults to `openspec/artifacts/{domain}/config.yaml`.
-  2. artifacts = {artifacts_root}/{path}. `artifacts_root` comes from the domain
+  3. artifacts = {artifacts_root}/{path}. `artifacts_root` comes from the domain
      config, is relative to the repo root, and defaults to the domain dir.
-  3. schema = `openspec/schemas/{s}`, then `.agents/openspec/schemas/{s}`, then
+  4. schema = `openspec/schemas/{s}`, then `.agents/openspec/schemas/{s}`, then
      the shipped seed `.agents/skills/storage/openspec/schemas/{s}`.
+
+The session binding lives under `.atl/` (gitignored), keyed by
+`OPENCODE_SESSION_ID` when the environment provides it and falling back to a
+single `.atl/active-domain` file otherwise.
 
 No YAML dependency: the router is a flat list and the domain config declares
 `artifacts_root` as a top-level scalar, so both are read with the same
@@ -25,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -34,6 +42,9 @@ AGENTS_DIR = REPO_ROOT / ".agents"
 ROUTER_RELATIVE = Path("openspec") / "config.yaml"
 DEFAULT_CONFIG_PATTERN = "openspec/artifacts/{domain}/config.yaml"
 MULTI_DOMAIN_MESSAGE = "pass --domain or --state (multiple domains found)"
+BINDING_DIR = Path(".atl") / "sessions"
+BINDING_FALLBACK = Path(".atl") / "active-domain"
+BIND_HINT = "bind the session with: python .agents/scripts/session_domain.py set <domain>"
 
 
 def router_path(root: Path | None = None) -> Path:
@@ -94,9 +105,9 @@ def domain_dir(domain: str | None = None, *, override: Path | None = None, root:
     """Return the directory that holds a domain's config, state and journal.
 
     `override` short-circuits the router (used when the caller already knows the
-    directory, e.g. from an explicit state path). With no domain and exactly one
-    registered domain, that domain is assumed; with several, the caller must
-    disambiguate, which is the behaviour the scripts already document.
+    directory, e.g. from an explicit state path). Without an explicit domain, the
+    resolution order is UP_DOMAIN, the session binding, and finally the only
+    `in_progress` domain; anything else is ambiguous and fails with a hint.
     """
     root = _root(root)
 
@@ -105,19 +116,30 @@ def domain_dir(domain: str | None = None, *, override: Path | None = None, root:
         return path if path.is_absolute() else (root / path).resolve()
 
     entries = read_router(root)
+    source = "--domain"
+    if domain is None:
+        from_env = (os.environ.get("UP_DOMAIN") or "").strip()
+        if from_env:
+            domain, source = from_env, "UP_DOMAIN"
+        else:
+            bound = read_binding(root)
+            if bound:
+                domain, source = bound, "session binding"
+
     if domain is None:
         if not entries:
             raise SystemExit(f"no domains registered in {router_path(root)}")
         if len(entries) > 1:
             entries = _active_entries(entries, root)
             if len(entries) != 1:
-                raise SystemExit(MULTI_DOMAIN_MESSAGE)
+                raise SystemExit(f"{MULTI_DOMAIN_MESSAGE}; {BIND_HINT}")
         entry = entries[0]
     else:
         matches = [item for item in entries if item["domain"] == domain]
         if not matches:
             known = ", ".join(item["domain"] for item in entries) or "none"
-            raise SystemExit(f"unknown domain '{domain}' (registered: {known})")
+            origin = f" from {source}" if source != "--domain" else ""
+            raise SystemExit(f"unknown domain '{domain}'{origin} (registered: {known})")
         entry = matches[0]
 
     config = Path(entry["config_path"])
@@ -126,6 +148,45 @@ def domain_dir(domain: str | None = None, *, override: Path | None = None, root:
     if not config.is_file():
         raise SystemExit(f"missing domain config: {config}")
     return config.parent
+
+
+def session_id() -> str:
+    """Session identifier used to key the domain binding."""
+    return (os.environ.get("OPENCODE_SESSION_ID") or "").strip()
+
+
+def binding_path(root: Path | None = None) -> Path:
+    """Binding file for the current session (or the shared fallback file)."""
+    root = _root(root)
+    identifier = session_id()
+    if identifier:
+        return root / BINDING_DIR / f"{identifier}.domain"
+    return root / BINDING_FALLBACK
+
+
+def read_binding(root: Path | None = None) -> str:
+    """Return the domain pinned to this session, or an empty string."""
+    path = binding_path(root)
+    if not path.is_file():
+        return ""
+    return path.read_text(encoding="utf-8").strip()
+
+
+def write_binding(domain: str, root: Path | None = None) -> Path:
+    """Pin a domain to the current session and return the file written."""
+    path = binding_path(root)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(f"{domain}\n", encoding="utf-8", newline="\n")
+    return path
+
+
+def clear_binding(root: Path | None = None) -> bool:
+    """Remove the session binding. Returns True when a file was deleted."""
+    path = binding_path(root)
+    if path.is_file():
+        path.unlink()
+        return True
+    return False
 
 
 def registered_dirs(root: Path | None = None) -> set[Path]:

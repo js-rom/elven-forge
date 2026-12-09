@@ -28,6 +28,7 @@ Stdlib only. Exit codes: 0 = all cases pass, 1 = at least one failed.
 from __future__ import annotations
 
 import json
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -106,7 +107,7 @@ def main() -> int:
     domain_config(multi, "openspec/artifacts/alpha/config.yaml", "alpha")
     domain_config(multi, "openspec/artifacts/beta/config.yaml", "beta")
     message = error_of(lambda: paths.domain_dir(root=multi))
-    record("multiple domains error", message == paths.MULTI_DOMAIN_MESSAGE, message)
+    record("multiple domains error", message.startswith(paths.MULTI_DOMAIN_MESSAGE), message)
 
     # 5b. Status disambiguates: only one domain is active at a time.
     active = base / "active"
@@ -120,12 +121,12 @@ def main() -> int:
 
     write(active / "openspec/artifacts/elven-forge/state.yaml", "status: in_progress\n")
     message = error_of(lambda: paths.domain_dir(root=active))
-    record("two active domains", message == paths.MULTI_DOMAIN_MESSAGE, message)
+    record("two active domains", message.startswith(paths.MULTI_DOMAIN_MESSAGE), message)
 
     write(active / "openspec/artifacts/registro/state.yaml", "status: completed\n")
     write(active / "openspec/artifacts/elven-forge/state.yaml", "status: completed\n")
     message = error_of(lambda: paths.domain_dir(root=active))
-    record("no active domains", message == paths.MULTI_DOMAIN_MESSAGE, message)
+    record("no active domains", message.startswith(paths.MULTI_DOMAIN_MESSAGE), message)
 
     # 6. Explicit selection among several.
     beta = paths.domain_dir("beta", root=multi)
@@ -209,7 +210,58 @@ def main() -> int:
     record("state path from domain", paths.state_path("beta", root=multi)
            == (multi / "openspec/artifacts/beta/state.yaml").resolve(), str(paths.state_path("beta", root=multi)))
     message = error_of(lambda: paths.state_path(root=multi))
-    record("state path ambiguity", message == paths.MULTI_DOMAIN_MESSAGE, message)
+    record("state path ambiguity", message.startswith(paths.MULTI_DOMAIN_MESSAGE), message)
+
+    # 15. Session binding: a session pins the domain it works on.
+    bound = base / "bound"
+    router(bound, "domains:\n  - domain: alpha\n  - domain: beta\n")
+    domain_config(bound, "openspec/artifacts/alpha/config.yaml", "alpha")
+    domain_config(bound, "openspec/artifacts/beta/config.yaml", "beta")
+    write(bound / "openspec/artifacts/alpha/state.yaml", "status: in_progress\n")
+    write(bound / "openspec/artifacts/beta/state.yaml", "status: in_progress\n")
+
+    saved_session = os.environ.get("OPENCODE_SESSION_ID")
+    saved_domain = os.environ.get("UP_DOMAIN")
+    os.environ["OPENCODE_SESSION_ID"] = "ses_test"
+    os.environ.pop("UP_DOMAIN", None)
+    try:
+        message = error_of(lambda: paths.domain_dir(root=bound))
+        record("two active without binding", message.startswith(paths.MULTI_DOMAIN_MESSAGE)
+               and "session_domain.py" in message, message)
+
+        target = paths.write_binding("beta", bound)
+        record("binding is session keyed", target.name == "ses_test.domain" and target.parent.name == "sessions",
+               str(target))
+        record("binding wins", paths.domain_dir(root=bound) == (bound / "openspec/artifacts/beta").resolve(),
+               str(paths.domain_dir(root=bound)))
+        record("flag beats binding", paths.domain_dir("alpha", root=bound)
+               == (bound / "openspec/artifacts/alpha").resolve(), "")
+
+        os.environ["UP_DOMAIN"] = "alpha"
+        record("env beats binding", paths.domain_dir(root=bound)
+               == (bound / "openspec/artifacts/alpha").resolve(), "")
+        os.environ.pop("UP_DOMAIN", None)
+
+        paths.write_binding("ghost", bound)
+        message = error_of(lambda: paths.domain_dir(root=bound))
+        record("unknown binding fails loudly", "unknown domain 'ghost' from session binding" in message, message)
+
+        record("clear binding", paths.clear_binding(bound) and paths.read_binding(bound) == "", "")
+
+        os.environ.pop("OPENCODE_SESSION_ID", None)
+        fallback = paths.write_binding("beta", bound)
+        record("fallback without session id", fallback == (bound / ".atl/active-domain").resolve(), str(fallback))
+        record("fallback binding read", paths.read_binding(bound) == "beta", "")
+        paths.clear_binding(bound)
+    finally:
+        if saved_session is None:
+            os.environ.pop("OPENCODE_SESSION_ID", None)
+        else:
+            os.environ["OPENCODE_SESSION_ID"] = saved_session
+        if saved_domain is None:
+            os.environ.pop("UP_DOMAIN", None)
+        else:
+            os.environ["UP_DOMAIN"] = saved_domain
 
     failed = [case for case in cases if not case["ok"]]
     print(json.dumps({"ok": not failed, "cases": cases}, indent=2, ensure_ascii=False))

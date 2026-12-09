@@ -21,7 +21,7 @@ Key ideas: short timeboxed iterations; program early; test early and realistical
 
 # Step Router (MANDATORY)
 
-1. Resolve the domain directory from the router `openspec/config.yaml` (`dirname(config_path)`) and read its `state.yaml`. If it is missing, initialize it from the active schema's `state.template.yaml` and register the domain per the storage skill.
+1. Resolve the domain directory from the router `openspec/config.yaml` (`dirname(config_path)`) and read its `state.yaml`. If several domains are active, use the session pin (`python .agents/scripts/session_domain.py get`); if there is none, ask the user once and pin it. If the state is missing, initialize it from the active schema's `state.template.yaml` and register the domain per the storage skill.
 2. If `phase: inception` and `status: completed`, apply `.agents/contracts/handoff-inception-elaboration.md`: switch to `phase: elaboration`, `iteration: E1`, `status: in_progress`, and keep the inherited artifacts and their statuses.
 3. Resolve the current step: `current_step` if it is still in `pending_steps`; otherwise the first pending step.
 4. Load **only** `.agents/steps/elaboration/<contract>.md` for that step. Do not load other step contracts.

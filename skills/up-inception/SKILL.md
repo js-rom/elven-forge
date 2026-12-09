@@ -21,7 +21,7 @@ This is not a requirements-complete phase. Most artifacts are partial by design 
 
 # Step Router (MANDATORY)
 
-1. Resolve the domain directory from the router `openspec/config.yaml` (`dirname(config_path)`) and read its `state.yaml`. If it is missing, run step 0 (domain bootstrap) before anything else.
+1. Resolve the domain directory from the router `openspec/config.yaml` (`dirname(config_path)`) and read its `state.yaml`. If several domains are active, use the session pin (`python .agents/scripts/session_domain.py get`); if there is none, ask the user once and pin it. If the state is missing, run step 0 (domain bootstrap) before anything else.
 2. Resolve the current step: `current_step` if it is still in `pending_steps`; otherwise the first pending step. Steps 10-12 are automatic.
 3. Load **only** `.agents/steps/inception/<contract>.md` for that step. Do not load other step contracts.
 4. `.agents/flows/inception.flow.yaml` is the readable map; `.agents/flows/inception.checks.json` is the machine manifest.

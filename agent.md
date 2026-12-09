@@ -62,6 +62,7 @@ When creating or updating OpenSpec artifacts:
 6. State is per-domain: `state.yaml` in the domain directory tracks phase progress, steps, and artifact lifecycle. There is no global state file.
 7. Do not create or use `openspec/iterations/` for persistence; do not run archive/merge flows.
 8. Memory is three-level: `state.yaml` (position, approvals, `summary`), `journal/{iteration}/` (append-only evidence), and `artifact-index.json` (derived inventory). Never write history to `state.yaml`; `notes` is deprecated.
+9. Several domains may be active at once. A session pins the one it works on with `python .agents/scripts/session_domain.py set <domain>`; the pin is stored under `.atl/` keyed by session id. Resolution order: `--domain`, `UP_DOMAIN`, session pin, the only `in_progress` domain. State the pinned domain at the top of every turn.
 
 ### Sub-Agent Context Protocol
 

@@ -104,5 +104,5 @@ Do only for enabled modes.
 
 | Mode | Recovery |
 |------|----------|
-| `openspec` | read the global router `openspec/config.yaml` (list of `domains`), then each registered domain's `state.yaml` at `dirname(config_path)`; for the domain with `status: in_progress`, read `journal/{iteration}/index.json` and the last two records, then resume from `current_step` (if several domains, ask the user which one to resume) |
+| `openspec` | read the global router `openspec/config.yaml`, then resolve the domain this session works on (session pin, `UP_DOMAIN` or the only `in_progress` domain) and read its `state.yaml` at `dirname(config_path)`; for that domain, read `journal/{iteration}/index.json` and the last two records, then resume from `current_step` (if several domains are active and none is pinned, ask the user and pin it with `session_domain.py`) |
 | `none` | State not persisted — explain to user |

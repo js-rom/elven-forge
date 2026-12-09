@@ -736,6 +736,7 @@ def main(argv: list[str] | None = None) -> int:
 
     report = {
         "ok": not errors,
+        "domain": parse_value(fields.get("domain", "")),
         "phase": phase,
         "step": args.step,
         "files": [str(item) for item in files],

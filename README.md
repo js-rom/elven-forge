@@ -120,6 +120,7 @@ The system supports multiple domains in the same repository. There is no global 
 
 - `openspec/config.yaml` is only a **domain router**: it lists the registered domains. It holds no defaults, no rules and no state.
 - The router entry's `config_path` is the domain's address, so a domain may live outside `openspec/` (for example inside the `.agents` submodule). An entry without `config_path` means the conventional `openspec/artifacts/{domain}/`.
+- Several domains may be active at once. Pin the one a session works on with `python .agents/scripts/session_domain.py set <domain>`; the pin lives under `.atl/` keyed by session, so parallel sessions keep their own domain.
 - Each domain owns its configuration at `openspec/artifacts/{domain}/config.yaml` (schema, persistence mode, context, language and phase rules, TDD commands).
 - Each domain owns its state at `openspec/artifacts/{domain}/state.yaml` (phase, iteration, step position, artifact lifecycle).
 - Recovery: read the router, then each domain state; resume the domain with `status: in_progress`.
