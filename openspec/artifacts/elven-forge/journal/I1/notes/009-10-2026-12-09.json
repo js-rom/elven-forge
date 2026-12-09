@@ -1,0 +1,13 @@
+{
+  "chars": 584,
+  "date": "2026-12-09",
+  "domain": "elven-forge",
+  "iteration": "I1",
+  "order_newest_first": 1,
+  "phase": "inception",
+  "raw": "PASO 10 (persist batch, automatico). Persistidos los 24 ficheros del lote: Vision, Use Case Model, 16 briefs, 2 fully dressed (UC06 y UC11 sobreescriben su brief), Requirements Ranking, Supplementary Specification y 3 technical memos. Se aplican las rutas resueltas desde el esquema (02 Requirements/, 08 Project Management/), con nombres explicitos por caso de uso. Artefactos no incluidos: Glossary (lo produce elaboracion), Architectural Analysis, Decisions e History (paso 7 de elaboracion) y los del tailoring. Todos los aprobados pasan a status persisted con su created_at_step.",
+  "source": "storage skill + state.yaml",
+  "step": "10",
+  "token": "",
+  "type": "step-note"
+}

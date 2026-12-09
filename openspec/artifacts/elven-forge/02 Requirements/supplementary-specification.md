@@ -1,0 +1,79 @@
+# Supplementary Specification
+
+## Revision History
+
+| Version | Date | Description | Author |
+| :--- | :--- | :--- | :--- |
+| Inception draft | 2026-12-09 | First draft, recovered from the implementation. | js-rom |
+
+## Introduction
+
+This document captures all requirements for **Elven-Forge** that are not fully expressed in use cases. The analysis is organized as FURPS+ factor tables to make trade-offs explicit and traceable.
+
+## Table Conventions
+
+- **Measures and Quality Scenarios:** measurable criteria plus source, stimulus, environment, response and response measure.
+- **Variability:** expected variation across projects, CLIs, operating systems and releases.
+- **Impact on Stakeholders and Other Factors:** who is affected and cross-factor impacts.
+- **Priority for Success:** `Critical`, `High`, `Medium`, `Low`.
+- **Difficulty / Risk:** `High`, `Medium`, `Low` plus a short reason.
+
+## F - Functionality (Cross-Cutting)
+
+| Factor | Measures and Quality Scenarios | Variability | Impact on Stakeholders and Other Factors | Priority for Success | Difficulty / Risk |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| F-01 Evidence and traceability of the process | Scenario: when a step is approved, the system records phase, step, canonical token and date; querying the record returns it verbatim. | Varies by phase: batch in inception, per step in elaboration | Enables audit; may slow the flow if recording fails | Critical | Low - append-only journal |
+| F-02 Declarative artifact validation | 100% of gated steps either declare checks or record an explicit deferral. Scenario: a step whose artifact misses a required heading fails validation. | Checks vary per step; per-instance artifacts depend on external inputs | Protects quality; resolution gaps force manual validation | Critical | Medium - placeholder resolution |
+| F-03 CLI portability | Scenario: a new adapter executes the same step contracts with the same tokens. | Varies per CLI surface | Keeps the method independent from a vendor | High | Medium - adapter contract undocumented |
+
+## U - Usability
+
+| Factor | Measures and Quality Scenarios | Variability | Impact on Stakeholders and Other Factors | Priority for Success | Difficulty / Risk |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| U-01 Actionable errors | Scenario: an unknown domain lists the registered ones; an ambiguous domain names the flag to use. | Varies by failure class | Reduces dead ends; costs message work | High | Low |
+| U-02 Controlled friction | 0 artifact writes before an approval gate. Scenario: asking to skip a gate requires explicit confirmation. | Varies by skill | Protects judgment; may feel slow | High | Medium - discipline depends on the agent |
+
+## R - Reliability
+
+| Factor | Measures and Quality Scenarios | Variability | Impact on Stakeholders and Other Factors | Priority for Success | Difficulty / Risk |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| R-01 State integrity | Scenario: recording the same gate twice leaves exactly one approvals block and one entry. | Independent of phase | Silent data loss if broken; affects auditing | Critical | High - proven defect |
+| R-02 Persistence without loss | Scenario: a write failure marks only the affected artifact and reports an incomplete batch. | Varies by filesystem and OS | Prevents half-persisted state | Critical | High - no transactions |
+| R-03 Compaction recovery | Position recoverable from router, domain state and journal in at most three reads. | Independent of phase | Without it, sessions restart from scratch | High | Low |
+
+## P - Performance
+
+| Factor | Measures and Quality Scenarios | Variability | Impact on Stakeholders and Other Factors | Priority for Success | Difficulty / Risk |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| P-01 Context cost per step | At most one step contract is loaded per step; later steps are not read. | Varies by step size | Bounds token use; competes with completeness | High | Low |
+| P-02 Validation time | A step validates in under 2 seconds on a 44-artifact domain. | Varies by artifact count | Keeps the loop tight | Medium | Low |
+| P-03 Resolution time | Domain resolution including the router read stays under 100 ms. | Varies by domain count | Negligible | Low | Low |
+
+## S - Supportability
+
+| Factor | Measures and Quality Scenarios | Variability | Impact on Stakeholders and Other Factors | Priority for Success | Difficulty / Risk |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| S-01 Seed mirror parity | Host and seed are byte-identical except EOL or BOM; CI fails on content differences. | Independent of project | Guarantees the distributed method is the used one | Critical | Low |
+| S-02 Method extensibility | Adding a step touches contracts, manifests and checks without touching code. | Varies by step kind | Lowers cost of evolution | High | Medium - parity burden |
+| S-03 Flow observability | Gate and validation runs are recorded as events; the flow audit reconstructs days per step. | Varies by project | Enables process improvement | Medium | Medium - metrics baseline missing |
+| S-04 No external dependencies | Runtime requires only the Python standard library. | Independent of project | Zero installation; may limit libraries | High | Low |
+
+## + - Constraints and External Factors
+
+| Subcategory | Factor | Measures and Quality Scenarios | Variability | Impact on Stakeholders and Other Factors | Priority for Success | Difficulty / Risk |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Implementation constraints | + Technology: Python 3 standard library only | Scenario: a checkout runs every script with no install step. | Varies by Python minor version | Limits libraries; keeps portability | Critical | Low |
+| Distribution | + Git submodule, no package registry | Scenario: a consumer pins a revision and inherits method and execution. | Varies by host repo | Couples release to git | Critical | Low |
+| Environment | + Windows and Linux, paths with spaces and accents | Scenario: a domain under a path with accents resolves and persists correctly. | Varies by filesystem | Encoding bugs surface here | High | Medium |
+| Legal/regulatory | + MIT license, no formal certification | The method eases audit but does not certify compliance. | Varies by adopter | Adopters keep responsibility | Medium | Low |
+| Interfaces | + Agent CLI contract (reference adapter: OpenCode) | Scenario: commands and subagents map onto the adapter surface. | Varies per CLI | Portability depends on it | High | Medium |
+
+## Open Issues and Follow-ups
+
+- R1: artifact path containment is not implemented.
+- R2: placeholders for per-instance artifacts are not expanded automatically.
+- R4: batch persistence has no rollback; idempotent retry is assumed sufficient.
+- R5: inception approvals carry `draft_hash: null`.
+- State structural validation: duplicate keys are read silently (last one wins).
+- Metrics baseline for the business success criteria is not defined.
+- Open-source governance model is not decided.
