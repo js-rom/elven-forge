@@ -1,0 +1,13 @@
+{
+  "chars": 755,
+  "date": "2026-12-09",
+  "domain": "elven-forge",
+  "iteration": "I1",
+  "order_newest_first": 1,
+  "phase": "inception",
+  "raw": "PASO 5 aprobado con 'OK PASO 5' (token legacy 'ok paso 5', normalizado a OK 5; via=legacy-paso). 18 briefs redactados en cinco lotes tematicos, revisados por el navegador; ninguno se ha persistido (lote en el paso 10). Se proponen 32 terminos para el Glosario, agrupados en puesta en marcha, fases, operacion, contexto y cierre. Decisiones por defecto asumidas: UC02 y UC03 separados; UC09-UC11 como sub-function visibles; UC10 y UC11 separados; UC14 independiente de UC16; UC06 sin subgates. Hallazgo de datos: el state template usa 'UC{{#}}.md' y el schema 'UC{{#}} {{use-case.name}}.md'; se alinea el state con el schema. Ademas '{{#}}' esta documentado como iteracion, no como numero de caso, lo que numeraria mal los UC fuera de I1: deuda registrada.",
+  "source": "gate.py + state.yaml",
+  "step": "5",
+  "token": "OK 5",
+  "type": "step-note"
+}
