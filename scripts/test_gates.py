@@ -207,6 +207,41 @@ def main() -> int:
     if not recorded_null:
         cases[-1]["ok"] = False
 
+    # Inception step 8 had no checks at all, so the Supplementary Specification
+    # was never validated. The artifact reuses shared.checks.json.
+    spec_headings = "\n".join(
+        ["# Supplementary Specification", ""]
+        + [
+            f"## {heading}"
+            for heading in (
+                "Revision History",
+                "Introduction",
+                "Table Conventions",
+                "F - Functionality (Cross-Cutting)",
+                "U - Usability",
+                "R - Reliability",
+                "P - Performance",
+                "S - Supportability",
+                "+ - Constraints and External Factors",
+                "Open Issues and Follow-ups",
+            )
+        ]
+    ) + "\n"
+    spec_state = state_inception(base, "8")
+    record(
+        "inception step 8 conforming spec",
+        0,
+        run("validate_step.py", "--phase", "inception", "--step", "8",
+            "--file", str(write(base / "spec-complete.md", spec_headings)), "--state", str(spec_state)),
+    )
+    record(
+        "inception step 8 missing heading",
+        1,
+        run("validate_step.py", "--phase", "inception", "--step", "8",
+            "--file", str(write(base / "spec-incomplete.md", "# Supplementary Specification\n\n## Introduction\n")),
+            "--state", str(spec_state)),
+    )
+
     approved = write(base / "approved.md", "approved content\n")
     changed = write(base / "changed.md", "different content\n")
     import hashlib

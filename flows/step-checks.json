@@ -1,5 +1,5 @@
 {
-  "$comment": "Validation rules per step. Routing lives in <phase>.checks.json; this file says what a conforming artifact looks like. Checks may reuse an artifact entry from shared.checks.json with {use: <artifact id>}.",
+  "$comment": "Validation rules per step. Routing lives in <phase>.checks.json; this file says what a conforming artifact looks like. Checks may reuse an artifact entry from shared.checks.json with {use: <artifact id>}. Inception steps 1 and 2 draft the same Vision artifact that step 9 validates, so they are intentionally unchecked; steps 0, 7 and 11 produce no artifact.",
   "version": 1,
   "elaboration": {
     "2": {
@@ -244,6 +244,10 @@
         { "kind": "trace", "from": "Use Case Model", "to": "Requirements Ranking", "strict": true }
       ],
       "rubric": "rubrics/use-case-model.md"
+    },
+    "8": {
+      "artifact": "Supplementary Specification",
+      "checks": [{ "use": "Supplementary Specification" }]
     },
     "9": {
       "artifact": "Vision and Business Case",
