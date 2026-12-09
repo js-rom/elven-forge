@@ -63,7 +63,7 @@ The tree above is the conventional layout. The authoritative location of a domai
 - The router's `config_path` is the domain's address: `dirname(config_path)` holds `config.yaml`, `state.yaml` and `journal/`. An entry without `config_path` means the conventional `openspec/artifacts/{domain}/`.
 - Each domain owns its configuration at its `config.yaml` (schema, `artifacts_root`, context, rules, tdd, persistence mode).
 - Each domain owns its state at `state.yaml` in that same directory; the storage skill creates it from the active schema's `state.template.yaml` when the domain is registered. It holds position and approvals only; history lives in `journal/`.
-- There is no global state file. Recovery: read the router, then each registered domain's state; resume the domain with `status: in_progress` (if several, ask the user).
+- There is no global state file. Recovery: read the router, then each registered domain's state; resume the domain with `status: in_progress` (if several, ask the user). Only one domain should be `in_progress` at a time: a freshly registered domain stays `not_started`, so tooling can still pick the active one without `--domain`.
 
 ## Memory Layout (three levels)
 

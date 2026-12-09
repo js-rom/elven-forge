@@ -109,7 +109,9 @@ def domain_dir(domain: str | None = None, *, override: Path | None = None, root:
         if not entries:
             raise SystemExit(f"no domains registered in {router_path(root)}")
         if len(entries) > 1:
-            raise SystemExit(MULTI_DOMAIN_MESSAGE)
+            entries = _active_entries(entries, root)
+            if len(entries) != 1:
+                raise SystemExit(MULTI_DOMAIN_MESSAGE)
         entry = entries[0]
     else:
         matches = [item for item in entries if item["domain"] == domain]
@@ -176,6 +178,17 @@ def schema_path(schema: str = "default", root: Path | None = None) -> Path:
 
 def _root(root: Path | None) -> Path:
     return REPO_ROOT if root is None else Path(root).resolve()
+
+
+def _active_entries(entries: list[dict], root: Path) -> list[dict]:
+    """Entries whose domain state says `in_progress`, per the recovery rule."""
+    active: list[dict] = []
+    for entry in entries:
+        config = Path(entry["config_path"])
+        config = config if config.is_absolute() else root / config
+        if _config_value(config.parent / "state.yaml", "status") == "in_progress":
+            active.append(entry)
+    return active
 
 
 def _strip_comment(line: str) -> str:

@@ -31,7 +31,7 @@
 phase: ""                             # inception | elaboration | construction | transition
 iteration: ""                         # iteration identifier (I1, E1..En, C1..Cn, T1..T2)
 domain: ""                            # project domain as defined in inception
-status: ""                            # in_progress | completed
+status: ""                            # not_started | in_progress | completed
 date: ""                              # last update date
 
 current_step: 0                       # step currently being worked on

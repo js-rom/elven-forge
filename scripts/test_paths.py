@@ -10,7 +10,8 @@ Cases:
   2. single domain         -> domain dir, artifacts root and defaults
   3. commented router      -> commented entries are ignored
   4. default config_path   -> entry without config_path gets the convention
-  5. multiple domains      -> ambiguity error keeps the documented message
+  5. multiple domains      -> ambiguity error keeps the documented message;
+                             the unique in_progress domain wins
   6. domain selection      -> --domain picks the right entry among several
   7. unknown domain        -> error lists the registered domains
   8. domain outside openspec -> a config_path under .agents resolves there
@@ -106,6 +107,25 @@ def main() -> int:
     domain_config(multi, "openspec/artifacts/beta/config.yaml", "beta")
     message = error_of(lambda: paths.domain_dir(root=multi))
     record("multiple domains error", message == paths.MULTI_DOMAIN_MESSAGE, message)
+
+    # 5b. Status disambiguates: only one domain is active at a time.
+    active = base / "active"
+    router(active, "domains:\n  - domain: registro\n  - domain: elven-forge\n")
+    domain_config(active, "openspec/artifacts/registro/config.yaml", "registro")
+    domain_config(active, "openspec/artifacts/elven-forge/config.yaml", "elven-forge")
+    write(active / "openspec/artifacts/registro/state.yaml", "status: in_progress\n")
+    write(active / "openspec/artifacts/elven-forge/state.yaml", "status: not_started\n")
+    record("active domain wins", paths.domain_dir(root=active)
+           == (active / "openspec/artifacts/registro").resolve(), str(paths.domain_dir(root=active)))
+
+    write(active / "openspec/artifacts/elven-forge/state.yaml", "status: in_progress\n")
+    message = error_of(lambda: paths.domain_dir(root=active))
+    record("two active domains", message == paths.MULTI_DOMAIN_MESSAGE, message)
+
+    write(active / "openspec/artifacts/registro/state.yaml", "status: completed\n")
+    write(active / "openspec/artifacts/elven-forge/state.yaml", "status: completed\n")
+    message = error_of(lambda: paths.domain_dir(root=active))
+    record("no active domains", message == paths.MULTI_DOMAIN_MESSAGE, message)
 
     # 6. Explicit selection among several.
     beta = paths.domain_dir("beta", root=multi)
