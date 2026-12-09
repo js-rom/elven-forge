@@ -30,6 +30,8 @@ import paths  # noqa: E402
 REPO_ROOT = Path(__file__).resolve().parents[2]
 AGENTS_DIR = REPO_ROOT / ".agents"
 GATES_PATH = AGENTS_DIR / "flows" / "gates.json"
+SCHEMA_DIR = REPO_ROOT / "openspec" / "schemas" / "default"
+SCHEMA_MIRROR = AGENTS_DIR / "skills" / "storage" / "openspec" / "schemas" / "default"
 
 REQUIRED_SECTIONS = [
     "## Inputs",
@@ -120,6 +122,47 @@ def parse_old_mapping(text: str, section: str) -> dict[str, str]:
             continue
         mapping[match.group(1)] = match.group(2)
     return mapping
+
+
+def normalize_eol(data: bytes) -> bytes:
+    """Normalize line endings (and drop a BOM) for a lenient comparison."""
+    if data.startswith(b"\xef\xbb\xbf"):
+        data = data[3:]
+    return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+
+def check_schema_mirror(host: Path, mirror: Path) -> tuple[list[str], list[str]]:
+    """Compare the active schema with the copy shipped inside .agents.
+
+    The seed is what /up-init installs in a new project, so a silent divergence
+    would ship a different schema from the one in use here. Comparison is on
+    bytes; line-ending or BOM differences are warnings, because a checkout with
+    autocrlf should not fail the build for a harmless reason.
+    """
+    if not host.is_dir() or not mirror.is_dir():
+        return [f"schema mirror not found (host={host.is_dir()}, seed={mirror.is_dir()})"], []
+
+    def relative_files(root: Path) -> dict[str, Path]:
+        return {item.relative_to(root).as_posix(): item for item in root.rglob("*") if item.is_file()}
+
+    errors: list[str] = []
+    warnings: list[str] = []
+    host_files = relative_files(host)
+    mirror_files = relative_files(mirror)
+    for name in sorted(set(host_files) - set(mirror_files)):
+        errors.append(f"missing in seed: {name}")
+    for name in sorted(set(mirror_files) - set(host_files)):
+        errors.append(f"missing in host: {name}")
+    for name in sorted(set(host_files) & set(mirror_files)):
+        left = host_files[name].read_bytes()
+        right = mirror_files[name].read_bytes()
+        if left == right:
+            continue
+        if normalize_eol(left) == normalize_eol(right):
+            warnings.append(f"line endings or BOM differ: {name}")
+        else:
+            errors.append(f"content differs: {name}")
+    return errors, warnings
 
 
 def load_schema_ids(path: Path | None = None) -> set[str]:
@@ -255,6 +298,12 @@ def main(argv: list[str] | None = None) -> int:
         results[name] = phase_result
         all_errors.extend(f"[{name}] {item}" for item in phase_result["errors"])
         all_warnings.extend(f"[{name}] {item}" for item in phase_result["warnings"])
+
+    mirror_errors, mirror_warnings = check_schema_mirror(SCHEMA_DIR, SCHEMA_MIRROR)
+    if mirror_errors or mirror_warnings:
+        results["seed-mirror"] = {"errors": mirror_errors, "warnings": mirror_warnings}
+    all_errors.extend(f"[seed-mirror] {item}" for item in mirror_errors)
+    all_warnings.extend(f"[seed-mirror] {item}" for item in mirror_warnings)
 
     report = {
         "ok": not all_errors,
