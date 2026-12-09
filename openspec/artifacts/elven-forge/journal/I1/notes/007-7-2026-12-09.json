@@ -1,0 +1,13 @@
+{
+  "chars": 928,
+  "date": "2026-12-09",
+  "domain": "elven-forge",
+  "iteration": "I1",
+  "order_newest_first": 1,
+  "phase": "inception",
+  "raw": "PASO 7 aprobado con 'OK PASO 7'. Investigacion profunda de UC11 y UC06 contra la implementacion. Magnitud: 2 casos, 37 pasos con gate, 6 subgates, 7 alias legacy, 44 artefactos del esquema, 5 saltos de resolucion de ruta, 4 campos de estado por aprobacion. Riesgos R1-R6 con impacto y mitigacion o pregunta: contencion de rutas, placeholders sin expandir, estado malformado por clave duplicada, lote no atomico, draft_hash nulo en modo lote y friccion multi-dominio. Cambio de ranking propuesto y aceptado: UC18 sube criticidad 2->3 (total 5) porque en inception la evidencia es mas debil de lo que aparenta. Sin diseno: solo magnitud, complejidad y preguntas. Hallazgo de datos: el state template omite 13 artefactos que el schema si declara, incluido Technical Memo; se anaden al state del dominio los cuatro que este flujo usa (Technical Memo, Architectural Analysis, Architectural Decisions, Architectural Analysis History).",
+  "source": "gate.py + state.yaml",
+  "step": "7",
+  "token": "OK 7",
+  "type": "step-note"
+}
