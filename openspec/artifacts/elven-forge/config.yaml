@@ -28,7 +28,7 @@ rules:
   elaboration:
     - use project defined [schema](../../../skills/storage/openspec/schemas/default/schema.yaml)
   tdd:
-    test_command: ""
+    test_command: "python .agents/scripts/test_gates.py"
     build_command: ""
     coverage_threshold: 0
   persistence:

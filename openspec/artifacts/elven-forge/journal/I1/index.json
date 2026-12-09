@@ -70,6 +70,20 @@
       "file": "notes/009-10-2026-12-09.json",
       "step": "10",
       "type": "step-note"
+    },
+    {
+      "chars": 595,
+      "date": "2026-12-09",
+      "file": "notes/010-11-2026-12-09.json",
+      "step": "11",
+      "type": "step-note"
+    },
+    {
+      "chars": 761,
+      "date": "2026-12-09",
+      "file": "notes/011-12-2026-12-09.json",
+      "step": "12",
+      "type": "step-note"
     }
   ]
 }

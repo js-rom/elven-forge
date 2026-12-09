@@ -31,10 +31,10 @@
 phase: inception                             # inception | elaboration | construction | transition
 iteration: I1                         # iteration identifier (I1, E1..En, C1..Cn, T1..T2)
 domain: elven-forge                            # project domain as defined in inception
-status: in_progress                            # not_started | in_progress | completed
+status: completed                            # not_started | in_progress | completed
 date: 2026-12-09                              # last update date
 
-current_step: 10                       # step currently being worked on
+current_step: 12                       # step currently being worked on
 last_approved_step: 8                 # last step with OK PASO N approval
 approved_steps: [1, 2, 3, 4, 5, 6, 7, 8]                    # steps that have received OK PASO N
 pending_steps: [9]                     # steps yet to be completed (populated at phase init)
@@ -94,7 +94,7 @@ approvals:
 
 # --- Iteration Scope ---
 scope: "Self-documentation: architecture of Elven-Forge, recovered from the implementation"                             # brief description of iteration focus
-summary: "Vision goals and scope approved (OK 2). Step 3 in progress: actor-goal table. v1 covers inception, elaboration, construction and transition; the last two have no manifests yet. Open: several active domains per repo vs the convention; metrics baseline; open-source governance."                           # <= 5 lines: position and pending work; history lives in journal/
+summary: "Inception I1 closed. 24 artifacts persisted; seven approved artifacts all persisted. Handoff to elaboration ready. Open debts recorded in journal 011."                           # <= 5 lines: position and pending work; history lives in journal/
 journal: "journal/I1"                           # journal directory for this iteration, e.g. journal/E1
 
 # --- Artifact Lifecycle Tracking ---
