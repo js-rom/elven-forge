@@ -1,0 +1,12 @@
+{
+  "chars": 454,
+  "date": "2026-12-09",
+  "domain": "elven-forge",
+  "iteration": "I1",
+  "order_newest_first": 1,
+  "phase": "inception",
+  "raw": "Paso 0 (domain bootstrap) de inception I1 para elven-forge. El dominio ya existia: config.yaml, state.yaml y 21 directorios de disciplina se crearon al registrarlo (commit f521b5b), asi que no se recrean. Se completa lo que faltaba del contrato: status in_progress, pending_steps [1..9], scope, summary y journal journal/I1. El router del host apunta a .agents/openspec/artifacts/elven-forge/config.yaml. Sin token de aprobacion: el paso 0 es automatico.",
+  "source": "storage skill + state.yaml",
+  "step": "0",
+  "type": "step-note"
+}

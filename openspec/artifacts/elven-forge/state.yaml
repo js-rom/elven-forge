@@ -31,22 +31,22 @@
 phase: inception                             # inception | elaboration | construction | transition
 iteration: I1                         # iteration identifier (I1, E1..En, C1..Cn, T1..T2)
 domain: elven-forge                            # project domain as defined in inception
-status: not_started                            # not_started | in_progress | completed
+status: in_progress                            # not_started | in_progress | completed
 date: 2026-12-09                              # last update date
 
-current_step: 0                       # step currently being worked on
+current_step: 1                       # step currently being worked on
 last_approved_step: 0                 # last step with OK PASO N approval
 approved_steps: []                    # steps that have received OK PASO N
-pending_steps: []                     # steps yet to be completed (populated at phase init)
+pending_steps: [1, 2, 3, 4, 5, 6, 7, 8, 9]                     # steps yet to be completed (populated at phase init)
 
 # --- Approvals (gate binding) ---
 
 approvals: []                         # one entry per gate: {phase, step, canonical, token, draft_hash, persisted_hash, at}
 
 # --- Iteration Scope ---
-scope: ""                             # brief description of iteration focus
-summary: ""                           # <= 5 lines: position and pending work; history lives in journal/
-journal: ""                           # journal directory for this iteration, e.g. journal/E1
+scope: "Self-documentation: architecture of Elven-Forge, recovered from the implementation"                             # brief description of iteration focus
+summary: "Inception I1 started. Domain registered; no artifact produced yet. Plan 1 runs the normal UP flow with evidence-first content."                           # <= 5 lines: position and pending work; history lives in journal/
+journal: "journal/I1"                           # journal directory for this iteration, e.g. journal/E1
 
 # --- Artifact Lifecycle Tracking ---
 # Populated from schema.yaml at phase start.
@@ -85,7 +85,7 @@ artifacts:
 
     - id: Vision and Business Case
       path: 02 Requirements/vision.md
-      status: not_started
+      status: in_progress
       created_at_step: null
       refined_at_steps: []
       depends_on: []
