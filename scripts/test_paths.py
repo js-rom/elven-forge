@@ -18,6 +18,8 @@ Cases:
  10. schema fallbacks      -> host, then .agents/openspec, then the shipped seed
  11. schema missing        -> error lists every candidate
  12. override             -> an explicit directory skips the router
+ 13. registered dirs      -> every routed directory, existing or not
+ 14. state path           -> explicit echo, domain derivation and ambiguity
 
 Stdlib only. Exit codes: 0 = all cases pass, 1 = at least one failed.
 """
@@ -166,6 +168,28 @@ def main() -> int:
     override = base / "override"
     record("override", paths.domain_dir(override=override / "custom", root=override)
            == (override / "custom").resolve(), str(paths.domain_dir(override=override / "custom", root=override)))
+
+    # 13. Registered directories include nested and not-yet-created domains.
+    record("registered dirs empty", paths.registered_dirs(root=empty) == set(), repr(paths.registered_dirs(root=empty)))
+    expected = {
+        (multi / "openspec/artifacts/alpha").resolve(),
+        (multi / "openspec/artifacts/beta").resolve(),
+    }
+    record("registered dirs", paths.registered_dirs(root=multi) == expected, repr(paths.registered_dirs(root=multi)))
+    pending = base / "pending"
+    router(pending, "domains:\n  - domain: ghost\n    config_path: .agents/openspec/artifacts/ghost/config.yaml\n")
+    record("registered dirs ignore existence",
+           paths.registered_dirs(root=pending) == {(pending / ".agents/openspec/artifacts/ghost").resolve()},
+           repr(paths.registered_dirs(root=pending)))
+
+    # 14. State resolution echoes an explicit path and derives the implied one.
+    explicit = base / "explicit-state.yaml"
+    record("state path echoes explicit", paths.state_path("alpha", explicit, root=multi) == explicit,
+           str(paths.state_path("alpha", explicit, root=multi)))
+    record("state path from domain", paths.state_path("beta", root=multi)
+           == (multi / "openspec/artifacts/beta/state.yaml").resolve(), str(paths.state_path("beta", root=multi)))
+    message = error_of(lambda: paths.state_path(root=multi))
+    record("state path ambiguity", message == paths.MULTI_DOMAIN_MESSAGE, message)
 
     failed = [case for case in cases if not case["ok"]]
     print(json.dumps({"ok": not failed, "cases": cases}, indent=2, ensure_ascii=False))

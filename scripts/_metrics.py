@@ -12,11 +12,14 @@ Stdlib only.
 from __future__ import annotations
 
 import json
+import sys
 from datetime import datetime
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
-ARTIFACTS_DIR = REPO_ROOT / "openspec" / "artifacts"
 METRICS_DIR = REPO_ROOT / ".atl" / "metrics"
 EVENTS_PATH = METRICS_DIR / "agent-events.jsonl"
 
@@ -24,9 +27,9 @@ EVENTS_PATH = METRICS_DIR / "agent-events.jsonl"
 def is_real_domain(state_path: Path) -> bool:
     try:
         resolved = state_path.resolve()
-        return ARTIFACTS_DIR.resolve() in resolved.parents
     except OSError:
         return False
+    return resolved.parent in paths.registered_dirs()
 
 
 def record_event(state_path: Path, event: dict) -> None:

@@ -29,13 +29,13 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
 from migrate_state import parse_artifacts, parse_scalar, read_state, read_state_fields  # noqa: E402
 from _metrics import record_event  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = Path(__file__).resolve().parent
 GATES_PATH = REPO_ROOT / ".agents" / "flows" / "gates.json"
-ARTIFACTS_DIR = REPO_ROOT / "openspec" / "artifacts"
 UI_SUBGATES = {"DESIGN SYSTEM": "SYSTEM"}
 
 
@@ -51,11 +51,11 @@ def load_json(path: Path) -> dict:
 def resolve_state(domain: str | None, state: Path | None) -> Path | None:
     if state:
         return state
-    if domain:
-        candidate = ARTIFACTS_DIR / domain / "state.yaml"
-        return candidate if candidate.is_file() else None
-    candidates = sorted(ARTIFACTS_DIR.glob("*/state.yaml"))
-    return candidates[0] if len(candidates) == 1 else None
+    try:
+        candidate = paths.state_path(domain)
+    except SystemExit:
+        return None
+    return candidate if candidate.is_file() else None
 
 
 def sha256_file(path: Path) -> str:

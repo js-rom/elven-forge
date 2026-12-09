@@ -126,6 +126,29 @@ def domain_dir(domain: str | None = None, *, override: Path | None = None, root:
     return config.parent
 
 
+def registered_dirs(root: Path | None = None) -> set[Path]:
+    """Return every directory the router points at, existing or not.
+
+    Used to decide whether a state file belongs to a real domain (telemetry and
+    migration guards). It deliberately does not require the config to exist, so
+    a half-registered domain is still recognised as the caller's domain.
+    """
+    root = _root(root)
+    directories: set[Path] = set()
+    for entry in read_router(root):
+        config = Path(entry["config_path"])
+        config = config if config.is_absolute() else root / config
+        directories.add(config.parent.resolve())
+    return directories
+
+
+def state_path(domain: str | None = None, state: Path | None = None, *, root: Path | None = None) -> Path:
+    """Resolve a domain's state file, echoing back an explicit one."""
+    if state is not None:
+        return Path(state)
+    return domain_dir(domain, root=root) / "state.yaml"
+
+
 def artifacts_root(domain_path: Path, root: Path | None = None) -> Path:
     """Return the root an active schema's `path` fields resolve against."""
     root = _root(root)

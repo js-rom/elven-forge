@@ -24,11 +24,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 AGENTS_DIR = REPO_ROOT / ".agents"
 GATES_PATH = AGENTS_DIR / "flows" / "gates.json"
-SCHEMA_PATH = REPO_ROOT / "openspec" / "schemas" / "default" / "schema.yaml"
-SCHEMA_FALLBACK = AGENTS_DIR / "skills" / "storage" / "openspec" / "schemas" / "default" / "schema.yaml"
 
 REQUIRED_SECTIONS = [
     "## Inputs",
@@ -121,9 +122,8 @@ def parse_old_mapping(text: str, section: str) -> dict[str, str]:
     return mapping
 
 
-def load_schema_ids(path: Path) -> set[str]:
-    if not path.is_file():
-        path = SCHEMA_FALLBACK
+def load_schema_ids(path: Path | None = None) -> set[str]:
+    path = path or paths.schema_path("default")
     text = path.read_text(encoding="utf-8")
     return {m.group(1).strip().strip('"') for m in re.finditer(r"(?m)^\s*- id:\s*(.+?)\s*$", text)}
 
@@ -244,7 +244,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.base_file and len(selected) > 1:
         parser.error("--base-file requires a single --phase")
 
-    schema_ids = load_schema_ids(SCHEMA_PATH)
+    schema_ids = load_schema_ids()
     gates = load_json(GATES_PATH)
 
     results: dict[str, dict] = {}

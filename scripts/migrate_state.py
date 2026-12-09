@@ -32,8 +32,10 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
-ARTIFACTS_DIR = REPO_ROOT / "openspec" / "artifacts"
 
 MARKER = re.compile(
     r"E(\d{1,2})\s+(PASO\s+\d+[A-D]?|TEST|on-demand|PHASE|CYCLE)\b", re.IGNORECASE
@@ -407,14 +409,12 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.state:
         state_path = args.state
-    elif args.domain:
-        state_path = ARTIFACTS_DIR / args.domain / "state.yaml"
     else:
-        candidates = sorted(ARTIFACTS_DIR.glob("*/state.yaml"))
-        if len(candidates) != 1:
-            print(json.dumps({"ok": False, "errors": ["pass --domain or --state"]}, indent=2))
+        try:
+            state_path = paths.state_path(args.domain)
+        except SystemExit as exc:
+            print(json.dumps({"ok": False, "errors": [str(exc)]}, indent=2))
             return 1
-        state_path = candidates[0]
 
     if not state_path.is_file():
         print(json.dumps({"ok": False, "errors": [f"missing {state_path}"]}, indent=2))

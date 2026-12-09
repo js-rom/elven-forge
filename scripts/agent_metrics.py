@@ -27,10 +27,10 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
 from migrate_state import read_state_fields  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-ARTIFACTS_DIR = REPO_ROOT / "openspec" / "artifacts"
 EVENTS_PATH = REPO_ROOT / ".atl" / "metrics" / "agent-events.jsonl"
 ROUTE_RE = re.compile(r"\b(routed?|route back|back to (paso|step)|reopen(ed)?)\b", re.IGNORECASE)
 
@@ -43,12 +43,7 @@ def load_json(path: Path) -> dict:
 def resolve_state(domain: str | None, state: Path | None) -> Path:
     if state:
         return state
-    if domain:
-        return ARTIFACTS_DIR / domain / "state.yaml"
-    candidates = sorted(ARTIFACTS_DIR.glob("*/state.yaml"))
-    if len(candidates) != 1:
-        raise SystemExit("pass --domain or --state")
-    return candidates[0]
+    return paths.state_path(domain)
 
 
 def step_key(step: str):

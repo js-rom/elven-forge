@@ -22,11 +22,11 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
 from migrate_state import read_state  # noqa: E402
 from _metrics import record_event  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-ARTIFACTS_DIR = REPO_ROOT / "openspec" / "artifacts"
 
 METRICS = (
     "bugs,vulnerabilities,code_smells,coverage,duplicated_lines_density,"
@@ -58,10 +58,10 @@ def read_field(lines: list[str], name: str) -> str:
 def resolve_state(domain: str | None, state: Path | None) -> Path | None:
     if state:
         return state
-    if domain:
-        return ARTIFACTS_DIR / domain / "state.yaml"
-    candidates = sorted(ARTIFACTS_DIR.glob("*/state.yaml"))
-    return candidates[0] if len(candidates) == 1 else None
+    try:
+        return paths.state_path(domain)
+    except SystemExit:
+        return None
 
 
 def http_json(url: str, token: str) -> dict:
