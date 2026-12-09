@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+
+# Derived and disposable OpenSpec data
+openspec/artifacts/*/artifact-index.json
+openspec/artifacts/*/state.yaml.bak*

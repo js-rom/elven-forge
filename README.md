@@ -119,6 +119,7 @@ Each artifact's state is tracked in the domain state file `openspec/artifacts/{d
 The system supports multiple domains in the same repository. There is no global configuration or state:
 
 - `openspec/config.yaml` is only a **domain router**: it lists the registered domains. It holds no defaults, no rules and no state.
+- The router entry's `config_path` is the domain's address, so a domain may live outside `openspec/` (for example inside the `.agents` submodule). An entry without `config_path` means the conventional `openspec/artifacts/{domain}/`.
 - Each domain owns its configuration at `openspec/artifacts/{domain}/config.yaml` (schema, persistence mode, context, language and phase rules, TDD commands).
 - Each domain owns its state at `openspec/artifacts/{domain}/state.yaml` (phase, iteration, step position, artifact lifecycle).
 - Recovery: read the router, then each domain state; resume the domain with `status: in_progress`.

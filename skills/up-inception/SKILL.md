@@ -17,11 +17,11 @@ This is not a requirements-complete phase. Most artifacts are partial by design 
 
 - The project idea and the domain context provided by the user.
 - The detected stack and project files.
-- The domain config `openspec/artifacts/{domain}/config.yaml` (fallback: the seed template).
+- The domain config addressed by the router's `config_path` (conventionally `openspec/artifacts/{domain}/config.yaml`; fallback: the seed template).
 
 # Step Router (MANDATORY)
 
-1. Read `openspec/artifacts/{domain}/state.yaml`. If it is missing, run step 0 (domain bootstrap) before anything else.
+1. Resolve the domain directory from the router `openspec/config.yaml` (`dirname(config_path)`) and read its `state.yaml`. If it is missing, run step 0 (domain bootstrap) before anything else.
 2. Resolve the current step: `current_step` if it is still in `pending_steps`; otherwise the first pending step. Steps 10-12 are automatic.
 3. Load **only** `.agents/steps/inception/<contract>.md` for that step. Do not load other step contracts.
 4. `.agents/flows/inception.flow.yaml` is the readable map; `.agents/flows/inception.checks.json` is the machine manifest.

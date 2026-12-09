@@ -9,7 +9,7 @@ Apply these rules in every task in this repository, even if the prompt does not 
 	- [storage backend skill](./skills/storage/SKILL.md)
 	- [OpenSpec convention](./skills/storage/openspec-convention.md)
 2. Treat OpenSpec artifacts as source of truth:
-	- Main specs and active work: openspec/artifacts/
+	- Main specs and active work: the domain directories registered in `openspec/config.yaml` (conventionally `openspec/artifacts/{domain}/`)
 3. Never overwrite existing artifacts blindly:
 	- If a target file exists, read it first and update it.
 4. Use master-only persistence for OpenSpec artifacts (no iteration delta folders and no archive merge workflow).
@@ -54,12 +54,12 @@ For each sub-agent launch:
 ### OpenSpec Storage Contract
 
 When creating or updating OpenSpec artifacts:
-1. Configuration is per-domain: `openspec/artifacts/{domain}/config.yaml` is authoritative (schema, persistence, rules, tdd). The global `openspec/config.yaml` is ONLY a domain router (`domains` list); never put project defaults or rules there.
-2. Ensure the master path `openspec/artifacts/{domain}/` exists before writing artifacts, including its `config.yaml` and `state.yaml` (created from the seed templates when the domain is registered).
-3. Use schema templates and instructions from openspec/schemas/default/.
-4. Write artifacts directly under `openspec/artifacts/{domain}/{discipline}/...`.
+1. Configuration is per-domain: the `config.yaml` addressed by the router's `config_path` is authoritative (schema, `artifacts_root`, persistence, rules, tdd). The global `openspec/config.yaml` is ONLY a domain router (`domains` list); never put project defaults or rules there.
+2. Resolve the domain directory from the router: `dirname(config_path)`, or `openspec/artifacts/{domain}/` when the entry omits it. A domain directory may live outside `openspec/` (inside a submodule, for example). Ensure it exists before writing artifacts, including its `config.yaml` and `state.yaml` (created from the seed templates when the domain is registered).
+3. Use schema templates and instructions from the active schema: `openspec/schemas/{schema}/`, then `.agents/openspec/schemas/{schema}/`, then the seed under `.agents/skills/storage/openspec/schemas/{schema}/`.
+4. Write artifacts under the resolved `artifacts_root` (`{artifacts_root}/{path}`), conventionally `openspec/artifacts/{domain}/{discipline}/...`.
 5. Organize each `{domain}` according to the active schema's artifact layout (`path` fields in `schema.yaml`); never hardcode discipline directories.
-6. State is per-domain: `openspec/artifacts/{domain}/state.yaml` tracks phase progress, steps, and artifact lifecycle. There is no global state file.
+6. State is per-domain: `state.yaml` in the domain directory tracks phase progress, steps, and artifact lifecycle. There is no global state file.
 7. Do not create or use `openspec/iterations/` for persistence; do not run archive/merge flows.
 8. Memory is three-level: `state.yaml` (position, approvals, `summary`), `journal/{iteration}/` (append-only evidence), and `artifact-index.json` (derived inventory). Never write history to `state.yaml`; `notes` is deprecated.
 

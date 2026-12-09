@@ -8,8 +8,13 @@
 #
 # There is NO global defaults file: every key here is domain-specific.
 # Resolution order for domain config:
-#   1. openspec/artifacts/{domain}/config.yaml   (authoritative)
+#   1. the path in the router entry's `config_path` (authoritative)
+#      (conventional default: openspec/artifacts/{domain}/config.yaml)
 #   2. .agents/skills/storage/openspec/domain-config.template.yaml (seed fallback)
+#
+# The domain directory is `dirname(config_path)`. It may live outside
+# `openspec/` (inside a submodule, for example); state.yaml and journal/
+# always sit next to this file.
 #
 # Keep the `context` block CONCISE - no more than 10 lines.
 # =============================================================================
@@ -21,7 +26,11 @@ schema: default                         # active schema under openspec/schemas/{
 # Root directory where this domain's artifacts live. Artifact paths are
 # resolved as {artifacts_root}/{path} where {path} comes from the active
 # schema's `path` field (see storage SKILL.md "Path Resolution Contract").
-artifacts_root: openspec/artifacts/{domain}/
+# Relative to the repository root. Empty means "the domain directory", which is
+# already correct for the conventional layout (openspec/artifacts/{domain}/) and
+# for a domain living elsewhere (inside a submodule, for example). Set a value
+# only when artifacts must sit apart from the config/state/journal.
+artifacts_root: ""
 
 context: |
   Tech stack: {detected}

@@ -17,11 +17,11 @@ Key ideas: short timeboxed iterations; program early; test early and realistical
 
 - The inception handoff: `.agents/contracts/handoff-inception-elaboration.md` and the inherited artifacts.
 - The project files, to detect stack and code patterns.
-- The domain config `openspec/artifacts/{domain}/config.yaml` (fallback: the seed template).
+- The domain config addressed by the router's `config_path` (conventionally `openspec/artifacts/{domain}/config.yaml`; fallback: the seed template).
 
 # Step Router (MANDATORY)
 
-1. Read `openspec/artifacts/{domain}/state.yaml`. If it is missing, initialize it from the active schema's `state.template.yaml` and register the domain per the storage skill.
+1. Resolve the domain directory from the router `openspec/config.yaml` (`dirname(config_path)`) and read its `state.yaml`. If it is missing, initialize it from the active schema's `state.template.yaml` and register the domain per the storage skill.
 2. If `phase: inception` and `status: completed`, apply `.agents/contracts/handoff-inception-elaboration.md`: switch to `phase: elaboration`, `iteration: E1`, `status: in_progress`, and keep the inherited artifacts and their statuses.
 3. Resolve the current step: `current_step` if it is still in `pending_steps`; otherwise the first pending step.
 4. Load **only** `.agents/steps/elaboration/<contract>.md` for that step. Do not load other step contracts.
