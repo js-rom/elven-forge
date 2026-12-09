@@ -207,6 +207,28 @@ def main() -> int:
     if not recorded_null:
         cases[-1]["ok"] = False
 
+    # The schema state template carries a trailing comment on the approvals line.
+    # Recording must replace that line, not insert a second approvals block.
+    commented_state = write(
+        base / "state-commented.yaml",
+        state_inception(base, "5").read_text(encoding="utf-8").replace(
+            "approvals: []", "approvals: []                         # one entry per gate"
+        ),
+    )
+    record(
+        "commented approvals line",
+        0,
+        run("gate.py", "--state", str(commented_state), "--token", "OK PASO 5", "--record"),
+    )
+    approvals_lines = [
+        line
+        for line in commented_state.read_text(encoding="utf-8").splitlines()
+        if line.startswith("approvals:")
+    ]
+    if len(approvals_lines) != 1:
+        cases[-1]["ok"] = False
+        cases[-1]["note"] = f"{len(approvals_lines)} approvals lines"
+
     # Inception step 8 had no checks at all, so the Supplementary Specification
     # was never validated. The artifact reuses shared.checks.json.
     spec_headings = "\n".join(

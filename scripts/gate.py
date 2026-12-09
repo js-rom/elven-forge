@@ -139,10 +139,18 @@ def check_pre(item: str, fields: dict, artifacts: list[dict]) -> tuple[str | Non
     return None, f"unknown precondition '{item}' ignored"
 
 
+APPROVALS_LINE_RE = re.compile(r"^approvals:\s*(\[\])?\s*(?:#.*)?$")
+APPROVALS_EMPTY_RE = re.compile(r"^approvals:\s*\[\]\s*(?:#.*)?$")
+
+
+def is_empty_approvals(line: str) -> bool:
+    return bool(APPROVALS_EMPTY_RE.match(line))
+
+
 def approvals_block_bounds(lines: list[str]) -> tuple[int | None, int]:
     start = None
     for index, line in enumerate(lines):
-        if re.match(r"^approvals:\s*(\[\])?\s*$", line):
+        if APPROVALS_LINE_RE.match(line):
             start = index
             break
     if start is None:
@@ -160,7 +168,7 @@ def append_or_update_approval(state_path: Path, entry: dict, persist: bool) -> d
     lines = list(state["lines"])
     block_start, block_end = approvals_block_bounds(lines)
 
-    if block_start is not None and not lines[block_start].strip().endswith("[]"):
+    if block_start is not None and not is_empty_approvals(lines[block_start]):
         for index in range(block_start + 1, block_end):
             if not re.match(rf"\s*-\s*phase:\s*{re.escape(entry['phase'])}\s*$", lines[index]):
                 continue
@@ -191,7 +199,7 @@ def append_or_update_approval(state_path: Path, entry: dict, persist: bool) -> d
             return {"action": "updated", "entry": entry}
 
     block = [
-        "approvals:" if block_start is None or lines[block_start].strip().endswith("[]") else None,
+        "approvals:" if block_start is None or is_empty_approvals(lines[block_start]) else None,
         f"  - phase: {entry['phase']}",
         f"    step: \"{entry['step']}\"",
         f"    canonical: \"{entry['canonical']}\"",
@@ -203,7 +211,7 @@ def append_or_update_approval(state_path: Path, entry: dict, persist: bool) -> d
     block = [line for line in block if line is not None]
 
     if block_start is not None:
-        if lines[block_start].strip().endswith("[]"):
+        if is_empty_approvals(lines[block_start]):
             lines[block_start:block_start + 1] = block
         else:
             lines[block_end:block_end] = block[1:]
