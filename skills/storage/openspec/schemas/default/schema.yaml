@@ -227,11 +227,29 @@ artifacts:
     instruction: INVOKE this link -> "./instructions/acceptance-test-plan.md"
     requires: [test-plan, use-case-model, domain-model, interaction-spec]
   - id: SW Architecture Document
-    path: 03 Design/SW Architecture Document.md
-    description: Architecture drivers, significant decisions, 4+1 views, quality scenarios, and evolution strategy.
+    path: 03 Design/Architecture/SW Architecture Document.md
+    description: Current-state 4+1 views, quality scenarios, risks, validation and traceability. Links the design-decision registry, the process views and the per-iteration deltas.
     template: SW Architecture Document.md
     instruction: INVOKE this link -> "./instructions/SW Architecture Document.md"
-    requires: [vision, supplementary-specification, use-case-model, domain-model]
+    requires: [vision, supplementary-specification, use-case-model, domain-model, architectural-analysis]
+  - id: Design Decisions
+    path: 03 Design/Architecture/Design Decisions.md
+    description: Single registry of design decisions (D##) with iteration, status, supersession and explicit mapping to the architecture decisions (AD-##).
+    template: design-decisions.md
+    instruction: INVOKE this link -> "./instructions/design-decisions.md"
+    requires: [sw-architecture-document, architectural-decisions]
+  - id: Process Views
+    path: 03 Design/Architecture/Process Views/
+    description: One file per process flow, moved out of the architecture document; each owns its PlantUML diagram.
+    template: process-view.md
+    instruction: INVOKE this link -> "./instructions/process-view.md"
+    requires: [sw-architecture-document]
+  - id: Architecture Delta
+    path: 03 Design/Architecture/Deltas/{Iteration} Architecture Delta.md
+    description: Append-only per-iteration architecture delta (scope, decisions, overview, 4+1 delta, style, MVC, packages, quality, risks, validation, traceability).
+    template: architecture-delta.md
+    instruction: INVOKE this link -> "./instructions/architecture-delta.md"
+    requires: [sw-architecture-document, design-decisions]
   - id: Logical View Package Diagram
     path: 03 Design/Logical View/{{fully.qualified.package}}.packageDiagram.plantuml
     description: Package boundaries, subsystems, layers, and dependency rules of the logical view.

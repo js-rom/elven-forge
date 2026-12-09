@@ -59,6 +59,15 @@
       ],
       "rubric": "rubrics/logical-view.md"
     },
+    "13": {
+      "artifact": "SW Architecture Document",
+      "checks": [
+        { "use": "SW Architecture Document", "bind": "SW Architecture Document" },
+        { "use": "Design Decisions", "bind": "Design Decisions" },
+        { "use": "Process Views", "bind": "Process Views" },
+        { "use": "Architecture Delta", "bind": "Architecture Delta" }
+      ]
+    },
     "14A": {
       "artifact": "Acceptance Test Plan",
       "checks": [

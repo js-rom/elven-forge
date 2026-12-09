@@ -275,6 +275,60 @@
         { "kind": "history_folder" },
         { "kind": "links" }
       ]
+    },
+    "SW Architecture Document": {
+      "checks": [
+        {
+          "kind": "headings",
+          "level": 2,
+          "require": [
+            "Sources",
+            "1. Scope and Architecture Drivers",
+            "2. Significant Decisions and Rationale",
+            "3. Architecture Overview",
+            "4. 4+1 Views",
+            "5. Style and Pattern Decisions",
+            "6. MVC and Presentation Architecture",
+            "7. Package Principles and Dependency Governance",
+            "8. Quality Attributes and Scenarios",
+            "9. Risks, Trade-offs, and Technical Debt",
+            "10. Validation and Evolution Plan",
+            "11. Traceability Matrix (Use Cases / Quality Attributes -> Views -> Decisions)",
+            "Validation Checklist"
+          ]
+        },
+        { "kind": "pattern", "regex": "(?m)^## 1[2-9]\\. ", "max": 0 },
+        { "kind": "pattern", "regex": "(?m)^#{3,4} D\\d+[a-z]?(:| \\()", "max": 0 },
+        { "kind": "links" }
+      ]
+    },
+    "Design Decisions": {
+      "checks": [
+        {
+          "kind": "headings",
+          "level": 2,
+          "require": ["Revision History", "Decisions", "Decision Lineage", "Architecture to Design Mapping", "Validation Checklist"]
+        },
+        {
+          "kind": "table_columns",
+          "require": ["ID", "Title", "Decision", "Rationale", "Consequences / trade-offs", "Rejected alternatives", "Iteration", "Status", "Superseded by", "AD refs"]
+        },
+        {
+          "kind": "registry_table",
+          "section": "Decisions",
+          "column": "ID",
+          "id_pattern": "D(\\d+[a-z]?)",
+          "status_column": "Status",
+          "status_values": ["Active", "Superseded", "Retired"]
+        },
+        { "kind": "links" }
+      ]
+    },
+    "Process Views": {
+      "checks": [{ "kind": "folder", "profile": "process-view" }]
+    },
+    "Architecture Delta": {
+      "checks": [{ "kind": "folder", "profile": "architecture-delta" }]
     }
   }
 }

@@ -357,19 +357,24 @@ def check_registry(text: str, spec: dict) -> list[str]:
     if position is None:
         return [f"column '{column}' not found in section '{section}'"]
     pattern = re.compile(spec.get("id_pattern", r"I(\d+)"))
-    ids: list[int] = []
+    ids: list[str] = []
     for index, row in enumerate(rows, start=1):
         raw = row[position].strip().strip("`") if position < len(row) else ""
         match = pattern.fullmatch(raw)
         if not match:
             return [f"row {index}: invalid id '{raw}'"]
-        ids.append(int(match.group(1)))
+        ids.append(match.group(1))
     if not ids:
         return [f"section '{section}' has no rows"]
     duplicates = sorted({item for item in ids if ids.count(item) > 1})
     if duplicates:
         return [f"duplicate ids: {', '.join(str(item) for item in duplicates)}"]
-    if spec.get("ascending", True) and ids != sorted(ids):
+
+    def order(value: str) -> tuple[int, str]:
+        match = re.match(r"0*(\d+)(.*)$", value)
+        return (int(match.group(1)), match.group(2)) if match else (0, value)
+
+    if spec.get("ascending", True) and ids != sorted(ids, key=order):
         return ["ids are not in ascending order"]
 
     status_column = spec.get("status_column")
@@ -395,11 +400,61 @@ def check_registry(text: str, spec: dict) -> list[str]:
                 for row in retired_rows:
                     raw = row[retired_position].strip().strip("`") if retired_position < len(row) else ""
                     match = pattern.fullmatch(raw)
-                    if match and int(match.group(1)) in ids:
+                    if match and match.group(1) in ids:
                         reused.append(raw)
                 if reused:
                     return [f"retired ids reused in the active table: {', '.join(reused)}"]
     return []
+
+
+FOLDER_PROFILES = {
+    "process-view": {
+        "title": r"(?m)^# .+ Process View$",
+        "require": ["Purpose", "Diagram", "Notes"],
+        "plantuml": 1,
+    },
+    "architecture-delta": {
+        "title": r"(?m)^# E\d+ Architecture Delta",
+        "require": [
+            "Scope and Architecture Drivers",
+            "Significant Decisions",
+            "Architecture Overview",
+            "4+1 Views",
+            "Style and Pattern",
+            "MVC and Presentation",
+            "Package Principles",
+            "Quality Attributes",
+            "Risks",
+            "Validation and Evolution",
+            "Traceability",
+        ],
+        "plantuml": 0,
+    },
+}
+
+
+def check_folder(folder: Path, profile: str) -> list[str]:
+    """Validate every file of a folder artifact against a profile."""
+    spec = FOLDER_PROFILES.get(profile)
+    if not spec:
+        return [f"unknown folder profile '{profile}'"]
+    files = sorted(folder.glob("*.md"))
+    if not files:
+        return [f"no files found in {folder}"]
+    errors: list[str] = []
+    for path in files:
+        text = path.read_text(encoding="utf-8")
+        titles = re.findall(spec["title"], text)
+        if len(titles) != 1:
+            errors.append(f"{path.name}: expected exactly one title, found {len(titles)}")
+        for heading in spec["require"]:
+            if not re.search(rf"(?m)^## .*{re.escape(heading)}", text):
+                errors.append(f"{path.name}: missing subsection '{heading}'")
+        if spec["plantuml"] and len(re.findall(r"```plantuml", text)) != spec["plantuml"]:
+            errors.append(f"{path.name}: expected {spec['plantuml']} plantuml block(s)")
+        if re.search(r"(?m)^## \d+(?:\.\d+)?\. ", text):
+            errors.append(f"{path.name}: numbered subsection headings are not allowed")
+    return errors
 
 
 def check_history_folder(folder: Path) -> list[str]:
@@ -614,11 +669,18 @@ def main(argv: list[str] | None = None) -> int:
         elif kind == "reconcile_table":
             default_file = files[0] if files else None
             check_errors = check_reconcile(check, artifacts, state["lines"], fields, default_file)
-        elif kind in ("table_rows", "allowed_values", "forbid_values", "row_value"):
+        elif kind in ("table_rows", "allowed_values", "forbid_values", "row_value", "folder"):
             if not targets:
                 check_errors.append(f"check '{kind}' needs an artifact file; pass --file")
             else:
                 for file in targets:
+                    if kind == "folder":
+                        folder = file if file.is_dir() else file.parent
+                        if not folder.is_dir():
+                            check_errors.append(f"folder not found: {folder}")
+                        else:
+                            check_errors.extend(check_folder(folder, check.get("profile", "")))
+                        continue
                     if not file.is_file():
                         check_errors.append(f"file not found: {file}")
                         continue
