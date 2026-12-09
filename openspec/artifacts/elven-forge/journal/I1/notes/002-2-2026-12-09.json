@@ -1,0 +1,13 @@
+{
+  "chars": 649,
+  "date": "2026-12-09",
+  "domain": "elven-forge",
+  "iteration": "I1",
+  "order_newest_first": 1,
+  "phase": "inception",
+  "raw": "PASO 2 aprobado con 'OK PASO 2'. Vision refinada: alcance v1 (inception, elaboracion, construccion y transicion; las dos ultimas sin manifiestos todavia), open source para terceros, producto = software + metodo empaquetados, un navegador por sesion y varios dominios activos resueltos con --domain. Frontera in/out fijada en chat. Deudas registradas: (a) la convencion 'only one domain in_progress' contradice la decision de varios activos; (b) construccion y transicion declaradas en v1 sin implementacion; (c) baseline de las metricas de exito pendiente; (d) gobierno open source pendiente. Sin persistencia de artefacto: el lote va en el paso 10.",
+  "source": "gate.py + state.yaml",
+  "step": "2",
+  "token": "OK 2",
+  "type": "step-note"
+}
