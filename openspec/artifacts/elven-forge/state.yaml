@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress                            # not_started | in_progress | completed
 date: 2026-12-09                              # last update date
 
-current_step: 8                       # step currently being worked on
-last_approved_step: 7                 # last step with OK PASO N approval
-approved_steps: [1, 2, 3, 4, 5, 6, 7]                    # steps that have received OK PASO N
-pending_steps: [8, 9]                     # steps yet to be completed (populated at phase init)
+current_step: 9                       # step currently being worked on
+last_approved_step: 8                 # last step with OK PASO N approval
+approved_steps: [1, 2, 3, 4, 5, 6, 7, 8]                    # steps that have received OK PASO N
+pending_steps: [9]                     # steps yet to be completed (populated at phase init)
 
 # --- Approvals (gate binding) ---
 
@@ -85,6 +85,12 @@ approvals:
     draft_hash: null
     persisted_hash: null
     at: 2026-12-09T16:00:07
+    step: "8"
+    canonical: "OK 8"
+    token: "OK PASO 8"
+    draft_hash: null
+    persisted_hash: null
+    at: 2026-12-09T16:03:47
 
 # --- Iteration Scope ---
 scope: "Self-documentation: architecture of Elven-Forge, recovered from the implementation"                             # brief description of iteration focus
