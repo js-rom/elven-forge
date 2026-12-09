@@ -1,0 +1,13 @@
+{
+  "chars": 657,
+  "date": "2026-12-09",
+  "domain": "elven-forge",
+  "iteration": "I1",
+  "order_newest_first": 1,
+  "phase": "inception",
+  "raw": "PASO 4 aprobado con 'OK PASO 4'. Use Case Model fijado: diagrama PlantUML con 7 actores y 18 casos; UC09-UC11 estereotipados como sub-function y UC04/UC05 como v1 pendiente. Relaciones modeladas y justificadas: UC01 include UC08 (iniciar registra el dominio); UC02 y UC03 include UC06, UC09 y UC10; UC03 include UC11 (en elaboracion se persiste por paso). Sin generalizacion entre fases, y sin includes en UC04/UC05 por ser especulativos sin manifiestos. Objetivos diferidos registrados: construccion y transicion sin implementacion, sub-function, actores secundarios, UC10 y UC11 separados. La lista enlaza a use-cases/, que se crea en el lote del paso 10.",
+  "source": "gate.py + state.yaml",
+  "step": "4",
+  "token": "OK 4",
+  "type": "step-note"
+}
