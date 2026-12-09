@@ -34,18 +34,25 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress                            # not_started | in_progress | completed
 date: 2026-12-09                              # last update date
 
-current_step: 1                       # step currently being worked on
-last_approved_step: 0                 # last step with OK PASO N approval
-approved_steps: []                    # steps that have received OK PASO N
-pending_steps: [1, 2, 3, 4, 5, 6, 7, 8, 9]                     # steps yet to be completed (populated at phase init)
+current_step: 2                       # step currently being worked on
+last_approved_step: 1                 # last step with OK PASO N approval
+approved_steps: [1]                    # steps that have received OK PASO N
+pending_steps: [2, 3, 4, 5, 6, 7, 8, 9]                     # steps yet to be completed (populated at phase init)
 
 # --- Approvals (gate binding) ---
 
-approvals: []                         # one entry per gate: {phase, step, canonical, token, draft_hash, persisted_hash, at}
+approvals:
+  - phase: inception
+    step: "1"
+    canonical: "OK 1"
+    token: "OK 1"
+    draft_hash: null
+    persisted_hash: null
+    at: 2026-12-09T13:29:31
 
 # --- Iteration Scope ---
 scope: "Self-documentation: architecture of Elven-Forge, recovered from the implementation"                             # brief description of iteration focus
-summary: "Inception I1 started. Domain registered; no artifact produced yet. Plan 1 runs the normal UP flow with evidence-first content."                           # <= 5 lines: position and pending work; history lives in journal/
+summary: "Vision draft approved (OK 1). Step 2 in progress: goals, stakeholders and scope. v1 includes construction and transition (not implemented yet); open source for third parties; product packages software and method. Open item: the storage convention forbids several active domains, which contradicts the agreed environment."                           # <= 5 lines: position and pending work; history lives in journal/
 journal: "journal/I1"                           # journal directory for this iteration, e.g. journal/E1
 
 # --- Artifact Lifecycle Tracking ---

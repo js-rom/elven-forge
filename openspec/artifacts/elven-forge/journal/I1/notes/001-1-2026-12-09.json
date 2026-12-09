@@ -1,0 +1,13 @@
+{
+  "chars": 692,
+  "date": "2026-12-09",
+  "domain": "elven-forge",
+  "iteration": "I1",
+  "order_newest_first": 1,
+  "phase": "inception",
+  "raw": "PASO 1 aprobado con 'OK PASO 1' (canonical OK 1). Borrador del Vision en chat, sin escritura de artefacto: inception persiste en lote en el paso 10. Decisiones del navegador: (1) construccion y transicion entran en v1; (2) open source para terceros; (3) el producto empaqueta software y metodologia; (4) un solo navegador humano por sesion y varios dominios activos por repositorio. Consecuencia de (4): la convencion vigente dice 'only one domain should be in_progress', que contradice la decision; hay que corregirla. Consecuencia de (1): flows/ no tiene manifiestos de construction ni transition, asi que v1 declara alcance no implementado; entra como deuda en el SW Architecture Document.",
+  "source": "gate.py + state.yaml",
+  "step": "1",
+  "token": "OK 1",
+  "type": "step-note"
+}
