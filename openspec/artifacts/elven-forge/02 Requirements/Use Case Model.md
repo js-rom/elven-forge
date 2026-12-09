@@ -8,8 +8,8 @@ skinparam packageStyle rectangle
 actor "Desarrollador\n(navigator)" as Dev
 actor "Contribuidor" as Con
 actor "Mantenedor" as Maint
-class "Agente\n(driver)" as Agent <<sistema>>
-class "Proyecto\nconsumidor" as Consumer <<sistema>>
+rectangle "Agente\n(driver)" as Agent <<sistema>>
+rectangle "Proyecto\nconsumidor" as Consumer <<sistema>>
 actor "Responsable\ntecnico" as Lead
 actor "Auditoria" as Audit
 
