@@ -1,0 +1,302 @@
+# =============================================================================
+# Domain State Tracking - survives compaction
+# =============================================================================
+# State template of the DEFAULT schema (Unified Process disciplines).
+# The storage skill copies this file to openspec/artifacts/{domain}/state.yaml
+# when the domain is registered, resolving the template from the active schema:
+#   openspec/schemas/{schema}/state.template.yaml
+# (fallback: .agents/skills/storage/openspec/schemas/{schema}/state.template.yaml).
+# Other schemas may define their own artifact grouping in their own template.
+#
+# There is NO global state file. State is particular to each domain.
+# After compaction, the orchestrator recovers position by:
+#   1. reading the global router `openspec/config.yaml` (list of domains)
+#   2. reading each `openspec/artifacts/{domain}/state.yaml`
+#   3. resuming the domain with `status: in_progress` (if several, ask user)
+#
+# HOW TO MAINTAIN:
+#   1. Phase skill initializes this file at phase start (before step 1).
+#   2. At each step start: update current_step, mark step artifacts as in_progress.
+#   3. After each OK PASO N: move N from pending_steps to approved_steps,
+#      update last_approved_step, register the approval in `approvals`, and mark
+#      step artifacts as approved.
+#   4. After each storage invocation: mark persisted artifacts as persisted.
+#   5. Write history and evidence to journal/{iteration}/, never to this file.
+#   6. Keep `summary` under five lines; it is a pointer, not a log.
+#   7. On phase close: set status to completed.
+# =============================================================================
+
+# --- Phase & Step Tracking ---
+
+phase: inception                             # inception | elaboration | construction | transition
+iteration: I1                         # iteration identifier (I1, E1..En, C1..Cn, T1..T2)
+domain: elven-forge                            # project domain as defined in inception
+status: not_started                            # not_started | in_progress | completed
+date: 2026-12-09                              # last update date
+
+current_step: 0                       # step currently being worked on
+last_approved_step: 0                 # last step with OK PASO N approval
+approved_steps: []                    # steps that have received OK PASO N
+pending_steps: []                     # steps yet to be completed (populated at phase init)
+
+# --- Approvals (gate binding) ---
+
+approvals: []                         # one entry per gate: {phase, step, canonical, token, draft_hash, persisted_hash, at}
+
+# --- Iteration Scope ---
+scope: ""                             # brief description of iteration focus
+summary: ""                           # <= 5 lines: position and pending work; history lives in journal/
+journal: ""                           # journal directory for this iteration, e.g. journal/E1
+
+# --- Artifact Lifecycle Tracking ---
+# Populated from schema.yaml at phase start.
+# Organized by UP discipline. Each discipline groups its artifacts.
+# Status lifecycle: not_started -> in_progress -> approved -> persisted -> refined
+artifacts:
+  01 Business Modeling:
+    - id: Domain Model
+      path: 01 Business Modeling/Domain Model.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Glossary]
+
+    - id: Domain Semantics
+      path: 01 Business Modeling/Domain Semantics.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Domain Model, Glossary]
+
+    - id: Domain Invariants
+      path: 01 Business Modeling/Domain Invariants.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Domain Model, Domain Rules]
+
+  02 Requirements:
+    - id: Glossary
+      path: 02 Requirements/glosary.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Vision and Business Case]
+
+    - id: Vision and Business Case
+      path: 02 Requirements/vision.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: []
+
+    - id: Supplementary Specification
+      path: 02 Requirements/supplementary-specification.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Vision and Business Case]
+
+    - id: Domain Rules
+      path: 02 Requirements/domain-rules.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Vision and Business Case]
+
+    - id: Use Case Model
+      path: 02 Requirements/Use Case Model.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Vision and Business Case]
+
+    - id: Use Case brief
+      path: 02 Requirements/use-cases/UC{{#}}.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Vision and Business Case]
+
+    - id: Use Case fully dressed
+      path: 02 Requirements/use-cases/UC{{#}}.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Vision and Business Case]
+
+    - id: System Sequence Diagram
+      path: 02 Requirements/SSDs/SSD UC{{#}} {{use-case.name}}.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Use Case Model]
+
+    - id: Operation Contracts
+      path: 02 Requirements/Operation Contracts/UC{{#}} {{use-case.name}} - Operation Contracts.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Use Case Model]
+
+  03 Design:
+    - id: Logical View Package Diagram
+      path: 03 Design/Logical View/{{fully.qualified.package}}.packageDiagram.plantuml
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Supplementary Specification, Use Case Model]
+
+    - id: Design Sequence Diagram
+      path: 03 Design/Logical View/DSD UC{{#}} {{use-case.name}} - S{{scenario.#}}.sequenceDiagram.plantuml
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [System Sequence Diagram, Operation Contracts, Glossary]
+
+    - id: Logical View Class Diagram
+      path: 03 Design/Logical View/{{fully.qualified.package}}.classDiagram.plantuml
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Supplementary Specification, Use Case Model, Design Sequence Diagram]
+
+    - id: Domain-to-Design Transition Map
+      path: 03 Design/Logical View/{{#}} {Iteration} domain-to-design-transition.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Domain Model, System Sequence Diagram, Operation Contracts]
+
+    - id: Use Case Realization
+      path: 03 Design/Use Case Realization/UCR UC{{#}} {{use-case.name}}.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Use Case Model, System Sequence Diagram, Operation Contracts, Supplementary Specification, Glossary, Design Sequence Diagram]
+
+    - id: SW Architecture Document
+      path: 03 Design/SW Architecture Document.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Vision and Business Case, Supplementary Specification, Use Case Model]
+
+  04 Implementation: []
+
+  05 Test:
+    - id: Test Plan
+      path: 05 Test/{{#}} {Iteration} Test plan.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Use Case Realization, Iteration Plan]
+
+    - id: Acceptance Test Plan
+      path: 05 Test/{{#}} {Iteration} Acceptance plan.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Test Plan, Use Case Model, Domain Model, Interaction Spec]
+
+  06 Deployment:
+    - id: Deployment View
+      path: 06 Deployment/deployment-view.plantuml
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [SW Architecture Document]
+
+    - id: Release Plan
+      path: 06 Deployment/release-plan.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Requirements Ranking, Use Case Model]
+
+    - id: Data Migration Plan
+      path: 06 Deployment/data-migration-plan.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Data Model, JPA Mapping]
+
+    - id: Deployment Plan
+      path: 06 Deployment/deployment-plan.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Release Plan, Deployment View, Data Migration Plan]
+
+  07 Configuration & CM:
+    - id: Configuration Management Plan
+      path: 07 Configuration & CM/cm-plan.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Vision and Business Case]
+
+    - id: Change Control
+      path: 07 Configuration & CM/change-control.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Vision and Business Case]
+
+  08 Project Management:
+    - id: Requirements Ranking
+      path: 08 Project Management/Requirements Ranking.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Vision and Business Case, Use Case Model]
+
+    - id: Iteration Plan
+      path: 08 Project Management/{{#}} {Iteration} Plan.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Requirements Ranking, Use Case Model]
+
+    - id: Iteration Verification
+      path: 08 Project Management/{{#}} {{Iteration}} Verification.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Iteration Plan, Test Plan, Acceptance Test Plan]
+
+    - id: Elaboration Iterations Ledger
+      path: 08 Project Management/Elaboration Iterations Ledger.json
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Iteration Plan, Requirements Ranking, Use Case Model]
+
+    - id: Elaboration Iterations History
+      path: 08 Project Management/Elaboration Iterations History.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Elaboration Iterations Ledger]
+
+    - id: Flow Audit Ledger
+      path: 08 Project Management/Flow Audit Ledger.json
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Elaboration Iterations Ledger, Iteration Plan]
+
+    - id: Flow Audit Report
+      path: 08 Project Management/Flow Audit Report.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Flow Audit Ledger]
+
+  09 Enviroment:
+    - id: Environment Setup
+      path: 09 Enviroment/environment-setup.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: []
