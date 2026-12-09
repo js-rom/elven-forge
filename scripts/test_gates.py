@@ -118,6 +118,23 @@ def main() -> int:
             }
         )
 
+    def record_files(name: str, result: subprocess.CompletedProcess, expected: Path, unexpected: Path) -> None:
+        """Assert which file validate_step resolved from the state."""
+        try:
+            files = [Path(item).resolve() for item in json.loads(result.stdout).get("files", [])]
+        except (json.JSONDecodeError, AttributeError):
+            files = []
+        ok = expected.resolve() in files and unexpected.resolve() not in files
+        cases.append(
+            {
+                "case": name,
+                "expected_exit": None,
+                "actual_exit": result.returncode,
+                "ok": ok,
+                "note": str(files),
+            }
+        )
+
     missing = write(base / "missing.md", "# Domain Model\n\nNo required headings.\n")
     record(
         "missing section",
@@ -679,6 +696,61 @@ UC01.
         "quality missing snapshot",
         2,
         run("quality_report.py", "--snapshot", str(quality_dir / "nope.json"), "--iteration", "E0"),
+    )
+
+    # Artifacts may live under an artifacts_root separate from the domain dir.
+    # Step 2 resolves its artifact from the state, so the report shows which file
+    # was actually validated.
+    def outside_domain(folder: Path, store: Path) -> Path:
+        write(folder / "config.yaml", f"domain: {folder.name}\nschema: default\nartifacts_root: {store.as_posix()}\n")
+        return write(
+            folder / "state.yaml",
+            """phase: elaboration
+iteration: E99
+domain: outside
+status: in_progress
+date: 2026-11-26
+current_step: 2
+last_approved_step: 1
+approved_steps: [1]
+pending_steps: [2]
+scope: "test"
+summary: "test"
+journal: journal/E99
+approvals: []
+
+artifacts:
+  01 Business Modeling:
+    - id: Domain Model
+      path: 01 Business Modeling/Domain Model.md
+      status: persisted
+      created_at_step: 2
+      refined_at_steps: []
+      depends_on: []
+""",
+        )
+
+    separated = base / "separated"
+    separated_store = base / "separated-store"
+    separated_state = outside_domain(separated, separated_store)
+    separated_artifact = write(separated_store / "01 Business Modeling" / "Domain Model.md", "# Domain Model\n")
+    write(separated / "01 Business Modeling" / "Domain Model.md", "# Domain Model\n")
+    record_files(
+        "artifact resolved from artifacts_root",
+        run("validate_step.py", "--state", str(separated_state), "--step", "2"),
+        separated_artifact,
+        separated / "01 Business Modeling" / "Domain Model.md",
+    )
+
+    stranded = base / "stranded"
+    stranded_store = base / "stranded-store"
+    stranded_state = outside_domain(stranded, stranded_store)
+    stranded_artifact = write(stranded / "01 Business Modeling" / "Domain Model.md", "# Domain Model\n")
+    record_files(
+        "artifact not read from the state dir",
+        run("validate_step.py", "--state", str(stranded_state), "--step", "2"),
+        stranded_store / "01 Business Modeling" / "Domain Model.md",
+        stranded_artifact,
     )
 
     failed = [case for case in cases if not case["ok"]]

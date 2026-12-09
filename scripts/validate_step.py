@@ -24,12 +24,12 @@ from urllib.parse import unquote
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
 from migrate_state import parse_artifacts, parse_scalar, read_state, read_state_fields  # noqa: E402
 from _metrics import record_event  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 AGENTS_DIR = REPO_ROOT / ".agents"
-ARTIFACTS_DIR = REPO_ROOT / "openspec" / "artifacts"
 STEP_CHECKS = AGENTS_DIR / "flows" / "step-checks.json"
 SHARED_CHECKS = AGENTS_DIR / "flows" / "shared.checks.json"
 
@@ -45,15 +45,10 @@ def load_json(path: Path) -> dict:
 def resolve_state(domain: str | None, state: Path | None) -> Path:
     if state:
         return state
-    if domain:
-        return ARTIFACTS_DIR / domain / "state.yaml"
-    candidates = sorted(ARTIFACTS_DIR.glob("*/state.yaml"))
-    if len(candidates) != 1:
-        raise SystemExit("pass --domain or --state (multiple domains found)")
-    return candidates[0]
+    return paths.domain_dir(domain) / "state.yaml"
 
 
-def resolve_path(domain_dir: Path, raw_path: str, fields: dict) -> Path | None:
+def resolve_path(root: Path, raw_path: str, fields: dict) -> Path | None:
     path = parse_scalar(raw_path)
     iteration = parse_value(fields.get("iteration", ""))
     number = re.sub(r"^[A-Za-z]+", "", iteration)
@@ -61,17 +56,17 @@ def resolve_path(domain_dir: Path, raw_path: str, fields: dict) -> Path | None:
     path = path.replace("{{Iteration}}", iteration).replace("{Iteration}", iteration)
     if "{{" in path or "{" in path:
         return None
-    return domain_dir / path
+    return root / path
 
 
 def parse_value(raw: str) -> str:
     return parse_scalar(raw).strip().strip('"')
 
 
-def artifact_path(domain_dir: Path, lines: list[str], artifact_id: str, fields: dict) -> Path | None:
+def artifact_path(root: Path, lines: list[str], artifact_id: str, fields: dict) -> Path | None:
     for artifact in parse_artifacts(lines):
         if artifact["id"] == artifact_id:
-            return resolve_path(domain_dir, artifact["keys"].get("path", ""), fields)
+            return resolve_path(root, artifact["keys"].get("path", ""), fields)
     return None
 
 
@@ -440,22 +435,22 @@ def check_history_folder(folder: Path) -> list[str]:
     return errors
 
 
-def resolve_ref(ref, domain_dir: Path, lines: list[str], fields: dict, default_file: Path | None):
+def resolve_ref(ref, root: Path, lines: list[str], fields: dict, default_file: Path | None):
     if not ref or ref == "self":
         return default_file
     match = re.fullmatch(r"\{(.+)\}", ref)
     if match:
-        return artifact_path(domain_dir, lines, match.group(1), fields)
+        return artifact_path(root, lines, match.group(1), fields)
     path = Path(ref)
-    return path if path.is_absolute() else (domain_dir / path)
+    return path if path.is_absolute() else (root / path)
 
 
-def check_reconcile(spec: dict, domain_dir: Path, lines: list[str], fields: dict,
+def check_reconcile(spec: dict, root: Path, lines: list[str], fields: dict,
                     default_file: Path | None) -> list[str]:
     source_spec = spec.get("source", {})
     target_spec = spec.get("target", {})
-    source_file = resolve_ref(source_spec.get("file"), domain_dir, lines, fields, default_file)
-    target_file = resolve_ref(target_spec.get("file"), domain_dir, lines, fields, default_file)
+    source_file = resolve_ref(source_spec.get("file"), root, lines, fields, default_file)
+    target_file = resolve_ref(target_spec.get("file"), root, lines, fields, default_file)
     errors = []
     if source_file is None or not source_file.is_file():
         errors.append(f"reconcile source not found: {source_file}")
@@ -543,6 +538,7 @@ def main(argv: list[str] | None = None) -> int:
     fields = read_state_fields(state["lines"])
     phase = args.phase or parse_value(fields.get("phase", ""))
     domain_dir = state_path.parent
+    artifacts = paths.artifacts_root(domain_dir)
 
     rules = load_json(STEP_CHECKS)
     shared = load_json(SHARED_CHECKS)
@@ -561,7 +557,7 @@ def main(argv: list[str] | None = None) -> int:
     files: list[Path] = [Path(item) for item in args.file]
     explicit = bool(files)
     if not files and step_spec.get("artifact"):
-        resolved = artifact_path(domain_dir, state["lines"], step_spec["artifact"], fields)
+        resolved = artifact_path(artifacts, state["lines"], step_spec["artifact"], fields)
         if resolved is None:
             errors.append(
                 f"artifact '{step_spec['artifact']}' has unresolved placeholders; pass --file"
@@ -578,7 +574,7 @@ def main(argv: list[str] | None = None) -> int:
 
         targets = files
         if not explicit and check.get("artifact"):
-            resolved = artifact_path(domain_dir, state["lines"], check["artifact"], fields)
+            resolved = artifact_path(artifacts, state["lines"], check["artifact"], fields)
             if resolved is None:
                 check_errors.append(
                     f"artifact '{check['artifact']}' has unresolved placeholders; pass --file"
@@ -601,8 +597,8 @@ def main(argv: list[str] | None = None) -> int:
         elif kind == "trace":
             to_text = ""
             from_text = ""
-            to_file = args.to_file or artifact_path(domain_dir, state["lines"], check.get("to", ""), fields)
-            from_file = args.from_file or artifact_path(domain_dir, state["lines"], check.get("from", ""), fields)
+            to_file = args.to_file or artifact_path(artifacts, state["lines"], check.get("to", ""), fields)
+            from_file = args.from_file or artifact_path(artifacts, state["lines"], check.get("from", ""), fields)
             if to_file and Path(to_file).is_file():
                 to_text = Path(to_file).read_text(encoding="utf-8")
             else:
@@ -617,7 +613,7 @@ def main(argv: list[str] | None = None) -> int:
                 check_warnings.extend(check_warnings_trace)
         elif kind == "reconcile_table":
             default_file = files[0] if files else None
-            check_errors = check_reconcile(check, domain_dir, state["lines"], fields, default_file)
+            check_errors = check_reconcile(check, artifacts, state["lines"], fields, default_file)
         elif kind in ("table_rows", "allowed_values", "forbid_values", "row_value"):
             if not targets:
                 check_errors.append(f"check '{kind}' needs an artifact file; pass --file")

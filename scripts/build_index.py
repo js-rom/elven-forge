@@ -22,10 +22,9 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
 from migrate_state import parse_artifacts, parse_scalar, read_state, read_state_fields  # noqa: E402
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-ARTIFACTS_DIR = REPO_ROOT / "openspec" / "artifacts"
 PLACEHOLDER_RE = re.compile(r"\{\{[^}]+\}\}|\{[A-Za-z]+\}")
 
 
@@ -58,7 +57,7 @@ def to_number(value: str):
         return text
 
 
-def resolve_path(domain_dir: Path, raw_path: str) -> dict:
+def resolve_path(root: Path, raw_path: str) -> dict:
     path = parse_value(raw_path)
     if not path:
         return {"kind": "missing", "exists": False, "pattern": None, "matches": []}
@@ -66,9 +65,9 @@ def resolve_path(domain_dir: Path, raw_path: str) -> dict:
     has_placeholder = bool(PLACEHOLDER_RE.search(path))
     if path.endswith("/"):
         directory_pattern = PLACEHOLDER_RE.sub("*", path).rstrip("/")
-        directories = sorted(item for item in domain_dir.glob(directory_pattern) if item.is_dir())
+        directories = sorted(item for item in root.glob(directory_pattern) if item.is_dir())
         matches_all = sorted(
-            file.relative_to(domain_dir).as_posix()
+            file.relative_to(root).as_posix()
             for directory in directories
             for file in directory.rglob("*")
             if file.is_file()
@@ -84,8 +83,8 @@ def resolve_path(domain_dir: Path, raw_path: str) -> dict:
     if has_placeholder:
         pattern = PLACEHOLDER_RE.sub("*", path)
         matches_all = sorted(
-            item.relative_to(domain_dir).as_posix()
-            for item in domain_dir.glob(pattern)
+            item.relative_to(root).as_posix()
+            for item in root.glob(pattern)
             if item.is_file()
         )
         return {
@@ -96,7 +95,7 @@ def resolve_path(domain_dir: Path, raw_path: str) -> dict:
             "match_count": len(matches_all),
         }
 
-    target = domain_dir / path
+    target = root / path
     if not target.is_file():
         return {"kind": "file", "exists": False, "pattern": None, "matches": []}
 
@@ -129,6 +128,7 @@ def history_info(domain_dir: Path, raw_ref: str) -> dict:
 
 def build(state_path: Path) -> dict:
     domain_dir = state_path.parent
+    artifacts_root = paths.artifacts_root(domain_dir)
     state = read_state(state_path)
     fields = read_state_fields(state["lines"])
     artifacts = parse_artifacts(state["lines"])
@@ -145,7 +145,7 @@ def build(state_path: Path) -> dict:
                 "created_at_step": to_number(keys.get("created_at_step", "")),
                 "refined_at_steps": parse_list(keys.get("refined_at_steps", "")),
                 "depends_on": parse_list(keys.get("depends_on", "")),
-                "resolution": resolve_path(domain_dir, keys.get("path", "")),
+                "resolution": resolve_path(artifacts_root, keys.get("path", "")),
                 "history": history_info(domain_dir, keys.get("notes_ref", "")),
             }
         )
@@ -190,14 +190,12 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.state:
         state_path = args.state
-    elif args.domain:
-        state_path = ARTIFACTS_DIR / args.domain / "state.yaml"
     else:
-        candidates = sorted(ARTIFACTS_DIR.glob("*/state.yaml"))
-        if len(candidates) != 1:
-            print(json.dumps({"ok": False, "errors": ["pass --domain or --state"]}, indent=2))
+        try:
+            state_path = paths.domain_dir(args.domain) / "state.yaml"
+        except SystemExit as exc:
+            print(json.dumps({"ok": False, "errors": [str(exc)]}, indent=2))
             return 1
-        state_path = candidates[0]
 
     if not state_path.is_file():
         print(json.dumps({"ok": False, "errors": [f"missing {state_path}"]}, indent=2))
