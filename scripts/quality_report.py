@@ -98,6 +98,27 @@ def fetch_issues(host: str, token: str, project: str, scope: str) -> dict:
     return {"total": total, "list": issues}
 
 
+def measure_entry_value(item: dict) -> str | None:
+    """Return the metric value, including Sonar's new-code period values.
+
+    Sonar reports ``new_*`` metrics under ``period.value`` (or ``periods``)
+    instead of ``value`` on the component measures endpoint. Reading only
+    ``value`` makes the report silently fall back to the global metric.
+    """
+    value = item.get("value")
+    if value not in (None, ""):
+        return value
+    period = item.get("period") or {}
+    if isinstance(period, dict) and period.get("value") not in (None, ""):
+        return period["value"]
+    periods = item.get("periods") or []
+    if isinstance(periods, list):
+        for candidate in reversed(periods):
+            if isinstance(candidate, dict) and candidate.get("value") not in (None, ""):
+                return candidate["value"]
+    return None
+
+
 def fetch_snapshot(host: str, token: str, project: str, version: str, scope: str) -> dict:
     gate = http_json(f"{host}/api/qualitygates/project_status?projectKey={urllib.parse.quote(project)}", token)
     measures = http_json(
@@ -290,7 +311,11 @@ def main(argv: list[str] | None = None) -> int:
     gate = snapshot.get("gate", {}) or {}
     gate_status = (gate.get("status") or "UNKNOWN").upper()
     conditions = gate.get("conditions", []) or []
-    measures = {item["metric"]: item.get("value") for item in snapshot.get("measures", []) if item.get("metric")}
+    measures = {
+        item["metric"]: measure_entry_value(item)
+        for item in snapshot.get("measures", [])
+        if item.get("metric")
+    }
 
     coverage = measure_value(measures, f"{'new_' if args.scope == 'new' else ''}coverage", "coverage")
     duplication = measure_value(
