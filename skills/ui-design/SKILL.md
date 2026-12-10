@@ -439,7 +439,8 @@ For the target view, document at least:
 - feedback placement,
 - action hierarchy,
 - minimum CSS hooks / theme hooks,
-- minimum state assertions the implementation must validate.
+- minimum state assertions the implementation must validate,
+- a region inventory table with one row per `(state, component_states.id)` pair and the columns `State`, `Component state`, `DOM marker`, `Mock`, `Vaadin component`. Every `component_states.id` of every Visual Spec must appear with a stable DOM marker (`data-testid` or class) that the implementation and its tests will use; `validate_step.py --step 5` rejects a mapping without it.
 
 ### D.5 Define Validation and Binder Strategy
 

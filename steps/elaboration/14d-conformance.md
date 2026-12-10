@@ -5,6 +5,7 @@
 - `Test Plan`: Test IDs, Scope IDs, Status, Test file and Evidence.
 - `Acceptance Test Plan`: A-IDs, Scope IDs, Feature file, Executed and Result.
 - Approved `Logical View` diagrams, `Use Case Realization`, `Domain-to-Design Transition Map`, `SW Architecture Document`.
+- Approved `Design System`, `Visual Specs`, `Interaction Spec`, `UI Technology Mapping` and the screen assets under `03 Design/UI/screens/`.
 - Feature and test baselines from 14A and 14B.
 - Production source tree and the project build layout.
 - If mutation is enabled: the `Test Quality` block of the Iteration Plan, the PIT report from 14B, `mutation-baseline.json`, the allowlist and the triage table.
@@ -13,6 +14,7 @@
 ## Output contract
 - Produce the `Iteration Verification` artifact for the iteration (master path, iteration-scoped). Do not write it into the Test Plan.
 - **Design Conformance**: one row per checked element: element | source | implementation | verdict (`MATCH`, `MISSING`, `EXTRA`, `DIVERGENT`) | action.
+- **UI Conformance**: one row per `(state, component_states.id)` pair declared in `Implementation Non-Negotiables`: state | component state | mock | implementation | evidence | verdict (`MATCH` only). Every row needs a visual evidence file (screenshot or approved capture) under `05 Test/evidence/{iteration}/ui/`; browserless structure alone is not UI evidence.
 - **Iteration Plan Coverage**: one row per `Scope ID`: UC/scenario | design | implementation | Test IDs | A-IDs | evidence | verdict (`COVERED`, `DEFERRED`, `MISSING`, `PARTIAL`).
 - **Iteration Exit Criteria**: one row per criterion: evidence | verdict (`MET`, `NOT MET`).
 - **Build Evidence** and **Verdict** (`Overall: READY` or `NOT READY`).
@@ -23,6 +25,7 @@
 ## Preconditions
 - `OK 14C` approved.
 - `test_guard.py --features --verify` and `test_guard.py --tests --verify` pass.
+- `ui_guard.py --verify` passes when the domain has UI artifacts.
 - The build tree compiles before reviewing: run the project's compile command.
 - Scope IDs and exit criteria are present in the Iteration Plan.
 - If mutation is enabled: `mutation_report.py` produced a triage with no `UNCLASSIFIED` survivor and the protected invariants are clean.
@@ -30,6 +33,7 @@
 
 ## Rubric
 - Design Conformance: every row `MATCH`; no `MISSING`, `EXTRA` or `DIVERGENT`.
+- UI Conformance: every `(state, component_states.id)` pair `MATCH` with visual evidence; no `MISSING` or `DIVERGENT`. A UI deviation routes to 14B, never fixed here.
 - Plan Coverage: every Scope ID `COVERED` or `DEFERRED` with approval; no `MISSING` or `PARTIAL`.
 - Exit Criteria: every criterion `MET`.
 - `Overall: READY` only when the three checks above are green.
@@ -43,6 +47,7 @@
 ## Evidence required
 - Build command and result.
 - Design conformance matrix.
+- UI conformance matrix with one visual evidence file per state under `05 Test/evidence/{iteration}/ui/`.
 - Plan coverage matrix.
 - Exit criteria table.
 - Test and feature guard OK; the orchestrator runs `gate.py --guard` for `OK 14D`.
@@ -61,3 +66,6 @@
 - A test or feature changed after approval.
 - Hiding blind spots behind a high score, or allowlisting without evidence.
 - Blocking on legacy debt or treating the first quality baseline as a pass.
+- Declaring UI `MATCH` from class existence, roles or a browserless structure test without the mock regions and the visual evidence file.
+- Aligning or fixing the view in 14D; a visual deviation is a 14B defect.
+- Omitting `UI Conformance` because the iteration "already passed" 14B.

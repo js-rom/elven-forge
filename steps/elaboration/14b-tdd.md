@@ -20,6 +20,10 @@
 - At the final `OK 14B`, re-persist the `Test Plan` with the actual status and evidence of every item.
 - The final review covers the whole scope, not only UI: implemented, deferred and not covered items.
 - For UI scope: at least one fidelity item per target view, traced to `state_id`, `transition.id`, the Vaadin Mapping section and the mock path.
+- For UI scope: a `UI Fidelity` section with one row per `(state, component_states.id)` pair declared in `Implementation Non-Negotiables`, columns `State`, `Component state`, `DOM marker`, `Test ID`, `Evidence`, `Verdict`, `Debt`, `Route`.
+  - The test must assert the mapped `DOM marker` (or an equivalent DOM hook) and the region composition, not only the existence of the view or a `role`.
+  - `deferred` is allowed only with a `DEBT-E##-UI-##` id, an owner and a route; the validator rejects the rest.
+  - `OK 14B.UI` approves this table before the final `OK 14B`.
 - Code and tests are file-based TDD outputs; only `Test Plan` is a persisted artifact.
 - For multi-batch TDD, the test author drafts the batch plan under `.atl/staging/{domain}/{iteration}/14B/`; the orchestrator presents it, and storage persists the approved `Test Plan`.
 - After `OK 14B`, the test author writes the tests in place and produces RED; the implementer starts only after `OK 14B.IMPL`.
@@ -38,6 +42,7 @@
 - The feature baseline exists from 14A.
 - Selected scenario passed step 11 with no blocking design issue.
 - `design-consistency.ps1` re-run over the iteration slice with updated `-NewPackages`: zero `[ERROR]`.
+- `ui_guard.py --verify` green when the domain has UI artifacts; the baseline is recorded after `OK 5.VAADIN`.
 - For UI scope: present the implementation baseline (views, state ids, mocks, transitions, Vaadin sections, deferred states) before the gate.
 
 ## Rubric
@@ -50,6 +55,7 @@
 - Test slice and TDD plan, then `OK 14B` (or `OK 14B.CASES` when automatic case selection is requested).
 - After `OK 14B`: the test author writes the tests and runs RED; record the test baseline with `test_guard.py --tests --record`.
 - After `Test Plan` is persisted: `OK 14B.IMPL` before production edits; tests and features are read-only.
+- For UI scope: `OK 14B.UI` after the `UI Fidelity` table passes `validate_step.py --step 14B`; `OK 14B` only afterwards.
 - RED evidence produced by the test author (command + output).
 - GREEN evidence from the implementer.
 - `test_guard.py --features --verify` and `test_guard.py --tests --verify` OK; the orchestrator runs `gate.py --guard` for `OK 14B.IMPL` and the final `OK 14B`.
@@ -70,3 +76,6 @@
 - Silently re-baselining tests to hide a mutation finding.
 - Chasing 100% mutation score or allowlisting without evidence.
 - Treating the first quality baseline as a pass or blocking on legacy debt.
+- Closing a UI slice with structural tests (`role`, class, component exists) that never assert the mapped `DOM marker` or the mock regions.
+- Deferring a `component_states.id` without a `DEBT-E##-UI-##` and an owner.
+- Aligning the view in 14D: a visual deviation is a 14B defect and routes back to the TDD loop.

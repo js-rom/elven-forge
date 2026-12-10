@@ -117,7 +117,8 @@ def parse_list(raw: str) -> list[str]:
     return [item.strip().strip('"').strip("'") for item in text.split(",") if item.strip()]
 
 
-def check_pre(item: str, fields: dict, artifacts: list[dict]) -> tuple[str | None, str | None]:
+def check_pre(item: str, fields: dict, artifacts: list[dict],
+              state_path: Path | None = None) -> tuple[str | None, str | None]:
     if item.startswith("state.phase=="):
         expected = item.split("==", 1)[1]
         actual = fields.get("phase", "").strip('"')
@@ -136,6 +137,16 @@ def check_pre(item: str, fields: dict, artifacts: list[dict]) -> tuple[str | Non
         return None, None
     if item == "design_consistency":
         return None, "design_consistency is evidence-based; validate_step.py enforces it"
+    if item == "ui_guard":
+        if state_path is None:
+            return None, "ui_guard skipped: no state path"
+        import ui_guard
+        result = ui_guard.verify_state(state_path, fields)
+        if not result["ok"]:
+            return "precondition failed: " + "; ".join(result["errors"]), None
+        if not result.get("ui_scope", False):
+            return None, "ui_guard: no UI artifacts in this domain"
+        return None, None
     return None, f"unknown precondition '{item}' ignored"
 
 
@@ -145,6 +156,16 @@ APPROVALS_EMPTY_RE = re.compile(r"^approvals:\s*\[\]\s*(?:#.*)?$")
 
 def is_empty_approvals(line: str) -> bool:
     return bool(APPROVALS_EMPTY_RE.match(line))
+
+
+def approval_recorded(lines: list[str], canonical: str) -> bool:
+    block_start, block_end = approvals_block_bounds(lines)
+    if block_start is None:
+        return False
+    for index in range(block_start + 1, block_end):
+        if re.match(rf'\s+canonical:\s*"?{re.escape(canonical)}"?\s*$', lines[index]):
+            return True
+    return False
 
 
 def approvals_block_bounds(lines: list[str]) -> tuple[int | None, int]:
@@ -241,6 +262,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--allow-any", action="store_true", help="skip order and gate-declaration checks")
     parser.add_argument("--record", action="store_true")
     parser.add_argument("--persist", action="store_true")
+    parser.add_argument("--revision", action="store_true",
+                        help="re-approve an already approved artifact out of order (design delta)")
+    parser.add_argument("--reason", help="why the approved artifact is revised")
     parser.add_argument("--guard", action="store_true", help="verify the feature and test baselines")
     parser.add_argument("--list", action="store_true")
     args = parser.parse_args(argv)
@@ -293,16 +317,38 @@ def main(argv: list[str] | None = None) -> int:
                     f"token '{result['canonical']}' is not a declared gate for step {result['step']}: {declared}"
                 )
             current = fields.get("current_step", "").strip('"')
-            if args.check_order and str(result["step"]) != current:
+            approved = parse_list(fields.get("approved_steps", "[]"))
+            revision = bool(args.revision and str(result["step"]) in approved)
+            if args.revision and not (args.reason or "").strip():
+                result["ok"] = False
+                result["errors"].append("--revision requires a non-empty --reason")
+            if args.revision and str(result["step"]) not in approved:
+                result["ok"] = False
+                result["errors"].append(
+                    f"--revision is only for approved steps; {result['step']} is not in approved_steps"
+                )
+            if args.check_order and str(result["step"]) != current and not revision:
                 result["ok"] = False
                 result["errors"].append(f"out of order: current_step is {current}, token is for {result['step']}")
+            if revision:
+                result["revision"] = True
+                result["reason"] = (args.reason or "").strip()
             for item in step_spec.get("pre", []):
-                error, warning = check_pre(item, fields, artifacts)
+                error, warning = check_pre(item, fields, artifacts, state_path)
                 if error:
                     result["ok"] = False
                     result["errors"].append(error)
                 if warning:
                     warnings.append(warning)
+            if (str(result["step"]) == "14B" and result["subgate"] is None
+                    and state_path is not None):
+                import ui_guard
+                scope = ui_guard.verify_state(state_path, fields)
+                if scope.get("ui_scope") and not approval_recorded(state["lines"], "OK 14B.UI"):
+                    result["ok"] = False
+                    result["errors"].append(
+                        "14B has UI scope: record OK 14B.UI before the final OK 14B"
+                    )
 
     draft_hash = None
     if args.draft:
@@ -416,6 +462,8 @@ def main(argv: list[str] | None = None) -> int:
             "errors": len(result["errors"]),
             "warnings": len(warnings),
             "canonical": result.get("canonical"),
+            "revision": bool(result.get("revision")),
+            "reason": result.get("reason", ""),
         },
     )
 

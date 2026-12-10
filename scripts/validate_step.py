@@ -490,6 +490,289 @@ def check_history_folder(folder: Path) -> list[str]:
     return errors
 
 
+UI_ROOT = Path("03 Design") / "UI"
+UI_SPECS_DIR = UI_ROOT / "Visual Specs"
+UI_MAPPING_DIR = UI_ROOT / "Technology Mapping"
+UI_DESIGN_SYSTEM = UI_ROOT / "design-system.yaml"
+UI_DESIGN_KEYS = ("name", "version", "typography", "spacing", "componentRules",
+                  "responsiveRules", "accessibilityRules")
+UI_SPEC_KEYS = ("state_id", "assets", "component_states", "layout_notes",
+                "accessibility_notes")
+DEBT_RE = re.compile(r"^DEBT-E\d+-UI-\d+$")
+TEST_ID_RE = re.compile(r"^T-\d+$")
+UI_TEST_RE = re.compile(
+    r"(?i)(?:[\w./\\-]*[/\\]ui[/\\][\w./\\-]*\.java|[\w./\\-]*View(?:Browserless)?Test\.java)"
+)
+EVIDENCE_SPLIT_RE = re.compile(r"\s*(?:[;,<]|br>)\s*")
+
+
+def table_cells(line: str) -> list[str]:
+    return [part.strip().replace("\\|", "|") for part in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+
+
+def parse_table_block(block: str) -> tuple[list[str], list[list[str]]] | None:
+    lines = [line for line in block.splitlines() if line.strip().startswith("|")]
+    if len(lines) < 2:
+        return None
+    header = table_cells(lines[0])
+    rows = []
+    for line in lines[1:]:
+        row = table_cells(line)
+        if all(re.fullmatch(r":?-{2,}:?", cell) for cell in row):
+            continue
+        rows.append(row)
+    return header, rows
+
+
+def section_block(text: str, heading: str) -> str | None:
+    pattern = rf"(?mi)^##\s+(?:\d+[.)]?\s*)?{re.escape(heading)}\s*$"
+    match = re.search(pattern, text)
+    if not match:
+        return None
+    tail = text[match.end():]
+    end = re.search(r"(?m)^##\s+", tail)
+    return tail[:end.start()] if end else tail
+
+
+def read_ui_text(path: Path) -> str:
+    try:
+        return path.read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        return path.read_text(encoding="cp1252")
+
+
+def load_visual_specs(ui_root: Path) -> list[dict]:
+    root = ui_root / UI_SPECS_DIR
+    specs: list[dict] = []
+    if not root.is_dir():
+        return specs
+    for path in sorted(root.rglob("*.yaml")):
+        text = read_ui_text(path)
+        state = re.search(r"(?m)^\s*state_id:\s*([A-Za-z0-9_\-]+)", text)
+        view = re.search(r"(?m)^\s*view_id:\s*([A-Za-z0-9_\-]+)", text)
+        use_case = re.search(r"(?m)^\s*use_case:\s*.*?\b(UC\d{2})\b", text)
+        specs.append(
+            {
+                "path": path,
+                "text": text,
+                "state_id": state.group(1) if state else path.stem,
+                "view_id": view.group(1) if view else "",
+                "use_case": use_case.group(1) if use_case else "",
+                "component_ids": re.findall(r"(?m)^\s*-\s*\{\s*id:\s*([A-Za-z0-9_\-]+)", text),
+            }
+        )
+    return specs
+
+
+def mapping_rows(path: Path) -> tuple[list[dict], list[str], bool]:
+    """Return (rows, errors, has_section) for one UI Technology Mapping file."""
+    text = read_ui_text(path)
+    block = section_block(text, "Implementation Non-Negotiables")
+    if block is None:
+        return [], [], False
+    table = parse_table_block(block)
+    if table is None:
+        return [], [f"{path.name}: 'Implementation Non-Negotiables' has no table"], True
+    header, body = table
+    state_col = column_index(header, "State")
+    component_col = column_index(header, "Component state")
+    marker_col = column_index(header, "DOM marker")
+    if state_col is None or component_col is None or marker_col is None:
+        return [], [
+            f"{path.name}: 'Implementation Non-Negotiables' needs columns "
+            "'State', 'Component state', 'DOM marker'"
+        ], True
+    uc_match = re.search(r"UC(\d{2})", path.name)
+    rows: list[dict] = []
+    errors: list[str] = []
+    for index, row in enumerate(body, start=1):
+        state = row[state_col].strip() if state_col < len(row) else ""
+        component = row[component_col].strip() if component_col < len(row) else ""
+        marker = row[marker_col].strip() if marker_col < len(row) else ""
+        if not state or not component or not marker:
+            errors.append(f"{path.name}: row {index} has an empty state, component or DOM marker")
+            continue
+        rows.append(
+            {
+                "file": path,
+                "use_case": f"UC{uc_match.group(1)}" if uc_match else "",
+                "state": state,
+                "component": component,
+                "marker": marker,
+            }
+        )
+    return rows, errors, True
+
+
+def ui_mapping_rows(ui_root: Path) -> tuple[list[dict], list[str]]:
+    rows: list[dict] = []
+    errors: list[str] = []
+    root = ui_root / UI_MAPPING_DIR
+    if not root.is_dir():
+        return rows, errors
+    for path in sorted(root.glob("*.md")):
+        file_rows, file_errors, has_section = mapping_rows(path)
+        if not has_section:
+            continue
+        rows.extend(file_rows)
+        errors.extend(file_errors)
+    return rows, errors
+
+
+def ui_design_check(ui_root: Path, mappings: list[Path]) -> list[str]:
+    errors: list[str] = []
+    design_system = ui_root / UI_DESIGN_SYSTEM
+    if not design_system.is_file():
+        errors.append(f"missing Design System: {design_system}")
+    else:
+        text = read_ui_text(design_system)
+        for key in UI_DESIGN_KEYS:
+            if not re.search(rf"(?m)^{re.escape(key)}:", text):
+                errors.append(f"design-system.yaml: missing key '{key}'")
+
+    if not mappings:
+        return errors + ["pass --file with the UI Technology Mapping being approved"]
+
+    specs = load_visual_specs(ui_root)
+    for mapping in mappings:
+        uc_match = re.search(r"UC(\d{2})", mapping.name)
+        use_case = f"UC{uc_match.group(1)}" if uc_match else ""
+        selected = [spec for spec in specs if not use_case or spec["use_case"] == use_case]
+        if not selected:
+            errors.append(f"{mapping.name}: no Visual Specs for {use_case or 'this mapping'}")
+            continue
+        for spec in selected:
+            name = spec["path"].name
+            for key in UI_SPEC_KEYS:
+                if not re.search(rf"(?m)^\s*{re.escape(key)}\s*:", spec["text"]):
+                    errors.append(f"{name}: missing key '{key}'")
+            if not spec["component_ids"]:
+                errors.append(f"{name}: no component_states ids")
+            for key in ("screenshot", "html_mock"):
+                match = re.search(rf"(?m)^\s*{key}:\s*\"?([^\"\n]+)\"?\s*$", spec["text"])
+                if not match:
+                    errors.append(f"{name}: missing assets.{key}")
+                    continue
+                asset = (ui_root / match.group(1).strip()).resolve()
+                if not asset.exists():
+                    asset = (spec["path"].parent / match.group(1).strip()).resolve()
+                if not asset.exists():
+                    errors.append(f"{name}: asset not found: {match.group(1).strip()}")
+
+        rows, row_errors, has_section = mapping_rows(mapping)
+        if not has_section:
+            errors.append(f"{mapping.name}: missing '## Implementation Non-Negotiables'")
+            continue
+        errors.extend(row_errors)
+        expected = {(spec["state_id"], component)
+                    for spec in selected
+                    for component in spec["component_ids"]}
+        mapped = {(row["state"], row["component"]) for row in rows}
+        for state, component in sorted(expected - mapped):
+            errors.append(f"{mapping.name}: no non-negotiable row for {state}/{component}")
+        for state, component in sorted(mapped - expected):
+            errors.append(f"{mapping.name}: unknown component state {state}/{component}")
+    return errors
+
+
+def ui_fidelity_check(text: str, ui_root: Path, spec: dict, file: Path) -> list[str]:
+    errors: list[str] = []
+    section = spec.get("section", "")
+    tables = section_tables(text, section)
+    if not tables:
+        return [f"section '{section}' or its table not found"]
+
+    marker_rows, marker_errors = ui_mapping_rows(ui_root)
+    if marker_errors:
+        return marker_errors
+    if not marker_rows:
+        if UI_TEST_RE.search(text):
+            return [
+                "UI tests are in scope but no UI Technology Mapping declares "
+                "'Implementation Non-Negotiables'; route to step 5"
+            ]
+        return []
+    expected = {(row["state"], row["component"]) for row in marker_rows}
+    if not expected:
+        return ["no component states declared in Implementation Non-Negotiables"]
+
+    header, rows = tables[0]
+    required = spec.get("columns", ["State", "Component state", "Evidence", "Verdict"])
+    missing_columns = [column for column in required if column_index(header, column) is None]
+    if missing_columns:
+        return [f"section '{section}' is missing columns: {missing_columns}"]
+
+    state_col = column_index(header, "State")
+    component_col = column_index(header, "Component state")
+    evidence_col = column_index(header, "Evidence")
+    verdict_col = column_index(header, "Verdict")
+    marker_col = column_index(header, "DOM marker")
+    debt_col = column_index(header, "Debt")
+    route_col = column_index(header, "Route")
+    test_col = column_index(header, "Test ID")
+    allowed = {value.upper() for value in spec.get("verdicts", [])}
+
+    markers = {row["marker"] for row in marker_rows}
+    found: dict[tuple[str, str], list[str]] = {}
+    for row in rows:
+        state = row[state_col].strip() if state_col < len(row) else ""
+        components = row[component_col].strip() if component_col < len(row) else ""
+        for component in re.split(r"\s*,\s*", components):
+            component = component.strip()
+            if not state or not component:
+                continue
+            found.setdefault((state, component), row)
+
+    missing = [pair for pair in expected if pair not in found]
+    unknown = [pair for pair in found if pair not in expected]
+    for state, component in missing:
+        errors.append(f"missing component state: {state}/{component}")
+    for state, component in unknown:
+        errors.append(f"unknown component state: {state}/{component}")
+
+    screenshot_states: set[str] = set()
+    for (state, component), row in sorted(found.items()):
+        verdict = row[verdict_col].strip().upper() if verdict_col is not None and verdict_col < len(row) else ""
+        if verdict not in allowed:
+            errors.append(f"{state}/{component}: verdict '{verdict or 'empty'}' not in {sorted(allowed)}")
+        if verdict == "DEFERRED":
+            debt = row[debt_col].strip() if debt_col is not None and debt_col < len(row) else ""
+            route = row[route_col].strip() if route_col is not None and route_col < len(row) else ""
+            if not DEBT_RE.fullmatch(debt):
+                errors.append(f"{state}/{component}: deferred without a DEBT-E##-UI-## id")
+            if not route:
+                errors.append(f"{state}/{component}: deferred without a route")
+        if marker_col is not None:
+            marker = row[marker_col].strip() if marker_col < len(row) else ""
+            if not marker:
+                errors.append(f"{state}/{component}: empty DOM marker")
+            elif markers and marker not in markers:
+                errors.append(f"{state}/{component}: DOM marker '{marker}' is not declared in the mapping")
+        if test_col is not None:
+            test_id = row[test_col].strip() if test_col < len(row) else ""
+            if not TEST_ID_RE.fullmatch(test_id):
+                errors.append(f"{state}/{component}: invalid Test ID '{test_id}'")
+        evidence = row[evidence_col].strip() if evidence_col is not None and evidence_col < len(row) else ""
+        if not evidence:
+            errors.append(f"{state}/{component}: empty Evidence")
+            continue
+        for token in EVIDENCE_SPLIT_RE.split(evidence):
+            token = token.strip().strip("`")
+            if not token or token == "-":
+                continue
+            if TEST_ID_RE.fullmatch(token) or re.fullmatch(r"A-\d+", token):
+                continue
+            candidate = (file.parent / unquote(token)).resolve()
+            if not candidate.is_file():
+                candidate = (ui_root / unquote(token)).resolve()
+            if candidate.is_file():
+                screenshot_states.add(state)
+    if spec.get("require_visual_evidence"):
+        for state in sorted({pair[0] for pair in expected} - screenshot_states):
+            errors.append(f"state '{state}': no visual evidence file in Evidence")
+    return errors
+
+
 def resolve_ref(ref, root: Path, lines: list[str], fields: dict, default_file: Path | None):
     if not ref or ref == "self":
         return default_file
@@ -669,6 +952,20 @@ def main(argv: list[str] | None = None) -> int:
         elif kind == "reconcile_table":
             default_file = files[0] if files else None
             check_errors = check_reconcile(check, artifacts, state["lines"], fields, default_file)
+        elif kind == "ui_design":
+            check_errors = ui_design_check(artifacts, files)
+        elif kind == "ui_fidelity":
+            if not targets:
+                check_errors.append("ui_fidelity needs the step artifact; pass --file")
+            else:
+                for file in targets:
+                    if not file.is_file():
+                        check_errors.append(f"file not found: {file}")
+                        continue
+                    check_errors.extend(
+                        f"{file.name}: {item}"
+                        for item in ui_fidelity_check(file.read_text(encoding="utf-8"), artifacts, check, file)
+                    )
         elif kind in ("table_rows", "allowed_values", "forbid_values", "row_value", "folder"):
             if not targets:
                 check_errors.append(f"check '{kind}' needs an artifact file; pass --file")

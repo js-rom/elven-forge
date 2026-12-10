@@ -363,6 +363,152 @@ UC01.
             "--file", str(acceptance_fixture), "--state", str(state_elaboration(base, "14C"))),
     )
 
+    # ---- UI fidelity (step 5, 14B, 14D) ----
+    ui_spec_dir = base / "03 Design" / "UI" / "Visual Specs" / "UC27 Consultar Notificaciones"
+    ui_spec_dir.mkdir(parents=True, exist_ok=True)
+    (base / "03 Design" / "UI" / "Technology Mapping").mkdir(parents=True, exist_ok=True)
+    (base / "03 Design" / "UI" / "screens").mkdir(parents=True, exist_ok=True)
+    write(base / "03 Design" / "UI" / "design-system.yaml",
+          "name: X\nversion: \"1\"\ntypography:\nspacing:\ncomponentRules:\nresponsiveRules:\naccessibilityRules:\n")
+    write(base / "03 Design" / "UI" / "screens" / "loaded.png", "png")
+    write(base / "03 Design" / "UI" / "screens" / "loaded.html", "<html></html>")
+    visual_spec = write(
+        ui_spec_dir / "UC27 Consultar Notificaciones - State loaded.yaml",
+        """state_visual_spec:
+  view_id: notification_inbox
+  use_case: UC27 - Consultar Notificaciones
+  state_id: loaded
+  assets:
+    screenshot: "03 Design/UI/screens/loaded.png"
+    html_mock: "03 Design/UI/screens/loaded.html"
+  component_states:
+    - { id: page_header, role: display }
+    - { id: notification_list, role: display }
+  layout_notes:
+    - "note"
+  accessibility_notes:
+    - "note"
+""",
+    )
+    mapping = base / "03 Design" / "UI" / "Technology Mapping" / "UC27 Consultar Notificaciones - Vaadin Mapping.md"
+    write(mapping, "# UC27 Mapping\n\n## 1. Inputs\n")
+    record(
+        "ui design missing non-negotiables",
+        1,
+        run("validate_step.py", "--phase", "elaboration", "--step", "5",
+            "--file", str(mapping), "--state", str(state_elaboration(base, "5"))),
+    )
+    write(
+        mapping,
+        """# UC27 Mapping
+
+## Implementation Non-Negotiables
+
+| State | Component state | DOM marker | Mock | Vaadin component |
+| :--- | :--- | :--- | :--- | :--- |
+| loaded | page_header | notification-page-header | m | H1 |
+| loaded | notification_list | notification-list | m | VerticalLayout |
+""",
+    )
+    record(
+        "ui design complete",
+        0,
+        run("validate_step.py", "--phase", "elaboration", "--step", "5",
+            "--file", str(mapping), "--state", str(state_elaboration(base, "5"))),
+    )
+
+    plan_uc27 = write(
+        base / "plan-uc27.md",
+        """# Plan
+
+## Selected Scope Summary
+
+| Scope ID | Priority | Planning Unit | Scope Item | Why Selected | Planned Outcome |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| S1 | High | Refactor | S1 | reason | outcome |
+
+UC27.
+""",
+    )
+    test_plan_ui = """# Test Plan
+
+## Agreed Test List (Step 1 Output)
+
+| Test ID | Scope IDs | Scenario Slice | Preconditions | Input / Trigger | Expected Result | Selection Rationale | Priority | Status | Test file | Evidence |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| T-01 | S1 | UC27 slice | pre | in | out | why | High | implemented | A.java | cmd |
+
+## Deferred Items
+
+| Test ID | Reason | Approved by |
+| :--- | :--- | :--- |
+| - | none | - |
+
+## UI Fidelity (14B)
+
+| State | Component state | DOM marker | Test ID | Evidence | Verdict | Debt | Route |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| loaded | page_header | notification-page-header | T-01 | T-01 | COVERED | - | - |
+| loaded | notification_list | notification-list | T-01 | T-01 | COVERED | - | - |
+
+## Traceability
+
+UC27.
+"""
+    test_plan_ui_path = write(base / "test-plan-ui.md", test_plan_ui)
+    record(
+        "14B ui fidelity complete",
+        0,
+        run("validate_step.py", "--phase", "elaboration", "--step", "14B",
+            "--file", str(test_plan_ui_path), "--state", str(state_elaboration(base, "14B")),
+            "--from-file", str(plan_uc27), "--to-file", str(test_plan_ui_path)),
+    )
+    missing_ui = write(
+        base / "test-plan-ui-missing.md",
+        test_plan_ui.replace(
+            "| loaded | notification_list | notification-list | T-01 | T-01 | COVERED | - | - |\n", ""
+        ),
+    )
+    missing_ui_result = run(
+        "validate_step.py", "--phase", "elaboration", "--step", "14B",
+        "--file", str(missing_ui), "--state", str(state_elaboration(base, "14B")),
+        "--from-file", str(plan_uc27), "--to-file", str(missing_ui),
+    )
+    record("14B ui fidelity missing pair", 1, missing_ui_result)
+    if "loaded/notification_list" not in missing_ui_result.stdout:
+        cases[-1]["ok"] = False
+        cases[-1]["note"] = "missing pair not reported"
+
+    structural_ui = write(
+        base / "test-plan-ui-structural.md",
+        test_plan_ui.replace(
+            "| loaded | page_header | notification-page-header | T-01 | T-01 | COVERED | - | - |",
+            "| loaded | page_header |  | T-01 | T-01 | COVERED | - | - |",
+        ),
+    )
+    record(
+        "14B ui fidelity empty marker",
+        1,
+        run("validate_step.py", "--phase", "elaboration", "--step", "14B",
+            "--file", str(structural_ui), "--state", str(state_elaboration(base, "14B")),
+            "--from-file", str(plan_uc27), "--to-file", str(structural_ui)),
+    )
+
+    deferred_ui = write(
+        base / "test-plan-ui-deferred.md",
+        test_plan_ui.replace(
+            "| loaded | notification_list | notification-list | T-01 | T-01 | COVERED | - | - |",
+            "| loaded | notification_list | notification-list | T-01 | T-01 | DEFERRED | - | - |",
+        ),
+    )
+    record(
+        "14B ui fidelity deferred without debt",
+        1,
+        run("validate_step.py", "--phase", "elaboration", "--step", "14B",
+            "--file", str(deferred_ui), "--state", str(state_elaboration(base, "14B")),
+            "--from-file", str(plan_uc27), "--to-file", str(deferred_ui)),
+    )
+
     verification_text = """# Verification
 
 ## Design Conformance (14D)
@@ -371,11 +517,18 @@ UC01.
 | :--- | :--- | :--- | :--- | :--- |
 | e | s | i | MISSING | fix |
 
+## UI Conformance (14D)
+
+| State | Component state | Mock | Implementation | Evidence | Verdict |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| loaded | page_header | m | i | 03 Design/UI/screens/loaded.png | MATCH |
+| loaded | notification_list | m | i | 03 Design/UI/screens/loaded.png | MATCH |
+
 ## Iteration Plan Coverage (14D)
 
 | Scope ID | UC/Scenario | Design | Implementation | Test IDs | A-IDs | Evidence | Verdict |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| S1 | UC01 | d | i | T-01 | A-01 | cmd | MISSING |
+| S1 | UC27 | d | i | T-01 | A-01 | cmd | MISSING |
 
 ## Iteration Exit Criteria (14D)
 
@@ -808,6 +961,80 @@ artifacts:
         run("validate_step.py", "--state", str(stranded_state), "--step", "2"),
         stranded_store / "01 Business Modeling" / "Domain Model.md",
         stranded_artifact,
+    )
+
+    # ---- ui_guard ----
+    guard_ui = base / "ui-guard"
+    write(guard_ui / "03 Design" / "UI" / "design-system.yaml", "name: X\n")
+    write(guard_ui / "03 Design" / "UI" / "Visual Specs" / "UC01" / "state.yaml", "state_id: loaded\n")
+    guard_ui_state = write(
+        guard_ui / "state.yaml",
+        "phase: elaboration\niteration: E98\ndomain: ui\nstatus: in_progress\ncurrent_step: 14B\njournal: journal/E98\n",
+    )
+    record("ui guard record", 0, run("ui_guard.py", "--state", str(guard_ui_state), "--record"))
+    record("ui guard verify", 0, run("ui_guard.py", "--state", str(guard_ui_state), "--verify"))
+    write(guard_ui / "03 Design" / "UI" / "Visual Specs" / "UC01" / "state.yaml",
+          "state_id: loaded\nchanged: true\n")
+    record("ui guard change", 1, run("ui_guard.py", "--state", str(guard_ui_state), "--verify"))
+    record("ui guard refuses silent overwrite", 1, run("ui_guard.py", "--state", str(guard_ui_state), "--record"))
+    record(
+        "ui guard reopen requires reason",
+        2,
+        run("ui_guard.py", "--state", str(guard_ui_state), "--record", "--reopen"),
+    )
+    record(
+        "ui guard reopen with reason",
+        0,
+        run("ui_guard.py", "--state", str(guard_ui_state), "--record", "--reopen",
+            "--reason", "approved design delta"),
+    )
+    record("ui guard verify after reopen", 0, run("ui_guard.py", "--state", str(guard_ui_state), "--verify"))
+
+    gate_ui_state = state_elaboration(base, "14B")
+    record("ui guard record for gate", 0, run("ui_guard.py", "--state", str(gate_ui_state), "--record"))
+    record(
+        "14B UI subgate accepted",
+        0,
+        run("gate.py", "--state", str(gate_ui_state), "--token", "OK 14B.UI"),
+    )
+    record(
+        "14B unknown subgate rejected",
+        1,
+        run("gate.py", "--state", str(gate_ui_state), "--token", "OK 14B.XYZ"),
+    )
+    record(
+        "14B final gate requires UI subgate",
+        1,
+        run("gate.py", "--state", str(gate_ui_state), "--token", "OK 14B"),
+    )
+    record(
+        "14B UI subgate record",
+        0,
+        run("gate.py", "--state", str(gate_ui_state), "--token", "OK 14B.UI", "--record"),
+    )
+    record(
+        "14B final gate after UI subgate",
+        0,
+        run("gate.py", "--state", str(gate_ui_state), "--token", "OK 14B"),
+    )
+
+    revision_state = state_elaboration(base, "14D")
+    record(
+        "revision out of order accepted",
+        0,
+        run("gate.py", "--state", str(revision_state), "--token", "OK 5.VAADIN",
+            "--revision", "--reason", "approved UI design delta"),
+    )
+    record(
+        "revision requires reason",
+        1,
+        run("gate.py", "--state", str(revision_state), "--token", "OK 5.VAADIN", "--revision"),
+    )
+    record(
+        "revision only for approved steps",
+        1,
+        run("gate.py", "--state", str(revision_state), "--token", "OK 15",
+            "--revision", "--reason", "not approved yet"),
     )
 
     failed = [case for case in cases if not case["ok"]]

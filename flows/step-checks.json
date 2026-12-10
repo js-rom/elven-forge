@@ -25,6 +25,12 @@
         { "kind": "pattern", "regex": "(?m)^## Operation Contract:", "min": 1 }
       ]
     },
+    "5": {
+      "checks": [
+        { "kind": "ui_design" }
+      ],
+      "rubric": "rubrics/ui-fidelity.md"
+    },
     "7": {
       "artifact": "Architectural Analysis",
       "checks": [
@@ -116,7 +122,13 @@
           "column": "Status",
           "values": ["planned", "pending", ""]
         },
-        { "kind": "trace", "from": "Iteration Plan", "to": "Test Plan", "strict": false }
+        { "kind": "trace", "from": "Iteration Plan", "to": "Test Plan", "strict": false },
+        {
+          "kind": "ui_fidelity",
+          "section": "UI Fidelity (14B)",
+          "columns": ["State", "Component state", "DOM marker", "Test ID", "Evidence", "Verdict", "Debt", "Route"],
+          "verdicts": ["COVERED", "DEFERRED"]
+        }
       ],
       "rubric": "rubrics/test-plan.md"
     },
@@ -161,6 +173,7 @@
           "level": 2,
           "require": [
             "Design Conformance (14D)",
+            "UI Conformance (14D)",
             "Iteration Plan Coverage (14D)",
             "Iteration Exit Criteria (14D)",
             "Build Evidence",
@@ -224,6 +237,13 @@
           "target": { "section": "Iteration Plan Coverage (14D)", "column": "Scope ID" },
           "direction": "equal",
           "allow_missing": ["EP-DPIA-01"]
+        },
+        {
+          "kind": "ui_fidelity",
+          "section": "UI Conformance (14D)",
+          "columns": ["State", "Component state", "Mock", "Implementation", "Evidence", "Verdict"],
+          "verdicts": ["MATCH"],
+          "require_visual_evidence": true
         }
       ],
       "rubric": "rubrics/conformance.md"

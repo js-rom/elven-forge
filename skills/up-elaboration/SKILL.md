@@ -94,8 +94,9 @@ Key ideas: short timeboxed iterations; program early; test early and realistical
 # Gates
 
 - Step 5 has four sub-gates before the step gate: `OK 5.SYSTEM`, `OK 5.VISUAL`, `OK 5.INTERACTION`, `OK 5.VAADIN`, then `OK 5`.
-- Step 14B: `OK 14B` approves the test slice; persist `Test Plan`; `OK 14B.IMPL` authorizes code edits and test execution; final `OK 14B` closes the step.
-- Step 14D accepts only a fully `MATCH` conformance matrix.
+- Step 14B: `OK 14B` approves the test slice; persist `Test Plan`; `OK 14B.IMPL` authorizes code edits and test execution; for UI scope `OK 14B.UI` approves the `UI Fidelity` table before the final `OK 14B`.
+- Step 14D accepts only a fully `MATCH` conformance matrix, including `UI Conformance` with visual evidence per state.
+- An approved artifact that must change (design delta) is re-approved with its own token plus `gate.py --revision --reason "..."`; `ui_guard.py --record --reopen` refreshes the UI baseline.
 - Step 19 requires an explicit decision to end the phase; a closed cycle is not a closed phase.
 
 # Required Turn Template

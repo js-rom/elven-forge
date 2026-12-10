@@ -172,12 +172,12 @@ steps:
     title: TDD (code + tests)
     contract: steps/elaboration/14b-tdd.md
     produces: [Test Plan]
-    gates: ["OK 14B", "OK 14B.IMPL", "OK 14B.CASES"]
+    gates: ["OK 14B", "OK 14B.IMPL", "OK 14B.UI", "OK 14B.CASES"]
     writes_code: true
     pre: [design_consistency]
     inputs:
       require: [Iteration Plan, Use Case Realization, Acceptance Test Plan]
-      glob: ["03 Design/Logical View/*", "05 Test/*"]
+      glob: ["03 Design/Logical View/*", "03 Design/UI/*", "05 Test/*"]
     on_fail:
       scope: "1"
       design: "9B"
@@ -201,7 +201,7 @@ steps:
     gates: ["OK 14D"]
     pre: [design_consistency]
     inputs:
-      require: [Iteration Plan, Test Plan, Acceptance Test Plan, Logical View, Use Case Realization, SW Architecture Document]
+      require: [Iteration Plan, Test Plan, Acceptance Test Plan, Logical View, Use Case Realization, SW Architecture Document, Design System, Visual Specs, Interaction Spec, UI Technology Mapping]
     on_fail:
       implementation: "14B"
       design: "9B"

@@ -90,6 +90,7 @@ To recover previous session context, apply storage backend rules from [storage b
 - Expected approval token format: `OK PASO N`.
 - Do not proceed to the next phase until the approval token for the current phase is received.
 - If approval is missing, ask focused clarification questions and keep working in the same phase.
+- Re-approving an already approved artifact (design delta) uses the same canonical token with `gate.py --revision --reason "..."`; the step must already be in `approved_steps`.
 
 ### Write Safety Rules
 

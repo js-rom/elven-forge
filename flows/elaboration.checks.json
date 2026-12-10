@@ -129,8 +129,8 @@
       "title": "TDD (code + tests)",
       "contract": "steps/elaboration/14b-tdd.md",
       "produces": ["Test Plan"],
-      "gates": ["OK 14B", "OK 14B.IMPL", "OK 14B.CASES"],
-      "pre": ["approved.14A", "design_consistency"],
+      "gates": ["OK 14B", "OK 14B.IMPL", "OK 14B.UI", "OK 14B.CASES"],
+      "pre": ["approved.14A", "design_consistency", "ui_guard"],
       "writes_code": true,
       "on_fail": { "scope": "1", "design": "9B", "persistence": "12", "ui": "5" }
     },
@@ -148,7 +148,7 @@
       "contract": "steps/elaboration/14d-conformance.md",
       "produces": ["Iteration Verification"],
       "gates": ["OK 14D"],
-      "pre": ["approved.14C", "design_consistency"],
+      "pre": ["approved.14C", "design_consistency", "ui_guard"],
       "on_fail": { "implementation": "14B", "design": "9B", "packages": "8", "transition": "9A" }
     },
     "15": {
