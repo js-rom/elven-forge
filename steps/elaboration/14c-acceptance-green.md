@@ -10,10 +10,15 @@
 - `Acceptance Test Plan` from 14A and the implemented slice from 14B.
 - Acceptance suite command from the domain config (`mvn test -Pacceptance` by default).
 - Container runtime available when the suite needs Testcontainers.
+- When the iteration has UI scope: the approved Visual Specs, the UI Technology Mapping and the `tools/ui-evidence` harness.
 
 ## Output contract
 - Per-scenario GREEN evidence from the acceptance suite.
 - Build `Scenario Reconciliation (14C)`: every `A-xx` from 14A with its feature file, `Executed = yes`, `Result = GREEN` and evidence.
+- When the iteration has UI scope: a `UI Evidence (14C)` section with one real-browser capture per approved state under `05 Test/evidence/{iteration}/ui/`, plus `manifest.json` (commit, timestamp, viewport, states).
+  - The harness runs against the running application; it is evidence, not a pixel oracle.
+  - Hide development chrome (Vaadin dev-tools banner) before capturing.
+  - The error state must be a real failure path, not a mock.
 - RED scenarios are defects: route each one through the 14B TDD loop (failing test -> fix -> green), then re-run the suite.
 - Update `Acceptance Test Plan` with defects found (RED evidence + resolution) and final execution evidence: acceptance command and full unit suite.
 - Verify the feature baseline with `test_guard.py --features --verify`; any change blocks.
@@ -22,6 +27,7 @@
 ## Preconditions
 - `OK 14B` approved with the implementation complete.
 - Docker/Testcontainers available if the suite requires it; otherwise stop and report.
+- When the iteration has UI scope: Docker, Node 22+, Chromium via Playwright and the dev seed available for `ui-evidence`.
 
 ## Rubric
 - Every scenario in the iteration slice is GREEN, or has a documented defect with a route.
@@ -34,6 +40,7 @@
 - Reconciliation table and scenario counts: agreed vs executed.
 - Feature guard OK; the orchestrator runs `gate.py --guard` for `OK 14C`.
 - Full test suite output.
+- When the iteration has UI scope: the `ui-evidence` command output, the five PNGs and `manifest.json`.
 - Defect list with resolution.
 - `OK 14C` request.
 
@@ -43,3 +50,5 @@
 - Hiding a RED scenario as "flaky" without evidence.
 - A scenario that never appears in a feature file passing silently.
 - The implementer editing features or tests to make the suite pass.
+- Using the approved mocks as implementation evidence, or capturing the Vaadin dev-mode banner.
+- Declaring a UI state captured when the harness produced no file for it.
