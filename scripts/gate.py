@@ -235,7 +235,7 @@ def append_or_update_approval(state_path: Path, entry: dict, persist: bool) -> d
         if is_empty_approvals(lines[block_start]):
             lines[block_start:block_start + 1] = block
         else:
-            lines[block_end:block_end] = block[1:]
+            lines[block_end:block_end] = block
     else:
         insert_at = None
         for index, line in enumerate(lines):

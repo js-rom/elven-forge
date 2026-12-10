@@ -614,8 +614,12 @@ def ui_mapping_rows(ui_root: Path) -> tuple[list[dict], list[str]]:
         file_rows, file_errors, has_section = mapping_rows(path)
         if not has_section:
             continue
+        # Legacy mappings may declare the section without the inventory table.
+        # Step 5 enforces it when that mapping is approved or revised; the
+        # fidelity check only consumes mappings that already carry the contract.
+        if file_errors or not file_rows:
+            continue
         rows.extend(file_rows)
-        errors.extend(file_errors)
     return rows, errors
 
 

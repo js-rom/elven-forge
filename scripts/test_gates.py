@@ -1037,6 +1037,42 @@ artifacts:
             "--revision", "--reason", "not approved yet"),
     )
 
+    multi_state = write(
+        base / "state-multi.yaml",
+        """phase: elaboration
+iteration: E99
+domain: test
+status: in_progress
+current_step: 14D
+approved_steps: [1, 2, 3, 4, 5]
+journal: journal/E99
+approvals:
+  - phase: elaboration
+    step: "1"
+    canonical: "OK 1"
+    token: "OK 1"
+    draft_hash: null
+    persisted_hash: null
+    at: 2026-11-26T10:00:00
+""",
+    )
+    multi_draft = write(base / "multi-draft.md", "approved content\n")
+    record(
+        "record on non-empty approvals",
+        0,
+        run("gate.py", "--state", str(multi_state), "--token", "OK 5.VAADIN",
+            "--revision", "--reason", "delta", "--draft", str(multi_draft), "--record"),
+    )
+    record(
+        "persist on non-empty approvals",
+        0,
+        run("gate.py", "--state", str(multi_state), "--token", "OK 5.VAADIN",
+            "--revision", "--reason", "delta", "--draft", str(multi_draft), "--persist"),
+    )
+    if multi_state.read_text(encoding="utf-8").count("- phase: elaboration") != 2:
+        cases[-1]["ok"] = False
+        cases[-1]["note"] = "entry appended without its - phase marker"
+
     failed = [case for case in cases if not case["ok"]]
     print(json.dumps({"ok": not failed, "cases": cases}, indent=2, ensure_ascii=False))
     return 0 if not failed else 1
