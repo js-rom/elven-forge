@@ -1,0 +1,13 @@
+{
+  "chars": 689,
+  "date": "2026-12-15",
+  "domain": "elven-forge",
+  "iteration": "E1",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 4 aprobado con 'OK PASO 4'. Persistidos 4 ficheros de Operation Contracts en 02 Requirements/Operation Contracts/ (UC11, UC06, UC10, UC03): 13 contratos, 46 postcondiciones en vocabulario del Domain Model con invariantes citados (I1-I24). Operaciones: persistStep (5 contratos en 4 escenarios, incluida la variante con explicitFile), approveStep (4 contratos), validateArtifact (2 contratos, solo lectura), startIteration y closeIteration (UC03). Las operaciones incluidas por include en UC03 no duplican contrato: viven en UC10, UC06 y UC11. Conflictos SSD-contract resueltos: pasos 1-3 de UC06 son conversacion (sin operacion); UC10 read-only. validate_step --step 4 --file: 4/4 ok.",
+  "source": "gate.py + state.yaml",
+  "step": "4",
+  "token": "OK 4",
+  "type": "step-note"
+}

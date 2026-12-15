@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-15
 
-current_step: 4
-last_approved_step: 3
-approved_steps: [1, 2, 3]
-pending_steps: [4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]
+current_step: 7
+last_approved_step: 4
+approved_steps: [1, 2, 3, 4]
+pending_steps: [7, 8, 9A, 9B, 10, 13, 17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -119,10 +119,17 @@ approvals:
     draft_hash: null
     persisted_hash: null
     at: 2026-12-15T16:01:41
+  - phase: elaboration
+    step: "4"
+    canonical: "OK 4"
+    token: "OK PASO 4"
+    draft_hash: null
+    persisted_hash: null
+    at: 2026-12-15T16:10:20
 
 # --- Iteration Scope ---
 scope: "E1: Elven-Forge architecture recovered from the implementation"
-summary: "Elaboration E1 step 4 in progress: Operation Contracts for S1-S4. Step 3 persisted: 4 SSDs, 11 scenarios."
+summary: "Elaboration E1 step 7 in progress: Architectural Analysis (drivers, decisions, history), technical memo and Supplementary Specification refinement. Step 4 persisted: Operation Contracts."
 journal: "journal/E1"
 
 # --- Artifact Lifecycle Tracking ---
@@ -239,8 +246,8 @@ artifacts:
 
     - id: Operation Contracts
       path: 02 Requirements/Operation Contracts/UC{{#}} {{use-case.name}} - Operation Contracts.md
-      status: not_started
-      created_at_step: null
+      status: persisted
+      created_at_step: 4
       refined_at_steps: []
       depends_on: [Use Case Model]
 
