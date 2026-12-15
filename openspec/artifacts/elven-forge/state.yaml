@@ -28,16 +28,16 @@
 
 # --- Phase & Step Tracking ---
 
-phase: inception                             # inception | elaboration | construction | transition
-iteration: I1                         # iteration identifier (I1, E1..En, C1..Cn, T1..T2)
+phase: elaboration
+iteration: E1
 domain: elven-forge                            # project domain as defined in inception
-status: completed                            # not_started | in_progress | completed
-date: 2026-12-09                              # last update date
+status: in_progress
+date: 2026-12-15
 
-current_step: 12                       # step currently being worked on
-last_approved_step: 8                 # last step with OK PASO N approval
-approved_steps: [1, 2, 3, 4, 5, 6, 7, 8]                    # steps that have received OK PASO N
-pending_steps: [9]                     # steps yet to be completed (populated at phase init)
+current_step: 1
+last_approved_step: 0
+approved_steps: []
+pending_steps: [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -49,42 +49,49 @@ approvals:
     draft_hash: null
     persisted_hash: null
     at: 2026-12-09T13:29:31
+  - phase: inception
     step: "2"
     canonical: "OK 2"
     token: "OK PASO 2"
     draft_hash: null
     persisted_hash: null
     at: 2026-12-09T13:32:57
+  - phase: inception
     step: "3"
     canonical: "OK 3"
     token: "OK PASO 3"
     draft_hash: null
     persisted_hash: null
     at: 2026-12-09T13:38:24
+  - phase: inception
     step: "4"
     canonical: "OK 4"
     token: "OK PASO 4"
     draft_hash: null
     persisted_hash: null
     at: 2026-12-09T13:40:30
+  - phase: inception
     step: "5"
     canonical: "OK 5"
     token: "OK PASO 5"
     draft_hash: null
     persisted_hash: null
     at: 2026-12-09T13:55:57
+  - phase: inception
     step: "6"
     canonical: "OK 6"
     token: "OK PASO 6"
     draft_hash: null
     persisted_hash: null
     at: 2026-12-09T14:24:56
+  - phase: inception
     step: "7"
     canonical: "OK 7"
     token: "OK PASO 7"
     draft_hash: null
     persisted_hash: null
     at: 2026-12-09T16:00:07
+  - phase: inception
     step: "8"
     canonical: "OK 8"
     token: "OK PASO 8"
@@ -93,9 +100,9 @@ approvals:
     at: 2026-12-09T16:03:47
 
 # --- Iteration Scope ---
-scope: "Self-documentation: architecture of Elven-Forge, recovered from the implementation"                             # brief description of iteration focus
-summary: "Inception I1 closed. 24 artifacts persisted; seven approved artifacts all persisted. Handoff to elaboration ready. Open debts recorded in journal 011."                           # <= 5 lines: position and pending work; history lives in journal/
-journal: "journal/I1"                           # journal directory for this iteration, e.g. journal/E1
+scope: "E1: Elven-Forge architecture recovered from the implementation"
+summary: "Elaboration E1 started from the inception handoff. Step 1 in progress: Iteration Plan. Tailored scope: no UI, no data model, no TDD steps."
+journal: "journal/E1"
 
 # --- Artifact Lifecycle Tracking ---
 # Populated from schema.yaml at phase start.
@@ -323,15 +330,15 @@ artifacts:
   08 Project Management:
     - id: Requirements Ranking
       path: 08 Project Management/Requirements Ranking.md
-      status: persisted
+      status: in_progress
       created_at_step: 6
       refined_at_steps: []
       depends_on: [Vision and Business Case, Use Case Model]
 
     - id: Iteration Plan
       path: 08 Project Management/{{#}} {Iteration} Plan.md
-      status: not_started
-      created_at_step: null
+      status: in_progress
+      created_at_step: 1
       refined_at_steps: []
       depends_on: [Requirements Ranking, Use Case Model]
 
@@ -344,8 +351,8 @@ artifacts:
 
     - id: Elaboration Iterations Ledger
       path: 08 Project Management/Elaboration Iterations Ledger.json
-      status: not_started
-      created_at_step: null
+      status: in_progress
+      created_at_step: 1
       refined_at_steps: []
       depends_on: [Iteration Plan, Requirements Ranking, Use Case Model]
 

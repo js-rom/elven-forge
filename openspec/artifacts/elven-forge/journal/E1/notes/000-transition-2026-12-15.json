@@ -1,0 +1,13 @@
+{
+  "chars": 720,
+  "date": "2026-12-15",
+  "domain": "elven-forge",
+  "iteration": "E1",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "Handoff inception -> elaboration aplicado. Estado conmutado a phase elaboration, iteration E1, status in_progress; approved_steps vacio, last_approved_step 0, pending_steps [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]. El alcance de E1 aplica el tailoring del Plan 1: fuera 5 (UI), 11 (reviewer pass), 12 (data model/JPA), 14A-14D (TDD), 15 (ranking refinement) y 16 (fully dressed), ya cubiertos en inception. Los artefactos heredados conservan id, estado y created_at_step. Reparado el bloque approvals de I1: ocho entradas estaban fundidas en una sola por el bug de gate.py corregido en 940012b. No hay Elaboration Iterations Ledger ni historial: primera iteracion del dominio, calibracion = no historical baseline.",
+  "source": "contracts/handoff-inception-elaboration.md + state.yaml",
+  "step": "0",
+  "token": "",
+  "type": "step-note"
+}
