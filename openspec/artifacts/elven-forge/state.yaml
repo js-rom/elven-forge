@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-15
 
-current_step: 1
-last_approved_step: 0
-approved_steps: []
-pending_steps: [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]
+current_step: 2
+last_approved_step: 1
+approved_steps: [1]
+pending_steps: [2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -98,10 +98,17 @@ approvals:
     draft_hash: null
     persisted_hash: null
     at: 2026-12-09T16:03:47
+  - phase: elaboration
+    step: "1"
+    canonical: "OK 1"
+    token: "OK PASO 1"
+    draft_hash: null
+    persisted_hash: null
+    at: 2026-12-15T15:23:53
 
 # --- Iteration Scope ---
 scope: "E1: Elven-Forge architecture recovered from the implementation"
-summary: "Elaboration E1 started from the inception handoff. Step 1 in progress: Iteration Plan. Tailored scope: no UI, no data model, no TDD steps."
+summary: "Elaboration E1 step 2 in progress: Domain Model, Semantics and Invariants. Step 1 persisted: Iteration Plan, ranking review, ledger E1 open."
 journal: "journal/E1"
 
 # --- Artifact Lifecycle Tracking ---
@@ -112,21 +119,21 @@ artifacts:
   01 Business Modeling:
     - id: Domain Model
       path: 01 Business Modeling/Domain Model.md
-      status: not_started
+      status: in_progress
       created_at_step: null
       refined_at_steps: []
       depends_on: [Glossary]
 
     - id: Domain Semantics
       path: 01 Business Modeling/Domain Semantics.md
-      status: not_started
+      status: in_progress
       created_at_step: null
       refined_at_steps: []
       depends_on: [Domain Model, Glossary]
 
     - id: Domain Invariants
       path: 01 Business Modeling/Domain Invariants.md
-      status: not_started
+      status: in_progress
       created_at_step: null
       refined_at_steps: []
       depends_on: [Domain Model, Domain Rules]
@@ -330,14 +337,14 @@ artifacts:
   08 Project Management:
     - id: Requirements Ranking
       path: 08 Project Management/Requirements Ranking.md
-      status: in_progress
+      status: persisted
       created_at_step: 6
       refined_at_steps: []
       depends_on: [Vision and Business Case, Use Case Model]
 
     - id: Iteration Plan
       path: 08 Project Management/{{#}} {Iteration} Plan.md
-      status: in_progress
+      status: persisted
       created_at_step: 1
       refined_at_steps: []
       depends_on: [Requirements Ranking, Use Case Model]
@@ -351,7 +358,7 @@ artifacts:
 
     - id: Elaboration Iterations Ledger
       path: 08 Project Management/Elaboration Iterations Ledger.json
-      status: in_progress
+      status: persisted
       created_at_step: 1
       refined_at_steps: []
       depends_on: [Iteration Plan, Requirements Ranking, Use Case Model]

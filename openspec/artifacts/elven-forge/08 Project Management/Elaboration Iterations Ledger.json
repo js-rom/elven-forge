@@ -1,0 +1,69 @@
+{
+  "document_notes": [],
+  "iterations": [
+    {
+      "actual_end": null,
+      "actual_start": "2026-12-15",
+      "branch": "main",
+      "calibration": {
+        "adjustment": "",
+        "applied_to": [],
+        "confidence": "none",
+        "median_days_per_uc": null,
+        "range": [],
+        "sample_iterations": [],
+        "sample_ucs": 0,
+        "source_cutoff": null,
+        "weighted_average_days_per_uc": null
+      },
+      "commit_count": 0,
+      "commit_days": [],
+      "commits": [],
+      "effective_days": 0,
+      "end_ref": null,
+      "excluded_reason": "Iteration not closed",
+      "include_in_average": false,
+      "iteration": "E1",
+      "method": "commit_range_author_date_v1",
+      "notes": "First iteration of the domain; no historical baseline. Scope is documentation recovery of the architecture, not code delivery.",
+      "phase": "elaboration",
+      "planned_end": "2026-12-28",
+      "planned_start": "2026-12-15",
+      "reliability": "open",
+      "scope": [
+        {
+          "counts_for_average": true,
+          "delivery_type": "full",
+          "name": "Persistir los artefactos aprobados",
+          "uc": "UC11"
+        },
+        {
+          "counts_for_average": true,
+          "delivery_type": "full",
+          "name": "Aprobar un paso del flujo",
+          "uc": "UC06"
+        },
+        {
+          "counts_for_average": true,
+          "delivery_type": "slice",
+          "name": "Validar un artefacto",
+          "uc": "UC10"
+        },
+        {
+          "counts_for_average": true,
+          "delivery_type": "slice",
+          "name": "Ejecutar una iteración de elaboración",
+          "uc": "UC03"
+        }
+      ],
+      "shared_boundary_days": [],
+      "start_ref": "7988a28",
+      "status": "in_progress",
+      "working_tree_clean_at_close": null
+    }
+  ],
+  "last_updated": "2026-12-15",
+  "method": "commit_range_author_date_v1",
+  "project_timezone": "Europe/Madrid",
+  "schema_version": 1
+}

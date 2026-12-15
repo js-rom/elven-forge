@@ -5,6 +5,7 @@
 | Version | Date | Description | Author |
 | :--- | :--- | :--- | :--- |
 | Inception draft | 2026-12-09 | Ranking of the 18 use cases and selection of the 10% for detailed analysis. | js-rom |
+| Elaboration E1 | 2026-12-15 | Reviewed at E1 planning; priorities unchanged. Scope selected for E1: UC11 and UC06 (full analysis) plus slices of UC10 and UC03. | js-rom |
 
 ## Ranking Criteria
 
