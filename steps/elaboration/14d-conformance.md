@@ -3,7 +3,7 @@
 ## Inputs
 - `Iteration Plan`: Scope IDs and Iteration Exit Criteria.
 - `Test Plan`: Test IDs, Scope IDs, Status, Test file and Evidence.
-- `Acceptance Test Plan`: A-IDs, Scope IDs, Feature file, Executed and Result.
+- `Acceptance Test Plan`: A-IDs, Scope IDs, Feature file, Executed and Result; when the iteration has UI scope, `UI Evidence (14C)` and `UI Visual Review (14C)`.
 - Approved `Logical View` diagrams, `Use Case Realization`, `Domain-to-Design Transition Map`, `SW Architecture Document`.
 - Approved `Design System`, `Visual Specs`, `Interaction Spec`, `UI Technology Mapping` and the screen assets under `03 Design/UI/screens/`.
 - Feature and test baselines from 14A and 14B.
@@ -14,7 +14,7 @@
 ## Output contract
 - Produce the `Iteration Verification` artifact for the iteration (master path, iteration-scoped). Do not write it into the Test Plan.
 - **Design Conformance**: one row per checked element: element | source | implementation | verdict (`MATCH`, `MISSING`, `EXTRA`, `DIVERGENT`) | action.
-- **UI Conformance**: one row per `(state, component_states.id)` pair declared in `Implementation Non-Negotiables`: state | component state | mock | implementation | evidence | verdict (`MATCH` only). Every row needs a visual evidence file (screenshot or approved capture) under `05 Test/evidence/{iteration}/ui/`; browserless structure alone is not UI evidence.
+- **UI Conformance**: one row per `(state, component_states.id)` pair declared in `Implementation Non-Negotiables`: state | component state | mock | implementation | evidence | verdict (`MATCH` only). Every row needs a visual evidence file (screenshot or approved capture) under `05 Test/evidence/{iteration}/ui/`; browserless structure alone is not UI evidence. A row may be `MATCH` only when its state has a `MATCH` row in the 14C `UI Visual Review` for the same capture file with equal mock/capture dimensions and a recorded reviewer and date.
 - **Iteration Plan Coverage**: one row per `Scope ID`: UC/scenario | design | implementation | Test IDs | A-IDs | evidence | verdict (`COVERED`, `DEFERRED`, `MISSING`, `PARTIAL`).
 - **Iteration Exit Criteria**: one row per criterion: evidence | verdict (`MET`, `NOT MET`).
 - **Build Evidence** and **Verdict** (`Overall: READY` or `NOT READY`).
@@ -33,7 +33,7 @@
 
 ## Rubric
 - Design Conformance: every row `MATCH`; no `MISSING`, `EXTRA` or `DIVERGENT`.
-- UI Conformance: every `(state, component_states.id)` pair `MATCH` with visual evidence; no `MISSING` or `DIVERGENT`. A UI deviation routes to 14B, never fixed here.
+- UI Conformance: every `(state, component_states.id)` pair `MATCH` with visual evidence and a matching `MATCH` row in the 14C `UI Visual Review` (same capture file, equal mock/capture dimensions, reviewer and date); no `MISSING` or `DIVERGENT`. A UI deviation routes to 14B, never fixed here.
 - Plan Coverage: every Scope ID `COVERED` or `DEFERRED` with approval; no `MISSING` or `PARTIAL`.
 - Exit Criteria: every criterion `MET`.
 - `Overall: READY` only when the three checks above are green.
@@ -47,7 +47,7 @@
 ## Evidence required
 - Build command and result.
 - Design conformance matrix.
-- UI conformance matrix with one visual evidence file per state under `05 Test/evidence/{iteration}/ui/`.
+- UI conformance matrix with one visual evidence file per state under `05 Test/evidence/{iteration}/ui/`, cross-checked against the 14C `UI Visual Review` (capture path, equal mock/capture dimensions, `MATCH`, reviewer and date).
 - Plan coverage matrix.
 - Exit criteria table.
 - Test and feature guard OK; the orchestrator runs `gate.py --guard` for `OK 14D`.
@@ -67,5 +67,6 @@
 - Hiding blind spots behind a high score, or allowlisting without evidence.
 - Blocking on legacy debt or treating the first quality baseline as a pass.
 - Declaring UI `MATCH` from class existence, roles or a browserless structure test without the mock regions and the visual evidence file.
+- Declaring UI `MATCH` without a matching 14C `UI Visual Review` row for the same capture (equal dimensions, reviewer and date).
 - Aligning or fixing the view in 14D; a visual deviation is a 14B defect.
 - Omitting `UI Conformance` because the iteration "already passed" 14B.

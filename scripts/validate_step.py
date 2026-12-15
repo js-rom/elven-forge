@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import struct
 import sys
 from pathlib import Path
 from urllib.parse import unquote
@@ -679,7 +680,203 @@ def ui_design_check(ui_root: Path, mappings: list[Path]) -> list[str]:
     return errors
 
 
-def ui_fidelity_check(text: str, ui_root: Path, spec: dict, file: Path) -> list[str]:
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+PNG_SIZE_RE = re.compile(r"^\s*(\d+)\s*[xX×]\s*(\d+)\s*$")
+ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+VISUAL_REVIEW_COLUMNS = [
+    "State", "Mock", "Capture", "Mock size", "Capture size",
+    "Verdict", "Reviewer", "Date", "Notes",
+]
+
+
+def png_size(path: Path) -> tuple[int, int] | None:
+    try:
+        with path.open("rb") as handle:
+            header = handle.read(24)
+    except OSError:
+        return None
+    if len(header) < 24 or header[:8] != PNG_SIGNATURE:
+        return None
+    width, height = struct.unpack(">II", header[16:24])
+    return width, height
+
+
+def parse_png_size_cell(raw: str) -> tuple[int, int] | None:
+    match = PNG_SIZE_RE.fullmatch((raw or "").strip())
+    if not match:
+        return None
+    return int(match.group(1)), int(match.group(2))
+
+
+def resolve_asset_path(token: str, artifact_file: Path, artifacts_root: Path) -> Path | None:
+    raw = (token or "").strip().strip("`")
+    if not raw or raw == "-":
+        return None
+    link = re.fullmatch(r"\[[^\]]*\]\(([^)]+)\)", raw)
+    if link:
+        raw = link.group(1)
+    raw = unquote(raw).strip().strip("<>")
+    for base in (artifact_file.parent, artifacts_root):
+        candidate = (base / raw).resolve()
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def ui_evidence_dir(artifacts_root: Path, fields: dict) -> Path | None:
+    iteration = parse_value(fields.get("iteration", ""))
+    if not iteration:
+        return None
+    return artifacts_root / "05 Test" / "evidence" / iteration / "ui"
+
+
+def ui_evidence_states(evidence_dir: Path | None) -> list[str]:
+    if evidence_dir is None or not evidence_dir.is_dir():
+        return []
+    return sorted(path.stem for path in evidence_dir.glob("*.png"))
+
+
+def parse_visual_review_section(
+        text: str,
+        section: str,
+        artifact_file: Path,
+        artifacts_root: Path,
+        columns: list[str],
+        allowed_verdicts: set[str],
+        require_all_match: bool,
+        expected_states: list[str] | None) -> tuple[dict[str, dict], list[str]]:
+    errors: list[str] = []
+    tables = section_tables(text, section)
+    if not tables:
+        return {}, [f"section '{section}' or its table not found"]
+    header, rows = tables[0]
+    missing_columns = [column for column in columns if column_index(header, column) is None]
+    if missing_columns:
+        return {}, [f"section '{section}' is missing columns: {missing_columns}"]
+
+    positions = {column: column_index(header, column) for column in columns}
+    rows_by_state: dict[str, dict] = {}
+    placeholder_values = {"TBD", "PENDING", "PLANNED"}
+
+    def cell(row: list[str], column: str) -> str:
+        position = positions[column]
+        return row[position].strip() if position is not None and position < len(row) else ""
+
+    for index, row in enumerate(rows, start=1):
+        state = cell(row, "State")
+        if not state:
+            errors.append(f"row {index}: empty State")
+            continue
+        if state in rows_by_state:
+            errors.append(f"row {index}: duplicate visual review state '{state}'")
+            continue
+
+        values = {column: cell(row, column) for column in columns}
+        for column in ("Mock", "Capture", "Mock size", "Capture size", "Verdict", "Reviewer", "Date"):
+            value = values[column]
+            if not value:
+                errors.append(f"{state}: empty {column}")
+            elif value.startswith("<") and value.endswith(">"):
+                errors.append(f"{state}: placeholder in {column}")
+            elif value.upper() in placeholder_values:
+                errors.append(f"{state}: unresolved value '{value}' in {column}")
+
+        verdict = values["Verdict"].upper()
+        if verdict and verdict not in allowed_verdicts:
+            errors.append(f"{state}: verdict '{verdict}' not in {sorted(allowed_verdicts)}")
+        elif require_all_match and verdict and verdict != "MATCH":
+            errors.append(
+                f"{state}: visual review verdict '{verdict}' blocks the gate; "
+                "route to 14B, re-capture and re-review"
+            )
+
+        reviewer = values["Reviewer"]
+        if reviewer and (reviewer.startswith("<") and reviewer.endswith(">")
+                         or reviewer.upper() in placeholder_values):
+            errors.append(f"{state}: invalid Reviewer '{reviewer}'")
+        date = values["Date"]
+        if date and not ISO_DATE_RE.fullmatch(date):
+            errors.append(f"{state}: Date '{date}' must use YYYY-MM-DD")
+
+        mock_path = resolve_asset_path(values["Mock"], artifact_file, artifacts_root)
+        capture_path = resolve_asset_path(values["Capture"], artifact_file, artifacts_root)
+        if values["Mock"] and mock_path is None:
+            errors.append(f"{state}: mock file not found: {values['Mock']}")
+        if values["Capture"] and capture_path is None:
+            errors.append(f"{state}: capture file not found: {values['Capture']}")
+
+        declared_mock = parse_png_size_cell(values["Mock size"])
+        declared_capture = parse_png_size_cell(values["Capture size"])
+        if values["Mock size"] and declared_mock is None:
+            errors.append(f"{state}: invalid Mock size '{values['Mock size']}' (expected WIDTHxHEIGHT)")
+        if values["Capture size"] and declared_capture is None:
+            errors.append(f"{state}: invalid Capture size '{values['Capture size']}' (expected WIDTHxHEIGHT)")
+
+        actual_mock = png_size(mock_path) if mock_path else None
+        actual_capture = png_size(capture_path) if capture_path else None
+        if mock_path and actual_mock is None:
+            errors.append(f"{state}: mock is not a readable PNG: {values['Mock']}")
+        if capture_path and actual_capture is None:
+            errors.append(f"{state}: capture is not a readable PNG: {values['Capture']}")
+        if declared_mock and actual_mock and declared_mock != actual_mock:
+            errors.append(
+                f"{state}: Mock size {declared_mock[0]}x{declared_mock[1]} does not match "
+                f"actual {actual_mock[0]}x{actual_mock[1]}"
+            )
+        if declared_capture and actual_capture and declared_capture != actual_capture:
+            errors.append(
+                f"{state}: Capture size {declared_capture[0]}x{declared_capture[1]} does not match "
+                f"actual {actual_capture[0]}x{actual_capture[1]}"
+            )
+        if actual_mock and actual_capture and actual_mock != actual_capture:
+            errors.append(
+                f"{state}: capture {actual_capture[0]}x{actual_capture[1]} does not match "
+                f"mock {actual_mock[0]}x{actual_mock[1]}"
+            )
+
+        rows_by_state[state] = {
+            "row": row,
+            "verdict": verdict,
+            "mock_path": mock_path,
+            "capture_path": capture_path,
+        }
+
+    if expected_states is not None:
+        expected = set(expected_states)
+        seen = set(rows_by_state)
+        for state in sorted(expected - seen):
+            errors.append(f"state '{state}': missing from UI Visual Review")
+        for state in sorted(seen - expected):
+            errors.append(f"state '{state}': has a visual review row but no capture PNG in the iteration evidence")
+    return rows_by_state, errors
+
+
+def ui_visual_review_check(
+        text: str, artifacts_root: Path, spec: dict, file: Path, fields: dict) -> list[str]:
+    section = spec.get("section", "UI Visual Review (14C)")
+    evidence_dir = ui_evidence_dir(artifacts_root, fields)
+    expected_states = ui_evidence_states(evidence_dir)
+    has_section = bool(section_tables(text, section))
+    if not expected_states and not has_section:
+        return []
+    columns = spec.get("columns", VISUAL_REVIEW_COLUMNS)
+    allowed = {str(value).strip().upper() for value in spec.get("verdicts", ["MATCH", "DIVERGENT"])}
+    _rows, errors = parse_visual_review_section(
+        text, section, file, artifacts_root, columns, allowed,
+        bool(spec.get("require_all_match", True)),
+        expected_states if expected_states or has_section else None,
+    )
+    return errors
+
+
+def ui_fidelity_check(
+        text: str,
+        ui_root: Path,
+        spec: dict,
+        file: Path,
+        fields: dict | None = None,
+        review_text: str | None = None,
+        review_file: Path | None = None) -> list[str]:
     errors: list[str] = []
     section = spec.get("section", "")
     tables = section_tables(text, section)
@@ -774,6 +971,58 @@ def ui_fidelity_check(text: str, ui_root: Path, spec: dict, file: Path) -> list[
     if spec.get("require_visual_evidence"):
         for state in sorted({pair[0] for pair in expected} - screenshot_states):
             errors.append(f"state '{state}': no visual evidence file in Evidence")
+
+    review_cfg = spec.get("require_visual_review")
+    if review_cfg:
+        review_section = (
+            review_cfg.get("section", "UI Visual Review (14C)")
+            if isinstance(review_cfg, dict) else "UI Visual Review (14C)"
+        )
+        evidence_dir = ui_evidence_dir(ui_root, fields or {})
+        expected_states = ui_evidence_states(evidence_dir)
+        review_present = bool(review_text and section_tables(review_text, review_section))
+        if expected_states or review_present:
+            if review_text is None or review_file is None:
+                errors.append("Acceptance Test Plan not found for UI visual review cross-check")
+            else:
+                review_rows, review_errors = parse_visual_review_section(
+                    review_text, review_section, review_file, ui_root,
+                    VISUAL_REVIEW_COLUMNS, {"MATCH", "DIVERGENT"}, False, expected_states,
+                )
+                errors.extend(review_errors)
+                captures_by_state: dict[str, set[Path]] = {}
+                for (state, _component), row in sorted(found.items()):
+                    evidence = (
+                        row[evidence_col].strip()
+                        if evidence_col is not None and evidence_col < len(row) else ""
+                    )
+                    for token in EVIDENCE_SPLIT_RE.split(evidence):
+                        token = token.strip().strip("`")
+                        if (not token or token == "-" or TEST_ID_RE.fullmatch(token)
+                                or re.fullmatch(r"A-\d+", token)):
+                            continue
+                        candidate = resolve_asset_path(token, file, ui_root)
+                        if candidate is not None and evidence_dir is not None:
+                            try:
+                                candidate.relative_to(evidence_dir.resolve())
+                                captures_by_state.setdefault(state, set()).add(candidate.resolve())
+                            except ValueError:
+                                pass
+                for state, captures in sorted(captures_by_state.items()):
+                    review = review_rows.get(state)
+                    if review is None:
+                        errors.append(f"{state}: no UI Visual Review row for current capture")
+                        continue
+                    if review["verdict"] != "MATCH":
+                        errors.append(
+                            f"{state}: UI Visual Review verdict is '{review['verdict']}'"
+                        )
+                    review_capture = review.get("capture_path")
+                    if review_capture is None or {item.resolve() for item in captures} != {
+                            review_capture.resolve()}:
+                        errors.append(
+                            f"{state}: evidence capture does not match UI Visual Review capture"
+                        )
     return errors
 
 
@@ -962,13 +1211,42 @@ def main(argv: list[str] | None = None) -> int:
             if not targets:
                 check_errors.append("ui_fidelity needs the step artifact; pass --file")
             else:
+                review_cfg = check.get("require_visual_review")
+                review_text = None
+                review_file = None
+                if review_cfg:
+                    review_artifact = (
+                        review_cfg.get("artifact", "Acceptance Test Plan")
+                        if isinstance(review_cfg, dict) else "Acceptance Test Plan"
+                    )
+                    review_path = artifact_path(artifacts, state["lines"], review_artifact, fields)
+                    if review_path is not None and review_path.is_file():
+                        review_file = review_path
+                        review_text = review_path.read_text(encoding="utf-8")
                 for file in targets:
                     if not file.is_file():
                         check_errors.append(f"file not found: {file}")
                         continue
                     check_errors.extend(
                         f"{file.name}: {item}"
-                        for item in ui_fidelity_check(file.read_text(encoding="utf-8"), artifacts, check, file)
+                        for item in ui_fidelity_check(
+                            file.read_text(encoding="utf-8"), artifacts, check, file,
+                            fields=fields, review_text=review_text, review_file=review_file,
+                        )
+                    )
+        elif kind == "ui_visual_review":
+            if not targets:
+                check_errors.append("ui_visual_review needs the step artifact; pass --file")
+            else:
+                for file in targets:
+                    if not file.is_file():
+                        check_errors.append(f"file not found: {file}")
+                        continue
+                    check_errors.extend(
+                        f"{file.name}: {item}"
+                        for item in ui_visual_review_check(
+                            file.read_text(encoding="utf-8"), artifacts, check, file, fields,
+                        )
                     )
         elif kind in ("table_rows", "allowed_values", "forbid_values", "row_value", "folder"):
             if not targets:

@@ -468,9 +468,14 @@ Source manifest: [`flows/elaboration.checks.json`](../../flows/elaboration.check
 - Per-scenario GREEN evidence from the acceptance suite.
 - Build `Scenario Reconciliation (14C)`: every `A-xx` from 14A with its feature file, `Executed = yes`, `Result = GREEN` and evidence.
 - When the iteration has UI scope: a `UI Evidence (14C)` section with one real-browser capture per approved state under `05 Test/evidence/{iteration}/ui/`, plus `manifest.json` (commit, timestamp, viewport, states).
-  - The harness runs against the running application; it is evidence, not a pixel oracle.
+  - The harness runs against the running application. Its output is execution evidence; the mock/capture comparison is a separate mandatory step recorded below.
   - Hide development chrome (Vaadin dev-tools banner) before capturing.
   - The error state must be a real failure path, not a mock.
+- When the iteration has UI scope: a `UI Visual Review (14C)` section with one row per captured state. Columns: `State | Mock | Capture | Mock size | Capture size | Verdict | Reviewer | Date | Notes`.
+  - Open the approved PNG mock and the captured PNG for every state and compare them; `Mock` points to the approved PNG mock asset and `Capture` to the evidence PNG.
+  - `Mock size` and `Capture size` record the real PNG dimensions (for example `1440x1024`) and must be equal; the validator checks both against the files.
+  - `Verdict` is `MATCH` or `DIVERGENT`; `Reviewer` and `Date` (`YYYY-MM-DD`) are mandatory.
+  - `MATCH` requires the capture to match the approved shell, composition, regions, tokens and state behaviour. Seed-data differences or frozen-contract deviations are recorded in `Notes` and do not by themselves make the state `DIVERGENT`. A layout, missing-region, token, action or responsive difference is `DIVERGENT`, routes to 14B, and blocks `OK 14C` until the implementation is corrected, re-captured and re-reviewed.
 - RED scenarios are defects: route each one through the 14B TDD loop (failing test -> fix -> green), then re-run the suite.
 - Update `Acceptance Test Plan` with defects found (RED evidence + resolution) and final execution evidence: acceptance command and full unit suite.
 - Verify the feature baseline with `test_guard.py --features --verify`; any change blocks.
@@ -482,7 +487,7 @@ Source manifest: [`flows/elaboration.checks.json`](../../flows/elaboration.check
 - Reconciliation table and scenario counts: agreed vs executed.
 - Feature guard OK; the orchestrator runs `gate.py --guard` for `OK 14C`.
 - Full test suite output.
-- When the iteration has UI scope: the `ui-evidence` command output, the five PNGs and `manifest.json`.
+- When the iteration has UI scope: the `ui-evidence` command output, one PNG per approved state, `manifest.json` and the `UI Visual Review (14C)` table.
 - Defect list with resolution.
 - `OK 14C` request.
 
@@ -492,7 +497,7 @@ Source manifest: [`flows/elaboration.checks.json`](../../flows/elaboration.check
 
 - `Iteration Plan`: Scope IDs and Iteration Exit Criteria.
 - `Test Plan`: Test IDs, Scope IDs, Status, Test file and Evidence.
-- `Acceptance Test Plan`: A-IDs, Scope IDs, Feature file, Executed and Result.
+- `Acceptance Test Plan`: A-IDs, Scope IDs, Feature file, Executed and Result; when the iteration has UI scope, `UI Evidence (14C)` and `UI Visual Review (14C)`.
 - Approved `Logical View` diagrams, `Use Case Realization`, `Domain-to-Design Transition Map`, `SW Architecture Document`.
 - Approved `Design System`, `Visual Specs`, `Interaction Spec`, `UI Technology Mapping` and the screen assets under `03 Design/UI/screens/`.
 - Feature and test baselines from 14A and 14B.
@@ -504,7 +509,7 @@ Source manifest: [`flows/elaboration.checks.json`](../../flows/elaboration.check
 
 - Produce the `Iteration Verification` artifact for the iteration (master path, iteration-scoped). Do not write it into the Test Plan.
 - **Design Conformance**: one row per checked element: element | source | implementation | verdict (`MATCH`, `MISSING`, `EXTRA`, `DIVERGENT`) | action.
-- **UI Conformance**: one row per `(state, component_states.id)` pair declared in `Implementation Non-Negotiables`: state | component state | mock | implementation | evidence | verdict (`MATCH` only). Every row needs a visual evidence file (screenshot or approved capture) under `05 Test/evidence/{iteration}/ui/`; browserless structure alone is not UI evidence.
+- **UI Conformance**: one row per `(state, component_states.id)` pair declared in `Implementation Non-Negotiables`: state | component state | mock | implementation | evidence | verdict (`MATCH` only). Every row needs a visual evidence file (screenshot or approved capture) under `05 Test/evidence/{iteration}/ui/`; browserless structure alone is not UI evidence. A row may be `MATCH` only when its state has a `MATCH` row in the 14C `UI Visual Review` for the same capture file with equal mock/capture dimensions and a recorded reviewer and date.
 - **Iteration Plan Coverage**: one row per `Scope ID`: UC/scenario | design | implementation | Test IDs | A-IDs | evidence | verdict (`COVERED`, `DEFERRED`, `MISSING`, `PARTIAL`).
 - **Iteration Exit Criteria**: one row per criterion: evidence | verdict (`MET`, `NOT MET`).
 - **Build Evidence** and **Verdict** (`Overall: READY` or `NOT READY`).
@@ -516,7 +521,7 @@ Source manifest: [`flows/elaboration.checks.json`](../../flows/elaboration.check
 
 - Build command and result.
 - Design conformance matrix.
-- UI conformance matrix with one visual evidence file per state under `05 Test/evidence/{iteration}/ui/`.
+- UI conformance matrix with one visual evidence file per state under `05 Test/evidence/{iteration}/ui/`, cross-checked against the 14C `UI Visual Review` (capture path, equal mock/capture dimensions, `MATCH`, reviewer and date).
 - Plan coverage matrix.
 - Exit criteria table.
 - Test and feature guard OK; the orchestrator runs `gate.py --guard` for `OK 14D`.

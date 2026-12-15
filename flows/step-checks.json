@@ -161,6 +161,13 @@
           "source": { "section": "Scenario List (Agreed Acceptance List — 14A Output)", "column": "Scenario ID" },
           "target": { "section": "Scenario Reconciliation (14C)", "column": "Scenario ID" },
           "direction": "equal"
+        },
+        {
+          "kind": "ui_visual_review",
+          "section": "UI Visual Review (14C)",
+          "columns": ["State", "Mock", "Capture", "Mock size", "Capture size", "Verdict", "Reviewer", "Date", "Notes"],
+          "verdicts": ["MATCH", "DIVERGENT"],
+          "require_all_match": true
         }
       ],
       "rubric": "rubrics/acceptance-execution.md"
@@ -243,7 +250,11 @@
           "section": "UI Conformance (14D)",
           "columns": ["State", "Component state", "Mock", "Implementation", "Evidence", "Verdict"],
           "verdicts": ["MATCH"],
-          "require_visual_evidence": true
+          "require_visual_evidence": true,
+          "require_visual_review": {
+            "artifact": "Acceptance Test Plan",
+            "section": "UI Visual Review (14C)"
+          }
         }
       ],
       "rubric": "rubrics/conformance.md"

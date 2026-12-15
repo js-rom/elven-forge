@@ -16,9 +16,14 @@
 - Per-scenario GREEN evidence from the acceptance suite.
 - Build `Scenario Reconciliation (14C)`: every `A-xx` from 14A with its feature file, `Executed = yes`, `Result = GREEN` and evidence.
 - When the iteration has UI scope: a `UI Evidence (14C)` section with one real-browser capture per approved state under `05 Test/evidence/{iteration}/ui/`, plus `manifest.json` (commit, timestamp, viewport, states).
-  - The harness runs against the running application; it is evidence, not a pixel oracle.
+  - The harness runs against the running application. Its output is execution evidence; the mock/capture comparison is a separate mandatory step recorded below.
   - Hide development chrome (Vaadin dev-tools banner) before capturing.
   - The error state must be a real failure path, not a mock.
+- When the iteration has UI scope: a `UI Visual Review (14C)` section with one row per captured state. Columns: `State | Mock | Capture | Mock size | Capture size | Verdict | Reviewer | Date | Notes`.
+  - Open the approved PNG mock and the captured PNG for every state and compare them; `Mock` points to the approved PNG mock asset and `Capture` to the evidence PNG.
+  - `Mock size` and `Capture size` record the real PNG dimensions (for example `1440x1024`) and must be equal; the validator checks both against the files.
+  - `Verdict` is `MATCH` or `DIVERGENT`; `Reviewer` and `Date` (`YYYY-MM-DD`) are mandatory.
+  - `MATCH` requires the capture to match the approved shell, composition, regions, tokens and state behaviour. Seed-data differences or frozen-contract deviations are recorded in `Notes` and do not by themselves make the state `DIVERGENT`. A layout, missing-region, token, action or responsive difference is `DIVERGENT`, routes to 14B, and blocks `OK 14C` until the implementation is corrected, re-captured and re-reviewed.
 - RED scenarios are defects: route each one through the 14B TDD loop (failing test -> fix -> green), then re-run the suite.
 - Update `Acceptance Test Plan` with defects found (RED evidence + resolution) and final execution evidence: acceptance command and full unit suite.
 - Verify the feature baseline with `test_guard.py --features --verify`; any change blocks.
@@ -40,7 +45,7 @@
 - Reconciliation table and scenario counts: agreed vs executed.
 - Feature guard OK; the orchestrator runs `gate.py --guard` for `OK 14C`.
 - Full test suite output.
-- When the iteration has UI scope: the `ui-evidence` command output, the five PNGs and `manifest.json`.
+- When the iteration has UI scope: the `ui-evidence` command output, one PNG per approved state, `manifest.json` and the `UI Visual Review (14C)` table.
 - Defect list with resolution.
 - `OK 14C` request.
 
@@ -52,3 +57,4 @@
 - The implementer editing features or tests to make the suite pass.
 - Using the approved mocks as implementation evidence, or capturing the Vaadin dev-mode banner.
 - Declaring a UI state captured when the harness produced no file for it.
+- Filling `UI Visual Review` without opening each mock and capture, declaring `MATCH` with mismatched dimensions, or leaving `Reviewer`/`Date` empty.
