@@ -1,0 +1,13 @@
+{
+  "chars": 748,
+  "date": "2026-12-15",
+  "domain": "elven-forge",
+  "iteration": "E1",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 3 aprobado con 'OK PASO 3'. Persistidos 4 SSDs en 02 Requirements/SSDs/: UC11 Persistir los artefactos aprobados (S1-S4), UC06 Aprobar un paso del flujo (S1-S4), UC10 Validar un artefacto (S1-S2) y UC03 Ejecutar una iteracion de elaboracion (S1). 11 escenarios, 11 bloques PlantUML. Operaciones en camelCase ingles; persistStep, approveStep y validateArtifact se reutilizan por include en UC03. Trazabilidad por escenario a pasos del Main Success Scenario y extensiones, con invariantes I1-I24 referenciados. validate_step --step 3 --file en los cuatro ficheros: ok. Limitacion conocida R2: la ruta del artefacto en el estado usa placeholders {{#}} y {{use-case.name}}, que resolve_path no expande, por lo que la validacion se hace con --file.",
+  "source": "gate.py + state.yaml",
+  "step": "3",
+  "token": "OK 3",
+  "type": "step-note"
+}
