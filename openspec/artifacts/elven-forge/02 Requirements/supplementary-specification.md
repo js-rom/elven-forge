@@ -5,6 +5,7 @@
 | Version | Date | Description | Author |
 | :--- | :--- | :--- | :--- |
 | Inception draft | 2026-12-09 | First draft, recovered from the implementation. | js-rom |
+| E1 refinement | 2026-12-15 | Adds R-04 (session isolation) and maps open issues to evolution points EP-001 to EP-006. | js-rom |
 
 ## Introduction
 
@@ -40,6 +41,7 @@ This document captures all requirements for **Elven-Forge** that are not fully e
 | R-01 State integrity | Scenario: recording the same gate twice leaves exactly one approvals block and one entry. | Independent of phase | Silent data loss if broken; affects auditing | Critical | High - proven defect |
 | R-02 Persistence without loss | Scenario: a write failure marks only the affected artifact and reports an incomplete batch. | Varies by filesystem and OS | Prevents half-persisted state | Critical | High - no transactions |
 | R-03 Compaction recovery | Position recoverable from router, domain state and journal in at most three reads. | Independent of phase | Without it, sessions restart from scratch | High | Low |
+| R-04 Session isolation with several active domains | Scenario: two sessions pinned to different active domains resolve their own domain with no flag; a pin to an unknown domain fails without falling back. | Varies by number of active domains and sessions | Prevents cross-domain writes; adds a session binding file per session | High | Medium - session-keyed file under `.atl` |
 
 ## P - Performance
 
@@ -70,10 +72,11 @@ This document captures all requirements for **Elven-Forge** that are not fully e
 
 ## Open Issues and Follow-ups
 
-- R1: artifact path containment is not implemented.
-- R2: placeholders for per-instance artifacts are not expanded automatically.
-- R4: batch persistence has no rollback; idempotent retry is assumed sufficient.
-- R5: inception approvals carry `draft_hash: null`.
-- State structural validation: duplicate keys are read silently (last one wins).
-- Metrics baseline for the business success criteria is not defined.
+- R1 path containment is not implemented (EP-001).
+- R2 placeholders for per-instance artifacts are not expanded automatically (EP-002).
+- R4 batch persistence has no rollback; idempotent retry is assumed sufficient (AD-004, EP-006).
+- R5 inception approvals carry `draft_hash: null`; aggregate hash is EP-004 (AD-010).
+- State structural validation: duplicate keys are read silently (EP-003).
+- Construction and transition manifests are pending (EP-005).
+- Metrics baseline for the business success criteria is not defined (E2 step 18).
 - Open-source governance model is not decided.
