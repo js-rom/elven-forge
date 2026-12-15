@@ -1,0 +1,95 @@
+# Domain Semantics
+
+> Single owner of the **meaning** of the domain. Structure (classes, attributes, associations)
+> belongs to the Domain Model; testable constraints belong to the Domain Invariants and are
+> cited by id (`I##`), never restated here.
+
+- [Domain Model](./Domain%20Model.md)
+- [Domain Invariants](./Domain%20Invariants.md)
+
+## Purpose
+
+This artifact owns the meaning, lifecycle and behavior of the concepts in the Domain Model. It refuses
+to own structure (classes, attributes, associations) and testable constraints, which belong to the
+Domain Invariants and are only cited here by id. Ownership rule: one statement, one owner.
+
+## Revision History
+
+| Version | Date | Description | Author |
+| :--- | :--- | :--- | :--- |
+| E1 draft | 2026-12-15 | First semantics of the Elven-Forge domain: Process, Memory, Validation and Extension. | js-rom |
+
+## Related Invariants
+
+| Section | Related invariants |
+| :--- | :--- |
+| Proceso Semantics | I1, I2, I3, I4, I5, I6, I7, I8 |
+| Memoria Semantics | I9, I10, I11, I12, I13, I14, I15, I16, I17 |
+| Validación Semantics | I18, I19, I20, I21, I22 |
+| Extensión Semantics | I23, I24 |
+
+## Proceso Semantics
+
+- **Phase** is one of the four Unified Process stages; it owns an ordered set of steps and the iterations
+  that run through them.
+- **Iteration** is a timeboxed run of a phase. It starts when the phase opens or the previous iteration
+  closes, and records its status until it is closed; a closed iteration is not reopened (I7, I8).
+- **Step** is one unit of work inside a phase: it has a stable id, a title and its own step contract, and
+  it is the unit that the navigator approves or rejects.
+- **Gate** is the approval checkpoint declared by a step. It speaks the canonical token language; the user
+  may write a legacy alias and the system normalizes it without renaming what the user wrote (I1, I2).
+- **Approval** is the fact that a human accepted a step at a moment. It belongs to one phase and one step,
+  and it may carry the hash of the approved draft and of what was persisted. Approving and persisting are
+  separate acts: approval changes what is accepted, not what exists on disk; a step is approved only in
+  order (I3, I4, I5).
+- **Budget** is the procedural allowance for a step or a phase (tokens, tool calls, wall clock). It is a
+  guide for the driver, not a stored constraint on the work.
+
+## Memoria Semantics
+
+- **Domain** is a product line registered in the router. Its namesake directory holds the domain config,
+  the state and the journal; it lives where the router entry says, not necessarily under `openspec/`
+  (I9, I10).
+- **Schema** is the authority for artifact layout: which artifact ids exist, under which discipline and
+  path, and with which template and instruction (I15).
+- **Discipline** groups artifact definitions for a phase or concern; it is a schema concept, not a folder
+  convention (I15).
+- **ArtifactDefinition** is the schema-level concept of an artifact: its id, path pattern, template,
+  instruction and prerequisites. It exists once per schema, independent of any domain.
+- **Artifact** is the domain-level instance of an ArtifactDefinition: its status in the lifecycle
+  (not_started, in_progress, approved, persisted, refined) and the step that created it. A path is
+  resolvable only when every placeholder has a value; otherwise the artifact needs an explicit file (I11,
+  I16, I17).
+- **JournalEntry** is the episodic memory of an iteration: a step note or an artifact note with its
+  evidence. It is append-only and belongs to exactly one iteration; the journal index is derived (I13, I14).
+- **Ledger** is the cross-iteration record: planned and actual dates, scope, effective days, reliability
+  and whether the iteration counts for the average.
+- **Evidence** is what supports a claim: a path with line, a commit, or an executed command. It lives in
+  the journal and in the artifacts; it is never invented.
+
+## Validación Semantics
+
+- **Check** is a declared validation rule. It is attached to a step or shared by an artifact definition,
+  and its outcome is an error or a warning; a declared check that fails is always an error (I18, I19).
+- **Rubric** is the human-facing quality criteria of an artifact or step. It grades with weights and is
+  advisory unless the step or the navigator promotes its verdict to blocking (I20).
+- **Contract** is a cross-cutting agreement (roles, evidence, staging, handoff) that steps and skills obey.
+  It is declarative: it describes what is required, not how it is implemented (I22).
+- **Parity** is a correctness property of the method: the schema shipped with the agent and the schema in
+  use stay identical up to line endings, and each manifest stays aligned with the schema (I21, I22).
+
+## Extensión Semantics
+
+- **Skill** is a portable capability loaded on demand by the orchestrator: a procedure for a discipline
+  with a declared identity (name, description, version) (I24).
+- **Adapter** carries the CLI-specific surface (commands, skills, subagents) so the step contracts stay
+  independent of the tool. Porting the method to a new CLI is writing an adapter, not rewriting steps (I23).
+
+## Validation Checklist
+
+- [x] Every section describes meaning or behavior; no class list, no attributes, no associations
+- [x] No invariant is restated: each formal constraint is cited as `I##`
+- [x] No use case step sequence is repeated; behavior lives in the use case and its Operation Contracts
+- [x] Every concept named here exists in the Domain Model
+- [x] Vocabulary matches the Glossary; new terms are proposed for it
+- [x] Related invariants table links every section to existing ids

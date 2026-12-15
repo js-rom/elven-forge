@@ -1,0 +1,13 @@
+{
+  "chars": 527,
+  "date": "2026-12-15",
+  "domain": "elven-forge",
+  "iteration": "E1",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 2 aprobado con 'OK PASO 2'. Persistidos Domain Model, Domain Semantics y Domain Invariants en 01 Business Modeling/. Modelo con 4 sub-dominios (Proceso, Memoria, Validacion, Extension) y 25 conceptos; 14 decisiones de estructura E1-1..E1-14 con evidencia; semantica en 4 secciones (Proceso, Memoria, Validacion, Extension); registro inicial de invariantes I1-I24 activos, sin retirados ni huecos. Validacion in-place con validate_step --step 2: 14 checks en verde. PlantUML comprobado con plantuml -checkonly: 5/5 bloques.",
+  "source": "gate.py + state.yaml",
+  "step": "2",
+  "token": "OK 2",
+  "type": "step-note"
+}

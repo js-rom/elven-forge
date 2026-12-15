@@ -1,0 +1,367 @@
+# Domain Model
+
+## Related Artifacts
+
+- [Domain Semantics](./Domain%20Semantics.md) — meaning, lifecycles and business behavior
+- [Domain Invariants](./Domain%20Invariants.md) — testable constraints with stable ids
+
+> This file owns **structure only**: conceptual classes, attributes, associations and multiplicities.
+> Meaning lives in the Domain Semantics; constraints live in the Domain Invariants. Do not restate
+> either of them here.
+
+## Revision History
+
+| Version | Date | Description | Author |
+| :--- | :--- | :--- | :--- |
+| E1 draft | 2026-12-15 | First model of the Elven-Forge domain recovered from the implementation: Process, Memory, Validation and Extension. | js-rom |
+
+## Modeling Goal
+
+The model describes the Elven-Forge product itself: the UP process it enforces (phases, iterations, steps,
+gates, approvals), the memory it keeps (domains, schemas, artifacts, journal, ledger, evidence), how it judges
+work (checks, rubrics, contracts) and how it extends (skills, adapters). Concepts come from the schema, the
+flow manifests, the state templates, the scripts and the contracts; the decisions that shaped the structure
+are listed with their evidence.
+
+| Decision | Structure decision | Evidence |
+| :--- | :--- | :--- |
+| E1-1 | A domain is located by the router entry: `dirname(config_path)`, defaulting to `openspec/artifacts/{domain}/`. | `scripts/paths.py` `domain_dir`; `openspec-convention.md` |
+| E1-2 | `artifacts_root` is relative to the repository root; empty means the domain directory. | `scripts/paths.py` `artifacts_root`; `domain-config.template.yaml` |
+| E1-3 | An artifact path is derived from the active schema and its placeholders. | `scripts/validate_step.py` `resolve_path`; `storage/SKILL.md` |
+| E1-4 | A gate belongs to a step and normalizes to `OK <STEP>[.<SUBGATE>]`; order is strict. | `flows/gates.json`; `scripts/gate.py` |
+| E1-5 | Approving and persisting are separate acts; approvals do not duplicate and record optional hashes. | `scripts/gate.py` `append_or_update_approval`; `state.template.yaml` |
+| E1-6 | Persistence is per step or batch; master-only, with no iteration folders and no delta merge. | `up-elaboration/SKILL.md`; `openspec-convention.md` |
+| E1-7 | Memory has three levels: minimal state, append-only journal, derived index. | `openspec-convention.md` Memory Layout; `build_index.py` |
+| E1-8 | Validity is decided by declarative checks per step or artifact plus optional rubrics. | `flows/step-checks.json`, `shared.checks.json`, `*.checks.json`; `validate_step.py` |
+| E1-9 | Each step has one step contract and manifests keep parity with the schema. | `scripts/check_parity.py`; `steps/*` |
+| E1-10 | Schema seed and host copies are byte-identical except EOL or BOM. | `scripts/check_parity.py` `check_schema_mirror` |
+| E1-11 | The ledger records each iteration; a closed iteration is never reopened. | `templates/elaboration-iterations-ledger.json`; `elaboration-history/SKILL.md` |
+| E1-12 | The active schema is the authority for paths and disciplines. | `openspec/schemas/default/schema.yaml`; `storage/SKILL.md` |
+| E1-13 | Portability lives in adapters; a step contract does not depend on the CLI. | `adapters/opencode.md`; `agent.md` |
+| E1-14 | Skills are portable units with declared identity (name, description, version) in front matter. | `skills/*/SKILL.md`; `skill-registry/SKILL.md` |
+
+## General Model
+
+```plantuml
+@startuml
+hide empty methods
+skinparam classAttributeIconSize 0
+
+package "Proceso" {
+  class Phase {
+    + id: PhaseId
+    + name
+  }
+  class Iteration {
+    + id: IterationId
+    + status
+  }
+  class Step {
+    + id: StepId
+    + title
+    + contractPath
+  }
+  class Gate {
+    + canonical
+    + subgates
+  }
+  class Approval {
+    + phase
+    + step
+    + canonical
+    + token
+    + draftHash
+    + persistedHash
+    + at: DateTime
+  }
+  class Budget {
+    + tokens
+    + toolCalls
+    + wallClockMinutes
+  }
+}
+
+package "Memoria" {
+  class Domain {
+    + name
+    + phase
+    + iteration
+    + status
+    + artifactsRoot
+  }
+  class Schema {
+    + name
+    + version
+  }
+  class Discipline {
+    + name
+  }
+  class ArtifactDefinition {
+    + id
+    + pathTemplate
+    + template
+    + instruction
+    + requires
+  }
+  class Artifact {
+    + id
+    + path
+    + status
+    + created_at_step
+  }
+  class JournalEntry {
+    + type
+    + step
+    + date
+    + chars
+    + raw
+  }
+  class Ledger {
+    + last_updated
+    + method
+  }
+  class Evidence {
+    + reference
+  }
+}
+
+package "Validacion" {
+  class Check {
+    + kind
+    + spec
+  }
+  class Rubric {
+    + criteria
+    + weight
+  }
+  class Contract {
+    + kind
+    + rules
+  }
+}
+
+package "Extension" {
+  class Skill {
+    + name
+    + version
+  }
+  class Adapter {
+    + cli
+  }
+}
+
+Phase "1" *-- "1..*" Iteration
+Phase "1" *-- "1..*" Step : ordena
+Iteration "1" -- "1" Phase
+Iteration "1" *-- "0..1" Budget
+Step "0..1" -- "0..1" Budget : override
+Step "1" *-- "0..*" Gate : declara
+Gate "1" *-- "0..*" Approval : se registra como
+Approval "*" --> "1" Step : aprueba
+Step "1" *-- "0..*" Check : declara
+Check "*" --> "0..1" ArtifactDefinition : valida
+Step "1" -- "0..1" Rubric : evalua con
+Step "1" *-- "0..*" ArtifactDefinition : produce
+Step "1" -- "0..1" Contract : se rige por
+
+Skill "0..*" -- "0..*" Contract : aplica
+Adapter "1" -- "0..*" Skill : expone
+
+Domain "1" --> "1" Schema : usa
+Domain "1" *-- "0..*" Artifact : registra
+Domain "1" *-- "0..*" JournalEntry : registra
+Domain "1" *-- "0..1" Ledger
+Domain "1" -- "0..*" Contract : se rige por
+Schema "1" *-- "1..*" Discipline
+Schema "1" *-- "1..*" ArtifactDefinition
+Discipline "1" o-- "0..*" ArtifactDefinition : agrupa
+Artifact "*" --> "1" ArtifactDefinition : instancia
+JournalEntry "*" o-- "0..*" Evidence : contiene
+JournalEntry "*" --> "0..1" Iteration : pertenece a
+Ledger "1" o-- "0..*" Iteration : registra
+@enduml
+```
+
+## Workflow Trace
+
+1. Conceptual classes identified from the schema (`schema.yaml`, `state.template.yaml`), the flow manifests
+   (`gates.json`, `step-checks.json`, `shared.checks.json`), the scripts (`paths.py`, `gate.py`, `validate_step.py`,
+   `check_parity.py`, `build_index.py`), the contracts and the skill front matter.
+2. UML classes drawn with attributes only; no software classes, no methods.
+3. Associations and attributes added with multiplicities and a label on every cross-concept relation.
+
+## Sub-domain Diagrams
+
+### Sub-domain Proceso
+
+```plantuml
+@startuml
+skinparam classAttributeIconSize 0
+package "Proceso" {
+  class Phase {
+    + id
+    + name
+  }
+  class Iteration {
+    + id
+    + status
+  }
+  class Step {
+    + id
+    + title
+    + contractPath
+  }
+  class Gate {
+    + canonical
+    + subgates
+  }
+  class Approval {
+    + phase
+    + step
+    + canonical
+    + token
+    + draftHash
+    + persistedHash
+    + at
+  }
+  class Budget {
+    + tokens
+    + toolCalls
+    + wallClockMinutes
+  }
+}
+Phase "1" *-- "1..*" Iteration
+Phase "1" *-- "1..*" Step : ordena
+Iteration "1" -- "1" Phase
+Iteration "1" *-- "0..1" Budget
+Step "0..1" -- "0..1" Budget : override
+Step "1" *-- "0..*" Gate : declara
+Gate "1" *-- "0..*" Approval : se registra como
+Approval "*" --> "1" Step : aprueba
+@enduml
+```
+
+### Sub-domain Memoria
+
+```plantuml
+@startuml
+skinparam classAttributeIconSize 0
+package "Memoria" {
+  class Domain {
+    + name
+    + phase
+    + iteration
+    + status
+    + artifactsRoot
+  }
+  class Schema {
+    + name
+    + version
+  }
+  class Discipline {
+    + name
+  }
+  class ArtifactDefinition {
+    + id
+    + pathTemplate
+    + template
+    + instruction
+    + requires
+  }
+  class Artifact {
+    + id
+    + path
+    + status
+    + created_at_step
+  }
+  class JournalEntry {
+    + type
+    + step
+    + date
+    + chars
+    + raw
+  }
+  class Ledger {
+    + last_updated
+    + method
+  }
+  class Evidence {
+    + reference
+  }
+}
+Domain "1" --> "1" Schema : usa
+Domain "1" *-- "0..*" Artifact : registra
+Domain "1" *-- "0..*" JournalEntry : registra
+Domain "1" *-- "0..1" Ledger
+Schema "1" *-- "1..*" Discipline
+Schema "1" *-- "1..*" ArtifactDefinition
+Discipline "1" o-- "0..*" ArtifactDefinition : agrupa
+Artifact "*" --> "1" ArtifactDefinition : instancia
+JournalEntry "*" o-- "0..*" Evidence : contiene
+@enduml
+```
+
+### Sub-domain Validacion
+
+```plantuml
+@startuml
+skinparam classAttributeIconSize 0
+package "Validacion" {
+  class Check {
+    + kind
+    + spec
+  }
+  class Rubric {
+    + criteria
+    + weight
+  }
+  class Contract {
+    + kind
+    + rules
+  }
+}
+@enduml
+```
+
+### Sub-domain Extension
+
+```plantuml
+@startuml
+skinparam classAttributeIconSize 0
+package "Extension" {
+  class Skill {
+    + name
+    + version
+  }
+  class Adapter {
+    + cli
+  }
+}
+Skill "0..*" -- "0..*" Contract : aplica
+Adapter "1" -- "0..*" Skill : expone
+@enduml
+```
+
+## Trace to Use Cases
+
+| Use Case | Concepts | Invariants | Semantics |
+| :--- | :--- | :--- | :--- |
+| UC11 | Artifact, ArtifactDefinition, Domain, Schema, Discipline, JournalEntry, Evidence | I9, I10, I11, I12, I13, I14, I15, I16, I17 | Memoria Semantics |
+| UC06 | Step, Gate, Approval, Phase, Iteration | I1, I2, I3, I4, I5, I13 | Proceso Semantics |
+| UC10 | Check, Rubric, Artifact, ArtifactDefinition, Evidence | I10, I11, I18, I19, I20 | Validación Semantics |
+| UC03 | Phase, Iteration, Step, Budget, Contract, JournalEntry, Ledger | I3, I6, I7, I8, I12, I13, I14, I16, I17, I19, I22 | Proceso Semantics, Memoria Semantics |
+| UC07 | Domain, JournalEntry, Evidence | I9, I13, I14 | Memoria Semantics |
+| UC08 | Domain, Schema, Discipline | I9, I15 | Memoria Semantics |
+| UC12 | Step, Check, Contract, Skill | I6, I19, I20, I24 | Validación Semantics, Extensión Semantics |
+| UC13 | Adapter, Skill | I23, I24 | Extensión Semantics |
+| UC16 | Contract, Skill, Adapter, Ledger | I8, I21, I24 | Extensión Semantics |
+
+## Validation Checklist
+
+- [x] Both discovery techniques used (category list + noun phrases)
+- [x] No software classes or methods in diagrams
+- [x] Out-of-scope concepts excluded
+- [x] General Model is present in first section
+- [x] One diagram per sub-domain after General Model
+- [x] Cross-sub-domain associations outside local package
+- [x] No semantics or invariants restated here

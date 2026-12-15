@@ -1,0 +1,75 @@
+# Domain Invariants
+
+> Single owner of the **testable constraints** of the domain. Ids are stable: they are never
+> reused and never renumbered, because Operation Contracts, the design and the tests consume them.
+
+- [Domain Model](./Domain%20Model.md)
+- [Domain Semantics](./Domain%20Semantics.md)
+
+## Purpose
+
+An invariant here is a verifiable constraint on the Elven-Forge domain: something that must hold for the
+process, the memory, validation or extension to be correct. It is not a use case flow, not a user
+interface rule and not a persistence or implementation choice. Downstream artifacts cite the ids (`I##`)
+instead of restating the constraint.
+
+## How to Read This Table
+
+| Column | Meaning |
+| :--- | :--- |
+| `#` | Stable identifier. Never reused; retired ids are listed at the end. |
+| `Invariant` | One verifiable statement. No use case flow, no interface, no technology. |
+| `Scope` | Affected use cases; the filtering key for design and tests. |
+| `Source` | Normative origin: `RULE##` from `domain-rules.md`, or `Decision E##` for a product or iteration decision. |
+| `Verification` | Minimum level that can prove it: `unit`, `integration`, `acceptance`, `static` or `audit`. |
+| `Status` | `Active` or `Retired`. |
+
+## Revision History
+
+| Version | Date | Description | Author |
+| :--- | :--- | :--- | :--- |
+| E1 draft | 2026-12-15 | Initial invariant registry I1-I24 recovered from the implementation. | js-rom |
+
+## Invariants
+
+| # | Invariant | Scope | Source | Verification | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| I1 | A gate belongs to a phase and a step declared in the gates manifest; a token that matches no step of the phase is not valid. | UC06 | Decision E1-4 | unit | Active |
+| I2 | A legacy gate alias normalizes to the canonical token form without renaming what the user wrote. | UC06 | Decision E1-4 | unit | Active |
+| I3 | A step can only be approved when it is the current step; a token for a later step is rejected as out of order. | UC06, UC03 | Decision E1-4 | integration | Active |
+| I4 | Recording the same approval twice does not create a second entry for the same phase and step. | UC06 | Decision E1-5 | unit | Active |
+| I5 | Every approval records phase, step, canonical token and date, and carries the draft and persisted hashes when they exist. | UC06, UC11 | Decision E1-5 | integration | Active |
+| I6 | Every step has exactly one declared step contract, and the orchestrator loads only the contract of the current step. | UC03 | Decision E1-9 | static | Active |
+| I7 | An iteration belongs to one phase and at most one iteration per domain is active at a time. | UC03 | Decision E1-11 | integration | Active |
+| I8 | The ledger records each iteration with status, dates, reliability and whether it counts for the average; a closed iteration is never reopened. | UC03, UC16 | Decision E1-11 | static | Active |
+| I9 | A domain directory is resolved from the router; it holds the domain config, the state and the journal. | UC08, UC11 | Decision E1-1 | integration | Active |
+| I10 | An artifact path resolves as `{artifacts_root}/{path}` with `artifacts_root` relative to the repository root; empty means the domain directory. | UC11 | Decision E1-2 | integration | Active |
+| I11 | If a placeholder has no value the path is not resolvable and an explicit file is required; the system never invents a path. | UC11, UC10 | Decision E1-3 | unit | Active |
+| I12 | An approved artifact becomes persisted only when its file exists at the resolved path; an incomplete batch leaves unwritten artifacts unmarked. | UC11 | Decision E1-6 | integration | Active |
+| I13 | The state holds no history: the evidence of every step lives in the journal of its iteration. | UC03, UC06, UC11 | Decision E1-7 | static | Active |
+| I14 | The journal is append-only and its index is derived; a step note or artifact note is never edited once written. | UC03, UC11 | Decision E1-7 | audit | Active |
+| I15 | An artifact id is unique inside a domain and belongs to exactly one discipline of the active schema. | UC11, UC08 | Decision E1-12 | static | Active |
+| I16 | A persisted artifact has one master path per iteration: no iteration folders and no delta merge. | UC03, UC11 | Decision E1-6 | static | Active |
+| I17 | An iteration-scoped artifact resolves to a new file per iteration through its placeholders. | UC03, UC11 | Decision E1-3 | static | Active |
+| I18 | Validation separates errors from warnings; a failed declared check is an error, never a warning. | UC10, UC03 | Decision E1-8 | integration | Active |
+| I19 | A declared check evaluates the artifact the step produces or the artifacts it binds to; no declared check is skipped silently. | UC10 | Decision E1-8 | integration | Active |
+| I20 | A rubric referenced by a step exists under the rubrics area and its verdict is advisory unless the step or the navigator makes it blocking. | UC10, UC06 | Decision E1-8 | static | Active |
+| I21 | Schema seed and host copies stay byte-identical except line endings or BOM; any content difference blocks the change. | UC16 | Decision E1-10 | static | Active |
+| I22 | Every artifact id a step declares as produced exists in the active schema, and manifests stay aligned with the schema. | UC03 | Decision E1-9 | static | Active |
+| I23 | An adapter exposes the CLI surface (commands, skills, subagents) without changing any step contract. | UC13 | Decision E1-13 | static | Active |
+| I24 | Every skill declares its identity (name, description, version) in front matter and is resolved from the domain catalog. | UC12, UC13 | Decision E1-14 | static | Active |
+
+## Retired or Unassigned Identifiers
+
+| # | Status | Note |
+| :--- | :--- | :--- |
+| — | Unassigned | No identifier has been retired and there are no gaps in E1. |
+
+## Validation Checklist
+
+- [x] Every row has a stable id, a scope, a source and a verification level
+- [x] Ids are unique and in ascending order; none is renumbered or reused
+- [ ] Every `RULE##` cited exists in `domain-rules.md` (no RULE## cited in E1; sources are Decision E1-##)
+- [x] Every `Decision E##` cited exists in the Domain Model decisions table
+- [x] No row restates a use case flow or an implementation choice
+- [x] Retired and unassigned ids are documented in the last section
