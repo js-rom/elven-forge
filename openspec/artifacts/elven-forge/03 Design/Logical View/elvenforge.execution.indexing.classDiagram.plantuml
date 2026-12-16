@@ -1,0 +1,17 @@
+@startuml elvenforge.execution.indexing.classDiagram
+allow_mixing
+
+package "elvenforge.execution.indexing" {
+
+  class ArtifactIndex {
+    - paths: DomainPaths
+    + verifyBatch(step, state): List<ArtifactRecord>
+    + buildIndex(state): String
+  }
+
+}
+
+ArtifactIndex ..> DomainPaths
+ArtifactIndex ..> StateDocument
+ArtifactIndex ..> ArtifactRecord
+@enduml

@@ -1,0 +1,80 @@
+@startuml elvenforge.storage.conventions.classDiagram
+allow_mixing
+
+package "elvenforge.storage.conventions" {
+
+  class DomainConfig {
+    - domain: String
+    - schema: String
+    - artifactsRoot: String
+    + artifactsRoot(): String
+    + schemaName(): String
+  }
+
+  class StateDocument {
+    - phase: String
+    - iteration: String
+    - status: String
+    - currentStep: String
+    - approvedSteps: List<String>
+    - approvals: List<ApprovalRecord>
+    - artifacts: List<ArtifactRecord>
+    - journal: String
+    + currentStep(): String
+    + advanceStep(step): void
+    + appendApproval(approval): void
+    + markPersisted(artifact): void
+    + save(): void
+    + journalDir(): String
+  }
+
+  class ApprovalRecord {
+    - phase: String
+    - step: String
+    - canonical: String
+    - token: String
+    - draft_hash: String
+    - persisted_hash: String
+    - at: String
+    + create(phase, step, canonical, token): ApprovalRecord
+  }
+
+  class ArtifactRecord {
+    - id: String
+    - path: String
+    - status: String
+    - created_at_step: String
+    + status(): String
+    + markPersisted(): void
+  }
+
+  class JournalRecord {
+    - type: String
+    - step: String
+    - date: String
+    - chars: Integer
+    - raw: String
+    - file: String
+    + create(step, evidence): JournalRecord
+  }
+
+  class JournalIndex {
+    - iteration: String
+    - entries: List<JournalRecord>
+    + rebuild(): void
+    + entries(): List<JournalRecord>
+  }
+
+  class LedgerDocument {
+    - lastUpdated: String
+    - iterations: List<String>
+    + recordFor(iteration): String
+    + closeIteration(iteration): void
+  }
+
+}
+
+StateDocument "1" *-- "0..*" ApprovalRecord
+StateDocument "1" *-- "0..*" ArtifactRecord
+JournalIndex "1" o-- "0..*" JournalRecord
+@enduml

@@ -1,0 +1,16 @@
+@startuml DSD_UC06_S4
+title DSD - UC06 Aprobar un paso del flujo - S4 PASO YA APROBADO
+
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "registry : ApprovalRegistry\n(elvenforge.execution.gates)" as ApprovalRegistry
+
+[-> PhaseDriver : approveStep(token)
+activate PhaseDriver
+PhaseDriver -> ApprovalRegistry : isAlreadyApproved(phase, step, state)
+activate ApprovalRegistry
+ApprovalRegistry --> PhaseDriver : true
+deactivate ApprovalRegistry
+PhaseDriver -->] : alreadyApproved(step)
+deactivate PhaseDriver
+@enduml

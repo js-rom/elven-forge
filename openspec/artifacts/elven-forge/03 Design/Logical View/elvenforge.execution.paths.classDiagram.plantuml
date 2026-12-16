@@ -1,0 +1,29 @@
+@startuml elvenforge.execution.paths.classDiagram
+allow_mixing
+
+package "elvenforge.execution.paths" {
+
+  class DomainPaths {
+    - router: String
+    - config: DomainConfig
+    - sessionPin: SessionPin
+    + resolveDomain(domainName): String
+    + artifactsRoot(domainDir): String
+    + schemaPath(schema): String
+    + resolveArtifactPath(domainDir, path): String
+  }
+
+  class SessionPin {
+    - path: String
+    - sessionId: String
+    + current(): String
+    + set(domain): String
+    + clear(): boolean
+  }
+
+}
+
+DomainPaths "1" *-- "0..1" SessionPin
+DomainPaths ..> DomainConfig
+DomainPaths ..> SchemaCatalog
+@enduml

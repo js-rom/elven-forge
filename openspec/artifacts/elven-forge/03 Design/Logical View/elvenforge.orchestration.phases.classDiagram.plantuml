@@ -1,0 +1,19 @@
+@startuml elvenforge.orchestration.phases.classDiagram
+allow_mixing
+
+package "elvenforge.orchestration.phases" {
+
+  class PhaseDriver {
+    - paths: DomainPaths
+    - approvals: ApprovalRegistry
+    - index: ArtifactIndex
+    + persistStep(step, artifacts): boolean
+    + approveStep(token): boolean
+  }
+
+}
+
+PhaseDriver ..> DomainPaths
+PhaseDriver ..> ApprovalRegistry
+PhaseDriver ..> ArtifactIndex
+@enduml

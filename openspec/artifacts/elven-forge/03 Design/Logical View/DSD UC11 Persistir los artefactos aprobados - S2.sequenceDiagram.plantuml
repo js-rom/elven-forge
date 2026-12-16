@@ -1,0 +1,16 @@
+@startuml DSD_UC11_S2
+title DSD - UC11 Persistir los artefactos aprobados - S2 DOMINIO NO RESUELTO
+
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "paths : DomainPaths\n(elvenforge.execution.paths)" as DomainPaths
+
+[-> PhaseDriver : persistStep(step, artifacts)
+activate PhaseDriver
+PhaseDriver -> DomainPaths : resolveDomain(domain)
+activate DomainPaths
+DomainPaths --> PhaseDriver : domainUnresolved
+deactivate DomainPaths
+PhaseDriver -->] : domainRejected(domainUnresolved)
+deactivate PhaseDriver
+@enduml

@@ -1,0 +1,48 @@
+@startuml elvenforge.method.flows.classDiagram
+allow_mixing
+
+package "elvenforge.method.flows" {
+
+  class FlowManifest {
+    - phase: String
+    - version: Integer
+    + gateToken(step): String
+    + aliasOf(token): String
+    + stepRoute(step): String
+    + checkSpec(artifactId): String
+  }
+
+  class GateToken {
+    - canonical: String
+    - subgates: String
+  }
+
+  class StepRoute {
+    - id: String
+    - contract: String
+    - produces: String
+    - gates: String
+  }
+
+  class CheckSpec {
+    - kind: String
+  }
+
+  class BudgetSpec {
+    - tokens: Integer
+    - toolCalls: Integer
+    - wallClockMinutes: Integer
+  }
+
+  class PhaseManifest {
+    - phase: String
+  }
+
+}
+
+FlowManifest "1" *-- "0..*" PhaseManifest
+FlowManifest "1" *-- "0..*" StepRoute
+FlowManifest "1" *-- "0..*" GateToken
+FlowManifest "1" *-- "0..*" CheckSpec
+FlowManifest "1" *-- "0..*" BudgetSpec
+@enduml

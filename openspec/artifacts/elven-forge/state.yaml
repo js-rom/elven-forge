@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-16
 
-current_step: 9B
-last_approved_step: 9A
-approved_steps: [1, 2, 3, 4, 7, 8, 9A]
-pending_steps: [9B, 10, 13, 17, 18, 19]
+current_step: 10
+last_approved_step: 9B
+approved_steps: [1, 2, 3, 4, 7, 8, 9A, 9B]
+pending_steps: [10, 13, 17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -147,10 +147,17 @@ approvals:
     draft_hash: null
     persisted_hash: null
     at: 2026-12-16T12:15:47
+  - phase: elaboration
+    step: "9B"
+    canonical: "OK 9B"
+    token: "OK PASO 9B"
+    draft_hash: null
+    persisted_hash: null
+    at: 2026-12-16T12:24:26
 
 # --- Iteration Scope ---
 scope: "E1: Elven-Forge architecture recovered from the implementation"
-summary: "Elaboration E1 step 9B in progress: scenario design (DSD and class diagrams for S1-S2). Step 9A persisted: transition map, 46/46 postconditions assigned."
+summary: "Elaboration E1 step 10 in progress: Use Case Realization for S1-S2. Step 9B persisted: 8 DSDs and 8 class diagram deltas; design-consistency 0 errors."
 journal: "journal/E1"
 
 # --- Artifact Lifecycle Tracking ---
@@ -282,15 +289,15 @@ artifacts:
 
     - id: Design Sequence Diagram
       path: 03 Design/Logical View/DSD UC{{#}} {{use-case.name}} - S{{scenario.#}}.sequenceDiagram.plantuml
-      status: not_started
-      created_at_step: null
+      status: persisted
+      created_at_step: 9B
       refined_at_steps: []
       depends_on: [System Sequence Diagram, Operation Contracts, Glossary]
 
     - id: Logical View Class Diagram
       path: 03 Design/Logical View/{{fully.qualified.package}}.classDiagram.plantuml
-      status: not_started
-      created_at_step: null
+      status: persisted
+      created_at_step: 9B
       refined_at_steps: []
       depends_on: [Supplementary Specification, Use Case Model, Design Sequence Diagram]
 

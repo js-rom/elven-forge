@@ -1,0 +1,13 @@
+{
+  "chars": 699,
+  "date": "2026-12-16",
+  "domain": "elven-forge",
+  "iteration": "E1",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 9B aprobado con 'OK PASO 9B'. Persistidos 8 DSD (UC11 S1-S4, UC06 S1-S4) y 8 diagramas de clases de los paquetes tocados (orchestration.phases, execution.paths, execution.gates, execution.indexing, storage.conventions, storage.schema, method.flows, method.contracts) en 03 Design/Logical View/. 20 clasificadores. design-consistency.ps1 sobre la carpeta real: errors=0 warnings=0 dsds=8 source=no. PlantUML -checkonly 16/16. Fallback: instructions/design-sequence-diagram.md no existe; se uso template plantuml.plantuml y skill sequence-diagram. Operation name registry (SSD->entry point->classifier) aportado en el paso y pendiente de consolidar en SW Arch Doc. S3/S4 quedan slice sin DSD/UCR.",
+  "source": "gate.py + state.yaml + design-consistency.ps1",
+  "step": "9B",
+  "token": "OK 9B",
+  "type": "step-note"
+}

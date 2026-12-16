@@ -1,0 +1,13 @@
+@startuml elvenforge.method.contracts.classDiagram
+allow_mixing
+
+package "elvenforge.method.contracts" {
+
+  class ContractDocument {
+    - kind: String
+    - path: String
+    + rules(): String
+  }
+
+}
+@enduml

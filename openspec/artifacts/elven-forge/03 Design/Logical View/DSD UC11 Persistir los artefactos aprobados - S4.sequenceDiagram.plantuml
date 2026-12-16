@@ -1,0 +1,66 @@
+@startuml DSD_UC11_S4
+title DSD - UC11 Persistir los artefactos aprobados - S4 LOTE INCOMPLETO
+
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "paths : DomainPaths\n(elvenforge.execution.paths)" as DomainPaths
+participant "artifact : ArtifactRecord\n(elvenforge.storage.conventions)" as ArtifactRecord
+participant "journal : JournalRecord\n(elvenforge.storage.conventions)" as JournalRecord
+participant "jindex : JournalIndex\n(elvenforge.storage.conventions)" as JournalIndex
+participant "index : ArtifactIndex\n(elvenforge.execution.indexing)" as ArtifactIndex
+participant "state : StateDocument\n(elvenforge.storage.conventions)" as StateDocument
+
+[-> PhaseDriver : persistStep(step, artifacts)
+activate PhaseDriver
+PhaseDriver -> DomainPaths : resolveDomain(domain)
+activate DomainPaths
+DomainPaths --> PhaseDriver : domainDir
+deactivate DomainPaths
+PhaseDriver -> DomainPaths : resolveArtifactPath(domainDir, path)
+activate DomainPaths
+DomainPaths --> PhaseDriver : resolvedPath
+deactivate DomainPaths
+PhaseDriver -> ArtifactRecord : status()
+activate ArtifactRecord
+ArtifactRecord --> PhaseDriver : approved
+deactivate ArtifactRecord
+PhaseDriver -> JournalRecord : create(step, incompleteBatch)
+activate JournalRecord
+JournalRecord --> PhaseDriver : record
+deactivate JournalRecord
+PhaseDriver -> JournalIndex : rebuild()
+activate JournalIndex
+JournalIndex --> PhaseDriver : done
+deactivate JournalIndex
+PhaseDriver -> ArtifactIndex : verifyBatch(step, state)
+activate ArtifactIndex
+ArtifactIndex --> PhaseDriver : pendingArtifacts
+deactivate ArtifactIndex
+PhaseDriver -> StateDocument : save()
+activate StateDocument
+StateDocument --> PhaseDriver : saved
+deactivate StateDocument
+PhaseDriver -->] : incompleteBatch(pendingArtifacts)
+deactivate PhaseDriver
+
+[-> PhaseDriver : persistStep(step, pendingArtifacts)
+activate PhaseDriver
+PhaseDriver -> DomainPaths : resolveArtifactPath(domainDir, path)
+activate DomainPaths
+DomainPaths --> PhaseDriver : resolvedPath
+deactivate DomainPaths
+PhaseDriver -> ArtifactRecord : markPersisted()
+activate ArtifactRecord
+ArtifactRecord --> PhaseDriver : done
+deactivate ArtifactRecord
+PhaseDriver -> JournalIndex : rebuild()
+activate JournalIndex
+JournalIndex --> PhaseDriver : done
+deactivate JournalIndex
+PhaseDriver -> StateDocument : save()
+activate StateDocument
+StateDocument --> PhaseDriver : saved
+deactivate StateDocument
+PhaseDriver -->] : persistenceResult(writtenPaths, batchComplete)
+deactivate PhaseDriver
+@enduml

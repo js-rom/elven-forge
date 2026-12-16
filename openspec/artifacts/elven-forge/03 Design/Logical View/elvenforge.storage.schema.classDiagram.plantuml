@@ -1,0 +1,15 @@
+@startuml elvenforge.storage.schema.classDiagram
+allow_mixing
+
+package "elvenforge.storage.schema" {
+
+  class SchemaCatalog {
+    - schema: String
+    - schemaFile: String
+    + pathTemplate(artifactId): String
+    + templateFor(artifactId): String
+    + schemaPath(): String
+  }
+
+}
+@enduml

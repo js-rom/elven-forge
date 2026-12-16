@@ -1,0 +1,20 @@
+@startuml DSD_UC06_S3
+title DSD - UC06 Aprobar un paso del flujo - S3 TOKEN FUERA DE ORDEN
+
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "registry : ApprovalRegistry\n(elvenforge.execution.gates)" as ApprovalRegistry
+
+[-> PhaseDriver : approveStep(token)
+activate PhaseDriver
+PhaseDriver -> ApprovalRegistry : isValidToken(token)
+activate ApprovalRegistry
+ApprovalRegistry --> PhaseDriver : true
+deactivate ApprovalRegistry
+PhaseDriver -> ApprovalRegistry : checkOrder(token, state)
+activate ApprovalRegistry
+ApprovalRegistry --> PhaseDriver : false
+deactivate ApprovalRegistry
+PhaseDriver -->] : outOfOrder(expectedStep)
+deactivate PhaseDriver
+@enduml

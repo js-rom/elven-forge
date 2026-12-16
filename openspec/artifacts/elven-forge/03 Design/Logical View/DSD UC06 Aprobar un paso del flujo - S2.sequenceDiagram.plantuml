@@ -1,0 +1,16 @@
+@startuml DSD_UC06_S2
+title DSD - UC06 Aprobar un paso del flujo - S2 TOKEN INVALIDO
+
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "registry : ApprovalRegistry\n(elvenforge.execution.gates)" as ApprovalRegistry
+
+[-> PhaseDriver : approveStep(token)
+activate PhaseDriver
+PhaseDriver -> ApprovalRegistry : isValidToken(token)
+activate ApprovalRegistry
+ApprovalRegistry --> PhaseDriver : false
+deactivate ApprovalRegistry
+PhaseDriver -->] : invalidToken(expectedToken)
+deactivate PhaseDriver
+@enduml

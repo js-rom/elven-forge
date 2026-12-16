@@ -1,0 +1,20 @@
+@startuml elvenforge.execution.gates.classDiagram
+allow_mixing
+
+package "elvenforge.execution.gates" {
+
+  class ApprovalRegistry {
+    - gates: FlowManifest
+    + isValidToken(token): boolean
+    + normalizeToken(token): String
+    + checkOrder(token, state): boolean
+    + isAlreadyApproved(phase, step, state): boolean
+    + recordApproval(phase, step, token, state): ApprovalRecord
+  }
+
+}
+
+ApprovalRegistry ..> FlowManifest
+ApprovalRegistry ..> StateDocument
+ApprovalRegistry ..> ApprovalRecord
+@enduml

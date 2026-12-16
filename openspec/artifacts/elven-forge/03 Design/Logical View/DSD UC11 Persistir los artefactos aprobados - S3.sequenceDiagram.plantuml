@@ -1,0 +1,49 @@
+@startuml DSD_UC11_S3
+title DSD - UC11 Persistir los artefactos aprobados - S3 RUTA NO RESOLUBLE
+
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "paths : DomainPaths\n(elvenforge.execution.paths)" as DomainPaths
+participant "artifact : ArtifactRecord\n(elvenforge.storage.conventions)" as ArtifactRecord
+participant "journal : JournalRecord\n(elvenforge.storage.conventions)" as JournalRecord
+participant "jindex : JournalIndex\n(elvenforge.storage.conventions)" as JournalIndex
+participant "state : StateDocument\n(elvenforge.storage.conventions)" as StateDocument
+
+[-> PhaseDriver : persistStep(step, artifacts)
+activate PhaseDriver
+PhaseDriver -> DomainPaths : resolveDomain(domain)
+activate DomainPaths
+DomainPaths --> PhaseDriver : domainDir
+deactivate DomainPaths
+PhaseDriver -> DomainPaths : resolveArtifactPath(domainDir, path)
+activate DomainPaths
+DomainPaths --> PhaseDriver : unresolvedPlaceholder
+deactivate DomainPaths
+PhaseDriver -->] : unresolvableArtifact(artifact, missingPlaceholder)
+deactivate PhaseDriver
+
+[-> PhaseDriver : persistStep(step, artifacts, explicitFile)
+activate PhaseDriver
+PhaseDriver -> DomainPaths : resolveArtifactPath(domainDir, explicitFile)
+activate DomainPaths
+DomainPaths --> PhaseDriver : explicitPath
+deactivate DomainPaths
+PhaseDriver -> ArtifactRecord : markPersisted()
+activate ArtifactRecord
+ArtifactRecord --> PhaseDriver : done
+deactivate ArtifactRecord
+PhaseDriver -> JournalRecord : create(step, evidence)
+activate JournalRecord
+JournalRecord --> PhaseDriver : record
+deactivate JournalRecord
+PhaseDriver -> JournalIndex : rebuild()
+activate JournalIndex
+JournalIndex --> PhaseDriver : done
+deactivate JournalIndex
+PhaseDriver -> StateDocument : save()
+activate StateDocument
+StateDocument --> PhaseDriver : saved
+deactivate StateDocument
+PhaseDriver -->] : persistenceResult(writtenPaths, batchComplete)
+deactivate PhaseDriver
+@enduml

@@ -1,0 +1,51 @@
+@startuml DSD_UC06_S1
+title DSD - UC06 Aprobar un paso del flujo - S1 APROBACION VALIDA
+
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "registry : ApprovalRegistry\n(elvenforge.execution.gates)" as ApprovalRegistry
+participant "manifest : FlowManifest\n(elvenforge.method.flows)" as FlowManifest
+participant "approval : ApprovalRecord\n(elvenforge.storage.conventions)" as ApprovalRecord
+participant "state : StateDocument\n(elvenforge.storage.conventions)" as StateDocument
+
+[-> PhaseDriver : approveStep(token)
+activate PhaseDriver
+PhaseDriver -> ApprovalRegistry : isValidToken(token)
+activate ApprovalRegistry
+ApprovalRegistry --> PhaseDriver : true
+deactivate ApprovalRegistry
+PhaseDriver -> ApprovalRegistry : normalizeToken(token)
+activate ApprovalRegistry
+ApprovalRegistry --> PhaseDriver : canonical
+deactivate ApprovalRegistry
+PhaseDriver -> ApprovalRegistry : checkOrder(canonical, state)
+activate ApprovalRegistry
+ApprovalRegistry -> FlowManifest : gateToken(step)
+activate FlowManifest
+FlowManifest --> ApprovalRegistry : gateToken
+deactivate FlowManifest
+ApprovalRegistry --> PhaseDriver : true
+deactivate ApprovalRegistry
+PhaseDriver -> ApprovalRegistry : recordApproval(phase, step, canonical, state)
+activate ApprovalRegistry
+ApprovalRegistry -> ApprovalRecord : create(phase, step, canonical, token)
+activate ApprovalRecord
+ApprovalRecord --> ApprovalRegistry : approval
+deactivate ApprovalRecord
+ApprovalRegistry --> PhaseDriver : approval
+deactivate ApprovalRegistry
+PhaseDriver -> StateDocument : appendApproval(approval)
+activate StateDocument
+StateDocument --> PhaseDriver : done
+deactivate StateDocument
+PhaseDriver -> StateDocument : advanceStep(step)
+activate StateDocument
+StateDocument --> PhaseDriver : nextStep
+deactivate StateDocument
+PhaseDriver -> StateDocument : save()
+activate StateDocument
+StateDocument --> PhaseDriver : saved
+deactivate StateDocument
+PhaseDriver -->] : approvalResult(state, nextStep)
+deactivate PhaseDriver
+@enduml

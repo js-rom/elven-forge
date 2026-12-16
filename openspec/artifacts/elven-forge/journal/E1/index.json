@@ -56,6 +56,13 @@
       "file": "notes/007-9A-2026-12-16.json",
       "step": "9A",
       "type": "step-note"
+    },
+    {
+      "chars": 699,
+      "date": "2026-12-16",
+      "file": "notes/008-9B-2026-12-16.json",
+      "step": "9B",
+      "type": "step-note"
     }
   ]
 }
