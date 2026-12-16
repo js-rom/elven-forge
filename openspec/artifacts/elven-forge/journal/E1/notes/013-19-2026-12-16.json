@@ -1,0 +1,13 @@
+{
+  "chars": 425,
+  "date": "2026-12-16",
+  "domain": "elven-forge",
+  "iteration": "E1",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 19 (phase close) no ejecutado: cobertura de requisitos 4/18 UCs (22.2%) frente al objetivo del 100%; quedan 14 UCs sin elaboracion. El navegador elige la Opcion B: no cerrar la fase y abrir una nueva iteracion desde PASO 1. No se cambia status a completed. Se transiciona a E2 en la misma fase elaboration; E1 permanece cerrada como iteracion en el ledger/history (2 dias efectivos, media 0.5 dias/UC, reliability high).",
+  "source": "user decision (Option B) + state.yaml",
+  "step": "19",
+  "token": "",
+  "type": "step-note"
+}
