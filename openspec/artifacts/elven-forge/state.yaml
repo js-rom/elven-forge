@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-16
 
-current_step: 17
-last_approved_step: 13
-approved_steps: [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13]
-pending_steps: [17, 18, 19]
+current_step: 18
+last_approved_step: 17
+approved_steps: [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17]
+pending_steps: [18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -168,10 +168,17 @@ approvals:
     draft_hash: null
     persisted_hash: null
     at: 2026-12-16T13:29:48
+  - phase: elaboration
+    step: "17"
+    canonical: "OK 17"
+    token: "OK PASO 17"
+    draft_hash: null
+    persisted_hash: null
+    at: 2026-12-16T13:42:08
 
 # --- Iteration Scope ---
 scope: "E1: Elven-Forge architecture recovered from the implementation"
-summary: "Elaboration E1 step 17 in progress: cycle close. Step 13 persisted: SW Architecture Document, Design Decisions (D01-D12), 4 Process Views and E1 Architecture Delta."
+summary: "Elaboration E1 step 18 in progress: Elaboration History + Flow Audit. Step 17 cycle close confirmed: all approved artifacts persisted master-only."
 journal: "journal/E1"
 
 # --- Artifact Lifecycle Tracking ---
