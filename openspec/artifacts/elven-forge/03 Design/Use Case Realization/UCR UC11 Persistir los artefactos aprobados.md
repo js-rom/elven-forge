@@ -53,21 +53,21 @@ Esta realización materializa UC11 Persistir los artefactos aprobados en el dise
 
 #### Design Sequence Diagram
 
-![DSD UC11 Persistir los artefactos aprobados - S1 PERSISTENCIA COMPLETA](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/DSD%20UC11%20Persistir%20los%20artefactos%20aprobados%20-%20S1.sequenceDiagram/DSD_UC11_S1.svg)
+![DSD UC11 Persistir los artefactos aprobados - S1 PERSISTENCIA COMPLETA](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/DSD%20UC11%20Persistir%20los%20artefactos%20aprobados%20-%20S1.sequenceDiagram/DSD_UC11_S1.svg)
 
 #### Design Class Diagram (Scenario Slice)
 
-![elvenforge.orchestration.phases class diagram - S1 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.orchestration.phases.classDiagram/elvenforge.orchestration.phases.classDiagram.svg)
+![elvenforge.orchestration.phases class diagram - S1 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.orchestration.phases.classDiagram/elvenforge.orchestration.phases.classDiagram.svg)
 
-![elvenforge.execution.paths class diagram - S1 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.paths.classDiagram/elvenforge.execution.paths.classDiagram.svg)
+![elvenforge.execution.paths class diagram - S1 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.paths.classDiagram/elvenforge.execution.paths.classDiagram.svg)
 
-![elvenforge.execution.indexing class diagram - S1 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.indexing.classDiagram/elvenforge.execution.indexing.classDiagram.svg)
+![elvenforge.execution.indexing class diagram - S1 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.indexing.classDiagram/elvenforge.execution.indexing.classDiagram.svg)
 
-![elvenforge.storage.conventions class diagram - S1 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.storage.conventions.classDiagram/elvenforge.storage.conventions.classDiagram.svg)
+![elvenforge.storage.conventions class diagram - S1 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.storage.conventions.classDiagram/elvenforge.storage.conventions.classDiagram.svg)
 
-![elvenforge.storage.schema class diagram - S1 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.storage.schema.classDiagram/elvenforge.storage.schema.classDiagram.svg)
+![elvenforge.storage.schema class diagram - S1 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.storage.schema.classDiagram/elvenforge.storage.schema.classDiagram.svg)
 
-![elvenforge.method.contracts class diagram - S1 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.method.contracts.classDiagram/elvenforge.method.contracts.classDiagram.svg)
+![elvenforge.method.contracts class diagram - S1 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.method.contracts.classDiagram/elvenforge.method.contracts.classDiagram.svg)
 
 #### Operation Contract Postcondition Satisfaction
 
@@ -94,15 +94,15 @@ Esta realización materializa UC11 Persistir los artefactos aprobados en el dise
 
 #### Design Sequence Diagram
 
-![DSD UC11 Persistir los artefactos aprobados - S2 DOMINIO NO RESUELTO](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/DSD%20UC11%20Persistir%20los%20artefactos%20aprobados%20-%20S2.sequenceDiagram/DSD_UC11_S2.svg)
+![DSD UC11 Persistir los artefactos aprobados - S2 DOMINIO NO RESUELTO](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/DSD%20UC11%20Persistir%20los%20artefactos%20aprobados%20-%20S2.sequenceDiagram/DSD_UC11_S2.svg)
 
 #### Design Class Diagram (Scenario Slice)
 
-![elvenforge.orchestration.phases class diagram - S2 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.orchestration.phases.classDiagram/elvenforge.orchestration.phases.classDiagram.svg)
+![elvenforge.orchestration.phases class diagram - S2 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.orchestration.phases.classDiagram/elvenforge.orchestration.phases.classDiagram.svg)
 
-![elvenforge.execution.paths class diagram - S2 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.paths.classDiagram/elvenforge.execution.paths.classDiagram.svg)
+![elvenforge.execution.paths class diagram - S2 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.paths.classDiagram/elvenforge.execution.paths.classDiagram.svg)
 
-![elvenforge.storage.conventions class diagram - S2 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.storage.conventions.classDiagram/elvenforge.storage.conventions.classDiagram.svg)
+![elvenforge.storage.conventions class diagram - S2 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.storage.conventions.classDiagram/elvenforge.storage.conventions.classDiagram.svg)
 
 #### Operation Contract Postcondition Satisfaction
 
@@ -126,17 +126,17 @@ Esta realización materializa UC11 Persistir los artefactos aprobados en el dise
 
 #### Design Sequence Diagram
 
-![DSD UC11 Persistir los artefactos aprobados - S3 RUTA NO RESOLUBLE](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/DSD%20UC11%20Persistir%20los%20artefactos%20aprobados%20-%20S3.sequenceDiagram/DSD_UC11_S3.svg)
+![DSD UC11 Persistir los artefactos aprobados - S3 RUTA NO RESOLUBLE](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/DSD%20UC11%20Persistir%20los%20artefactos%20aprobados%20-%20S3.sequenceDiagram/DSD_UC11_S3.svg)
 
 #### Design Class Diagram (Scenario Slice)
 
-![elvenforge.orchestration.phases class diagram - S3 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.orchestration.phases.classDiagram/elvenforge.orchestration.phases.classDiagram.svg)
+![elvenforge.orchestration.phases class diagram - S3 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.orchestration.phases.classDiagram/elvenforge.orchestration.phases.classDiagram.svg)
 
-![elvenforge.execution.paths class diagram - S3 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.paths.classDiagram/elvenforge.execution.paths.classDiagram.svg)
+![elvenforge.execution.paths class diagram - S3 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.paths.classDiagram/elvenforge.execution.paths.classDiagram.svg)
 
-![elvenforge.storage.conventions class diagram - S3 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.storage.conventions.classDiagram/elvenforge.storage.conventions.classDiagram.svg)
+![elvenforge.storage.conventions class diagram - S3 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.storage.conventions.classDiagram/elvenforge.storage.conventions.classDiagram.svg)
 
-![elvenforge.storage.schema class diagram - S3 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.storage.schema.classDiagram/elvenforge.storage.schema.classDiagram.svg)
+![elvenforge.storage.schema class diagram - S3 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.storage.schema.classDiagram/elvenforge.storage.schema.classDiagram.svg)
 
 #### Operation Contract Postcondition Satisfaction
 
@@ -162,17 +162,17 @@ Esta realización materializa UC11 Persistir los artefactos aprobados en el dise
 
 #### Design Sequence Diagram
 
-![DSD UC11 Persistir los artefactos aprobados - S4 LOTE INCOMPLETO](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/DSD%20UC11%20Persistir%20los%20artefactos%20aprobados%20-%20S4.sequenceDiagram/DSD_UC11_S4.svg)
+![DSD UC11 Persistir los artefactos aprobados - S4 LOTE INCOMPLETO](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/DSD%20UC11%20Persistir%20los%20artefactos%20aprobados%20-%20S4.sequenceDiagram/DSD_UC11_S4.svg)
 
 #### Design Class Diagram (Scenario Slice)
 
-![elvenforge.orchestration.phases class diagram - S4 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.orchestration.phases.classDiagram/elvenforge.orchestration.phases.classDiagram.svg)
+![elvenforge.orchestration.phases class diagram - S4 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.orchestration.phases.classDiagram/elvenforge.orchestration.phases.classDiagram.svg)
 
-![elvenforge.execution.paths class diagram - S4 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.paths.classDiagram/elvenforge.execution.paths.classDiagram.svg)
+![elvenforge.execution.paths class diagram - S4 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.paths.classDiagram/elvenforge.execution.paths.classDiagram.svg)
 
-![elvenforge.execution.indexing class diagram - S4 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.indexing.classDiagram/elvenforge.execution.indexing.classDiagram.svg)
+![elvenforge.execution.indexing class diagram - S4 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.indexing.classDiagram/elvenforge.execution.indexing.classDiagram.svg)
 
-![elvenforge.storage.conventions class diagram - S4 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.storage.conventions.classDiagram/elvenforge.storage.conventions.classDiagram.svg)
+![elvenforge.storage.conventions class diagram - S4 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.storage.conventions.classDiagram/elvenforge.storage.conventions.classDiagram.svg)
 
 #### Operation Contract Postcondition Satisfaction
 
@@ -189,17 +189,17 @@ Esta realización materializa UC11 Persistir los artefactos aprobados en el dise
 
 ## Consolidated Design Class View (Use Case Level)
 
-![elvenforge.execution.indexing class diagram - UC11 Persistir los artefactos aprobados](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.indexing.classDiagram/elvenforge.execution.indexing.classDiagram.svg)
+![elvenforge.execution.indexing class diagram - UC11 Persistir los artefactos aprobados](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.indexing.classDiagram/elvenforge.execution.indexing.classDiagram.svg)
 
-![elvenforge.execution.paths class diagram - UC11 Persistir los artefactos aprobados](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.paths.classDiagram/elvenforge.execution.paths.classDiagram.svg)
+![elvenforge.execution.paths class diagram - UC11 Persistir los artefactos aprobados](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.paths.classDiagram/elvenforge.execution.paths.classDiagram.svg)
 
-![elvenforge.method.contracts class diagram - UC11 Persistir los artefactos aprobados](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.method.contracts.classDiagram/elvenforge.method.contracts.classDiagram.svg)
+![elvenforge.method.contracts class diagram - UC11 Persistir los artefactos aprobados](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.method.contracts.classDiagram/elvenforge.method.contracts.classDiagram.svg)
 
-![elvenforge.orchestration.phases class diagram - UC11 Persistir los artefactos aprobados](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.orchestration.phases.classDiagram/elvenforge.orchestration.phases.classDiagram.svg)
+![elvenforge.orchestration.phases class diagram - UC11 Persistir los artefactos aprobados](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.orchestration.phases.classDiagram/elvenforge.orchestration.phases.classDiagram.svg)
 
-![elvenforge.storage.conventions class diagram - UC11 Persistir los artefactos aprobados](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.storage.conventions.classDiagram/elvenforge.storage.conventions.classDiagram.svg)
+![elvenforge.storage.conventions class diagram - UC11 Persistir los artefactos aprobados](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.storage.conventions.classDiagram/elvenforge.storage.conventions.classDiagram.svg)
 
-![elvenforge.storage.schema class diagram - UC11 Persistir los artefactos aprobados](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.storage.schema.classDiagram/elvenforge.storage.schema.classDiagram.svg)
+![elvenforge.storage.schema class diagram - UC11 Persistir los artefactos aprobados](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.storage.schema.classDiagram/elvenforge.storage.schema.classDiagram.svg)
 
 ## Validation Checklist
 

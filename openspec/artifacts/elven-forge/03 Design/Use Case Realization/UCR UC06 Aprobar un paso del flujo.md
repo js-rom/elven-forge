@@ -51,17 +51,17 @@ Esta realización materializa UC06 Aprobar un paso del flujo: PhaseDriver es el 
 
 #### Design Sequence Diagram
 
-![DSD UC06 Aprobar un paso del flujo - S1 APROBACIÓN VÁLIDA](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/DSD%20UC06%20Aprobar%20un%20paso%20del%20flujo%20-%20S1.sequenceDiagram/DSD_UC06_S1.svg)
+![DSD UC06 Aprobar un paso del flujo - S1 APROBACIÓN VÁLIDA](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/DSD%20UC06%20Aprobar%20un%20paso%20del%20flujo%20-%20S1.sequenceDiagram/DSD_UC06_S1.svg)
 
 #### Design Class Diagram (Scenario Slice)
 
-![elvenforge.orchestration.phases class diagram - S1 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.orchestration.phases.classDiagram/elvenforge.orchestration.phases.classDiagram.svg)
+![elvenforge.orchestration.phases class diagram - S1 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.orchestration.phases.classDiagram/elvenforge.orchestration.phases.classDiagram.svg)
 
-![elvenforge.execution.gates class diagram - S1 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.gates.classDiagram/elvenforge.execution.gates.classDiagram.svg)
+![elvenforge.execution.gates class diagram - S1 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.gates.classDiagram/elvenforge.execution.gates.classDiagram.svg)
 
-![elvenforge.method.flows class diagram - S1 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.method.flows.classDiagram/elvenforge.method.flows.classDiagram.svg)
+![elvenforge.method.flows class diagram - S1 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.method.flows.classDiagram/elvenforge.method.flows.classDiagram.svg)
 
-![elvenforge.storage.conventions class diagram - S1 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.storage.conventions.classDiagram/elvenforge.storage.conventions.classDiagram.svg)
+![elvenforge.storage.conventions class diagram - S1 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.storage.conventions.classDiagram/elvenforge.storage.conventions.classDiagram.svg)
 
 #### Operation Contract Postcondition Satisfaction
 
@@ -88,13 +88,13 @@ Esta realización materializa UC06 Aprobar un paso del flujo: PhaseDriver es el 
 
 #### Design Sequence Diagram
 
-![DSD UC06 Aprobar un paso del flujo - S2 TOKEN INVÁLIDO](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/DSD%20UC06%20Aprobar%20un%20paso%20del%20flujo%20-%20S2.sequenceDiagram/DSD_UC06_S2.svg)
+![DSD UC06 Aprobar un paso del flujo - S2 TOKEN INVÁLIDO](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/DSD%20UC06%20Aprobar%20un%20paso%20del%20flujo%20-%20S2.sequenceDiagram/DSD_UC06_S2.svg)
 
 #### Design Class Diagram (Scenario Slice)
 
-![elvenforge.orchestration.phases class diagram - S2 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.orchestration.phases.classDiagram/elvenforge.orchestration.phases.classDiagram.svg)
+![elvenforge.orchestration.phases class diagram - S2 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.orchestration.phases.classDiagram/elvenforge.orchestration.phases.classDiagram.svg)
 
-![elvenforge.execution.gates class diagram - S2 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.gates.classDiagram/elvenforge.execution.gates.classDiagram.svg)
+![elvenforge.execution.gates class diagram - S2 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.gates.classDiagram/elvenforge.execution.gates.classDiagram.svg)
 
 #### Operation Contract Postcondition Satisfaction
 
@@ -117,13 +117,13 @@ Esta realización materializa UC06 Aprobar un paso del flujo: PhaseDriver es el 
 
 #### Design Sequence Diagram
 
-![DSD UC06 Aprobar un paso del flujo - S3 TOKEN FUERA DE ORDEN](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/DSD%20UC06%20Aprobar%20un%20paso%20del%20flujo%20-%20S3.sequenceDiagram/DSD_UC06_S3.svg)
+![DSD UC06 Aprobar un paso del flujo - S3 TOKEN FUERA DE ORDEN](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/DSD%20UC06%20Aprobar%20un%20paso%20del%20flujo%20-%20S3.sequenceDiagram/DSD_UC06_S3.svg)
 
 #### Design Class Diagram (Scenario Slice)
 
-![elvenforge.orchestration.phases class diagram - S3 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.orchestration.phases.classDiagram/elvenforge.orchestration.phases.classDiagram.svg)
+![elvenforge.orchestration.phases class diagram - S3 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.orchestration.phases.classDiagram/elvenforge.orchestration.phases.classDiagram.svg)
 
-![elvenforge.execution.gates class diagram - S3 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.gates.classDiagram/elvenforge.execution.gates.classDiagram.svg)
+![elvenforge.execution.gates class diagram - S3 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.gates.classDiagram/elvenforge.execution.gates.classDiagram.svg)
 
 #### Operation Contract Postcondition Satisfaction
 
@@ -146,15 +146,15 @@ Esta realización materializa UC06 Aprobar un paso del flujo: PhaseDriver es el 
 
 #### Design Sequence Diagram
 
-![DSD UC06 Aprobar un paso del flujo - S4 PASO YA APROBADO](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/DSD%20UC06%20Aprobar%20un%20paso%20del%20flujo%20-%20S4.sequenceDiagram/DSD_UC06_S4.svg)
+![DSD UC06 Aprobar un paso del flujo - S4 PASO YA APROBADO](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/DSD%20UC06%20Aprobar%20un%20paso%20del%20flujo%20-%20S4.sequenceDiagram/DSD_UC06_S4.svg)
 
 #### Design Class Diagram (Scenario Slice)
 
-![elvenforge.orchestration.phases class diagram - S4 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.orchestration.phases.classDiagram/elvenforge.orchestration.phases.classDiagram.svg)
+![elvenforge.orchestration.phases class diagram - S4 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.orchestration.phases.classDiagram/elvenforge.orchestration.phases.classDiagram.svg)
 
-![elvenforge.execution.gates class diagram - S4 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.gates.classDiagram/elvenforge.execution.gates.classDiagram.svg)
+![elvenforge.execution.gates class diagram - S4 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.gates.classDiagram/elvenforge.execution.gates.classDiagram.svg)
 
-![elvenforge.storage.conventions class diagram - S4 slice](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.storage.conventions.classDiagram/elvenforge.storage.conventions.classDiagram.svg)
+![elvenforge.storage.conventions class diagram - S4 slice](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.storage.conventions.classDiagram/elvenforge.storage.conventions.classDiagram.svg)
 
 #### Operation Contract Postcondition Satisfaction
 
@@ -170,13 +170,13 @@ Esta realización materializa UC06 Aprobar un paso del flujo: PhaseDriver es el 
 
 ## Consolidated Design Class View (Use Case Level)
 
-![elvenforge.execution.gates class diagram - UC06 Aprobar un paso del flujo](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.gates.classDiagram/elvenforge.execution.gates.classDiagram.svg)
+![elvenforge.execution.gates class diagram - UC06 Aprobar un paso del flujo](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.execution.gates.classDiagram/elvenforge.execution.gates.classDiagram.svg)
 
-![elvenforge.method.flows class diagram - UC06 Aprobar un paso del flujo](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.method.flows.classDiagram/elvenforge.method.flows.classDiagram.svg)
+![elvenforge.method.flows class diagram - UC06 Aprobar un paso del flujo](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.method.flows.classDiagram/elvenforge.method.flows.classDiagram.svg)
 
-![elvenforge.orchestration.phases class diagram - UC06 Aprobar un paso del flujo](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.orchestration.phases.classDiagram/elvenforge.orchestration.phases.classDiagram.svg)
+![elvenforge.orchestration.phases class diagram - UC06 Aprobar un paso del flujo](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.orchestration.phases.classDiagram/elvenforge.orchestration.phases.classDiagram.svg)
 
-![elvenforge.storage.conventions class diagram - UC06 Aprobar un paso del flujo](../../../../../../out/.agents/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.storage.conventions.classDiagram/elvenforge.storage.conventions.classDiagram.svg)
+![elvenforge.storage.conventions class diagram - UC06 Aprobar un paso del flujo](../../../../../out/openspec/artifacts/elven-forge/03%20Design/Logical%20View/elvenforge.storage.conventions.classDiagram/elvenforge.storage.conventions.classDiagram.svg)
 
 ## Validation Checklist
 
