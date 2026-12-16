@@ -1,0 +1,13 @@
+{
+  "chars": 757,
+  "date": "2026-12-16",
+  "domain": "elven-forge",
+  "iteration": "E2",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 1 aprobado con 'OK PASO 1' (iteracion E2). Persistidos Requirements Ranking (revision E2, prioridades sin cambios), Iteration Plan 02 E2 Plan.md (14 UCs restantes S1-S14: S1 UC08 y S2 UC02 full con DSD/UCR; S3-S14 slices SSD+contratos; 28 h estimadas, buffer 12 h; calibracion E1: 1 iteracion, 4 UCs, 0.5 dias/UC, confianza low, estimacion por tareas justificada por reutilizacion) y Elaboration Iterations Ledger (registro E2 in_progress abierto con start_ref d14954abf4d703b045f07af602509154c227b8ab, planned_end 2026-12-29, scope 14 UCs, calibracion E1). Estado: current_step 2, last_approved_step 1, approved_steps [1], pending [2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]. E1 permanece cerrada en ledger/history; fase elaboration sigue in_progress.",
+  "source": "gate.py + state.yaml + get-calibration-baseline.ps1",
+  "step": "1",
+  "token": "OK 1",
+  "type": "step-note"
+}

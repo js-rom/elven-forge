@@ -6,6 +6,7 @@
 | :--- | :--- | :--- | :--- |
 | Inception draft | 2026-12-09 | Ranking of the 18 use cases and selection of the 10% for detailed analysis. | js-rom |
 | Elaboration E1 | 2026-12-15 | Reviewed at E1 planning; priorities unchanged. Scope selected for E1: UC11 and UC06 (full analysis) plus slices of UC10 and UC03. | js-rom |
+| Elaboration E2 | 2026-12-16 | Reviewed at E2 planning; priorities unchanged. E2 selects the 14 remaining UCs (S1-S14) to reach 18/18 coverage; see 02 E2 Plan. | js-rom |
 
 ## Ranking Criteria
 

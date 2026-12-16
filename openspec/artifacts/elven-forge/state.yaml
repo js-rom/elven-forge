@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-16
 
-current_step: 1
-last_approved_step: 0
-approved_steps: []
-pending_steps: [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]
+current_step: 2
+last_approved_step: 1
+approved_steps: [1]
+pending_steps: [2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -184,8 +184,8 @@ approvals:
     at: 2026-12-16T13:46:52
 
 # --- Iteration Scope ---
-scope: "E2: cover the 14 remaining use cases to reach 100% elaboration coverage"
-summary: "Elaboration E2 step 1 in progress: Iteration Plan for the 14 remaining UCs. E1 closed without phase close: coverage 4/18."
+scope: "E2: cover the 14 remaining use cases (S1 UC08, S2 UC02 full; S3-S14 slices) to reach 18/18 elaboration coverage"
+summary: "Elaboration E2 step 2 in progress: Domain Model refinement for the 14 remaining UCs. Step 1 persisted: 02 E2 Plan (18/18 coverage plan) and E2 ledger record open."
 journal: "journal/E2"
 
 # --- Artifact Lifecycle Tracking ---
@@ -436,7 +436,7 @@ artifacts:
       path: 08 Project Management/Requirements Ranking.md
       status: persisted
       created_at_step: 6
-      refined_at_steps: []
+      refined_at_steps: [1]
       depends_on: [Vision and Business Case, Use Case Model]
 
     - id: Iteration Plan
@@ -457,7 +457,7 @@ artifacts:
       path: 08 Project Management/Elaboration Iterations Ledger.json
       status: persisted
       created_at_step: 1
-      refined_at_steps: [18]
+      refined_at_steps: [1, 18]
       depends_on: [Iteration Plan, Requirements Ranking, Use Case Model]
 
     - id: Elaboration Iterations History
