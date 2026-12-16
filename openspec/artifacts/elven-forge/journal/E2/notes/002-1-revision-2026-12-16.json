@@ -1,0 +1,13 @@
+{
+  "chars": 604,
+  "date": "2026-12-16",
+  "domain": "elven-forge",
+  "iteration": "E2",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "Revision del PASO 1 (E2) por correccion del navegador: el alcance se limita a los tres primeros UC pendientes del ranking: S1 UC08 (score 9) y S2 UC02 (score 8) full; S3 UC01 (score 7) slice. Los 11 UC restantes (UC04, UC07, UC09, UC12, UC14, UC15, UC05, UC13, UC16, UC17, UC18) se difieren a E3+. Actualizados 02 E2 Plan.md (nueva revision, 3 UCs, 15.5 h, buffer 10 h, calibracion 3 x 0.5 = 1.5 dias, tareas +29 % dentro del margen), Requirements Ranking.md (revision 1) y Elaboration Iterations Ledger.json (scope E2 de 3 UCs). Cobertura esperada al cierre de E2: 7/18 (38.9 %). Estado sigue en PASO 2.",
+  "source": "state.yaml + 02 E2 Plan.md + Elaboration Iterations Ledger.json",
+  "step": "1",
+  "token": "",
+  "type": "step-note"
+}

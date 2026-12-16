@@ -184,8 +184,8 @@ approvals:
     at: 2026-12-16T13:46:52
 
 # --- Iteration Scope ---
-scope: "E2: cover the 14 remaining use cases (S1 UC08, S2 UC02 full; S3-S14 slices) to reach 18/18 elaboration coverage"
-summary: "Elaboration E2 step 2 in progress: Domain Model refinement for the 14 remaining UCs. Step 1 persisted: 02 E2 Plan (18/18 coverage plan) and E2 ledger record open."
+scope: "E2: cover the top three pending use cases (S1 UC08, S2 UC02, S3 UC01) to advance coverage from 4/18 to 7/18"
+summary: "Elaboration E2 step 2 in progress: Domain Model refinement for S1-S3. Step 1 revised: E2 scope limited to UC08, UC02 and UC01; 11 UCs deferred."
 journal: "journal/E2"
 
 # --- Artifact Lifecycle Tracking ---

@@ -2,7 +2,7 @@
   "document_notes": [
     "E1 es la primera iteracion del dominio elven-forge; no existe baseline historico previo.",
     "El rango de E1 (7988a28..3d9c349) incluye commits de documentacion de uso del framework (Plan 2) y un parche del exportador dentro de .agents; no son trabajo de diseno E1 pero cuentan como commits del rango.",
-    "E2 se abre tras la decision de no cerrar la fase (cobertura E1 4/18 = 22.2%); la calibracion usa E1 como unica muestra (confianza baja)."
+    "E2 se abre tras la decision de no cerrar la fase (cobertura E1 4/18 = 22.2%); revision del navegador en PASO 1: alcance limitado a UC08, UC02 y UC01 (3 UCs); la calibracion usa E1 como unica muestra (confianza baja)."
   ],
   "iterations": [
     {
@@ -200,22 +200,11 @@
       "actual_start": "2026-12-16",
       "branch": "main",
       "calibration": {
-        "adjustment": "E2 reutiliza Domain Model, Logical View y arquitectura de E1; solo S1-S2 requieren DSD/UCR y S3-S14 son slices de SSD+contratos (estimacion por tareas 28 h justificada en el plan).",
+        "adjustment": "E2 reutiliza Domain Model, Logical View y arquitectura de E1; solo S1-S2 requieren DSD/UCR y S3 es slice; estimacion por tareas 15.5 h justificada en el plan.",
         "applied_to": [
           "UC08",
           "UC02",
-          "UC01",
-          "UC04",
-          "UC07",
-          "UC09",
-          "UC12",
-          "UC14",
-          "UC15",
-          "UC05",
-          "UC13",
-          "UC16",
-          "UC17",
-          "UC18"
+          "UC01"
         ],
         "confidence": "low",
         "median_days_per_uc": 0.5,
@@ -239,7 +228,7 @@
       "include_in_average": false,
       "iteration": "E2",
       "method": "commit_range_author_date_v1",
-      "notes": "E2 abierta en PASO 1 (2026-12-16) tras decision del navegador de no cerrar la fase (cobertura E1 4/18). Alcance: 14 UCs restantes; S1 UC08 y S2 UC02 full, S3-S14 slices SSD+contratos. Cut line: recortar S11-S14 primero. start_ref = commit de transicion a E2.",
+      "notes": "E2 abierta en PASO 1 (2026-12-16) tras decision del navegador de no cerrar la fase (cobertura E1 4/18). Revision 1 del PASO 1: alcance limitado a los 3 primeros UC pendientes del ranking (S1 UC08, S2 UC02 full; S3 UC01 slice); 11 UCs diferidos a E3+. Cut line: T8 y despues S3. start_ref = commit de transicion a E2.",
       "phase": "elaboration",
       "planned_end": "2026-12-29",
       "planned_start": "2026-12-16",
@@ -262,72 +251,6 @@
           "delivery_type": "slice",
           "name": "Iniciar un proyecto UP",
           "uc": "UC01"
-        },
-        {
-          "counts_for_average": true,
-          "delivery_type": "slice",
-          "name": "Ejecutar una iteracion de construccion",
-          "uc": "UC04"
-        },
-        {
-          "counts_for_average": true,
-          "delivery_type": "slice",
-          "name": "Recuperar el contexto de trabajo",
-          "uc": "UC07"
-        },
-        {
-          "counts_for_average": true,
-          "delivery_type": "slice",
-          "name": "Resolver el paso actual",
-          "uc": "UC09"
-        },
-        {
-          "counts_for_average": true,
-          "delivery_type": "slice",
-          "name": "Extender el flujo",
-          "uc": "UC12"
-        },
-        {
-          "counts_for_average": true,
-          "delivery_type": "slice",
-          "name": "Verificar la paridad del metodo",
-          "uc": "UC14"
-        },
-        {
-          "counts_for_average": true,
-          "delivery_type": "slice",
-          "name": "Instalar y actualizar el framework",
-          "uc": "UC15"
-        },
-        {
-          "counts_for_average": true,
-          "delivery_type": "slice",
-          "name": "Ejecutar la transicion",
-          "uc": "UC05"
-        },
-        {
-          "counts_for_average": true,
-          "delivery_type": "slice",
-          "name": "Portar el flujo a otro CLI",
-          "uc": "UC13"
-        },
-        {
-          "counts_for_average": true,
-          "delivery_type": "slice",
-          "name": "Publicar una version del framework",
-          "uc": "UC16"
-        },
-        {
-          "counts_for_average": true,
-          "delivery_type": "slice",
-          "name": "Consultar el estado del proceso",
-          "uc": "UC17"
-        },
-        {
-          "counts_for_average": true,
-          "delivery_type": "slice",
-          "name": "Consultar la evidencia de aprobaciones",
-          "uc": "UC18"
         }
       ],
       "shared_boundary_days": [],
