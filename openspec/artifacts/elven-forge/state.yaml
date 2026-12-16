@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-16
 
-current_step: 2
-last_approved_step: 1
-approved_steps: [1]
-pending_steps: [2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]
+current_step: 3
+last_approved_step: 2
+approved_steps: [1, 2]
+pending_steps: [3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -185,7 +185,7 @@ approvals:
 
 # --- Iteration Scope ---
 scope: "E2: cover the top three pending use cases (S1 UC08, S2 UC02, S3 UC01) to advance coverage from 4/18 to 7/18"
-summary: "Elaboration E2 step 2 in progress: Domain Model refinement for S1-S3. Step 1 revised: E2 scope limited to UC08, UC02 and UC01; 11 UCs deferred."
+summary: "Elaboration E2 step 3 in progress: System Sequence Diagrams for S1-S3 (UC08, UC02, UC01). Step 2 persisted: Domain Model/Semantics/Invariants delta (Router, SessionBinding, I25-I29)."
 journal: "journal/E2"
 
 # --- Artifact Lifecycle Tracking ---
@@ -198,21 +198,21 @@ artifacts:
       path: 01 Business Modeling/Domain Model.md
       status: persisted
       created_at_step: 2
-      refined_at_steps: []
+      refined_at_steps: [2]
       depends_on: [Glossary]
 
     - id: Domain Semantics
       path: 01 Business Modeling/Domain Semantics.md
       status: persisted
       created_at_step: 2
-      refined_at_steps: []
+      refined_at_steps: [2]
       depends_on: [Domain Model, Glossary]
 
     - id: Domain Invariants
       path: 01 Business Modeling/Domain Invariants.md
       status: persisted
       created_at_step: 2
-      refined_at_steps: []
+      refined_at_steps: [2]
       depends_on: [Domain Model, Domain Rules]
 
   02 Requirements:

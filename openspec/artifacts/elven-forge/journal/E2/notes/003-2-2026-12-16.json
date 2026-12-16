@@ -1,0 +1,13 @@
+{
+  "chars": 588,
+  "date": "2026-12-16",
+  "domain": "elven-forge",
+  "iteration": "E2",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 2 aprobado con 'OK PASO 2' (iteracion E2, alcance S1-S3). Persistidos Domain Model, Domain Semantics y Domain Invariants con el delta E2: Router, SessionBinding, Domain.configPath; decisiones de estructura E2-1..E2-3; invariantes I25-I29 (pin de sesion, entrada unica del router, schema activo obligatorio, cierre de inception tras lote persistido, registro del dominio y estado inicial antes del primer paso). PlantUML 5/5 checkonly OK; validate_step --step 2 ok. Estado: current_step 3, last_approved_step 2, approved_steps [1, 2], pending [3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19].",
+  "source": "gate.py + state.yaml + validate_step.py",
+  "step": "2",
+  "token": "OK 2",
+  "type": "step-note"
+}

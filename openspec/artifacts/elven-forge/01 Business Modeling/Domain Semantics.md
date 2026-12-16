@@ -18,13 +18,14 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
 | Version | Date | Description | Author |
 | :--- | :--- | :--- | :--- |
 | E1 draft | 2026-12-15 | First semantics of the Elven-Forge domain: Process, Memory, Validation and Extension. | js-rom |
+| E2 draft | 2026-12-16 | E2 delta scoped to S1-S3: Router, SessionBinding, domain resolution lifecycle, project start and inception closure. | js-rom |
 
 ## Related Invariants
 
 | Section | Related invariants |
 | :--- | :--- |
-| Proceso Semantics | I1, I2, I3, I4, I5, I6, I7, I8 |
-| Memoria Semantics | I9, I10, I11, I12, I13, I14, I15, I16, I17 |
+| Proceso Semantics | I1, I2, I3, I4, I5, I6, I7, I8, I28 |
+| Memoria Semantics | I9, I10, I11, I12, I13, I14, I15, I16, I17, I25, I26, I27, I29 |
 | Validación Semantics | I18, I19, I20, I21, I22 |
 | Extensión Semantics | I23, I24 |
 
@@ -44,6 +45,8 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
   order (I3, I4, I5).
 - **Budget** is the procedural allowance for a step or a phase (tokens, tool calls, wall clock). It is a
   guide for the driver, not a stored constraint on the work.
+
+- **Inception closure** means the phase hands over to elaboration only after every approved artifact of its batch is verified persisted; an incomplete batch blocks the closure (I28).
 
 ## Memoria Semantics
 
@@ -66,6 +69,9 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
   and whether the iteration counts for the average.
 - **Evidence** is what supports a claim: a path with line, a commit, or an executed command. It lives in
   the journal and in the artifacts; it is never invented.
+
+- **Router and SessionBinding** are the meaning of domain management: the router records where each domain configuration lives and resolves the domain directory from there; a session may bind one active domain, and an unknown binding fails without falling back to another domain. An unregistered domain or a domain whose active schema does not exist cannot be resolved (I25, I26, I27).
+- **Project start** registers the domain in the router and leaves its initial state initialized so that the first step can be resolved; the seed copy and stack detection happen before that first step is offered (I29).
 
 ## Validación Semantics
 

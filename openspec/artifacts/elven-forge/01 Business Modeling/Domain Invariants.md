@@ -29,6 +29,7 @@ instead of restating the constraint.
 | Version | Date | Description | Author |
 | :--- | :--- | :--- | :--- |
 | E1 draft | 2026-12-15 | Initial invariant registry I1-I24 recovered from the implementation. | js-rom |
+| E2 draft | 2026-12-16 | Added I25-I29 for domain management, schema resolution, inception closure and project start; no ids renumbered or retired. | js-rom |
 
 ## Invariants
 
@@ -58,18 +59,23 @@ instead of restating the constraint.
 | I22 | Every artifact id a step declares as produced exists in the active schema, and manifests stay aligned with the schema. | UC03 | Decision E1-9 | static | Active |
 | I23 | An adapter exposes the CLI surface (commands, skills, subagents) without changing any step contract. | UC13 | Decision E1-13 | static | Active |
 | I24 | Every skill declares its identity (name, description, version) in front matter and is resolved from the domain catalog. | UC12, UC13 | Decision E1-14 | static | Active |
+| I25 | A session pins at most one active domain; a pin to an unknown domain fails without falling back to another domain. | UC08 | Decision E2-1 | integration | Active |
+| I26 | The router holds one entry per registered domain and each entry points to its config file; an unregistered domain is not resolved. | UC08, UC01 | Decision E2-1 | static | Active |
+| I27 | A registered domain declares an active schema; if that schema does not exist, domain resolution fails. | UC08, UC01 | Decision E2-1 | integration | Active |
+| I28 | An inception iteration closes only after every approved artifact of its batch is verified persisted; an incomplete batch blocks the handover. | UC02 | Decision E2-2 | integration | Active |
+| I29 | Starting a project registers the domain in the router and initializes its state before the first step is offered. | UC01, UC02 | Decision E2-3 | integration | Active |
 
 ## Retired or Unassigned Identifiers
 
 | # | Status | Note |
 | :--- | :--- | :--- |
-| — | Unassigned | No identifier has been retired and there are no gaps in E1. |
+| - | Unassigned | No identifier has been retired and there are no gaps in E1 or E2. |
 
 ## Validation Checklist
 
 - [x] Every row has a stable id, a scope, a source and a verification level
 - [x] Ids are unique and in ascending order; none is renumbered or reused
-- [ ] Every `RULE##` cited exists in `domain-rules.md` (no RULE## cited in E1; sources are Decision E1-##)
+- [x] Every `RULE##` cited exists in `domain-rules.md` (no RULE## cited in E1/E2; sources are Decision E1-## and Decision E2-##)
 - [x] Every `Decision E##` cited exists in the Domain Model decisions table
 - [x] No row restates a use case flow or an implementation choice
 - [x] Retired and unassigned ids are documented in the last section

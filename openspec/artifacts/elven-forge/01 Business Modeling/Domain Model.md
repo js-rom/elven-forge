@@ -14,6 +14,7 @@
 | Version | Date | Description | Author |
 | :--- | :--- | :--- | :--- |
 | E1 draft | 2026-12-15 | First model of the Elven-Forge domain recovered from the implementation: Process, Memory, Validation and Extension. | js-rom |
+| E2 draft | 2026-12-16 | E2 delta scoped to S1-S3: Router and SessionBinding added; Domain gains configPath; trace rows for UC08, UC02 and UC01 updated. | js-rom |
 
 ## Modeling Goal
 
@@ -39,6 +40,9 @@ are listed with their evidence.
 | E1-12 | The active schema is the authority for paths and disciplines. | `openspec/schemas/default/schema.yaml`; `storage/SKILL.md` |
 | E1-13 | Portability lives in adapters; a step contract does not depend on the CLI. | `adapters/opencode.md`; `agent.md` |
 | E1-14 | Skills are portable units with declared identity (name, description, version) in front matter. | `skills/*/SKILL.md`; `skill-registry/SKILL.md` |
+| E2-1 | Domain management is explicit: Router entries register each Domain with its config path, and a SessionBinding may pin one active domain per session. | `scripts/paths.py`; `scripts/session_domain.py`; `.atl/sessions/` |
+| E2-2 | Inception closes only after every approved artifact of its batch is verified persisted; an incomplete batch blocks the handover. | `skills/up-inception/SKILL.md`; `contracts/handoff-inception-elaboration.md`; `scripts/validate_step.py` |
+| E2-3 | Starting a project registers the domain in the router and initializes its state before the first step is offered. | `scripts/paths.py`; `scripts/session_domain.py`; `templates/state.template.yaml` |
 
 ## General Model
 
@@ -84,10 +88,18 @@ package "Proceso" {
 package "Memoria" {
   class Domain {
     + name
+    + configPath
     + phase
     + iteration
     + status
     + artifactsRoot
+  }
+  class Router {
+    + path
+  }
+  class SessionBinding {
+    + sessionId
+    + boundAt
   }
   class Schema {
     + name
@@ -172,6 +184,8 @@ Domain "1" *-- "0..*" Artifact : registra
 Domain "1" *-- "0..*" JournalEntry : registra
 Domain "1" *-- "0..1" Ledger
 Domain "1" -- "0..*" Contract : se rige por
+Router "1" o-- "0..*" Domain : enruta
+SessionBinding "*" --> "1" Domain : fija
 Schema "1" *-- "1..*" Discipline
 Schema "1" *-- "1..*" ArtifactDefinition
 Discipline "1" o-- "0..*" ArtifactDefinition : agrupa
@@ -249,10 +263,18 @@ skinparam classAttributeIconSize 0
 package "Memoria" {
   class Domain {
     + name
+    + configPath
     + phase
     + iteration
     + status
     + artifactsRoot
+  }
+  class Router {
+    + path
+  }
+  class SessionBinding {
+    + sessionId
+    + boundAt
   }
   class Schema {
     + name
@@ -293,6 +315,8 @@ Domain "1" --> "1" Schema : usa
 Domain "1" *-- "0..*" Artifact : registra
 Domain "1" *-- "0..*" JournalEntry : registra
 Domain "1" *-- "0..1" Ledger
+Router "1" o-- "0..*" Domain : enruta
+SessionBinding "*" --> "1" Domain : fija
 Schema "1" *-- "1..*" Discipline
 Schema "1" *-- "1..*" ArtifactDefinition
 Discipline "1" o-- "0..*" ArtifactDefinition : agrupa
@@ -350,8 +374,10 @@ Adapter "1" -- "0..*" Skill : expone
 | UC06 | Step, Gate, Approval, Phase, Iteration | I1, I2, I3, I4, I5, I13 | Proceso Semantics |
 | UC10 | Check, Rubric, Artifact, ArtifactDefinition, Evidence | I10, I11, I18, I19, I20 | Validación Semantics |
 | UC03 | Phase, Iteration, Step, Budget, Contract, JournalEntry, Ledger | I3, I6, I7, I8, I12, I13, I14, I16, I17, I19, I22 | Proceso Semantics, Memoria Semantics |
+| UC01 | Domain, Router, Schema, Artifact | I9, I15, I26, I27, I29 | Memoria Semantics |
+| UC02 | Phase, Iteration, Step, Gate, Approval, JournalEntry, Ledger, Domain | I1, I2, I3, I4, I5, I7, I8, I12, I13, I14, I28 | Proceso Semantics, Memoria Semantics |
 | UC07 | Domain, JournalEntry, Evidence | I9, I13, I14 | Memoria Semantics |
-| UC08 | Domain, Schema, Discipline | I9, I15 | Memoria Semantics |
+| UC08 | Domain, Router, SessionBinding, Schema, Discipline | I9, I15, I25, I26, I27 | Memoria Semantics |
 | UC12 | Step, Check, Contract, Skill | I6, I19, I20, I24 | Validación Semantics, Extensión Semantics |
 | UC13 | Adapter, Skill | I23, I24 | Extensión Semantics |
 | UC16 | Contract, Skill, Adapter, Ledger | I8, I21, I24 | Extensión Semantics |
