@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-16
 
-current_step: 13
-last_approved_step: 10
-approved_steps: [1, 2, 3, 4, 7, 8, 9A, 9B, 10]
-pending_steps: [13, 17, 18, 19]
+current_step: 17
+last_approved_step: 13
+approved_steps: [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13]
+pending_steps: [17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -161,10 +161,17 @@ approvals:
     draft_hash: null
     persisted_hash: null
     at: 2026-12-16T12:34:19
+  - phase: elaboration
+    step: "13"
+    canonical: "OK 13"
+    token: "OK PASO 13"
+    draft_hash: null
+    persisted_hash: null
+    at: 2026-12-16T13:29:48
 
 # --- Iteration Scope ---
 scope: "E1: Elven-Forge architecture recovered from the implementation"
-summary: "Elaboration E1 step 13 in progress: SW Architecture Document. Step 10 persisted: UCR UC11 and UC06 (31/31 postconditions checked, 46 embedded SVGs)."
+summary: "Elaboration E1 step 17 in progress: cycle close. Step 13 persisted: SW Architecture Document, Design Decisions (D01-D12), 4 Process Views and E1 Architecture Delta."
 journal: "journal/E1"
 
 # --- Artifact Lifecycle Tracking ---
@@ -324,11 +331,31 @@ artifacts:
 
     - id: SW Architecture Document
       path: 03 Design/SW Architecture Document.md
-      status: not_started
-      created_at_step: null
+      status: persisted
+      created_at_step: 13
       refined_at_steps: []
       depends_on: [Vision and Business Case, Supplementary Specification, Use Case Model]
 
+    - id: Design Decisions
+      path: 03 Design/Architecture/Design Decisions.md
+      status: persisted
+      created_at_step: 13
+      refined_at_steps: []
+      depends_on: [Architectural Decisions, SW Architecture Document]
+
+    - id: Process Views
+      path: 03 Design/Architecture/Process Views/
+      status: persisted
+      created_at_step: 13
+      refined_at_steps: []
+      depends_on: [SW Architecture Document, Use Case Realization]
+
+    - id: Architecture Delta
+      path: 03 Design/Architecture/Deltas/{Iteration} Architecture Delta.md
+      status: persisted
+      created_at_step: 13
+      refined_at_steps: []
+      depends_on: [SW Architecture Document, Design Decisions]
   04 Implementation: []
 
   05 Test:

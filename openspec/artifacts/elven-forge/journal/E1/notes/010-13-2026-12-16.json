@@ -1,0 +1,13 @@
+{
+  "chars": 1040,
+  "date": "2026-12-16",
+  "domain": "elven-forge",
+  "iteration": "E1",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 13 aprobado con 'OK PASO 13'. Gate registrado con --allow-any por tailoring de E1 (pasos 11 y 12 fuera del alcance; el manifest exige approved.12). Persistidos SW Architecture Document (4+1 estado actual, drivers Drv-01..09, 9 escenarios de calidad con estimulo/respuesta/medida, riesgos EP-001..EP-006 y deuda documental, trazabilidad), Design Decisions (D01-D12 mapeados a AD-001..AD-010, sin supersesiones), 4 Process Views (Artifact Persistence, Gate Approval, Artifact Validation, Iteration Execution; 1 PlantUML cada uno) y E1 Architecture Delta (sin PlantUML). Correccion previa: export-plantuml-svg.ps1 deduce workspace root; 22 SVG en .agents/out/openspec/artifacts/elven-forge/03 Design/Logical View; UCR UC11/UC06 con 46/46 imagenes resolviendo (commits .agents a026695, fd39ca3; host fdf40a4). Validacion: validate_step --phase elaboration --step 13 ok (4 artefactos resueltos desde state); enlaces 0 rotos; PlantUML checkonly 4/4; design-consistency 0 errores/0 avisos/8 DSD. Estado: current_step 17, pending [17, 18, 19].",
+  "source": "gate.py + state.yaml + export-plantuml-svg.ps1 + design-consistency.ps1",
+  "step": "13",
+  "token": "OK 13",
+  "type": "step-note"
+}

@@ -1,0 +1,71 @@
+# Design Decisions
+
+> Registro unico de decisiones de diseno (`D##`). Los ids son estables: planes de prueba, UCRs y memos los consumen por referencia. Cada fila declara su iteracion, estado y las decisiones de arquitectura (`AD-##`) que implementa.
+
+- [SW Architecture Document](../SW%20Architecture%20Document.md)
+- [E1 Architecture Delta](Deltas/E1%20Architecture%20Delta.md)
+- [Process Views](Process%20Views)
+- [Architectural Decisions](../../02%20Requirements/Architectural%20Analysis/Architectural%20Decisions.md)
+
+## Revision History
+
+| Version | Date | Description | Author |
+| :--- | :--- | :--- | :--- |
+| E1 draft | 2026-12-16 | Registro inicial: D01-D12 mapeados a AD-001..AD-010, recuperados de la implementacion y del diseno E1. | js-rom |
+
+## Decisions
+
+| ID | Title | Decision | Rationale | Consequences / trade-offs | Rejected alternatives | Iteration | Status | Superseded by | AD refs |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| D01 | Router-based domain location with declared `artifacts_root` | Resolver el directorio de cada dominio desde el router (`dirname(config_path)`, por defecto `openspec/artifacts/{domain}/`) con `artifacts_root` declarado por dominio; ese directorio es la base de estado, journal y rutas de artefactos. | Desacopla la ubicacion de la convencion y permite que un dominio viva dentro de un submodulo como `.agents/openspec/artifacts/elven-forge/` con una sola autoridad. | Dos saltos de resolucion y una clave de configuracion extra; un `config_path` erroneo falla el lookup; la contencion de rutas queda como deuda (EP-001). | Ruta fija `openspec/artifacts/{domain}/`; symlinks o junctions por dominio; variable de entorno por ruta. | E1 | Active | - | AD-001 |
+| D02 | Session-pinned precedence chain for several active domains | Resolver el dominio activo por cadena de precedencia: flag `--domain`, `UP_DOMAIN`, pin de sesion `.atl/sessions/<OPENCODE_SESSION_ID>.domain` y dominio activo unico; un pin desconocido falla sin fallback. | Permite sesiones paralelas sobre dominios activos distintos sin colisiones; el pin queda aislado y es reemplazable (AD-009, R-04). | Una binding por sesion fuera del repositorio y dependiente del id de sesion; mas ramas de resolucion que probar. | Un solo dominio activo por repositorio; exigir `--domain` siempre; archivo compartido de dominio activo. | E1 | Active | - | AD-009 |
+| D03 | Schema-derived deterministic paths, never invented | Derivar cada ruta de `Artifact` del `pathTemplate` del `SchemaCatalog` activo mas sus placeholders; un placeholder sin valor deja la ruta irresoluble y exige `--file`/`explicitFile`; rechazar un dominio no resuelto (I9, I11) antes de escribir. | Una sola autoridad para rutas, sin ubicaciones adivinadas y portable a cualquier layout de disciplinas. | Los artefactos por instancia necesitan `--file` hasta ampliar la gramatica (EP-002); lookup extra por artefacto; contencion aun no aplicada (EP-001). | Rutas hardcodeadas por artefacto; inferir valores de placeholder desde el nombre; fallback a nombre por defecto. | E1 | Active | - | AD-002 |
+| D04 | Separate approval and persistence with canonical, ordered, idempotent gates | Separar aprobacion (`ApprovalRegistry`) de persistencia (`PhaseDriver`); normalizar el token a `OK <STEP>[.<SUBGATE>]` conservando lo escrito por el usuario; imponer orden estricto de pasos e idempotencia por fase y paso; aprobar nunca cambia el `status` de un `Artifact`. | El juicio humano se registra antes e independientemente de las escrituras; los alias legacy siguen funcionando y un gate repetido deja una sola `Approval` (I1-I5). | Dos operaciones a invocar; el registro por si solo no avanza el estado; los hashes quedan nulos en modo batch (AD-010). | Persistir al aprobar; rechazar alias legacy; renombrar el token escrito; permitir aprobaciones fuera de orden. | E1 | Active | - | AD-003 |
+| D05 | PhaseDriver coordinates step advances and artifact writes | `PhaseDriver` es el punto de entrada que orquesta la resolucion de dominio/ruta, escribe o actualiza cada fichero en la ruta resuelta y aplica el avance del paso en `StateDocument`; los registros que usa viven en `storage.conventions`. | Mantiene el avance ordenado y la persistencia en un coordinador, delegando rutas en `DomainPaths` y datos de esquema en `SchemaCatalog` (Information Expert, mapa 9A). | El driver concentra responsabilidades; extraer un writer queda como candidato si crecen las reglas (atomicidad, contencion); el diagrama de capa `execution` omite la dependencia a `storage.conventions`. | Un writer dedicado sin comportamiento adicional; controladores que escriben ficheros directamente. | E1 | Active | - | AD-003, AD-004 |
+| D06 | Declarative manifests and schema catalog with bounded contract loading | Modelar fases, pasos, gates, checks y presupuestos como registros de `FlowManifest` y los artefactos como `SchemaCatalog`; los motores leen el manifiesto y el orquestador carga solo el `StepContractDocument` del paso actual. | Anadir un paso o un check cambia datos, no codigo; el coste de contexto por paso queda acotado (I6, I18, I22). | Exige mantener alineados manifiestos, plantillas y checks (paridad); los pasos sin checks declarados quedan con validacion manual (8, 9A, 9B en E1). | Validadores hardcodeados por paso; cargar todos los contratos a la vez; generadores de codigo por paso. | E1 | Active | - | AD-008 |
+| D07 | Idempotent per-artifact persistence with incomplete batch reporting | Persistir cada artefacto aprobado en su ruta resuelta; ante un fallo dejar solo el artefacto fallido en `approved`, reportar `incompleteBatch` con `pendingArtifacts` y reintentar unicamente los pendientes; sin transaccion global. | Los ficheros versionados en git no tienen gestor transaccional; el reintento idempotente converge y es portable (AD-004, I12). | El estado puede quedar temporalmente inconsistente; el llamador debe mirar `batchComplete`; la atomicidad estricta sigue como EP-006. | Carpeta de staging con swap atomico; backup y rollback; transaccion distribuida. | E1 | Active | - | AD-004 |
+| D08 | Three-level memory: minimal state, append-only journal, derived index | Guardar solo el cursor y los ciclos de vida en `state.yaml`; escribir la evidencia de cada paso como notas append-only en `journal/{iteration}/notes`; derivar `index.json` de las notas; un unico master path por artefacto e iteracion (I13, I14, I16). | El estado cabe en contexto tras compactar y la historia de auditoria queda inmutable y versionada en git (AD-005). | Dos ficheros a leer en la recuperacion; el indice se regenera; la validacion estructural del estado sigue como EP-003. | Todo en `state.yaml`; journal sin resumen de estado; carpetas delta por iteracion. | E1 | Active | - | AD-005 |
+| D09 | Persisted-name field mapping, embedded evidence and explicit batch hash gap | Mapear los conceptos de dominio a registros conservando las claves YAML (`draft_hash`, `persisted_hash`, `artifacts_root`, `created_at_step`) y mantener la evidencia como `JournalRecord.raw` embebido mas referencias a documentos, sin una clase anemica `Evidence`; en modo batch la aprobacion conserva `draft_hash: null` y la evidencia es la entrada de journal. | Diseno y estado comparten un mismo vocabulario; los conceptos sin comportamiento quedan como datos; forzar un hash en batch romperia el modelo (AD-005, AD-010). | La evidencia no es consultable estructuralmente; la aprobacion no queda ligada criptograficamente a los bytes persistidos en batch; el hash agregado queda en EP-004. | Una clase `Evidence` sin comportamiento; hash por artefacto al aprobar; rechazar aprobaciones sin hash. | E1 | Active | - | AD-005, AD-010 |
+| D10 | Standard-library-only runtime with adapter-owned CLI portability | Implementar los scripts de ejecucion solo con la libreria estandar de Python 3 y concentrar las diferencias de CLI en la capa `elvenforge.adapters` (adaptador de referencia `opencode` mapea comandos, skills y subagentes) sin cambiar los contratos de paso (I23). | Cero instalacion, funciona en Windows y Linux y mantiene el metodo independiente de un proveedor (AD-007, VP-002). | Menos palancas de librerias; cada adaptador es codigo a mantener; el pin de sesion depende del id de sesion del CLI. | Framework de agente de terceros; incrustar comandos del CLI en los contratos de paso; un unico CLI obligatorio. | E1 | Active | - | AD-007 |
+| D11 | Declarative validation contract with explicit errors, warnings and advisory rubrics | Declarar los checks por paso/artefacto en `step-checks.json`, `shared.checks.json` y `elaboration.checks.json`; evaluarlos con `CheckEngine`; un check declarado incumplido es error, los avisos son advisory y las rubricas son advisory salvo que el paso o el navegador las haga bloqueantes (I18-I20). | Las reglas de calidad evolucionan como datos y el coste de validacion queda acotado; errores y avisos no se mezclan (Drv-07, Drv-09). | Mantener checks y plantillas alineados; los pasos sin checks declarados en E1 (8, 9A, 9B) aceptan validacion manual; `design-consistency.ps1` cubre el cruce clases/DSD fuera de los checks de paso. | Validadores hardcodeados por artefacto; hacer bloqueantes las rubricas por defecto; saltar checks no declarados en silencio. | E1 | Active | - | AD-008 |
+| D12 | Seed/host schema parity enforced on every change | Mantener las copias seed y host del esquema identicas salvo fin de linea o BOM; `check_parity.py check_schema_mirror` corre en cada cambio y falla ante diferencias de contenido (I21). | Garantiza que el metodo distribuido es el que se ejecuta; detecto deriva en E1. | Todo cambio de plantilla o manifiesto debe replicarse en el mismo commit; las diferencias solo de BOM/EOL avisan. | Confiar en revision manual; comparar solo `schema.yaml`; copia unica fuera del submodulo. | E1 | Active | - | AD-006 |
+
+## Decision Lineage
+
+| Decision | Note |
+| :--- | :--- |
+| D01 | Creada en E1; sin supersesion. |
+| D02 | Creada en E1; sin supersesion. |
+| D03 | Creada en E1; sin supersesion. |
+| D04 | Creada en E1; sin supersesion. |
+| D05 | Creada en E1; sin supersesion. |
+| D06 | Creada en E1; sin supersesion. |
+| D07 | Creada en E1; sin supersesion. |
+| D08 | Creada en E1; sin supersesion. |
+| D09 | Creada en E1; sin supersesion. |
+| D10 | Creada en E1; sin supersesion. |
+| D11 | Creada en E1; sin supersesion. |
+| D12 | Creada en E1; sin supersesion. |
+
+## Architecture to Design Mapping
+
+| AD | Design decisions |
+| :--- | :--- |
+| AD-001 | D01 |
+| AD-002 | D03 |
+| AD-003 | D04, D05 |
+| AD-004 | D05, D07 |
+| AD-005 | D08, D09 |
+| AD-006 | D12 |
+| AD-007 | D10 |
+| AD-008 | D06, D11 |
+| AD-009 | D02 |
+| AD-010 | D09 |
+
+## Validation Checklist
+
+- [x] Every decision has decision, rationale, consequences and rejected alternatives
+- [x] Every decision has an iteration, a status and a stable id
+- [x] No id is renumbered or reused
+- [x] Every `AD-##` referenced exists in the architecture registry
+- [x] Supersessions point to the replacing id (none in E1)
