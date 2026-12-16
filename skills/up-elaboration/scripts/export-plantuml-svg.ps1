@@ -1,6 +1,7 @@
 param(
     [string]$ArtifactsRoot = "openspec\artifacts",
-    [string]$OutRoot = "out"
+    [string]$OutRoot = "out",
+    [string]$WorkspaceRoot = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -9,8 +10,15 @@ $ErrorActionPreference = "Stop"
 # Exports every .plantuml diagram under the artifacts tree to the SVG layout
 # used by the Use Case Realization documents:
 #   <workspace>/out/{source dir relative to workspace}/{baseName}/{diagramName}.svg
-# where {baseName} is the .plantuml file name without extension and
+# where {workspace} is the repository root that owns `openspec/artifacts`:
+#   <repo>/openspec/artifacts/<domain>          -> <repo>/out/...
+#   <repo>/.agents/openspec/artifacts/<domain>  -> <repo>/.agents/out/...
+# {baseName} is the .plantuml file name without extension and
 # {diagramName} is the identifier declared after @startuml (fallback: baseName).
+#
+# The workspace is derived from ArtifactsRoot unless -WorkspaceRoot is passed.
+# A relative OutRoot resolves against that workspace root and is created if
+# missing. No .plantuml file may live outside the workspace root.
 #
 # Deterministic alternative to the VS Code command
 # "PlantUML: Export Workspace Diagrams" (vscode://command/plantuml.exportWorkspace),
@@ -24,14 +32,36 @@ $ErrorActionPreference = "Stop"
 # by the VS Code extension.
 # ---------------------------------------------------------------------------
 
-$workspaceRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..\..\..")).Path
+function Get-WorkspaceRoot([string]$artifactsPath) {
+    if (Test-Path (Join-Path $artifactsPath "openspec\artifacts")) {
+        return $artifactsPath
+    }
+    $candidate = Split-Path -Parent $artifactsPath
+    while ($candidate) {
+        $anchored = Join-Path $candidate "openspec\artifacts"
+        if ($artifactsPath.Equals($anchored, [System.StringComparison]::OrdinalIgnoreCase) -or
+            $artifactsPath.StartsWith($anchored + "\", [System.StringComparison]::OrdinalIgnoreCase)) {
+            return $candidate
+        }
+        $parent = Split-Path -Parent $candidate
+        if (-not $parent -or $parent -eq $candidate) { break }
+        $candidate = $parent
+    }
+    return $null
+}
+
+function Resolve-OutRoot([string]$raw, [string]$workspaceRoot) {
+    $full = if ([System.IO.Path]::IsPathRooted($raw)) { $raw } else { Join-Path $workspaceRoot $raw }
+    New-Item -ItemType Directory -Path $full -Force | Out-Null
+    return (Resolve-Path $full).Path
+}
 
 function Get-RelativePath([string]$base, [string]$path) {
     $base = $base.TrimEnd('\') + '\'
     if ($path.StartsWith($base, [System.StringComparison]::OrdinalIgnoreCase)) {
         return $path.Substring($base.Length)
     }
-    return $path
+    throw "Diagram source '$path' is outside workspace root '$($base.TrimEnd('\'))'. Pass -WorkspaceRoot explicitly."
 }
 
 # 1. Locate plantuml.jar (jebbs.plantuml extension bundle, newest version first).
@@ -53,7 +83,16 @@ if (-not $jar -or -not (Test-Path $jar)) {
 
 $java = (Get-Command java -ErrorAction Stop).Source
 $artifactsRootFull = (Resolve-Path $ArtifactsRoot).Path
-$outRootFull = (Resolve-Path $OutRoot).Path
+
+if ($WorkspaceRoot) {
+    $workspaceRootFull = (Resolve-Path $WorkspaceRoot).Path
+} else {
+    $workspaceRootFull = Get-WorkspaceRoot $artifactsRootFull
+    if (-not $workspaceRootFull) {
+        $workspaceRootFull = (Resolve-Path (Join-Path $PSScriptRoot "..\..\..\..")).Path
+    }
+}
+$outRootFull = Resolve-OutRoot $OutRoot $workspaceRootFull
 
 $files = @(Get-ChildItem $artifactsRootFull -Filter "*.plantuml" -Recurse)
 if ($files.Count -eq 0) { throw "No .plantuml files found under $artifactsRootFull" }
@@ -86,7 +125,7 @@ function Place-Svg([string]$src, [string]$produced) {
     $diagramName = Get-DiagramName $src
     if (-not $diagramName) { $diagramName = $baseName }
 
-    $rel = Get-RelativePath $workspaceRoot $src
+    $rel = Get-RelativePath $workspaceRootFull $src
     $relDir = Split-Path $rel -Parent
     $destDir = Join-Path (Join-Path $outRootFull $relDir) $baseName
     New-Item -ItemType Directory -Path $destDir -Force | Out-Null

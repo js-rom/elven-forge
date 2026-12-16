@@ -89,6 +89,7 @@ Before assembling (and before the reviewer pass of step 11), every diagram refer
 
 2. Export layout
    - One folder per diagram: `<workspace>/out/{source dir relative to workspace}/{baseName}/{diagramName}.svg`
+   - `{workspace}` is the repository root that owns `openspec/artifacts`: for a domain inside a submodule (for example `.agents/openspec/artifacts/elven-forge`), the workspace is `.agents` and SVGs export to `.agents/out/openspec/artifacts/elven-forge/...`.
    - `{baseName}` is the original `.plantuml` file name WITHOUT the extension (e.g. `DSD UC18 Asignar Políticas al Empleado - S4.sequenceDiagram`).
    - `{diagramName}` is the identifier declared after `@startuml` in the source file (fallback: `{baseName}`). DSDs declare ids like `DSD_UC18_S4`; class/package diagrams declare the fully qualified name, which matches `{baseName}`.
    - Example: source `openspec/artifacts/registro-horario/03 Design/Logical View/DSD UC18 Asignar Políticas al Empleado - S4.sequenceDiagram.plantuml` with `@startuml DSD_UC18_S4` exports to `out/openspec/artifacts/registro-horario/03 Design/Logical View/DSD UC18 Asignar Políticas al Empleado - S4.sequenceDiagram/DSD_UC18_S4.svg`.
