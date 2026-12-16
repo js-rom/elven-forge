@@ -1,8 +1,11 @@
 {
-  "document_notes": [],
+  "document_notes": [
+    "E1 es la primera iteracion del dominio elven-forge; no existe baseline historico previo.",
+    "El rango de E1 (7988a28..3d9c349) incluye commits de documentacion de uso del framework (Plan 2) y un parche del exportador dentro de .agents; no son trabajo de diseno E1 pero cuentan como commits del rango."
+  ],
   "iterations": [
     {
-      "actual_end": null,
+      "actual_end": "2026-12-16",
       "actual_start": "2026-12-15",
       "branch": "main",
       "calibration": {
@@ -16,20 +19,150 @@
         "source_cutoff": null,
         "weighted_average_days_per_uc": null
       },
-      "commit_count": 0,
-      "commit_days": [],
-      "commits": [],
-      "effective_days": 0,
-      "end_ref": null,
-      "excluded_reason": "Iteration not closed",
-      "include_in_average": false,
+      "commit_count": 18,
+      "commit_days": [
+        "2026-12-15",
+        "2026-12-16"
+      ],
+      "commits": [
+        {
+          "author_date": "2026-12-16",
+          "author_timestamp": "2026-12-16T13:42:19.0000000+01:00",
+          "committer_date": "2026-12-16",
+          "committer_timestamp": "2026-12-16T13:42:19.0000000+01:00",
+          "hash": "3d9c34904dadb92afa80d3888d9487b4f45b44f7"
+        },
+        {
+          "author_date": "2026-12-16",
+          "author_timestamp": "2026-12-16T13:31:06.0000000+01:00",
+          "committer_date": "2026-12-16",
+          "committer_timestamp": "2026-12-16T13:31:06.0000000+01:00",
+          "hash": "356eaa765c80361155d0a27d802dbb2e507b9733"
+        },
+        {
+          "author_date": "2026-12-16",
+          "author_timestamp": "2026-12-16T13:11:17.0000000+01:00",
+          "committer_date": "2026-12-16",
+          "committer_timestamp": "2026-12-16T13:11:17.0000000+01:00",
+          "hash": "fd39ca38dbd2843281b723e76e0622b812371f29"
+        },
+        {
+          "author_date": "2026-12-16",
+          "author_timestamp": "2026-12-16T13:11:10.0000000+01:00",
+          "committer_date": "2026-12-16",
+          "committer_timestamp": "2026-12-16T13:11:10.0000000+01:00",
+          "hash": "a026695db8ebc5c123013ac096876019c06096f7"
+        },
+        {
+          "author_date": "2026-12-16",
+          "author_timestamp": "2026-12-16T12:34:27.0000000+01:00",
+          "committer_date": "2026-12-16",
+          "committer_timestamp": "2026-12-16T12:34:27.0000000+01:00",
+          "hash": "c2a056eb4066ffb8b1f2a45d632de5a2bf67d0f2"
+        },
+        {
+          "author_date": "2026-12-16",
+          "author_timestamp": "2026-12-16T12:24:34.0000000+01:00",
+          "committer_date": "2026-12-16",
+          "committer_timestamp": "2026-12-16T12:24:34.0000000+01:00",
+          "hash": "5839483726304200b0c645d8731792a34ea3bd6f"
+        },
+        {
+          "author_date": "2026-12-16",
+          "author_timestamp": "2026-12-16T12:15:56.0000000+01:00",
+          "committer_date": "2026-12-16",
+          "committer_timestamp": "2026-12-16T12:15:56.0000000+01:00",
+          "hash": "83d1da15baf0e80113cbdd3a7408eb50fe6a1307"
+        },
+        {
+          "author_date": "2026-12-16",
+          "author_timestamp": "2026-12-16T12:03:08.0000000+01:00",
+          "committer_date": "2026-12-16",
+          "committer_timestamp": "2026-12-16T12:03:08.0000000+01:00",
+          "hash": "7c35a9326281d58e98f28877dacf293a2b373b27"
+        },
+        {
+          "author_date": "2026-12-15",
+          "author_timestamp": "2026-12-15T23:16:34.0000000+01:00",
+          "committer_date": "2026-12-15",
+          "committer_timestamp": "2026-12-15T23:16:34.0000000+01:00",
+          "hash": "ea005f1dfb739814280a869df3a45e33bbc0baa7"
+        },
+        {
+          "author_date": "2026-12-15",
+          "author_timestamp": "2026-12-15T23:08:01.0000000+01:00",
+          "committer_date": "2026-12-15",
+          "committer_timestamp": "2026-12-15T23:08:01.0000000+01:00",
+          "hash": "e3e2a79acc629e6322e9f136742f7ad506925b3d"
+        },
+        {
+          "author_date": "2026-12-15",
+          "author_timestamp": "2026-12-15T16:11:04.0000000+01:00",
+          "committer_date": "2026-12-15",
+          "committer_timestamp": "2026-12-15T16:11:04.0000000+01:00",
+          "hash": "7e7798be81360d1be37fa5e28710256a0a2f0df3"
+        },
+        {
+          "author_date": "2026-12-15",
+          "author_timestamp": "2026-12-15T16:01:59.0000000+01:00",
+          "committer_date": "2026-12-15",
+          "committer_timestamp": "2026-12-15T16:01:59.0000000+01:00",
+          "hash": "c3e89ea8bf8ccae1723037b74733dffa462ba00f"
+        },
+        {
+          "author_date": "2026-12-15",
+          "author_timestamp": "2026-12-15T15:59:06.0000000+01:00",
+          "committer_date": "2026-12-15",
+          "committer_timestamp": "2026-12-15T15:59:06.0000000+01:00",
+          "hash": "aac2d92043f89d7a254e66f4ffb8c90f9f32f85c"
+        },
+        {
+          "author_date": "2026-12-15",
+          "author_timestamp": "2026-12-15T15:39:47.0000000+01:00",
+          "committer_date": "2026-12-15",
+          "committer_timestamp": "2026-12-15T15:39:47.0000000+01:00",
+          "hash": "aa3631055f2adc7bc3c70867010341c4a4af4798"
+        },
+        {
+          "author_date": "2026-12-15",
+          "author_timestamp": "2026-12-15T15:25:45.0000000+01:00",
+          "committer_date": "2026-12-15",
+          "committer_timestamp": "2026-12-15T15:25:45.0000000+01:00",
+          "hash": "0443b28834c8e3c8b0793602b0be6b59f854f8c6"
+        },
+        {
+          "author_date": "2026-12-15",
+          "author_timestamp": "2026-12-15T14:30:08.0000000+01:00",
+          "committer_date": "2026-12-15",
+          "committer_timestamp": "2026-12-15T14:30:08.0000000+01:00",
+          "hash": "30301ef8df266a6812723b4c87f7b9b8b20292cd"
+        },
+        {
+          "author_date": "2026-12-15",
+          "author_timestamp": "2026-12-15T14:30:08.0000000+01:00",
+          "committer_date": "2026-12-15",
+          "committer_timestamp": "2026-12-15T14:30:08.0000000+01:00",
+          "hash": "c167c4a3adb5bd50cb2566a26051e3a922591690"
+        },
+        {
+          "author_date": "2026-12-15",
+          "author_timestamp": "2026-12-15T14:29:52.0000000+01:00",
+          "committer_date": "2026-12-15",
+          "committer_timestamp": "2026-12-15T14:29:52.0000000+01:00",
+          "hash": "fd8419ecbbbfceb2cb6cd5ff79cd62a182e382c0"
+        }
+      ],
+      "effective_days": 2,
+      "end_ref": "3d9c34904dadb92afa80d3888d9487b4f45b44f7",
+      "excluded_reason": null,
+      "include_in_average": true,
       "iteration": "E1",
       "method": "commit_range_author_date_v1",
-      "notes": "First iteration of the domain; no historical baseline. Scope is documentation recovery of the architecture, not code delivery.",
+      "notes": "E1 cerrada en PASO 17 (2026-12-16): recuperacion de la arquitectura de Elven-Forge (S1 UC11 y S2 UC06 full; S3 UC10 y S4 UC03 slice) en 2 dias efectivos y 18 commits (7988a28..3d9c349). El rango incluye commits de docs de uso (Plan 2) y del parche del submodulo; se auditan como commits del rango. Sin historico previo: primera referencia de la media (n=1 iteracion, 4 UCs).",
       "phase": "elaboration",
       "planned_end": "2026-12-28",
       "planned_start": "2026-12-15",
-      "reliability": "open",
+      "reliability": "high",
       "scope": [
         {
           "counts_for_average": true,
@@ -57,12 +190,12 @@
         }
       ],
       "shared_boundary_days": [],
-      "start_ref": "7988a28",
-      "status": "in_progress",
-      "working_tree_clean_at_close": null
+      "start_ref": "7988a282cc8740ededd0d5a4c276fc2350907ac0",
+      "status": "closed",
+      "working_tree_clean_at_close": true
     }
   ],
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-16",
   "method": "commit_range_author_date_v1",
   "project_timezone": "Europe/Madrid",
   "schema_version": 1

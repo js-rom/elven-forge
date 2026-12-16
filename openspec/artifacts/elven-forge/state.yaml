@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-16
 
-current_step: 18
-last_approved_step: 17
-approved_steps: [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17]
-pending_steps: [18, 19]
+current_step: 19
+last_approved_step: 18
+approved_steps: [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18]
+pending_steps: [19]
 
 # --- Approvals (gate binding) ---
 
@@ -175,10 +175,17 @@ approvals:
     draft_hash: null
     persisted_hash: null
     at: 2026-12-16T13:42:08
+  - phase: elaboration
+    step: "18"
+    canonical: "OK 18"
+    token: "OK PASO 18"
+    draft_hash: null
+    persisted_hash: null
+    at: 2026-12-16T13:46:52
 
 # --- Iteration Scope ---
 scope: "E1: Elven-Forge architecture recovered from the implementation"
-summary: "Elaboration E1 step 18 in progress: Elaboration History + Flow Audit. Step 17 cycle close confirmed: all approved artifacts persisted master-only."
+summary: "Elaboration E1 step 19 in progress: phase close. Step 18 persisted: Elaboration Iterations Ledger/History, Flow Audit Ledger/Report and Agent Metrics."
 journal: "journal/E1"
 
 # --- Artifact Lifecycle Tracking ---
@@ -450,27 +457,27 @@ artifacts:
       path: 08 Project Management/Elaboration Iterations Ledger.json
       status: persisted
       created_at_step: 1
-      refined_at_steps: []
+      refined_at_steps: [18]
       depends_on: [Iteration Plan, Requirements Ranking, Use Case Model]
 
     - id: Elaboration Iterations History
       path: 08 Project Management/Elaboration Iterations History.md
-      status: not_started
-      created_at_step: null
+      status: persisted
+      created_at_step: 18
       refined_at_steps: []
       depends_on: [Elaboration Iterations Ledger]
 
     - id: Flow Audit Ledger
       path: 08 Project Management/Flow Audit Ledger.json
-      status: not_started
-      created_at_step: null
+      status: persisted
+      created_at_step: 18
       refined_at_steps: []
       depends_on: [Elaboration Iterations Ledger, Iteration Plan]
 
     - id: Flow Audit Report
       path: 08 Project Management/Flow Audit Report.md
-      status: not_started
-      created_at_step: null
+      status: persisted
+      created_at_step: 18
       refined_at_steps: []
       depends_on: [Flow Audit Ledger]
 

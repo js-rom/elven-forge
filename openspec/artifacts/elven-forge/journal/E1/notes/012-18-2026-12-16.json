@@ -1,0 +1,13 @@
+{
+  "chars": 773,
+  "date": "2026-12-16",
+  "domain": "elven-forge",
+  "iteration": "E1",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 18 aprobado con 'OK PASO 18'. Persistidos Elaboration Iterations Ledger (E1 cerrada: start_ref 7988a28..end_ref 3d9c349, 18 commits, 2 dias efectivos, reliability high, include_in_average true, 4 UCs full/slice, media 0.5 dias/UC), Elaboration Iterations History (generado desde ledger), Flow Audit Ledger y Flow Audit Report (cobertura 2 dias, 11 pasos, 2 dias solape, 4 hallazgos manuales, 1 tooling, 5 no clasificados) y Agent Metrics (2 gate rejections en paso 13, 0 validator errors, 0 rutas atras). Validacion: validate-iteration-history OK (iterations=1 average_days=0.5 total_days=2 total_ucs=4); validate-flow-audit OK (sources=1 steps=11 unclassified=5 tooling=1). Nota: validate_step no declara checks para el paso 18. Estado: current_step 19, pending [19].",
+  "source": "gate.py + state.yaml + collect-iteration-git.ps1 + render-iteration-history.ps1 + build-flow-audit.ps1 + agent_metrics.py",
+  "step": "18",
+  "token": "OK 18",
+  "type": "step-note"
+}
