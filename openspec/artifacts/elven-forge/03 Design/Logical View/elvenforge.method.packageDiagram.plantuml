@@ -1,0 +1,23 @@
+@startuml elvenforge.method.packageDiagram
+skinparam packageStyle rectangle
+left to right direction
+
+title elvenforge.method - Package Diagram (E1)
+
+' Layer: method. Depends only on storage; never on execution, orchestration or adapters.
+' Subpackages: steps = steps/; flows = flows/; rubrics = rubrics/; contracts = contracts/; skills = discipline skills, templates and utils.
+
+package "elvenforge.method.steps" {}
+package "elvenforge.method.flows" {}
+package "elvenforge.method.rubrics" {}
+package "elvenforge.method.contracts" {}
+package "elvenforge.method.skills" {}
+
+package "elvenforge.storage.schema" {}
+
+"elvenforge.method.steps" ..> "elvenforge.method.rubrics"
+"elvenforge.method.steps" ..> "elvenforge.method.contracts"
+"elvenforge.method.steps" ..> "elvenforge.storage.schema"
+"elvenforge.method.skills" ..> "elvenforge.method.contracts"
+"elvenforge.method.skills" ..> "elvenforge.storage.schema"
+@enduml

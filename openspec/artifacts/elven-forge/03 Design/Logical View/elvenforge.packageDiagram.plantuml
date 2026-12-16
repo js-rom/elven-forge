@@ -1,0 +1,24 @@
+@startuml elvenforge.packageDiagram
+skinparam packageStyle rectangle
+left to right direction
+
+title elvenforge - Package Diagram (E1 layers and allowed dependency direction)
+
+' Layers, outer to inner: adapters > orchestration > execution > method > storage.
+' Rule: dependencies point inward only; no cycles; storage depends on nothing.
+' Detailed subpackages live in each layer diagram (elvenforge.<layer>.packageDiagram).
+
+package "elvenforge.adapters" {}
+package "elvenforge.orchestration" {}
+package "elvenforge.execution" {}
+package "elvenforge.method" {}
+package "elvenforge.storage" {}
+
+"elvenforge.adapters" ..> "elvenforge.orchestration"
+"elvenforge.orchestration" ..> "elvenforge.execution"
+"elvenforge.orchestration" ..> "elvenforge.method"
+"elvenforge.orchestration" ..> "elvenforge.storage"
+"elvenforge.execution" ..> "elvenforge.method"
+"elvenforge.execution" ..> "elvenforge.storage"
+"elvenforge.method" ..> "elvenforge.storage"
+@enduml

@@ -1,0 +1,17 @@
+@startuml elvenforge.adapters.packageDiagram
+skinparam packageStyle rectangle
+left to right direction
+
+title elvenforge.adapters - Package Diagram (E1)
+
+' Layer: adapters. Depends only on orchestration.
+' Subpackage: elvenforge.adapters.opencode = adapters/opencode.md + .opencode commands and subagents.
+
+package "elvenforge.adapters.opencode" {}
+
+package "elvenforge.orchestration.agent" {}
+package "elvenforge.orchestration.phases" {}
+
+"elvenforge.adapters.opencode" ..> "elvenforge.orchestration.agent"
+"elvenforge.adapters.opencode" ..> "elvenforge.orchestration.phases"
+@enduml

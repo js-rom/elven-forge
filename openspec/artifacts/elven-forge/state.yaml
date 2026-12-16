@@ -32,12 +32,12 @@ phase: elaboration
 iteration: E1
 domain: elven-forge                            # project domain as defined in inception
 status: in_progress
-date: 2026-12-15
+date: 2026-12-16
 
-current_step: 8
-last_approved_step: 7
-approved_steps: [1, 2, 3, 4, 7]
-pending_steps: [8, 9A, 9B, 10, 13, 17, 18, 19]
+current_step: 9A
+last_approved_step: 8
+approved_steps: [1, 2, 3, 4, 7, 8]
+pending_steps: [9A, 9B, 10, 13, 17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -133,10 +133,17 @@ approvals:
     draft_hash: null
     persisted_hash: null
     at: 2026-12-15T23:07:48
+  - phase: elaboration
+    step: "8"
+    canonical: "OK 8"
+    token: "OK PASO 8"
+    draft_hash: null
+    persisted_hash: null
+    at: 2026-12-16T12:02:44
 
 # --- Iteration Scope ---
 scope: "E1: Elven-Forge architecture recovered from the implementation"
-summary: "Elaboration E1 paused after step 7 (approved and persisted). Next: step 8 Logical View Package Diagram. Open evolution points EP-001..EP-006 recorded in Architectural Decisions."
+summary: "Elaboration E1 step 9A in progress: Domain-to-Design Transition Map. Step 8 persisted: 6 logical view package diagrams (0 cycles)."
 journal: "journal/E1"
 
 # --- Artifact Lifecycle Tracking ---
@@ -261,8 +268,8 @@ artifacts:
   03 Design:
     - id: Logical View Package Diagram
       path: 03 Design/Logical View/{{fully.qualified.package}}.packageDiagram.plantuml
-      status: not_started
-      created_at_step: null
+      status: persisted
+      created_at_step: 8
       refined_at_steps: []
       depends_on: [Supplementary Specification, Use Case Model]
 

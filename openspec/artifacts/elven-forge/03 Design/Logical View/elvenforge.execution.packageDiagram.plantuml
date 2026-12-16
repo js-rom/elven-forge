@@ -1,0 +1,40 @@
+@startuml elvenforge.execution.packageDiagram
+skinparam packageStyle rectangle
+left to right direction
+
+title elvenforge.execution - Package Diagram (E1)
+
+' Layer: execution (Python 3 stdlib scripts). May depend on method and storage, never on orchestration or adapters.
+' Subpackages: paths = paths.py/session_domain.py; gates = gate.py; validation = validate_step.py, test_guard.py, _metrics.py;
+' indexing = build_index.py, migrate_state.py, agent_metrics.py, quality_report.py, mutation_report.py;
+' parity = check_parity.py; docs = build_docs.py.
+
+package "elvenforge.execution.paths" {}
+package "elvenforge.execution.gates" {}
+package "elvenforge.execution.validation" {}
+package "elvenforge.execution.indexing" {}
+package "elvenforge.execution.parity" {}
+package "elvenforge.execution.docs" {}
+
+package "elvenforge.method.flows" {}
+package "elvenforge.method.steps" {}
+package "elvenforge.method.contracts" {}
+package "elvenforge.method.skills" {}
+package "elvenforge.storage.schema" {}
+
+"elvenforge.execution.paths" ..> "elvenforge.storage.schema"
+"elvenforge.execution.gates" ..> "elvenforge.execution.paths"
+"elvenforge.execution.gates" ..> "elvenforge.method.flows"
+"elvenforge.execution.validation" ..> "elvenforge.execution.paths"
+"elvenforge.execution.validation" ..> "elvenforge.method.flows"
+"elvenforge.execution.indexing" ..> "elvenforge.execution.paths"
+"elvenforge.execution.parity" ..> "elvenforge.execution.paths"
+"elvenforge.execution.parity" ..> "elvenforge.method.flows"
+"elvenforge.execution.parity" ..> "elvenforge.method.steps"
+"elvenforge.execution.parity" ..> "elvenforge.storage.schema"
+"elvenforge.execution.docs" ..> "elvenforge.method.steps"
+"elvenforge.execution.docs" ..> "elvenforge.method.flows"
+"elvenforge.execution.docs" ..> "elvenforge.method.contracts"
+"elvenforge.execution.docs" ..> "elvenforge.method.skills"
+"elvenforge.execution.docs" ..> "elvenforge.storage.schema"
+@enduml

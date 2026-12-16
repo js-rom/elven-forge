@@ -1,0 +1,15 @@
+@startuml elvenforge.storage.packageDiagram
+skinparam packageStyle rectangle
+left to right direction
+
+title elvenforge.storage - Package Diagram (E1)
+
+' Layer: storage (innermost). Depends on nothing outside itself.
+' Subpackages: schema = active schema and seed (schema.yaml, templates, instructions, state template);
+' conventions = storage skill, openspec convention, persistence contract, router and config templates.
+
+package "elvenforge.storage.schema" {}
+package "elvenforge.storage.conventions" {}
+
+"elvenforge.storage.conventions" ..> "elvenforge.storage.schema"
+@enduml
