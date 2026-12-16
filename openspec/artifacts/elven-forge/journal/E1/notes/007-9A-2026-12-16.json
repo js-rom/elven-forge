@@ -1,0 +1,13 @@
+{
+  "chars": 876,
+  "date": "2026-12-16",
+  "domain": "elven-forge",
+  "iteration": "E1",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 9A aprobado con 'OK PASO 9A'. Persistido 01 E1 domain-to-design-transition.md en 03 Design/Logical View/ con las cinco secciones del template + Scenario Queue (11 escenarios) + checklist. Transformation map: 19 conceptos + 7 atributos/asociaciones con divergencia justificada. Responsibility matrix: 20 clases. Postcondition traceability: 46/46 postcondiciones 'Assigned', 0 TBD. Pattern candidates: Adapter, Chain of Responsibility, Strategy, State. Rationale: metodo declarativo + motores; split Domain/DomainPaths/SessionPin; divergencia observada gate --record solo registra Approval y el avance de paso lo aplica PhaseDriver; escritura en PhaseDriver sin ArtifactWriter; Evidence atributo; frontera ejecucion->storage.conventions marcada para consolidar en SW Arch Doc. Validacion propia: 46/46 refs, secciones ok, 0 links rotos; paso sin checks de flujo declarados.",
+  "source": "gate.py + state.yaml",
+  "step": "9A",
+  "token": "OK 9A",
+  "type": "step-note"
+}
