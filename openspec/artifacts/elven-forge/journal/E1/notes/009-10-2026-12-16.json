@@ -1,0 +1,13 @@
+{
+  "chars": 716,
+  "date": "2026-12-16",
+  "domain": "elven-forge",
+  "iteration": "E1",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 10 aprobado con 'OK PASO 10'. Persistidos UCR UC11 y UCR UC06 en 03 Design/Use Case Realization/. Exportacion previa de SVGs con export-plantuml-svg.ps1: exported=22 failed=0; SVGs ausentes de diagramas referenciados: 0. Cada UCR incluye Scenario Mapping (4 escenarios), Scenario Realizations con DSD y class diagrams de paquete embebidos como imagenes SVG, checklist de postcondiciones contra la matriz 9A (UC11 18/18, UC06 13/13; 31/31 en total), alineacion SS/Glosario y Validation Checklist. Sin diseno nuevo; diagramas referenciados, no recreados. Nota: el artefacto Glossary no existe en E1 (paso 0 on-demand); los terminos se apoyan en Domain Model/Semantics. validate_step --step 10 --file: ok en ambos.",
+  "source": "gate.py + state.yaml + export-plantuml-svg.ps1",
+  "step": "10",
+  "token": "OK 10",
+  "type": "step-note"
+}
