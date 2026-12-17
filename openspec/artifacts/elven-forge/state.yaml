@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-17
 
-current_step: 8
-last_approved_step: 7
-approved_steps: [1, 2, 3, 4, 7]
-pending_steps: [8, 9A, 9B, 10, 13, 17, 18, 19]
+current_step: 9A
+last_approved_step: 8
+approved_steps: [1, 2, 3, 4, 7, 8]
+pending_steps: [9A, 9B, 10, 13, 17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -185,7 +185,7 @@ approvals:
 
 # --- Iteration Scope ---
 scope: "E2: cover the top three pending use cases (S1 UC08, S2 UC02, S3 UC01) to advance coverage from 4/18 to 7/18"
-summary: "Elaboration E2 step 8 in progress: Logical View package diagrams for S1-S3. Step 7 persisted: Architectural Analysis/Decisions/History E2, 3 memos and SS refinement."
+summary: "Elaboration E2 step 9A in progress: Domain-to-Design Transition Map for S1-S3. Step 8 persisted: 6 E2 package diagrams (execution -> storage.conventions edges closed)."
 journal: "journal/E2"
 
 # --- Artifact Lifecycle Tracking ---
@@ -312,7 +312,7 @@ artifacts:
       path: 03 Design/Logical View/{{fully.qualified.package}}.packageDiagram.plantuml
       status: persisted
       created_at_step: 8
-      refined_at_steps: []
+      refined_at_steps: [8]
       depends_on: [Supplementary Specification, Use Case Model]
 
     - id: Design Sequence Diagram
