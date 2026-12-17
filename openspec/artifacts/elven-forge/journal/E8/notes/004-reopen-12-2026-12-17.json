@@ -1,0 +1,13 @@
+{
+  "chars": 797,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E8",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "Navegador reabre el PASO 12 (Data Model + JPA Mapping) dentro de E8 para crear los diagramas que describen como se relaciona la documentacion de los artefactos de Unified Process que realiza el flujo UP. El Data Model se entiende como el metamodelo de la capa de datos de la documentacion de Elven-Forge (incluido el propio Data Model), no como esquema de base de datos del producto. Se anade 12 a pending_steps: [12, 17, 18, 19]; estado phase elaboration, iteration E8, status in_progress, current_step 12, last_approved_step 2, approved_steps [1, 2]. Artefactos previstos: 03 Design/Data Model/data-model.plantuml y diagramas de detalle por dominio documental, con JPA Mapping/skip rationale en 03 Design/Data Model/jpa-mapping.md. No se ha persistido ningun artefacto de PASO 12 antes de OK 12.",
+  "source": "user decision + state.yaml",
+  "step": "12",
+  "token": "",
+  "type": "step-note"
+}

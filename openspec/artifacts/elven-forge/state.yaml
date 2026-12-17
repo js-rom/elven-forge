@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-17
 
-current_step: 17
+current_step: 12
 last_approved_step: 2
 approved_steps: [1, 2]
-pending_steps: [17, 18, 19]
+pending_steps: [12, 17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -185,7 +185,7 @@ approvals:
 
 # --- Iteration Scope ---
 scope: "E8: refactor/support Domain Model iteration: General Model as Proceso module with package.name cross-references, per-subdomain incoming/outgoing cross-references, and new Trazabilidad subdomain from problem idea through requirements, design, tests and code; coverage remains 18/18"
-summary: "Elaboration E8 step 17 in progress: Cycle Close. Step 2 persisted: Domain Model refactor with Proceso-centered General Model, cross-references, Trazabilidad subdomain and documentation data metamodel."
+summary: "Elaboration E8 step 12 in progress: Data Model + JPA Mapping for UP artifact documentation relationships (reopened by navigator). Step 2 persisted: Domain Model, semantics and invariants; coverage remains 18/18."
 journal: "journal/E8"
 
 # --- Artifact Lifecycle Tracking ---
