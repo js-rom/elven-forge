@@ -2,7 +2,7 @@
 
 **No implementado.**
 
-El flujo actual solo implementa `inception` y `elaboration`; así lo declara el [`README.md`](../../README.md) del sistema. No existe `flows/transition.flow.yaml`, ni `flows/transition.checks.json`, ni contratos de paso bajo `steps/transition/`.
+El flujo actual solo implementa `inception` y `elaboration`; así lo declara el [`README.md`](../README.md) del sistema. No existe `flows/transition.flow.yaml`, ni `flows/transition.checks.json`, ni contratos de paso bajo `steps/transition/`.
 
 ## Qué tendría que existir
 

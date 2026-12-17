@@ -10,7 +10,7 @@ Elven-Forge introduce fricción deliberada: pasos pequeños, preguntas explícit
 
 ## La tesis Unified Process
 
-UP aporta la columna vertebral: fases (`inception → elaboration → construction → transition`), iteraciones cortas, riesgo como criterio de priorización, arquitectura como núcleo de elaboración y artefactos trazables entre requisitos, diseño, pruebas y código. La implementación concreta de esta tesis está en el [`README.md`](../README.md) del sistema.
+UP aporta la columna vertebral: fases (`inception → elaboration → construction → transition`), iteraciones cortas, riesgo como criterio de priorización, arquitectura como núcleo de elaboración y artefactos trazables entre requisitos, diseño, pruebas y código. La implementación concreta de esta tesis está en el [`README.md`](README.md) del sistema.
 
 En la práctica, el flujo se organiza en pasos numerados con contrato propio. Cada paso declara sus entradas, su contrato de salida, sus precondiciones, su rúbrica, la evidencia necesaria y los anti-patrones que evita. La referencia generada de esos pasos está en [`flow/steps-inception.md`](flow/steps-inception.md) y [`flow/steps-elaboration.md`](flow/steps-elaboration.md).
 

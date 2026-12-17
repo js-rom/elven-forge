@@ -2,7 +2,7 @@
 
 **No implementado.**
 
-El flujo actual solo implementa `inception` y `elaboration`; así lo declara el [`README.md`](../../README.md) del sistema. No existe `flows/construction.flow.yaml`, ni `flows/construction.checks.json`, ni contratos de paso bajo `steps/construction/`.
+El flujo actual solo implementa `inception` y `elaboration`; así lo declara el [`README.md`](../README.md) del sistema. No existe `flows/construction.flow.yaml`, ni `flows/construction.checks.json`, ni contratos de paso bajo `steps/construction/`.
 
 ## Qué tendría que existir
 
