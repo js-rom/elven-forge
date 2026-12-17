@@ -11,6 +11,7 @@
 | E4 refinement | 2026-12-17 | Refines S-01 parity (content vs format, findings by path) and S-02 flow extension; adds F-08 revision-pinned installation/update and EP-010. | js-rom |
 | E5 refinement | 2026-12-17 | Adds F-09 (transition capability boundary), R-06 (publication gate) and S-05 (CLI porting conformance), refines F-03 and U-01 with transition/porting/publication results and adds EP-011. | js-rom |
 | E6 refinement | 2026-12-17 | Adds F-10 (read-only process status query), R-07 (consultable approval evidence) and S-06 (slice-to-full upgrade preserving contracts) and adds EP-012 to open issues. | js-rom |
+| E7 refinement | 2026-12-17 | Adds F-11 (early quality feedback loop), R-08 (strict new-code blocking policy and exact allowlist), S-07 (local Sonar MCP bridge preserving final server gate) and EP-013 to open issues. | js-rom |
 
 ## Introduction
 
@@ -36,6 +37,7 @@ This document captures all requirements for **Elven-Forge** that are not fully e
 | F-06 Active-step resolution | Scenario: resolving state returns `current_step` while pending, otherwise the first pending step, and `noPendingStep` when `pending_steps` is empty; only that step's contract is loaded. | Varies by state shape and tailoring | Bounds context and gives every step one routing rule | Critical | Low - rule over state (I30) |
 | F-07 Construction capability boundary | Scenario: starting construction without manifest or step contracts returns `constructionNotAvailable(phase)` and creates no Step, Approval, Artifact or JournalEntry; construction contracts stay TBD. | Varies per phase manifest availability | Keeps the phase map honest until EP-005; costs a documented gap | High | Medium - manifests pending (EP-005) |
 | F-08 Revision-pinned installation and update | Scenario: install pins the submodule to a MethodRevision bringing method and execution in the same revision; update preserves existing domain artifacts; verifyInstallation reports consistent or mismatch. | Varies by consumer project and pinned revision | Adoption path; protects consumer domain history | Critical | Medium - install automation pending (EP-010) |
+| F-11 Early quality feedback loop | Scenario: `runEarlyQualityCheck(changedPaths)` returns early findings for changed test and production lines via the read-only local MCP/IDE bridge; a blocking finding repeats the microcycle until fixed or exact-allowlisted; an unavailable bridge is skip/warning and never PASS. | Varies by changed files, editor binding and port | Corrects issues while changes are small; keeps final server gate authoritative | High | Medium - local MCP/IDE dependency (AD-026, I49, I51) |
 
 ## U - Usability
 
@@ -54,6 +56,7 @@ This document captures all requirements for **Elven-Forge** that are not fully e
 | R-03 Compaction recovery | Scenario: after compaction or a new session, recovery resolves the active domain, reads state and the last two journal entries (or all if fewer) in at most three reads, reports active, pending and approved steps and latest approvals, and modifies no state, artifact or journal; a missing journal index is rebuilt or read from the directory. | Independent of phase; journal index may be absent | Without it, sessions restart from scratch; recovery must stay read-only | High | Medium - read-only boundary and index fallback (I32-I35) |
 | R-04 Session isolation with several active domains | Scenario: two sessions pinned to different active domains resolve their own domain with no flag; a pin to an unknown domain fails without falling back. | Varies by number of active domains and sessions | Prevents cross-domain writes; adds a session binding file per session | High | Medium - session-keyed file under `.atl` |
 | R-05 Inception batch closure integrity | Scenario: an incomplete inception batch leaves the failed artifact in `approved`, reports `pendingArtifacts` and blocks `closeInception`; retry writes only pending artifacts. | Varies by batch size and filesystem | Prevents half-persisted phase handoff | Critical | High - no global transaction |
+| R-08 Strict new-code blocking policy | Scenario: under blocking policy, any new non-allowlisted BUG, VULNERABILITY, SECURITY_HOTSPOT or CODE_SMELL blocks regardless of severity; untouched legacy lines do not block; allowlist requires exact rule#component:line with rationale, approver and date. | Varies by finding type, severity and allowlist | Prevents new debt; makes exceptions auditable | High | Medium - exact allowlist and regression tests (AD-027, I50) |
 
 ## P - Performance
 
@@ -71,6 +74,7 @@ This document captures all requirements for **Elven-Forge** that are not fully e
 | S-02 Method extensibility | Scenario: adding a step, skill or rubric updates contract, FlowMap, FlowManifest and gates without code changes; mismatched ids or incomplete contracts reject without partial state. | Varies by step or skill/rubric kind | Lowers cost of evolution; protects method coherence | High | Medium - parity burden |
 | S-03 Flow observability | Gate and validation runs are recorded as events; the flow audit reconstructs days per step. | Varies by project | Enables process improvement | Medium | Medium - metrics baseline missing |
 | S-04 No external dependencies | Runtime requires only the Python standard library. | Independent of project | Zero installation; may limit libraries | High | Low |
+| S-07 Local Sonar MCP bridge with authoritative server gate | Scenario: official MCP Server stdio (`ide,rules`, read-only, user token, IDE port) analyzes changed files through SonarQube for IDE Connected Mode; final server scanner + `quality_report.py` gate runs at 14B/14D; local config has no secrets in git. | Varies by Windows/Linux, IDE port and binding | Same-profile feedback without replacing closure gate | High | Medium - local dependency and tool pinning (AD-028, I51) |
 
 ## + - Constraints and External Factors
 
@@ -94,6 +98,7 @@ This document captures all requirements for **Elven-Forge** that are not fully e
 - Flow-extension scaffolding, install/update automation and release governance are pending (EP-010).
 - Adapter porting descriptor and conformance checker are pending (EP-011).
 - Executable read-only query/report tooling for process status and approval evidence is pending (EP-012).
+- Automatic post-edit hook and IDE port discovery for early MCP analysis are pending (EP-013).
 - Metrics baseline for the business success criteria is not defined (E2 step 18).
 - Open-source governance model is not decided.
 - Router structural validation for duplicate entries and malformed config is not implemented (EP-007).

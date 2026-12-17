@@ -11,6 +11,7 @@
 - [E4 Architectural Analysis History](./History/E4%20Architectural%20Analysis.md)
 - [E5 Architectural Analysis History](./History/E5%20Architectural%20Analysis.md)
 - [E6 Architectural Analysis History](./History/E6%20Architectural%20Analysis.md)
+- [E7 Architectural Analysis History](./History/E7%20Architectural%20Analysis.md)
 
 ## Revision History
 
@@ -22,6 +23,7 @@
 | E4 draft | 2026-12-17 | E4 delta: Drv-16 to Drv-18, AD-017 to AD-019, VP-007 and EP-010 added; open issues retargeted to E5+. | js-rom |
 | E5 draft | 2026-12-17 | E5 delta: Drv-19 to Drv-21, AD-020 to AD-022, VP-008 and EP-011 added; open issues retargeted to E6+. | js-rom |
 | E6 draft | 2026-12-17 | E6 delta: Drv-22 to Drv-24, AD-023 to AD-025, VP-009 and EP-012 added; open issues retargeted to E7+. | js-rom |
+| E7 draft | 2026-12-17 | E7 delta: Drv-25 to Drv-27, AD-026 to AD-028, VP-010 and EP-013 added; open issues retargeted to E8+. | js-rom |
 
 ## References
 
@@ -29,20 +31,20 @@
 | :--- | :--- | :--- |
 | Vision and Business Case | `02 Requirements/vision.md` | Persisted (inception) |
 | Use Case Model | `02 Requirements/Use Case Model.md` | Persisted (inception) |
-| Supplementary Specification | `02 Requirements/supplementary-specification.md` | Updated in E1, E2, E3, E4, E5 and E6 |
-| Domain Model | `01 Business Modeling/Domain Model.md` | Persisted (E1, refined E2, E3, E4, E5 and E6) |
-| Architectural Decisions | `02 Requirements/Architectural Analysis/Architectural Decisions.md` | Updated in E6 |
-| Technical memos | `02 Requirements/Technical memos/` | 3 from inception, 3 created in E1, 3 created in E2, 3 created in E3, 3 created in E4, 3 created in E5, 3 created in E6 |
+| Supplementary Specification | `02 Requirements/supplementary-specification.md` | Updated in E1, E2, E3, E4, E5, E6 and E7 |
+| Domain Model | `01 Business Modeling/Domain Model.md` | Persisted (E1, refined E2, E3, E4, E5, E6 and E7) |
+| Architectural Decisions | `02 Requirements/Architectural Analysis/Architectural Decisions.md` | Updated in E7 |
+| Technical memos | `02 Requirements/Technical memos/` | 3 from inception, 3 created in E1, 3 created in E2, 3 created in E3, 3 created in E4, 3 created in E5, 3 created in E6, 3 created in E7 |
 
 ## Scope and Objectives
 
-E6 covers the two remaining ranking use cases S1 UC17 Consultar el estado del proceso and S2 UC18 Consultar
-la evidencia de aprobaciones as full cases, plus S3-S8 the slice-to-full upgrades of UC10, UC03, UC01,
-UC04, UC15 and UC05. Objectives: answer process status read-only with active-domain distinction (Drv-22),
-expose consultable approval evidence with token, date and journal decisions without memory reconstruction
-(Drv-23), and complete full design traceability over existing slice contracts while preserving EP-005 TBDs
-so all 18 UCs reach full level (Drv-24). The E1-E5 drivers and decisions remain current; E6 adds Drv-22 to
-Drv-24 and AD-023 to AD-025.
+E7 is a support/tooling iteration (S1-S4) for early code-quality feedback with SonarQube Community local:
+the official SonarQube MCP Server + SonarQube for IDE Connected Mode bridge gives read-only local findings
+during 14B/14C microcycles (Drv-25), a strict new-code policy blocks all new BUG, VULNERABILITY,
+SECURITY_HOTSPOT and CODE_SMELL findings regardless of severity with exact allowlists (Drv-26), and local
+host configuration keeps the final server quality gate at 14B/14D authoritative without committing secrets
+(Drv-27). Coverage stays 18/18 UCs full; no new use cases are added. E1-E6 drivers and decisions remain
+current; E7 adds Drv-25 to Drv-27 and AD-026 to AD-028.
 
 ## Architecture Drivers
 
@@ -72,23 +74,28 @@ Drv-24 and AD-023 to AD-025.
 | Drv-22 | Read-only process status query with active-domain distinction | Functionality | Scenario: `inspectProcessStatus()` returns `processStatus(activeDomain, phase, iteration, activeStep, pendingSteps, pendingArtifacts)` without mutating state, journal, approvals or artifacts; with several domains it distinguishes the active one and returns `activeDomainRequired(registeredDomains)` when ambiguous. Measure: 0 mutations; 0 reads of non-active domain state. | E6 | Active | AD-023 |
 | Drv-23 | Consultable approval evidence without memory reconstruction | Reliability | Scenario: `getApprovalEvidence()` returns approved steps with phase, step, canonical token, date and related journal decisions from ApprovalRecord and JournalIndex; a missing journal index is rebuilt or read from the directory; querying never mutates approvals, journal or state. Measure: 100% of approvals with phase/step/token/date; 0 memory reconstructions or mutations. | E6 | Active | AD-024 |
 | Drv-24 | Slice-to-full upgrade preserving contracts and TBDs | Supportability | Scenario: elevating an existing slice to full adds DSD/UCR and design traceability while preserving its SSD, Operation Contract identifiers and postconditions, and keeping TBD markers for EP-005-dependent capabilities; 18/18 UCs reach full documentation. Measure: 0 contract identifiers/postconditions changed or TBD dropped; 18/18 UCs full. | E6 | Active | AD-025 |
+| Drv-25 | Early quality feedback loop over changed test and production lines | Functionality | Scenario: `runEarlyQualityCheck(changedPaths)` returns early findings for changed lines via read-only MCP/IDE bridge; a blocking finding repeats the microcycle until fixed or exact-allowlisted; bridge unavailability yields skip/warning and never PASS. Measure: 0 new blocking findings advance; 0 unavailable bridges recorded as PASS. | E7 | Active | AD-026 |
+| Drv-26 | Strict new-code blocking policy with exact allowlist | Reliability | Scenario: under blocking policy every new non-allowlisted `QualityFinding` of BUG, VULNERABILITY, SECURITY_HOTSPOT or CODE_SMELL blocks regardless of severity; untouched legacy lines are debt only; exact allowlist matches rule#component:line with rationale, approver and date. Measure: 0 non-allowlisted new findings pass; 0 legacy findings on untouched lines block; 0 non-exact allowlist matches. | E7 | Active | AD-027 |
+| Drv-27 | Official local MCP bridge preserving authoritative server gate and safe host config | Supportability | Scenario: SonarQube MCP Server stdio with `ide,rules`, read-only and user token analyzes files through SonarQube for IDE Connected Mode; final server scanner + quality_report gate runs at 14B/14D; `.env.sonar`, `.vscode` and `opencode.json` remain untracked. Measure: 0 tokens in git; 0 local-only analyses replacing the final gate; 100% smoke states distinguished from PASS. | E7 | Active | AD-028 |
 
 ## Prioritized Drivers
 
-1. **Drv-01, Drv-03, Drv-11 and Drv-14**: state integrity, persistence without loss, closure and
+1. **Drv-25, Drv-26 and Drv-27**: early feedback, strict blocking policy and the local MCP bridge make
+   new-code quality actionable without replacing the final server gate.
+2. **Drv-01, Drv-03, Drv-11 and Drv-14**: state integrity, persistence without loss, closure and
    read-only recovery protect work survival across sessions.
-2. **Drv-16, Drv-17 and Drv-21**: flow extension, method parity and the publication gate protect
+3. **Drv-16, Drv-17 and Drv-21**: flow extension, method parity and the publication gate protect
    the distributed method from silent drift and irreproducible releases.
-3. **Drv-22 and Drv-23**: read-only status and consultable approval evidence answer the remaining
+4. **Drv-22 and Drv-23**: read-only status and consultable approval evidence answer the remaining
    process and audit queries without duplicating state or reconstructing memory.
-4. **Drv-08 and Drv-10**: explicit multi-domain isolation and selection prevent cross-domain writes.
-5. **Drv-13, Drv-18 and Drv-20**: deterministic active-step resolution, revision-pinned install and
+5. **Drv-08 and Drv-10**: explicit multi-domain isolation and selection prevent cross-domain writes.
+6. **Drv-13, Drv-18 and Drv-20**: deterministic active-step resolution, revision-pinned install and
    contract-conformant CLI porting make every run reproducible and resumable.
-6. **Drv-02, Drv-12, Drv-15 and Drv-19**: deterministic paths, bootstrap and explicit phase
+7. **Drv-02, Drv-12, Drv-15 and Drv-19**: deterministic paths, bootstrap and explicit phase
    capability boundaries define where work lands and what cannot run yet.
-7. **Drv-04 and Drv-24**: evidence, auditability and slice-to-full upgrades complete full design
+8. **Drv-04 and Drv-24**: evidence, auditability and slice-to-full upgrades complete full design
    traceability over existing contracts without reopening closed iterations.
-8. **Drv-05, Drv-06, Drv-07 and Drv-09**: parity, portability, context economy and extension cost stay
+9. **Drv-05, Drv-06, Drv-07 and Drv-09**: parity, portability, context economy and extension cost stay
    bounded by the declarative layout.
 
 ## Over-Engineering / Under-Engineering Risks
@@ -122,24 +129,28 @@ Drv-24 and AD-023 to AD-025.
 | Reconstructing approval history from agent memory instead of stored approvals/journal | Under | Drv-23 | ApprovalEvidence derived from ApprovalRecord and JournalIndex (AD-024, I48) |
 | Reopening closed slice iterations or rewriting their contracts during upgrades | Under | Drv-24 | Reuse original SSD/Operation Contracts and preserve TBDs; add DSD/UCR only (AD-025) |
 | Turning read-only queries into mutations or domain auto-selection | Under | Drv-22 / Drv-23 | Read-only paths; ambiguous active domain returns activeDomainRequired (AD-023, AD-024) |
+| Parsing VS Code Problems or building a custom diagnostics exporter | Over | Drv-25 | Use official MCP analyze_file_list bridge (AD-026) |
+| Letting early local findings replace the final gate or blocking legacy lines | Under | Drv-26 / Drv-27 | Scope to changed lines, exact allowlist and mandatory server gate (AD-027, AD-028) |
+| Committing tokens or local host config | Under | Drv-27 | Keep .env.sonar/.vscode/opencode.json untracked and document setup (AD-028) |
 
 ## Unresolved Issues
 
 | Issue | Target | Ref |
 | :--- | :--- | :--- |
-| Path containment is not implemented before writing artifacts | E7+ / step 7 | EP-001 |
-| Placeholders for per-instance artifacts are not expanded from state | E7+ / step 7 | EP-002 |
-| State files have no structural validation | E7+ / step 7 | EP-003 |
-| Batch mode keeps `draft_hash: null` without an aggregate hash | E7+ / step 7 | EP-004 |
+| Path containment is not implemented before writing artifacts | E8+ / step 7 | EP-001 |
+| Placeholders for per-instance artifacts are not expanded from state | E8+ / step 7 | EP-002 |
+| State files have no structural validation | E8+ / step 7 | EP-003 |
+| Batch mode keeps `draft_hash: null` without an aggregate hash | E8+ / step 7 | EP-004 |
 | Construction and transition have no manifests or step contracts; E3 UC04 documents the expected flow with TBD | construction phase | EP-005 |
 | Strict batch atomicity would need rollback or staging | later iteration | EP-006 |
-| Router structural validation for duplicate entries and malformed config | E7+ / step 7 | EP-007 |
-| Stack detection profiles for additional repository and CLI types | E7+ / step 7 | EP-008 |
-| Automated recovery and active-step resolution helper is not a script | E7+ / step 7 | EP-009 |
-| Flow-extension scaffolding and install/update automation plus release/version governance | E7+ / step 7 | EP-010 |
-| Adapter porting descriptor and conformance checker for CLIs beyond the reference adapter | E7+ / step 7 | EP-011 |
-| Executable read-only query/report tooling for process status and approval evidence | E7+ / step 7 | EP-012 |
-| Metrics baseline for the business success criteria | E7+ / step 18 | SS Open Issues |
+| Router structural validation for duplicate entries and malformed config | E8+ / step 7 | EP-007 |
+| Stack detection profiles for additional repository and CLI types | E8+ / step 7 | EP-008 |
+| Automated recovery and active-step resolution helper is not a script | E8+ / step 7 | EP-009 |
+| Flow-extension scaffolding and install/update automation plus release/version governance | E8+ / step 7 | EP-010 |
+| Adapter porting descriptor and conformance checker for CLIs beyond the reference adapter | E8+ / step 7 | EP-011 |
+| Executable read-only query/report tooling for process status and approval evidence | E8+ / step 7 | EP-012 |
+| Metrics baseline for the business success criteria | E8+ / step 18 | SS Open Issues |
+| Automatic post-edit hook and IDE port discovery for early MCP analysis | E8+ / step 7 | EP-013 |
 
 ## Iteration Index
 
@@ -151,6 +162,7 @@ Drv-24 and AD-023 to AD-025.
 | E4 | Flow extension, method parity and revision-pinned install/update, S1-S3 | AD-017 to AD-019 | VP-007 / EP-010 | 3 new | [E4](History/E4%20Architectural%20Analysis.md) |
 | E5 | Transition boundary, CLI porting and publication gate, S1-S3 | AD-020 to AD-022 | VP-008 / EP-011 | 3 new | [E5](History/E5%20Architectural%20Analysis.md) |
 | E6 | Status query, approval evidence and slice-to-full upgrades, S1-S8 | AD-023 to AD-025 | VP-009 / EP-012 | 3 new | [E6](History/E6%20Architectural%20Analysis.md) |
+| E7 | Early quality feedback, strict policy and local Sonar bridge, S1-S4 | AD-026 to AD-028 | VP-010 / EP-013 | 3 new | [E7](History/E7%20Architectural%20Analysis.md) |
 
 ## Validation Checklist
 

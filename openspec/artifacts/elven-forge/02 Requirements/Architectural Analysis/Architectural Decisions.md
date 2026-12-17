@@ -10,6 +10,7 @@
 - [E4 Architectural Analysis History](./History/E4%20Architectural%20Analysis.md)
 - [E5 Architectural Analysis History](./History/E5%20Architectural%20Analysis.md)
 - [E6 Architectural Analysis History](./History/E6%20Architectural%20Analysis.md)
+- [E7 Architectural Analysis History](./History/E7%20Architectural%20Analysis.md)
 
 ## Revision History
 
@@ -21,6 +22,7 @@
 | E4 draft | 2026-12-17 | E4 delta: AD-017 to AD-019, VP-007 and EP-010 added; no supersessions. | js-rom |
 | E5 draft | 2026-12-17 | E5 delta: AD-020 to AD-022, VP-008 and EP-011 added; no supersessions. | js-rom |
 | E6 draft | 2026-12-17 | E6 delta: AD-023 to AD-025, VP-009 and EP-012 added; no supersessions. | js-rom |
+| E7 draft | 2026-12-17 | E7 delta: AD-026 to AD-028, VP-010 and EP-013 added; no supersessions. | js-rom |
 
 ## Decisions
 
@@ -51,6 +53,9 @@
 | AD-023 | Process status is a derived read-only view of the active domain: `inspectProcessStatus()` returns active domain, phase, iteration, active step, pending steps and pending artifacts from StateDocument/Step/Artifact records without mutating state, journal, approvals or artifacts; with several registered domains it distinguishes the active one and ambiguous selection returns `activeDomainRequired(registeredDomains)` without auto-selection. | Gives the technical lead a trustworthy, non-interrupting status answer without duplicating state or violating domain isolation (Drv-22; I25, I30, I47). | Status is a read-only projection with no new persisted key; presentation/query tooling remains EP-012; when no active domain is resolvable the caller must select one. | Storing duplicate status in state; auto-selecting a domain on ambiguity; reading other domains' memory to enrich status. | E6 | Active | - | Memo Functionality Read-only process status query; invariants I25, I30, I47; Decision E6-1; VP-009; EP-012 |
 | AD-024 | Approval evidence is a consultable read-only record: `getApprovalEvidence()` returns approved steps with phase, step, canonical token, date and related journal decisions from ApprovalRecord and JournalIndex; a missing journal index is rebuilt or read from the directory; querying never mutates approvals, journal or state and returns empty approvals when none exist. | Makes audit answers derive from persisted evidence rather than memory reconstruction and tolerates derived-index absence (Drv-23; I5, I13, I14, I35, I48). | Evidence is derived on read with no persisted audit cache; query/report tooling remains EP-012; presentation formats are adapter concerns. | Reconstructing approvals from memory or conversation; blocking on missing journal index; writing an audit cache into the domain. | E6 | Active | - | Memo Reliability Consultable approval evidence; invariants I5, I13, I14, I35, I48; Decision E6-2; VP-009; EP-012 |
 | AD-025 | Slice-to-full upgrades complete design traceability over existing slice contracts: existing slice UCs are elevated to full by adding DSDs and UCRs mapped to their existing SSD scenarios and Operation Contracts without changing contract identifiers, postconditions or dropping EP-005 TBDs; closed iterations are not reopened and upgrades do not count twice in the cumulative average. | Completes 18/18 full coverage without invalidating closed history or changing audited contracts (Drv-24; I8, I42, I43). | Upgrades add DSD/UCR/architecture evidence and keep UC04/UC05 TBDs; E6 ledger marks them `counts_for_average: false`; no automatic slice-to-full tooling is introduced. | Reopening closed iterations to edit contracts; dropping TBD markers in UC04/UC05; counting upgraded UCs again in the cumulative average. | E6 | Active | - | Memo Supportability Slice-to-full upgrade preserving contracts; invariants I8, I42, I43; Decision E6-3 |
+| AD-026 | Early quality feedback uses the official SonarQube MCP Server in stdio mode (`ide,rules`, `SONARQUBE_READ_ONLY=true`, user token from local env) with `analyze_file_list` through SonarQube for IDE Connected Mode on changed test/production files; it is read-only and an unavailable bridge returns `bridgeUnavailable` (skipped/warning), never a PASS. | Provides fast, same-profile agent feedback without scraping VS Code Problems or requiring deprecated snippet analysis (Drv-25; I49, I51). | Requires VS Code and IDE port availability; local JAR preferred on Windows; no automatic post-edit hook yet (EP-013). | Reading Problems panel or custom diagnostics extension; remote HTTP MCP; deprecated analyze_code_snippet as primary path; recording unavailable bridge as pass. | E7 | Active | - | Memo Functionality Early quality feedback loop; Memo Supportability Local Sonar MCP bridge and final gate; I49, I51; Decision E7-3; VP-010; EP-013 |
+| AD-027 | Under blocking quality policy, a new non-allowlisted QualityFinding of type BUG, VULNERABILITY, SECURITY_HOTSPOT or CODE_SMELL blocks progression regardless of severity; scope is changed/new lines; untouched legacy findings are debt only; a QualityAllowlistEntry applies only to exact rule#component:line with reason, approver and date. | Prevents new debt across all four quality classes while keeping legacy untouched and false-positive control auditable (Drv-26; I49, I50). | Stricter policy increases triage work and requires exact allowlist maintenance; policy remains derived read-only. | Critical-only blocking; advisory smells; rule-wide waivers; blocking legacy lines. | E7 | Active | - | Memo Reliability Strict quality policy and allowlist; I49, I50; Decision E7-1, E7-2; scripts/quality_report.py; test_gates.py |
+| AD-028 | Early local feedback and the final server quality gate are separate layers: local MCP/IDE analysis informs 14B/14C microcycles, while Maven scanner + quality_report.py gate and 14D read-only confirmation remain authoritative; host binding/scanner/MCP config stays local and untracked (`.env.sonar`, `.vscode`, `opencode.json`), with no secrets in state, journal or git. | Keeps fast feedback from weakening the closure gate and avoids credential leakage while allowing reproducible documented setup (Drv-27; I51). | Two layers to maintain and a documented local setup; port refresh remains manual (EP-013); Docker alternative documented. | Local analysis replacing final gate; committing local config or token; creating a new Sonar project in E7; ignoring server quality gate. | E7 | Active | - | Memo Supportability Local Sonar MCP bridge and final gate; I51; Decision E7-3; host setup docs; EP-013 |
 
 ### Decision Lineage
 
@@ -72,6 +77,9 @@
 | AD-023 | Created in E6 from Decision E6-1; no supersession. |
 | AD-024 | Created in E6 from Decision E6-2; no supersession. |
 | AD-025 | Created in E6 from Decision E6-3; no supersession. |
+| AD-026 | Created in E7 from Decision E7-3; no supersession. |
+| AD-027 | Created in E7 from Decisions E7-1 and E7-2; no supersession. |
+| AD-028 | Created in E7 from Decision E7-3; no supersession. |
 
 ## Variation Points
 
@@ -86,6 +94,7 @@
 | VP-007 | Parity scope and tolerance: schema mirror and phase flow trees are checked; content differences fail while EOL/BOM differences depend on checkout format and warn. | AD-018, I21, I38 | Active | - |
 | VP-008 | Publication tag and evidence: a publication declares one MethodRevision with an immutable tag and requires green parity plus closed iteration ledger/history evidence; tag format and release automation may vary and remain EP-010. | AD-022, I8, I45, I46 | Active | - |
 | VP-009 | Read-only query projections: process status and approval evidence are derived on read from state, approvals and journal and may be presented by adapters/tooling; stored records remain authoritative. | AD-023, AD-024, I47, I48 | Active | - |
+| VP-010 | Early local feedback source and availability: MCP/IDE analysis may vary by editor binding and port, is read-only and may be unavailable; unavailability is skip/warning and the server gate remains authoritative. | AD-026, AD-028, I51 | Active | - |
 
 ## Evolution Points
 
@@ -103,11 +112,12 @@
 | EP-010 | Flow-extension scaffolding and install/update automation with release/version governance for MethodRevision pins. | Multiple consumers pin releases or manual submodule/manifest edits become error-prone. | Active | - |
 | EP-011 | Adapter porting descriptor and conformance checker: template or script to describe CLI commands, skills and subagents and compare adapter contracts against the reference adapter. | Porting to a CLI beyond the reference or manual adapter mapping becomes error-prone. | Active | - |
 | EP-012 | Executable read-only query/report tooling for process status and approval evidence beyond the orchestrator procedure. | A consumer or auditor needs CLI or report output from status/evidence without running the orchestrator procedure. | Active | - |
+| EP-013 | Automatic post-edit hook and IDE port discovery for early MCP analysis. | Repeated manual MCP invocation or changing IDE ports cause missed early checks. | Active | - |
 
 ## Validation Checklist
 
 - [x] Every decision has rationale, trade-offs and rejected alternatives
 - [x] Every row has a stable id and a status
 - [x] No id is renumbered or reused
-- [x] Supersessions point to the replacing id (none in E1/E2/E3/E4/E5/E6)
+- [x] Supersessions point to the replacing id (none in E1/E2/E3/E4/E5/E6/E7)
 - [x] No decision is restated in the analysis or the history (they reference the ids)

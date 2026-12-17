@@ -1,0 +1,13 @@
+{
+  "chars": 1636,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E7",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 7 aprobado con 'OK PASO 7' (iteracion E7). Persistidos Architectural Analysis, Architectural Decisions, History/E7 Architectural Analysis, 3 Technical Memos y refinamiento de Supplementary Specification. Drivers nuevos: Drv-25 feedback temprano de calidad sobre lineas cambiadas de test/produccion, Drv-26 politica estricta de new code que bloquea BUG/VULNERABILITY/SECURITY_HOTSPOT/CODE_SMELL con independencia de severidad y allowlist exacta, Drv-27 puente local MCP oficial read-only que conserva el gate final de servidor y configuracion local segura. Decisiones AD-026 (SonarQube MCP Server stdio + SonarQube for IDE Connected Mode con analyze_file_list; puente no disponible nunca es PASS), AD-027 (bloqueo estricto de los cuatro tipos; legacy no bloquea; allowlist rule#component:line con razon, aprobador y fecha) y AD-028 (feedback local y gate final de servidor en capas separadas; config del host local/ignorada sin secretos). VP-010 (disponibilidad y fuente del feedback local) y EP-013 (hook automatico post-edicion y descubrimiento de puerto IDE) anadidos; sin supersesiones. Memos: Early quality feedback loop (Functionality), Strict quality policy and allowlist (Reliability), Local Sonar MCP bridge and final gate (Supportability). SS refinada con F-11, R-08, S-07 y EP-013 en open issues. Validacion: validate_step --step 7 OK (0 errores/0 avisos); registros Drv-01..27, AD-001..028, VP-001..010, EP-001..013 completos; headings de los 3 memos y history folder E1-E7 correctos. Estado: current_step 8, last_approved_step 7, approved_steps [1, 2, 3, 4, 7], pending [8, 9A, 9B, 10, 13, 17, 18, 19]. Cobertura 18/18.",
+  "source": "gate.py + state.yaml + validate_step.py + validate_e7_step7_extra.py",
+  "step": "7",
+  "token": "OK 7",
+  "type": "step-note"
+}
