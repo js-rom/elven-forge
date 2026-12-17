@@ -1,0 +1,13 @@
+{
+  "chars": 942,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E8",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "Decision de alcance E8 (previa a PASO 1), confirmada por el navegador: S1 en el Domain Model, dejar como diagrama General Model el modulo Proceso con cross-references entrantes y salientes de/a los demas subdominios mediante alias paquete.nombre. S2 anadir a cada subdominio las cross-references entrantes y salientes a otros subdominios. S3 crear un nuevo subdominio que represente la trazabilidad de todos los artefactos, relacionando Domain Model, invariantes, rules, tareas del Iteration Plan, contratos, casos de uso, escenarios, pruebas y codigo; es decir, la trazabilidad desde la idea del problema, pasando por requisitos, diseno de la solucion, pruebas y codigo. No se cambian UCs ni cobertura (18/18 full). Estado sin cambios de aprobacion: phase elaboration, iteration E8, status in_progress, current_step 1, last_approved_step 0, approved_steps [], pending_steps [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19], journal journal/E8.",
+  "source": "state.yaml + user decision",
+  "step": "0",
+  "token": "",
+  "type": "step-note"
+}
