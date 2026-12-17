@@ -1,0 +1,13 @@
+{
+  "chars": 890,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E4",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 3 aprobado con 'OK PASO 3' (iteracion E4). Persistidos 3 SSDs con 11 escenarios y 11 bloques PlantUML: UC12 S1 ALTA DE PASO CON CONTRATO, S2 ALTA DE SKILL O RUBRICA, S3 MAPA Y MANIFIESTO DESALINEADOS, S4 CONTRATO DE PASO INCOMPLETO; UC14 S1 PARIDAD VERDE, S2 PARIDAD FALLIDA POR AUSENCIA O CONTENIDO, S3 PARIDAD CON AVISOS DE FORMATO; UC15 S1 INSTALACION DEL METODO, S2 ACTUALIZACION DEL METODO, S3 INSTALACION CONSISTENTE, S4 DISCREPANCIA INSTALADO DECLARADO. Operaciones estables: extendFlow(phase, extension), checkParity(), installFramework(revision), updateFramework(revision), verifyInstallation(). Validacion: headings/plantuml/links 0 errores/0 avisos; nombres de escenario sin duplicados; PlantUML checkonly 11/11. Estado: current_step 4, last_approved_step 3, approved_steps [1, 2, 3], pending [4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]. Cobertura 10/18, esperada 13/18 al cierre.",
+  "source": "gate.py + state.yaml + validate-e4-step3.py",
+  "step": "3",
+  "token": "OK 3",
+  "type": "step-note"
+}
