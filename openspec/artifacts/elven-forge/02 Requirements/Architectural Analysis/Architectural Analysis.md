@@ -9,6 +9,7 @@
 - [E2 Architectural Analysis History](./History/E2%20Architectural%20Analysis.md)
 - [E3 Architectural Analysis History](./History/E3%20Architectural%20Analysis.md)
 - [E4 Architectural Analysis History](./History/E4%20Architectural%20Analysis.md)
+- [E5 Architectural Analysis History](./History/E5%20Architectural%20Analysis.md)
 
 ## Revision History
 
@@ -18,6 +19,7 @@
 | E2 draft | 2026-12-17 | E2 delta: Drv-10 to Drv-12, AD-011 to AD-013, VP-005, EP-007 and EP-008 added; open issues retargeted. | js-rom |
 | E3 draft | 2026-12-17 | E3 delta: Drv-13 to Drv-15, AD-014 to AD-016, VP-006 and EP-009 added; open issues retargeted. | js-rom |
 | E4 draft | 2026-12-17 | E4 delta: Drv-16 to Drv-18, AD-017 to AD-019, VP-007 and EP-010 added; open issues retargeted to E5+. | js-rom |
+| E5 draft | 2026-12-17 | E5 delta: Drv-19 to Drv-21, AD-020 to AD-022, VP-008 and EP-011 added; open issues retargeted to E6+. | js-rom |
 
 ## References
 
@@ -25,19 +27,20 @@
 | :--- | :--- | :--- |
 | Vision and Business Case | `02 Requirements/vision.md` | Persisted (inception) |
 | Use Case Model | `02 Requirements/Use Case Model.md` | Persisted (inception) |
-| Supplementary Specification | `02 Requirements/supplementary-specification.md` | Updated in E1, E2, E3 and E4 |
-| Domain Model | `01 Business Modeling/Domain Model.md` | Persisted (E1, refined E2, E3 and E4) |
-| Architectural Decisions | `02 Requirements/Architectural Analysis/Architectural Decisions.md` | Updated in E4 |
-| Technical memos | `02 Requirements/Technical memos/` | 3 from inception, 3 created in E1, 3 created in E2, 3 created in E3, 3 created in E4 |
+| Supplementary Specification | `02 Requirements/supplementary-specification.md` | Updated in E1, E2, E3, E4 and E5 |
+| Domain Model | `01 Business Modeling/Domain Model.md` | Persisted (E1, refined E2, E3, E4 and E5) |
+| Architectural Decisions | `02 Requirements/Architectural Analysis/Architectural Decisions.md` | Updated in E5 |
+| Technical memos | `02 Requirements/Technical memos/` | 3 from inception, 3 created in E1, 3 created in E2, 3 created in E3, 3 created in E4, 3 created in E5 |
 
 ## Scope and Objectives
 
-E4 focuses on the next three pending ranking use cases: S1 UC12 Extender el flujo, S2 UC14 Verificar la
-paridad del metodo and S3 UC15 Instalar y actualizar el framework. Objectives: keep flow extensions
-aligned across readable map, machine manifest, contracts and schema (Drv-16), verify method parity
-separating content errors from format warnings (Drv-17) and make installation/update reproducible by
-pinned method revision without rewriting domain artifacts (Drv-18). The E1-E3 drivers and decisions
-remain current; E4 adds Drv-16 to Drv-18 and AD-017 to AD-019.
+E5 focuses on the next three pending ranking use cases: S1 UC05 Ejecutar la transicion, S2 UC13
+Portar el flujo a otro CLI and S3 UC16 Publicar una version del framework. Objectives: keep
+transition as an explicit capability boundary with per-step approval and evidence prepared for
+EP-005 (Drv-19), verify CLI porting against the reference adapter contracts without changing step
+contracts per CLI (Drv-20) and gate publication of a MethodRevision on green parity, closed
+iteration history and an immutable tag (Drv-21). The E1-E4 drivers and decisions remain current;
+E5 adds Drv-19 to Drv-21 and AD-020 to AD-022.
 
 ## Architecture Drivers
 
@@ -61,18 +64,21 @@ remain current; E4 adds Drv-16 to Drv-18 and AD-017 to AD-019.
 | Drv-16 | Declarative flow extension with aligned map, manifest and contracts | Supportability | Scenario: adding a step, skill or rubric updates the contract and both FlowMap and FlowManifest/Gates; parity checks step ids, gate ids, contract sections and produced artifact ids, rejecting mismatches without partial state. Measure: 0 extensions with mismatched step/gate ids or unknown artifact ids; 0 code changes required per extension. | E4 | Active | AD-017 |
 | Drv-17 | Method parity separates content errors from format warnings | Reliability | Scenario: parity compares host schema with the seed mirror and validates flow map, manifest and contracts; missing files or content differences fail with findings by path, while only EOL/BOM differences warn and do not block. Measure: 0 content differences reported as warnings; 0 format-only warnings blocking parity. | E4 | Active | AD-018 |
 | Drv-18 | Revision-pinned installation and update without artifact rewrites | Functionality | Scenario: install pins one MethodRevision and brings method and execution in the same revision; update moves the installation to the new revision while preserving existing domain artifacts; verifyInstallation reports match or mismatch against the declared revision. Measure: 0 artifact rewrites during install/update; 0 silent revision mismatches. | E4 | Active | AD-019 |
+| Drv-19 | Explicit transition-phase capability boundary with per-step approval and evidence | Functionality | Scenario: starting transition with no transition manifest or step contracts returns `transitionNotAvailable(phase)` without offering a DeliveryStep, recording an approval or creating a DeliveryRecord; every delivery step requires its own approval and evidence once declared; transition contracts stay TBD until EP-005. Measure: 0 transition delivery steps offered or approved without manifest and contracts; 0 recorded deliveries without per-step approval and evidence. | E5 | Active | AD-020 |
+| Drv-20 | CLI porting verified against reference adapter contracts | Supportability | Scenario: porting the flow to another CLI maps commands, skills and subagents to an Adapter and a PortabilityCheck confirms every step executes the same Contract as the reference adapter; incomplete surface or contract divergence rejects without changing step contracts or registering the adapter. Measure: 0 step contract changes required per CLI; 0 ported adapters with contract divergence. | E5 | Active | AD-021 |
+| Drv-21 | Publication gated by green parity, closed iteration and immutable tag | Reliability | Scenario: publishVersion(tag) records a Publication on a MethodRevision only when parity is green and the iteration is closed in the ledger with its history; parity errors, open iteration or existing tag reject without creating or rewriting a tag. Measure: 0 publications with non-green parity or open iteration; 0 rewritten tags. | E5 | Active | AD-022 |
 
 ## Prioritized Drivers
 
 1. **Drv-01, Drv-03, Drv-11 and Drv-14**: state integrity, persistence without loss, closure and
    read-only recovery protect work survival across sessions.
-2. **Drv-16 and Drv-17**: flow extension alignment and method parity protect the distributed method from
-   silent drift.
+2. **Drv-16, Drv-17 and Drv-21**: flow extension, method parity and the publication gate protect
+   the distributed method from silent drift and irreproducible releases.
 3. **Drv-08 and Drv-10**: explicit multi-domain isolation and selection prevent cross-domain writes.
-4. **Drv-13 and Drv-18**: deterministic active-step resolution and revision-pinned installation make
-   every run reproducible and resumable.
-5. **Drv-02, Drv-12 and Drv-15**: deterministic paths, bootstrap and explicit phase capability
-   boundaries define where work lands and what cannot run yet.
+4. **Drv-13, Drv-18 and Drv-20**: deterministic active-step resolution, revision-pinned install and
+   contract-conformant CLI porting make every run reproducible and resumable.
+5. **Drv-02, Drv-12, Drv-15 and Drv-19**: deterministic paths, bootstrap and explicit phase
+   capability boundaries define where work lands and what cannot run yet.
 6. **Drv-04**: evidence and auditability remain the product's differentiator against plain agent
    frameworks.
 7. **Drv-05, Drv-06, Drv-07 and Drv-09**: parity, portability, context economy and extension cost stay
@@ -100,22 +106,28 @@ remain current; E4 adds Drv-16 to Drv-18 and AD-017 to AD-019.
 | Allowing map/manifest drift during flow extension | Under | Drv-16 | Flow parity checks both views and rejects mismatched ids without partial state (AD-017, I36) |
 | Scaffolding flow extensions with a code generator in E4 | Over | Drv-16 | Deferred to EP-010; declarative contract/manifest edits plus parity validation cover E4 (AD-017) |
 | Auto-rewriting artifacts or silently resolving revision mismatch on update | Over | Drv-18 | Rejected: update preserves artifacts and mismatch is reported explicitly (AD-019, I40, I41) |
+| Treating transition without a manifest as executable with placeholder steps | Under | Drv-19 | startTransition returns transitionNotAvailable; UC05 slice keeps TBD (AD-020, I42, I43) |
+| Letting each CLI change step contracts to pass portability | Under | Drv-20 | PortabilityCheck compares against the reference adapter; step contracts are immutable per CLI (AD-021, I23, I44) |
+| Publishing with non-green parity, open iteration or a rewritten tag | Under | Drv-21 | Publication gate rejects and tags are immutable (AD-022, I45, I46) |
+| Building transition manifests or release automation inside E5 | Over | Drv-19 / Drv-21 | Deferred to EP-005 and EP-010; documented boundary and check cover E5 (AD-020, AD-022) |
+| Building a CLI descriptor compiler or adapter generator in E5 | Over | Drv-20 | Deferred to EP-011; declarative portFlow and PortabilityCheck cover E5 (AD-021) |
 
 ## Unresolved Issues
 
 | Issue | Target | Ref |
 | :--- | :--- | :--- |
-| Path containment is not implemented before writing artifacts | E5+ / step 7 | EP-001 |
-| Placeholders for per-instance artifacts are not expanded from state | E5+ / step 7 | EP-002 |
-| State files have no structural validation | E5+ / step 7 | EP-003 |
-| Batch mode keeps `draft_hash: null` without an aggregate hash | E5+ / step 7 | EP-004 |
+| Path containment is not implemented before writing artifacts | E6+ / step 7 | EP-001 |
+| Placeholders for per-instance artifacts are not expanded from state | E6+ / step 7 | EP-002 |
+| State files have no structural validation | E6+ / step 7 | EP-003 |
+| Batch mode keeps `draft_hash: null` without an aggregate hash | E6+ / step 7 | EP-004 |
 | Construction and transition have no manifests or step contracts; E3 UC04 documents the expected flow with TBD | construction phase | EP-005 |
 | Strict batch atomicity would need rollback or staging | later iteration | EP-006 |
-| Router structural validation for duplicate entries and malformed config | E5+ / step 7 | EP-007 |
-| Stack detection profiles for additional repository and CLI types | E5+ / step 7 | EP-008 |
-| Automated recovery and active-step resolution helper is not a script | E5+ / step 7 | EP-009 |
-| Flow-extension scaffolding and install/update automation plus release/version governance | E5+ / step 7 | EP-010 |
-| Metrics baseline for the business success criteria | E5+ / step 18 | SS Open Issues |
+| Router structural validation for duplicate entries and malformed config | E6+ / step 7 | EP-007 |
+| Stack detection profiles for additional repository and CLI types | E6+ / step 7 | EP-008 |
+| Automated recovery and active-step resolution helper is not a script | E6+ / step 7 | EP-009 |
+| Flow-extension scaffolding and install/update automation plus release/version governance | E6+ / step 7 | EP-010 |
+| Adapter porting descriptor and conformance checker for CLIs beyond the reference adapter | E6+ / step 7 | EP-011 |
+| Metrics baseline for the business success criteria | E6+ / step 18 | SS Open Issues |
 
 ## Iteration Index
 
@@ -125,6 +137,7 @@ remain current; E4 adds Drv-16 to Drv-18 and AD-017 to AD-019.
 | E2 | Domain management, inception lifecycle and project start, S1-S3 | AD-011 to AD-013 | VP-005 / EP-007 to EP-008 | 3 new | [E2](History/E2%20Architectural%20Analysis.md) |
 | E3 | Construction slice, context recovery and active-step resolution, S1-S3 | AD-014 to AD-016 | VP-006 / EP-009 | 3 new | [E3](History/E3%20Architectural%20Analysis.md) |
 | E4 | Flow extension, method parity and revision-pinned install/update, S1-S3 | AD-017 to AD-019 | VP-007 / EP-010 | 3 new | [E4](History/E4%20Architectural%20Analysis.md) |
+| E5 | Transition boundary, CLI porting and publication gate, S1-S3 | AD-020 to AD-022 | VP-008 / EP-011 | 3 new | [E5](History/E5%20Architectural%20Analysis.md) |
 
 ## Validation Checklist
 

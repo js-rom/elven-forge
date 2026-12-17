@@ -9,6 +9,7 @@
 | E2 refinement | 2026-12-17 | Aligns U-01 with explicit domain selection, adds F-04/F-05, U-03 and R-05 for the E2 scope; adds EP-007 and EP-008. | js-rom |
 | E3 refinement | 2026-12-17 | Adds F-06 (active-step resolution) and F-07 (construction capability boundary), refines U-01 and R-03 (read-only recovery and index fallback) and adds EP-009 to open issues. | js-rom |
 | E4 refinement | 2026-12-17 | Refines S-01 parity (content vs format, findings by path) and S-02 flow extension; adds F-08 revision-pinned installation/update and EP-010. | js-rom |
+| E5 refinement | 2026-12-17 | Adds F-09 (transition capability boundary), R-06 (publication gate) and S-05 (CLI porting conformance), refines F-03 and U-01 with transition/porting/publication results and adds EP-011. | js-rom |
 
 ## Introduction
 
@@ -90,6 +91,7 @@ This document captures all requirements for **Elven-Forge** that are not fully e
 - Construction and transition manifests are pending (EP-005).
 - Automated recovery and active-step resolution helper is not a script (EP-009).
 - Flow-extension scaffolding, install/update automation and release governance are pending (EP-010).
+- Adapter porting descriptor and conformance checker are pending (EP-011).
 - Metrics baseline for the business success criteria is not defined (E2 step 18).
 - Open-source governance model is not decided.
 - Router structural validation for duplicate entries and malformed config is not implemented (EP-007).

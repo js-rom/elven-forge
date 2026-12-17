@@ -1,0 +1,13 @@
+{
+  "chars": 1225,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E5",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 7 aprobado con 'OK PASO 7' (iteracion E5). Persistidos Architectural Analysis (Drv-19 frontera de capacidad de transicion con aprobacion/evidencia por paso, Drv-20 portabilidad CLI verificada contra contratos del adaptador de referencia, Drv-21 publicacion condicionada a paridad verde, iteracion cerrada y tag inmutable; prioridades, riesgos over/under y open issues retargeted a E6+), Architectural Decisions (AD-020..AD-022, VP-008 tag/evidencia de publicacion, EP-011 descriptor/checker de portabilidad CLI; sin supersesiones), History/E5 Architectural Analysis, 3 Technical Memos (Transition capability boundary; Adapter porting with contract conformance; Publication gated by parity and closed iteration) y Supplementary Specification (F-09, R-06, S-05, refinamiento F-03/U-01, EP-011 en open issues). Validacion: validate_step --step 7 OK (17 checks 0 errores/0 avisos); checks compartidos de los 3 memos y links 0 errores; registros Drv-01..21, AD-001..022, VP-001..008, EP-001..011 completos; history folder check E1-E5 OK. Estado: current_step 8, last_approved_step 7, approved_steps [1, 2, 3, 4, 7], pending [8, 9A, 9B, 10, 13, 17, 18, 19]. Pasos 5 y 6 omitidos por tailoring. Cobertura 13/18, esperada 16/18.",
+  "source": "gate.py + state.yaml + validate_step.py + validate_e5_step7_extra.py",
+  "step": "7",
+  "token": "OK 7",
+  "type": "step-note"
+}

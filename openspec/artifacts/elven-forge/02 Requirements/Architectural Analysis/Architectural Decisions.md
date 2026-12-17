@@ -8,6 +8,7 @@
 - [E2 Architectural Analysis History](./History/E2%20Architectural%20Analysis.md)
 - [E3 Architectural Analysis History](./History/E3%20Architectural%20Analysis.md)
 - [E4 Architectural Analysis History](./History/E4%20Architectural%20Analysis.md)
+- [E5 Architectural Analysis History](./History/E5%20Architectural%20Analysis.md)
 
 ## Revision History
 
@@ -17,6 +18,7 @@
 | E2 draft | 2026-12-17 | E2 delta: AD-011 to AD-013, VP-005 and EP-007 to EP-008 added; no supersessions. | js-rom |
 | E3 draft | 2026-12-17 | E3 delta: AD-014 to AD-016, VP-006 and EP-009 added; no supersessions. | js-rom |
 | E4 draft | 2026-12-17 | E4 delta: AD-017 to AD-019, VP-007 and EP-010 added; no supersessions. | js-rom |
+| E5 draft | 2026-12-17 | E5 delta: AD-020 to AD-022, VP-008 and EP-011 added; no supersessions. | js-rom |
 
 ## Decisions
 
@@ -41,6 +43,9 @@
 | AD-017 | Flow extension is declarative and parity-gated: adding a Step, Skill or Rubric updates its contract, FlowMap and FlowManifest/Gates together; step/gate ids, contract sections and produced artifact ids are checked against the active Schema, rejecting mismatches without partial state. | Keeps the readable map and machine manifest aligned and the method executable without code changes (Drv-16; I6, I22, I24, I36, I37). | Extension remains manual manifest/contract editing until EP-010; rejecting partial extensions costs an explicit error path; parity checks run on each change. | Allowing map/manifest drift and fixing later; unknown artifact ids left for runtime failure; code-generated steps in E4. | E4 | Active | - | Memo Supportability Declarative flow extension; invariants I6, I22, I24, I36, I37; Decision E4-1 |
 | AD-018 | Method parity compares the host schema and flow data with the seed mirror shipped in the submodule, reporting findings by path and kind; missing files or content differences fail parity while only EOL/BOM differences warn and do not block. | Makes distributed method copies verifiably identical up to format and keeps non-green parity from closing a method change (Drv-17; I21, I22, I36-I39). | Parity is a read-only check with both schema and flow scopes; checkout EOL/BOM differences are tolerated as warnings; content drift blocks completion. | Treating all byte differences as errors; ignoring flow manifest/contract alignment; relying on manual review. | E4 | Active | - | Memo Reliability Method parity content versus format; invariants I21, I22, I36-I39; Decision E4-2; VP-007 |
 | AD-019 | Installation and update use a pinned git submodule revision: install records an Installation fixed to a MethodRevision and brings method and execution in the same revision; update moves to a new MethodRevision without rewriting domain artifacts; verifyInstallation reports match or mismatch against the declared revision without silent resolution. | Makes adoption reproducible and reversible by revision while protecting existing domain history (Drv-18; I21, I40, I41). | Installation is a project-level reference outside domain artifacts; release/version governance and install automation remain EP-010; mismatch is reported rather than repaired. | Rewriting domain artifacts on update; auto-selecting or silently falling back to another revision; untracked file-copy install. | E4 | Active | - | Memo Functionality Revision-pinned installation and update; invariants I21, I40, I41; Decision E4-3; EP-010 |
+| AD-020 | Treat transition as a declared phase with an explicit capability boundary: v1 has no transition manifest or step contracts, so `startTransition(domain)` returns `transitionNotAvailable(phase)` without offering a DeliveryStep or creating an Approval, DeliveryRecord or JournalEntry; once manifest and contracts exist, each delivery step requires its own approval and evidence; UC05 contracts keep TBD until EP-005 is resolved. | Avoids inventing transition behavior or silently running an undefined phase; keeps the phase map honest and ready for EP-005 (Drv-19; I42, I43). | Transition use case stays a slice with TBD; future manifest and contract work revisits UC05 and adds delivery steps and gates. | Inventing placeholder transition steps and gates; treating transition as elaboration with renamed steps; recording deliveries without per-step evidence. | E5 | Active | - | Memo Functionality Transition capability boundary; invariants I3, I6, I7, I8, I42, I43; Decision E5-1; EP-005 |
+| AD-021 | Port the flow to another CLI by mapping commands, skills and subagents to an Adapter and verifying with a PortabilityCheck that every step executes the same Contract as the reference adapter; incomplete CLI surfaces or contract divergence reject without registering the adapter or changing step contracts per CLI; descriptor and tooling stay in EP-011. | Keeps the method independent of a particular CLI and prevents contract drift when adopting another agent tool (Drv-20; I23, I24, I44). | Adapter surface must be described to port; verification is declarative over Contract comparison; no descriptor compiler or tooling yet (EP-011). | Changing step contracts per CLI; accepting incomplete CLI surfaces; treating porting as a step-contract rewrite. | E5 | Active | - | Memo Supportability Adapter porting with contract conformance; invariants I23, I24, I44; Decision E5-2; EP-011 |
+| AD-022 | Publication is gated: `publishVersion(tag)` records a Publication on the current MethodRevision only when parity is green and the iteration is closed in the ledger with its history evidence; it leaves an immutable tag for consumers; parity errors, open iteration or existing tag reject without creating or rewriting a tag and without rewriting domain artifacts. | Makes releases coherent and reproducible for consumer projects and protects published identifiers (Drv-21; I8, I21, I39, I40, I45, I46; VP-008). | Publication is a declaration, not a file copy; tag automation and release governance remain EP-010; error paths are explicit. | Publishing with non-green parity or an open iteration; copying files instead of tagging a revision; rewriting or moving an existing tag. | E5 | Active | - | Memo Reliability Publication gated by parity and closed iteration; invariants I8, I21, I39, I40, I45, I46; Decision E5-3; VP-008; EP-010 |
 
 ### Decision Lineage
 
@@ -56,6 +61,9 @@
 | AD-017 | Created in E4 from Decision E4-1; no supersession. |
 | AD-018 | Created in E4 from Decision E4-2; no supersession. |
 | AD-019 | Created in E4 from Decision E4-3; no supersession. |
+| AD-020 | Created in E5 from Decision E5-1; no supersession. |
+| AD-021 | Created in E5 from Decision E5-2; no supersession. |
+| AD-022 | Created in E5 from Decision E5-3; no supersession. |
 
 ## Variation Points
 
@@ -68,6 +76,7 @@
 | VP-005 | Domain resolution source precedence: flag, `UP_DOMAIN`, session binding or unique active domain; ambiguous resolution or an unknown pin fails loudly. | AD-009, AD-011 | Active | - |
 | VP-006 | Derived index availability: recovery rebuilds or reads the journal directory when `JournalIndex` is missing, and `ArtifactIndex` is optional and regenerated on demand. | AD-015, I35 | Active | - |
 | VP-007 | Parity scope and tolerance: schema mirror and phase flow trees are checked; content differences fail while EOL/BOM differences depend on checkout format and warn. | AD-018, I21, I38 | Active | - |
+| VP-008 | Publication tag and evidence: a publication declares one MethodRevision with an immutable tag and requires green parity plus closed iteration ledger/history evidence; tag format and release automation may vary and remain EP-010. | AD-022, I8, I45, I46 | Active | - |
 
 ## Evolution Points
 
@@ -83,11 +92,12 @@
 | EP-008 | Stack detection profiles for additional repository and CLI types. | A repository or CLI whose stack is not recognized during startProject. | Active | - |
 | EP-009 | Executable recovery and step-resolution helper: a script that resolves the active step and returns recovery context from router, state and journal. | A runtime needs deterministic automated recovery beyond the orchestrator procedure. | Active | - |
 | EP-010 | Flow-extension scaffolding and install/update automation with release/version governance for MethodRevision pins. | Multiple consumers pin releases or manual submodule/manifest edits become error-prone. | Active | - |
+| EP-011 | Adapter porting descriptor and conformance checker: template or script to describe CLI commands, skills and subagents and compare adapter contracts against the reference adapter. | Porting to a CLI beyond the reference or manual adapter mapping becomes error-prone. | Active | - |
 
 ## Validation Checklist
 
 - [x] Every decision has rationale, trade-offs and rejected alternatives
 - [x] Every row has a stable id and a status
 - [x] No id is renumbered or reused
-- [x] Supersessions point to the replacing id (none in E1/E2/E3/E4)
+- [x] Supersessions point to the replacing id (none in E1/E2/E3/E4/E5)
 - [x] No decision is restated in the analysis or the history (they reference the ids)
