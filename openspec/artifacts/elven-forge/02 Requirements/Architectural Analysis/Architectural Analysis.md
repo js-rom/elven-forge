@@ -10,6 +10,7 @@
 - [E3 Architectural Analysis History](./History/E3%20Architectural%20Analysis.md)
 - [E4 Architectural Analysis History](./History/E4%20Architectural%20Analysis.md)
 - [E5 Architectural Analysis History](./History/E5%20Architectural%20Analysis.md)
+- [E6 Architectural Analysis History](./History/E6%20Architectural%20Analysis.md)
 
 ## Revision History
 
@@ -20,6 +21,7 @@
 | E3 draft | 2026-12-17 | E3 delta: Drv-13 to Drv-15, AD-014 to AD-016, VP-006 and EP-009 added; open issues retargeted. | js-rom |
 | E4 draft | 2026-12-17 | E4 delta: Drv-16 to Drv-18, AD-017 to AD-019, VP-007 and EP-010 added; open issues retargeted to E5+. | js-rom |
 | E5 draft | 2026-12-17 | E5 delta: Drv-19 to Drv-21, AD-020 to AD-022, VP-008 and EP-011 added; open issues retargeted to E6+. | js-rom |
+| E6 draft | 2026-12-17 | E6 delta: Drv-22 to Drv-24, AD-023 to AD-025, VP-009 and EP-012 added; open issues retargeted to E7+. | js-rom |
 
 ## References
 
@@ -27,20 +29,20 @@
 | :--- | :--- | :--- |
 | Vision and Business Case | `02 Requirements/vision.md` | Persisted (inception) |
 | Use Case Model | `02 Requirements/Use Case Model.md` | Persisted (inception) |
-| Supplementary Specification | `02 Requirements/supplementary-specification.md` | Updated in E1, E2, E3, E4 and E5 |
-| Domain Model | `01 Business Modeling/Domain Model.md` | Persisted (E1, refined E2, E3, E4 and E5) |
-| Architectural Decisions | `02 Requirements/Architectural Analysis/Architectural Decisions.md` | Updated in E5 |
-| Technical memos | `02 Requirements/Technical memos/` | 3 from inception, 3 created in E1, 3 created in E2, 3 created in E3, 3 created in E4, 3 created in E5 |
+| Supplementary Specification | `02 Requirements/supplementary-specification.md` | Updated in E1, E2, E3, E4, E5 and E6 |
+| Domain Model | `01 Business Modeling/Domain Model.md` | Persisted (E1, refined E2, E3, E4, E5 and E6) |
+| Architectural Decisions | `02 Requirements/Architectural Analysis/Architectural Decisions.md` | Updated in E6 |
+| Technical memos | `02 Requirements/Technical memos/` | 3 from inception, 3 created in E1, 3 created in E2, 3 created in E3, 3 created in E4, 3 created in E5, 3 created in E6 |
 
 ## Scope and Objectives
 
-E5 focuses on the next three pending ranking use cases: S1 UC05 Ejecutar la transicion, S2 UC13
-Portar el flujo a otro CLI and S3 UC16 Publicar una version del framework. Objectives: keep
-transition as an explicit capability boundary with per-step approval and evidence prepared for
-EP-005 (Drv-19), verify CLI porting against the reference adapter contracts without changing step
-contracts per CLI (Drv-20) and gate publication of a MethodRevision on green parity, closed
-iteration history and an immutable tag (Drv-21). The E1-E4 drivers and decisions remain current;
-E5 adds Drv-19 to Drv-21 and AD-020 to AD-022.
+E6 covers the two remaining ranking use cases S1 UC17 Consultar el estado del proceso and S2 UC18 Consultar
+la evidencia de aprobaciones as full cases, plus S3-S8 the slice-to-full upgrades of UC10, UC03, UC01,
+UC04, UC15 and UC05. Objectives: answer process status read-only with active-domain distinction (Drv-22),
+expose consultable approval evidence with token, date and journal decisions without memory reconstruction
+(Drv-23), and complete full design traceability over existing slice contracts while preserving EP-005 TBDs
+so all 18 UCs reach full level (Drv-24). The E1-E5 drivers and decisions remain current; E6 adds Drv-22 to
+Drv-24 and AD-023 to AD-025.
 
 ## Architecture Drivers
 
@@ -67,6 +69,9 @@ E5 adds Drv-19 to Drv-21 and AD-020 to AD-022.
 | Drv-19 | Explicit transition-phase capability boundary with per-step approval and evidence | Functionality | Scenario: starting transition with no transition manifest or step contracts returns `transitionNotAvailable(phase)` without offering a DeliveryStep, recording an approval or creating a DeliveryRecord; every delivery step requires its own approval and evidence once declared; transition contracts stay TBD until EP-005. Measure: 0 transition delivery steps offered or approved without manifest and contracts; 0 recorded deliveries without per-step approval and evidence. | E5 | Active | AD-020 |
 | Drv-20 | CLI porting verified against reference adapter contracts | Supportability | Scenario: porting the flow to another CLI maps commands, skills and subagents to an Adapter and a PortabilityCheck confirms every step executes the same Contract as the reference adapter; incomplete surface or contract divergence rejects without changing step contracts or registering the adapter. Measure: 0 step contract changes required per CLI; 0 ported adapters with contract divergence. | E5 | Active | AD-021 |
 | Drv-21 | Publication gated by green parity, closed iteration and immutable tag | Reliability | Scenario: publishVersion(tag) records a Publication on a MethodRevision only when parity is green and the iteration is closed in the ledger with its history; parity errors, open iteration or existing tag reject without creating or rewriting a tag. Measure: 0 publications with non-green parity or open iteration; 0 rewritten tags. | E5 | Active | AD-022 |
+| Drv-22 | Read-only process status query with active-domain distinction | Functionality | Scenario: `inspectProcessStatus()` returns `processStatus(activeDomain, phase, iteration, activeStep, pendingSteps, pendingArtifacts)` without mutating state, journal, approvals or artifacts; with several domains it distinguishes the active one and returns `activeDomainRequired(registeredDomains)` when ambiguous. Measure: 0 mutations; 0 reads of non-active domain state. | E6 | Active | AD-023 |
+| Drv-23 | Consultable approval evidence without memory reconstruction | Reliability | Scenario: `getApprovalEvidence()` returns approved steps with phase, step, canonical token, date and related journal decisions from ApprovalRecord and JournalIndex; a missing journal index is rebuilt or read from the directory; querying never mutates approvals, journal or state. Measure: 100% of approvals with phase/step/token/date; 0 memory reconstructions or mutations. | E6 | Active | AD-024 |
+| Drv-24 | Slice-to-full upgrade preserving contracts and TBDs | Supportability | Scenario: elevating an existing slice to full adds DSD/UCR and design traceability while preserving its SSD, Operation Contract identifiers and postconditions, and keeping TBD markers for EP-005-dependent capabilities; 18/18 UCs reach full documentation. Measure: 0 contract identifiers/postconditions changed or TBD dropped; 18/18 UCs full. | E6 | Active | AD-025 |
 
 ## Prioritized Drivers
 
@@ -74,14 +79,16 @@ E5 adds Drv-19 to Drv-21 and AD-020 to AD-022.
    read-only recovery protect work survival across sessions.
 2. **Drv-16, Drv-17 and Drv-21**: flow extension, method parity and the publication gate protect
    the distributed method from silent drift and irreproducible releases.
-3. **Drv-08 and Drv-10**: explicit multi-domain isolation and selection prevent cross-domain writes.
-4. **Drv-13, Drv-18 and Drv-20**: deterministic active-step resolution, revision-pinned install and
+3. **Drv-22 and Drv-23**: read-only status and consultable approval evidence answer the remaining
+   process and audit queries without duplicating state or reconstructing memory.
+4. **Drv-08 and Drv-10**: explicit multi-domain isolation and selection prevent cross-domain writes.
+5. **Drv-13, Drv-18 and Drv-20**: deterministic active-step resolution, revision-pinned install and
    contract-conformant CLI porting make every run reproducible and resumable.
-5. **Drv-02, Drv-12, Drv-15 and Drv-19**: deterministic paths, bootstrap and explicit phase
+6. **Drv-02, Drv-12, Drv-15 and Drv-19**: deterministic paths, bootstrap and explicit phase
    capability boundaries define where work lands and what cannot run yet.
-6. **Drv-04**: evidence and auditability remain the product's differentiator against plain agent
-   frameworks.
-7. **Drv-05, Drv-06, Drv-07 and Drv-09**: parity, portability, context economy and extension cost stay
+7. **Drv-04 and Drv-24**: evidence, auditability and slice-to-full upgrades complete full design
+   traceability over existing contracts without reopening closed iterations.
+8. **Drv-05, Drv-06, Drv-07 and Drv-09**: parity, portability, context economy and extension cost stay
    bounded by the declarative layout.
 
 ## Over-Engineering / Under-Engineering Risks
@@ -111,23 +118,28 @@ E5 adds Drv-19 to Drv-21 and AD-020 to AD-022.
 | Publishing with non-green parity, open iteration or a rewritten tag | Under | Drv-21 | Publication gate rejects and tags are immutable (AD-022, I45, I46) |
 | Building transition manifests or release automation inside E5 | Over | Drv-19 / Drv-21 | Deferred to EP-005 and EP-010; documented boundary and check cover E5 (AD-020, AD-022) |
 | Building a CLI descriptor compiler or adapter generator in E5 | Over | Drv-20 | Deferred to EP-011; declarative portFlow and PortabilityCheck cover E5 (AD-021) |
+| Persisting a duplicate process status view in state | Over | Drv-22 | Status is derived on read from StateDocument/Step/Artifact; no new state key (AD-023, I47) |
+| Reconstructing approval history from agent memory instead of stored approvals/journal | Under | Drv-23 | ApprovalEvidence derived from ApprovalRecord and JournalIndex (AD-024, I48) |
+| Reopening closed slice iterations or rewriting their contracts during upgrades | Under | Drv-24 | Reuse original SSD/Operation Contracts and preserve TBDs; add DSD/UCR only (AD-025) |
+| Turning read-only queries into mutations or domain auto-selection | Under | Drv-22 / Drv-23 | Read-only paths; ambiguous active domain returns activeDomainRequired (AD-023, AD-024) |
 
 ## Unresolved Issues
 
 | Issue | Target | Ref |
 | :--- | :--- | :--- |
-| Path containment is not implemented before writing artifacts | E6+ / step 7 | EP-001 |
-| Placeholders for per-instance artifacts are not expanded from state | E6+ / step 7 | EP-002 |
-| State files have no structural validation | E6+ / step 7 | EP-003 |
-| Batch mode keeps `draft_hash: null` without an aggregate hash | E6+ / step 7 | EP-004 |
+| Path containment is not implemented before writing artifacts | E7+ / step 7 | EP-001 |
+| Placeholders for per-instance artifacts are not expanded from state | E7+ / step 7 | EP-002 |
+| State files have no structural validation | E7+ / step 7 | EP-003 |
+| Batch mode keeps `draft_hash: null` without an aggregate hash | E7+ / step 7 | EP-004 |
 | Construction and transition have no manifests or step contracts; E3 UC04 documents the expected flow with TBD | construction phase | EP-005 |
 | Strict batch atomicity would need rollback or staging | later iteration | EP-006 |
-| Router structural validation for duplicate entries and malformed config | E6+ / step 7 | EP-007 |
-| Stack detection profiles for additional repository and CLI types | E6+ / step 7 | EP-008 |
-| Automated recovery and active-step resolution helper is not a script | E6+ / step 7 | EP-009 |
-| Flow-extension scaffolding and install/update automation plus release/version governance | E6+ / step 7 | EP-010 |
-| Adapter porting descriptor and conformance checker for CLIs beyond the reference adapter | E6+ / step 7 | EP-011 |
-| Metrics baseline for the business success criteria | E6+ / step 18 | SS Open Issues |
+| Router structural validation for duplicate entries and malformed config | E7+ / step 7 | EP-007 |
+| Stack detection profiles for additional repository and CLI types | E7+ / step 7 | EP-008 |
+| Automated recovery and active-step resolution helper is not a script | E7+ / step 7 | EP-009 |
+| Flow-extension scaffolding and install/update automation plus release/version governance | E7+ / step 7 | EP-010 |
+| Adapter porting descriptor and conformance checker for CLIs beyond the reference adapter | E7+ / step 7 | EP-011 |
+| Executable read-only query/report tooling for process status and approval evidence | E7+ / step 7 | EP-012 |
+| Metrics baseline for the business success criteria | E7+ / step 18 | SS Open Issues |
 
 ## Iteration Index
 
@@ -138,6 +150,7 @@ E5 adds Drv-19 to Drv-21 and AD-020 to AD-022.
 | E3 | Construction slice, context recovery and active-step resolution, S1-S3 | AD-014 to AD-016 | VP-006 / EP-009 | 3 new | [E3](History/E3%20Architectural%20Analysis.md) |
 | E4 | Flow extension, method parity and revision-pinned install/update, S1-S3 | AD-017 to AD-019 | VP-007 / EP-010 | 3 new | [E4](History/E4%20Architectural%20Analysis.md) |
 | E5 | Transition boundary, CLI porting and publication gate, S1-S3 | AD-020 to AD-022 | VP-008 / EP-011 | 3 new | [E5](History/E5%20Architectural%20Analysis.md) |
+| E6 | Status query, approval evidence and slice-to-full upgrades, S1-S8 | AD-023 to AD-025 | VP-009 / EP-012 | 3 new | [E6](History/E6%20Architectural%20Analysis.md) |
 
 ## Validation Checklist
 

@@ -9,6 +9,7 @@
 - [E3 Architectural Analysis History](./History/E3%20Architectural%20Analysis.md)
 - [E4 Architectural Analysis History](./History/E4%20Architectural%20Analysis.md)
 - [E5 Architectural Analysis History](./History/E5%20Architectural%20Analysis.md)
+- [E6 Architectural Analysis History](./History/E6%20Architectural%20Analysis.md)
 
 ## Revision History
 
@@ -19,6 +20,7 @@
 | E3 draft | 2026-12-17 | E3 delta: AD-014 to AD-016, VP-006 and EP-009 added; no supersessions. | js-rom |
 | E4 draft | 2026-12-17 | E4 delta: AD-017 to AD-019, VP-007 and EP-010 added; no supersessions. | js-rom |
 | E5 draft | 2026-12-17 | E5 delta: AD-020 to AD-022, VP-008 and EP-011 added; no supersessions. | js-rom |
+| E6 draft | 2026-12-17 | E6 delta: AD-023 to AD-025, VP-009 and EP-012 added; no supersessions. | js-rom |
 
 ## Decisions
 
@@ -46,6 +48,9 @@
 | AD-020 | Treat transition as a declared phase with an explicit capability boundary: v1 has no transition manifest or step contracts, so `startTransition(domain)` returns `transitionNotAvailable(phase)` without offering a DeliveryStep or creating an Approval, DeliveryRecord or JournalEntry; once manifest and contracts exist, each delivery step requires its own approval and evidence; UC05 contracts keep TBD until EP-005 is resolved. | Avoids inventing transition behavior or silently running an undefined phase; keeps the phase map honest and ready for EP-005 (Drv-19; I42, I43). | Transition use case stays a slice with TBD; future manifest and contract work revisits UC05 and adds delivery steps and gates. | Inventing placeholder transition steps and gates; treating transition as elaboration with renamed steps; recording deliveries without per-step evidence. | E5 | Active | - | Memo Functionality Transition capability boundary; invariants I3, I6, I7, I8, I42, I43; Decision E5-1; EP-005 |
 | AD-021 | Port the flow to another CLI by mapping commands, skills and subagents to an Adapter and verifying with a PortabilityCheck that every step executes the same Contract as the reference adapter; incomplete CLI surfaces or contract divergence reject without registering the adapter or changing step contracts per CLI; descriptor and tooling stay in EP-011. | Keeps the method independent of a particular CLI and prevents contract drift when adopting another agent tool (Drv-20; I23, I24, I44). | Adapter surface must be described to port; verification is declarative over Contract comparison; no descriptor compiler or tooling yet (EP-011). | Changing step contracts per CLI; accepting incomplete CLI surfaces; treating porting as a step-contract rewrite. | E5 | Active | - | Memo Supportability Adapter porting with contract conformance; invariants I23, I24, I44; Decision E5-2; EP-011 |
 | AD-022 | Publication is gated: `publishVersion(tag)` records a Publication on the current MethodRevision only when parity is green and the iteration is closed in the ledger with its history evidence; it leaves an immutable tag for consumers; parity errors, open iteration or existing tag reject without creating or rewriting a tag and without rewriting domain artifacts. | Makes releases coherent and reproducible for consumer projects and protects published identifiers (Drv-21; I8, I21, I39, I40, I45, I46; VP-008). | Publication is a declaration, not a file copy; tag automation and release governance remain EP-010; error paths are explicit. | Publishing with non-green parity or an open iteration; copying files instead of tagging a revision; rewriting or moving an existing tag. | E5 | Active | - | Memo Reliability Publication gated by parity and closed iteration; invariants I8, I21, I39, I40, I45, I46; Decision E5-3; VP-008; EP-010 |
+| AD-023 | Process status is a derived read-only view of the active domain: `inspectProcessStatus()` returns active domain, phase, iteration, active step, pending steps and pending artifacts from StateDocument/Step/Artifact records without mutating state, journal, approvals or artifacts; with several registered domains it distinguishes the active one and ambiguous selection returns `activeDomainRequired(registeredDomains)` without auto-selection. | Gives the technical lead a trustworthy, non-interrupting status answer without duplicating state or violating domain isolation (Drv-22; I25, I30, I47). | Status is a read-only projection with no new persisted key; presentation/query tooling remains EP-012; when no active domain is resolvable the caller must select one. | Storing duplicate status in state; auto-selecting a domain on ambiguity; reading other domains' memory to enrich status. | E6 | Active | - | Memo Functionality Read-only process status query; invariants I25, I30, I47; Decision E6-1; VP-009; EP-012 |
+| AD-024 | Approval evidence is a consultable read-only record: `getApprovalEvidence()` returns approved steps with phase, step, canonical token, date and related journal decisions from ApprovalRecord and JournalIndex; a missing journal index is rebuilt or read from the directory; querying never mutates approvals, journal or state and returns empty approvals when none exist. | Makes audit answers derive from persisted evidence rather than memory reconstruction and tolerates derived-index absence (Drv-23; I5, I13, I14, I35, I48). | Evidence is derived on read with no persisted audit cache; query/report tooling remains EP-012; presentation formats are adapter concerns. | Reconstructing approvals from memory or conversation; blocking on missing journal index; writing an audit cache into the domain. | E6 | Active | - | Memo Reliability Consultable approval evidence; invariants I5, I13, I14, I35, I48; Decision E6-2; VP-009; EP-012 |
+| AD-025 | Slice-to-full upgrades complete design traceability over existing slice contracts: existing slice UCs are elevated to full by adding DSDs and UCRs mapped to their existing SSD scenarios and Operation Contracts without changing contract identifiers, postconditions or dropping EP-005 TBDs; closed iterations are not reopened and upgrades do not count twice in the cumulative average. | Completes 18/18 full coverage without invalidating closed history or changing audited contracts (Drv-24; I8, I42, I43). | Upgrades add DSD/UCR/architecture evidence and keep UC04/UC05 TBDs; E6 ledger marks them `counts_for_average: false`; no automatic slice-to-full tooling is introduced. | Reopening closed iterations to edit contracts; dropping TBD markers in UC04/UC05; counting upgraded UCs again in the cumulative average. | E6 | Active | - | Memo Supportability Slice-to-full upgrade preserving contracts; invariants I8, I42, I43; Decision E6-3 |
 
 ### Decision Lineage
 
@@ -64,6 +69,9 @@
 | AD-020 | Created in E5 from Decision E5-1; no supersession. |
 | AD-021 | Created in E5 from Decision E5-2; no supersession. |
 | AD-022 | Created in E5 from Decision E5-3; no supersession. |
+| AD-023 | Created in E6 from Decision E6-1; no supersession. |
+| AD-024 | Created in E6 from Decision E6-2; no supersession. |
+| AD-025 | Created in E6 from Decision E6-3; no supersession. |
 
 ## Variation Points
 
@@ -77,6 +85,7 @@
 | VP-006 | Derived index availability: recovery rebuilds or reads the journal directory when `JournalIndex` is missing, and `ArtifactIndex` is optional and regenerated on demand. | AD-015, I35 | Active | - |
 | VP-007 | Parity scope and tolerance: schema mirror and phase flow trees are checked; content differences fail while EOL/BOM differences depend on checkout format and warn. | AD-018, I21, I38 | Active | - |
 | VP-008 | Publication tag and evidence: a publication declares one MethodRevision with an immutable tag and requires green parity plus closed iteration ledger/history evidence; tag format and release automation may vary and remain EP-010. | AD-022, I8, I45, I46 | Active | - |
+| VP-009 | Read-only query projections: process status and approval evidence are derived on read from state, approvals and journal and may be presented by adapters/tooling; stored records remain authoritative. | AD-023, AD-024, I47, I48 | Active | - |
 
 ## Evolution Points
 
@@ -93,11 +102,12 @@
 | EP-009 | Executable recovery and step-resolution helper: a script that resolves the active step and returns recovery context from router, state and journal. | A runtime needs deterministic automated recovery beyond the orchestrator procedure. | Active | - |
 | EP-010 | Flow-extension scaffolding and install/update automation with release/version governance for MethodRevision pins. | Multiple consumers pin releases or manual submodule/manifest edits become error-prone. | Active | - |
 | EP-011 | Adapter porting descriptor and conformance checker: template or script to describe CLI commands, skills and subagents and compare adapter contracts against the reference adapter. | Porting to a CLI beyond the reference or manual adapter mapping becomes error-prone. | Active | - |
+| EP-012 | Executable read-only query/report tooling for process status and approval evidence beyond the orchestrator procedure. | A consumer or auditor needs CLI or report output from status/evidence without running the orchestrator procedure. | Active | - |
 
 ## Validation Checklist
 
 - [x] Every decision has rationale, trade-offs and rejected alternatives
 - [x] Every row has a stable id and a status
 - [x] No id is renumbered or reused
-- [x] Supersessions point to the replacing id (none in E1/E2/E3/E4/E5)
+- [x] Supersessions point to the replacing id (none in E1/E2/E3/E4/E5/E6)
 - [x] No decision is restated in the analysis or the history (they reference the ids)
