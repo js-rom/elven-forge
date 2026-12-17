@@ -1,0 +1,13 @@
+{
+  "chars": 430,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E2",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 19 (phase close) no ejecutado: cobertura E1+E2 = 7/18 UCs (38.9%); 11 UCs pendientes. El navegador confirma abrir E3 desde PASO 1 con los 3 siguientes UC pendientes del ranking: UC04 (rank 7, score 7), UC07 (rank 7, score 7) y UC09 (rank 7, score 7). No se cambia status a completed; la fase elaboration sigue in_progress. E2 permanece cerrada como iteracion en el ledger/history (2 dias efectivos, media 4/7 = 0.57 dias/UC).",
+  "source": "user decision + state.yaml",
+  "step": "19",
+  "token": "",
+  "type": "step-note"
+}
