@@ -1,0 +1,13 @@
+{
+  "chars": 1311,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E4",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 1 aprobado con 'OK PASO 1' (iteracion E4). Persistidos Requirements Ranking (revision E4, prioridades sin cambios; alcance UC12 full, UC14 full, UC15 slice; 5 UCs diferidos a E5+: UC05, UC13, UC16, UC17, UC18), Iteration Plan 04 E4 Plan.md (S1 UC12 Extender el flujo full; S2 UC14 Verificar la paridad del metodo full; S3 UC15 Instalar y actualizar el framework slice; 15.5 h estimadas, buffer 10 h, capacidad restante 14.5 h; timebox 2 dias laborables 2026-12-17..2026-12-18 derivado de las 15.5 h de tareas calibradas, no ventana fija de 2 semanas; calibracion E1+E2+E3: 3 iteraciones, 10 UCs, 5 dias, mediana 0.50, ponderada 0.50, rango 0.33-0.67, confianza medium, estimacion calibrada 1.50 dias; reconciliacion +29 % dentro del 30 %) y Elaboration Iterations Ledger (registro E4 in_progress abierto con start_ref b5e69c90f08c70ac483e1b74c9d44ab40a9ec809, planned_end 2026-12-18, scope 3 UCs, calibracion E1+E2+E3). Validacion: validate-iteration-history OK iterations=4 average_days=0.5 total_days=5 total_ucs=10; checks de ranking (headings, links, trace) 0 errores/0 avisos. Estado: current_step 2, last_approved_step 1, approved_steps [1], pending [2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]. E1-E3 permanecen cerradas; fase elaboration in_progress; cobertura 10/18, esperada 13/18 al cierre de E4.",
+  "source": "gate.py + state.yaml + get-calibration-baseline.ps1",
+  "step": "1",
+  "token": "OK 1",
+  "type": "step-note"
+}

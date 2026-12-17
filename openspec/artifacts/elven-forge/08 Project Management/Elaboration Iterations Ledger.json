@@ -6,7 +6,8 @@
     "E2 cerrada el 2026-12-17: cobertura 7/18 (4 E1 + 3 E2); 11 UCs diferidos a E3+; alcance revisado en PASO 1 de E2.",
     "E3 se abre tras la decision de no cerrar la fase (cobertura E1+E2 7/18 = 38.9%); alcance confirmado: UC04 (slice), UC07 y UC09 (full); 8 UCs diferidos a E4+. La calibracion usa E1+E2 (2 iteraciones, 7 UCs, confianza baja).",
     "E3 cerrada el 2026-12-17: 11 commits y 1 dia efectivo (5464a4a..c636a0c); cobertura 10/18 (E1 4 + E2 3 + E3 3); 8 UCs diferidos a E4+ (UC05, UC12, UC13, UC14, UC15, UC16, UC17, UC18).",
-    "Leccion E3 -> E4: el timebox del Iteration Plan debe ser la estimacion de horas de las tareas ya calibradas, no una ventana fija de 2 semanas; E3 planifico 2026-12-17..2026-12-30 pese a una estimacion calibrada de 1.75 dias (15.5 h de tareas) y cerro en 1 dia (-13 dias)."
+    "Leccion E3 -> E4: el timebox del Iteration Plan debe ser la estimacion de horas de las tareas ya calibradas, no una ventana fija de 2 semanas; E3 planifico 2026-12-17..2026-12-30 pese a una estimacion calibrada de 1.75 dias (15.5 h de tareas) y cerro en 1 dia (-13 dias).",
+    "E4 se abre tras la decision de no cerrar la fase (cobertura E1-E3 10/18 = 55.6%); alcance confirmado: UC12 (full), UC14 (full), UC15 (slice); 5 UCs diferidos a E5+. Calibracion E1+E2+E3 (3 iteraciones, 10 UCs, confianza medium). Timebox E4 derivado de la estimacion de horas de tareas calibradas (15.5 h = 2 dias laborables) segun leccion E3->E4."
   ],
   "iterations": [
     {
@@ -493,6 +494,71 @@
       "start_ref": "5464a4a2e9a5ea0ad654475bf068ed8403a16826",
       "status": "closed",
       "working_tree_clean_at_close": true
+    },
+    {
+      "actual_end": null,
+      "actual_start": "2026-12-17",
+      "branch": "main",
+      "calibration": {
+        "adjustment": "E4 reutiliza Domain Model, Logical View, patrones y arquitectura de E1-E3; S1 UC12 y S2 UC14 full requieren SSD, contratos, DSD y UCR; S3 UC15 slice con SSD y contratos; la estimacion por tareas (15.5 h) fija el timebox de 2 dias laborables.",
+        "applied_to": [
+          "UC12",
+          "UC14",
+          "UC15"
+        ],
+        "confidence": "medium",
+        "median_days_per_uc": 0.5,
+        "range": [
+          0.3333,
+          0.6667
+        ],
+        "sample_iterations": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "sample_ucs": 10,
+        "source_cutoff": "2026-12-17",
+        "weighted_average_days_per_uc": 0.5
+      },
+      "commit_count": 0,
+      "commit_days": [],
+      "commits": [],
+      "effective_days": 0,
+      "end_ref": null,
+      "excluded_reason": "Iteracion en curso",
+      "include_in_average": false,
+      "iteration": "E4",
+      "method": "commit_range_author_date_v1",
+      "notes": "E4 abierta en PASO 1 (2026-12-17) tras decision del navegador de no cerrar la fase (cobertura E1-E3 10/18). Alcance confirmado: 3 siguientes UC pendientes del ranking; S1 UC12 full (SSD, contratos, DSD, UCR), S2 UC14 full (SSD, contratos, DSD, UCR) y S3 UC15 slice (SSD y contratos); 5 UCs diferidos a E5+. Timebox E4 = 2 dias laborables (2026-12-17..2026-12-18; 15.5 h de tareas calibradas ~ 1.94 dias, leccion E3->E4). Cut line: T8 y despues contrato de S3. start_ref = commit de transicion a E4 (b5e69c9).",
+      "phase": "elaboration",
+      "planned_end": "2026-12-18",
+      "planned_start": "2026-12-17",
+      "reliability": "open",
+      "scope": [
+        {
+          "counts_for_average": true,
+          "delivery_type": "full",
+          "name": "Extender el flujo",
+          "uc": "UC12"
+        },
+        {
+          "counts_for_average": true,
+          "delivery_type": "full",
+          "name": "Verificar la paridad del metodo",
+          "uc": "UC14"
+        },
+        {
+          "counts_for_average": true,
+          "delivery_type": "slice",
+          "name": "Instalar y actualizar el framework",
+          "uc": "UC15"
+        }
+      ],
+      "shared_boundary_days": [],
+      "start_ref": "b5e69c90f08c70ac483e1b74c9d44ab40a9ec809",
+      "status": "in_progress",
+      "working_tree_clean_at_close": null
     }
   ],
   "last_updated": "2026-12-17",
