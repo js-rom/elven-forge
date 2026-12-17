@@ -2,13 +2,14 @@
 skinparam packageStyle rectangle
 left to right direction
 
-title elvenforge.orchestration - Package Diagram (E5)
+title elvenforge.orchestration - Package Diagram (E6)
 
 ' Layer: orchestration. Coordinates phases and steps; may depend on execution, method and storage.
 ' Subpackages: agent = agent.md global rules; phases = up-inception / up-elaboration skills and step router.
 ' E3 revision: phases -> execution.indexing for optional ArtifactIndex use during recovery; recovery and active-step resolution add no new packages.
 ' E4 revision: phases -> execution.parity and phases -> storage.schema for flow extension/parity; no new packages.
 ' E5 revision: transition boundary and publication add operations to PhaseDriver using existing edges; no new packages.
+' E6 revision: status/evidence queries add operations to PhaseDriver using existing edges; slice upgrades add no new packages.
 
 package "elvenforge.orchestration.agent" {}
 package "elvenforge.orchestration.phases" {}

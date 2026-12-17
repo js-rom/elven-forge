@@ -1,0 +1,13 @@
+{
+  "chars": 650,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E6",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 8 aprobado con 'OK PASO 8' (iteracion E6). Persistidos 6 diagramas maestros de paquetes actualizados a E6: elvenforge general, adapters, orchestration, execution, method y storage. Sin paquetes nuevos (21 paquetes, 48 aristas) ni aristas nuevas: las consultas read-only de estado/evidencia (UC17/UC18) y los upgrades slice->full (UC10, UC03, UC01, UC04, UC15, UC05) usan capas y aristas existentes. Validacion: 21 paquetes, 48 aristas, 0 ciclos, 0 violaciones de capa, PlantUML checkonly 6/6. Estado: current_step 9A, last_approved_step 8, approved_steps [1, 2, 3, 4, 7, 8], pending [9A, 9B, 10, 13, 17, 18, 19]. Cobertura 16/18, esperada 18/18.",
+  "source": "gate.py + state.yaml + validate_e6_step8.py",
+  "step": "8",
+  "token": "OK 8",
+  "type": "step-note"
+}

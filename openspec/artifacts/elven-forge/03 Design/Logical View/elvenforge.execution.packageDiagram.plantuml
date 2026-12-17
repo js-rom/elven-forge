@@ -2,13 +2,14 @@
 skinparam packageStyle rectangle
 left to right direction
 
-title elvenforge.execution - Package Diagram (E5)
+title elvenforge.execution - Package Diagram (E6)
 
 ' Layer: execution (Python 3 stdlib scripts). May depend on method and storage, never on orchestration or adapters.
 ' E2 revision: adds execution.* -> storage.conventions edges used by state, journal and ledger records.
 ' E3 revision: no new execution subpackages; indexing already depends on paths and storage.conventions for recovery indexes.
 ' E4 revision: parity uses existing paths, flows, steps and schema edges; no new execution subpackages.
 ' E5 revision: publication uses existing parity, ledger conventions and schema edges; no new execution subpackages.
+' E6 revision: status/evidence queries use existing paths/gates/validation/conventions edges; no new execution subpackages.
 ' Subpackages: paths = paths.py/session_domain.py; gates = gate.py; validation = validate_step.py, test_guard.py, _metrics.py;
 ' indexing = build_index.py, migrate_state.py, agent_metrics.py, quality_report.py, mutation_report.py;
 ' parity = check_parity.py; docs = build_docs.py.
