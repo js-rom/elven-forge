@@ -1,0 +1,13 @@
+{
+  "chars": 1404,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E6",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 1 aprobado con 'OK PASO 1' (iteracion E6). Persistidos Requirements Ranking (revision E6, prioridades sin cambios; alcance UC17 full, UC18 full y upgrades a full de UC10, UC03, UC01, UC04, UC15, UC05; objetivo 18/18), Iteration Plan 05 E6 Plan.md (S1 UC17 full, S2 UC18 full, S3-S8 upgrades de slices a full con UC04/UC05 conservando TBD EP-005; 21.0 h estimadas, buffer 10 h, capacidad restante 9 h; timebox 3 dias laborables 2026-12-17..2026-12-21 derivado de las 21.0 h de tareas calibradas; calibracion E1+E2+E3+E4+E5: 5 iteraciones, 16 UCs, 7 dias efectivos, mediana 0.3333, ponderada 0.4375, rango 0.33-0.67, confianza high; estimacion calibrada 2.67 dias mediana / 3.50 ponderada; reconciliacion 21.0 h = 2.63 dias, -1.6 % sobre la mediana, dentro del 30 %; upgrades S3-S8 se marcan counts_for_average false para evitar doble conteo) y Elaboration Iterations Ledger (registro E6 in_progress abierto con start_ref cdb1806ec534f3d924cbd9e3c81c649cd5208efb, planned_end 2026-12-21, scope 8 UCs, calibracion E1-E5). Validacion: get-calibration-baseline OK (5 iteraciones, 16 UCs, mediana 0.3333, ponderada 0.4375, confianza high); headings y enlaces del plan verificados. Estado: current_step 2, last_approved_step 1, approved_steps [1], pending [2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]. E1-E5 permanecen cerradas; fase elaboration in_progress; cobertura 16/18, esperada 18/18 al cierre de E6.",
+  "source": "gate.py + state.yaml + get-calibration-baseline.ps1",
+  "step": "1",
+  "token": "OK 1",
+  "type": "step-note"
+}
