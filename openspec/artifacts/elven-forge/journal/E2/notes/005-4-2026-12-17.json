@@ -1,0 +1,13 @@
+{
+  "chars": 842,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E2",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 4 aprobado con 'OK PASO 4' (iteracion E2, alcance S1-S3). Persistidos 3 Operation Contracts en 02 Requirements/Operation Contracts/: UC08 Gestionar los dominios del repositorio (6 secciones de contrato, 16 postcondiciones: registerDomain, listDomains, selectActiveDomain, resolveActiveDomain() y resolveActiveDomain(sessionId)), UC02 Ejecutar la fase de inception (4 secciones, 17 postcondiciones: startInception, persistBatch en S1/S4, closeInception; approveStep y validateArtifact referenciadas a UC06/UC10) y UC01 Iniciar un proyecto UP (3 secciones de startProject, 11 postcondiciones). Total 13 secciones, 44 postcondiciones. validate_step --step 4 --file ok en los tres; enlaces OK; sin conflictos SSD/contrato. Estado: current_step 7, last_approved_step 4, approved_steps [1, 2, 3, 4], pending [7, 8, 9A, 9B, 10, 13, 17, 18, 19].",
+  "source": "gate.py + state.yaml + validate_step.py",
+  "step": "4",
+  "token": "OK 4",
+  "type": "step-note"
+}
