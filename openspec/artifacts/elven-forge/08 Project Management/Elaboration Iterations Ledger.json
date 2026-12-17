@@ -3,7 +3,8 @@
     "E1 es la primera iteracion del dominio elven-forge; no existe baseline historico previo.",
     "El rango de E1 (7988a28..3d9c349) incluye commits de documentacion de uso del framework (Plan 2) y un parche del exportador dentro de .agents; no son trabajo de diseno E1 pero cuentan como commits del rango.",
     "E2 se abre tras la decision de no cerrar la fase (cobertura E1 4/18 = 22.2%); revision del navegador en PASO 1: alcance limitado a UC08, UC02 y UC01 (3 UCs); la calibracion usa E1 como unica muestra (confianza baja).",
-    "E2 cerrada el 2026-12-17: cobertura 7/18 (4 E1 + 3 E2); 11 UCs diferidos a E3+; alcance revisado en PASO 1 de E2."
+    "E2 cerrada el 2026-12-17: cobertura 7/18 (4 E1 + 3 E2); 11 UCs diferidos a E3+; alcance revisado en PASO 1 de E2.",
+    "E3 se abre tras la decision de no cerrar la fase (cobertura E1+E2 7/18 = 38.9%); alcance confirmado: UC04 (slice), UC07 y UC09 (full); 8 UCs diferidos a E4+. La calibracion usa E1+E2 (2 iteraciones, 7 UCs, confianza baja)."
   ],
   "iterations": [
     {
@@ -346,6 +347,70 @@
       "start_ref": "d14954abf4d703b045f07af602509154c227b8ab",
       "status": "closed",
       "working_tree_clean_at_close": true
+    },
+    {
+      "actual_end": null,
+      "actual_start": "2026-12-17",
+      "branch": "main",
+      "calibration": {
+        "adjustment": "E3 reutiliza Domain Model, Logical View, patrones y arquitectura de E1/E2; S1 UC04 es slice de SSD+contratos con TBD de manifiestos (EP-005); S2 UC07 y S3 UC09 full requieren SSD, contratos, DSD y UCR; estimacion por tareas 15.5 h justificada en el plan.",
+        "applied_to": [
+          "UC04",
+          "UC07",
+          "UC09"
+        ],
+        "confidence": "low",
+        "median_days_per_uc": 0.5833,
+        "range": [
+          0.5,
+          0.6667
+        ],
+        "sample_iterations": [
+          "E1",
+          "E2"
+        ],
+        "sample_ucs": 7,
+        "source_cutoff": "2026-12-17",
+        "weighted_average_days_per_uc": 0.5714
+      },
+      "commit_count": 0,
+      "commit_days": [],
+      "commits": [],
+      "effective_days": 0,
+      "end_ref": null,
+      "excluded_reason": "Iteracion en curso",
+      "include_in_average": false,
+      "iteration": "E3",
+      "method": "commit_range_author_date_v1",
+      "notes": "E3 abierta en PASO 1 (2026-12-17) tras decision del navegador de no cerrar la fase (cobertura E1+E2 7/18). Alcance confirmado: 3 siguientes UC pendientes del ranking; S1 UC04 slice (SSD+contratos con TBD de manifiestos, EP-005), S2 UC07 full y S3 UC09 full; 8 UCs diferidos a E4+. Cut line: T8 y despues S1. start_ref = commit de transicion a E3 (5464a4a).",
+      "phase": "elaboration",
+      "planned_end": "2026-12-30",
+      "planned_start": "2026-12-17",
+      "reliability": "open",
+      "scope": [
+        {
+          "counts_for_average": true,
+          "delivery_type": "slice",
+          "name": "Ejecutar una iteracion de construccion",
+          "uc": "UC04"
+        },
+        {
+          "counts_for_average": true,
+          "delivery_type": "full",
+          "name": "Recuperar el contexto de trabajo",
+          "uc": "UC07"
+        },
+        {
+          "counts_for_average": true,
+          "delivery_type": "full",
+          "name": "Resolver el paso actual",
+          "uc": "UC09"
+        }
+      ],
+      "shared_boundary_days": [],
+      "start_ref": "5464a4a2e9a5ea0ad654475bf068ed8403a16826",
+      "status": "in_progress",
+      "working_tree_clean_at_close": null
     }
   ],
   "last_updated": "2026-12-17",

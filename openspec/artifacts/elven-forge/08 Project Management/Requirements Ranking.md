@@ -8,6 +8,7 @@
 | Elaboration E1 | 2026-12-15 | Reviewed at E1 planning; priorities unchanged. Scope selected for E1: UC11 and UC06 (full analysis) plus slices of UC10 and UC03. | js-rom |
 | Elaboration E2 | 2026-12-16 | Reviewed at E2 planning; priorities unchanged. Initial E2 scope proposed all 14 remaining UCs. | js-rom |
 | Elaboration E2 revision 1 | 2026-12-16 | Navigator correction: E2 scope limited to the top three pending use cases (UC08, UC02, UC01); 11 use cases deferred to later iterations. Priorities unchanged. | js-rom |
+| Elaboration E3 | 2026-12-17 | Reviewed at E3 planning; priorities unchanged. Scope selected for E3: UC04 (slice), UC07 (full) and UC09 (full); 8 use cases deferred to E4+. | js-rom |
 
 ## Ranking Criteria
 
