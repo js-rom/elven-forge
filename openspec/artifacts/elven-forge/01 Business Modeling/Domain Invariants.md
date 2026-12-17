@@ -35,6 +35,7 @@ instead of restating the constraint.
 | E5 draft | 2026-12-17 | Added I42-I46 for transition gap/evidence, CLI portability and publication revision rules; no ids renumbered or retired. | js-rom |
 | E6 draft | 2026-12-17 | Added I47-I48 for read-only process status and consultable approval evidence; no ids renumbered or retired. | js-rom |
 | E7 draft | 2026-12-17 | Added I49-I51 for early quality scope, strict blocking policy and read-only bridge/final gate boundary; no ids renumbered or retired. | js-rom |
+| E8 draft | 2026-12-17 | Added I52-I55 for cross-references, documentation metamodel and end-to-end traceability; no ids renumbered or retired. | js-rom |
 
 ## Invariants
 
@@ -91,18 +92,22 @@ instead of restating the constraint.
 | I49 | Early quality findings are scoped to files and lines changed by the iteration; findings on untouched legacy lines are reported as debt and never block the iteration. | E7-S1, E7-S3 | Decision E7-1 | integration | Active |
 | I50 | Under blocking quality policy, any new non-allowlisted finding of type BUG, VULNERABILITY, SECURITY_HOTSPOT or CODE_SMELL blocks progression regardless of severity; an allowlist entry applies only to its exact rule#component:line with rationale, approver and date. | E7-S1, E7-S3 | Decision E7-2 | integration | Active |
 | I51 | Early quality feedback is read-only local MCP analysis through SonarQube for IDE Connected Mode and never replaces the final server quality gate; an unavailable bridge is recorded as skipped and never as a pass. | E7-S1, E7-S2 | Decision E7-3 | integration | Active |
+| I52 | Every TraceLink connects two existing TraceNode instances with source and destination; no orphan links or links to missing nodes exist, and cross-references between diagrams use `package.name` aliases without duplicating external attributes. | E8-S1, E8-S2, E8-S3 | Decision E8-1, E8-3 | static | Active |
+| I53 | Every DocumentArtifact declares its type/format in the documentation metamodel and its path; all `.md` artifacts, including those under `03 Design/Data Model`, are traceable documentation instances when present. | E8-S2, E8-S4 | Decision E8-4 | static | Active |
+| I54 | DocumentationMetamodel distinguishes metamodel level (ArtifactDefinition/Schema/Discipline and metamodel definitions) from instance level (Artifact/DocumentArtifact/.md documents); the Data Model includes itself as a self-referential instance without level ambiguity. | E8-S4 | Decision E8-4 | static | Active |
+| I55 | In the covered scope every design, test or code TraceNode has at least one upward TraceLink to a requirement or ProblemIdea, and every requirement has at least one downward link to design/test/code or an explicit deferral rationale. | E8-S3 | Decision E8-3 | static | Active |
 
 ## Retired or Unassigned Identifiers
 
 | # | Status | Note |
 | :--- | :--- | :--- |
-| - | Unassigned | No identifier has been retired and there are no gaps in E1, E2, E3, E4, E5, E6 or E7. |
+| - | Unassigned | No identifier has been retired and there are no gaps in E1, E2, E3, E4, E5, E6, E7 or E8. |
 
 ## Validation Checklist
 
 - [x] Every row has a stable id, a scope, a source and a verification level
 - [x] Ids are unique and in ascending order; none is renumbered or reused
-- [x] Every `RULE##` cited exists in `domain-rules.md` (no RULE## cited in E1/E2/E3/E4/E5/E6/E7; sources are Decision E1-##, Decision E2-##, Decision E3-##, Decision E4-##, Decision E5-##, Decision E6-## and Decision E7-##)
+- [x] Every `RULE##` cited exists in `domain-rules.md` (no RULE## cited in E1/E2/E3/E4/E5/E6/E7/E8; sources are Decision E1-##, Decision E2-##, Decision E3-##, Decision E4-##, Decision E5-##, Decision E6-##, Decision E7-## and Decision E8-##)
 - [x] Every `Decision E##` cited exists in the Domain Model decisions table
 - [x] No row restates a use case flow or an implementation choice
 - [x] Retired and unassigned ids are documented in the last section

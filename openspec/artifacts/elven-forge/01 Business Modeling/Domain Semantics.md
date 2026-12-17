@@ -24,6 +24,7 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
 | E5 draft | 2026-12-17 | E5 delta scoped to S1-S3: transition delivery meaning, adapter portability and publication of a method revision. | js-rom |
 | E6 draft | 2026-12-17 | E6 delta scoped to S1-S2: read-only process status view and approval evidence record; slice upgrades reuse existing semantics. | js-rom |
 | E7 draft | 2026-12-17 | E7 delta scoped to S1-S4: early quality findings, strict policy and allowlist semantics; read-only MCP bridge and final gate boundary. | js-rom |
+| E8 draft | 2026-12-17 | E8 delta scoped to S1-S4: General Model centered on Proceso with package.name cross-references, per-subdomain cross-references, Trazabilidad subdomain and documentation data metamodel with .md artifacts. | js-rom |
 
 ## Related Invariants
 
@@ -32,6 +33,7 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
 | Proceso Semantics | I1, I2, I3, I4, I5, I6, I7, I8, I28, I30, I31, I36, I42, I43, I47 |
 | Memoria Semantics | I9, I10, I11, I12, I13, I14, I15, I16, I17, I25, I26, I27, I29, I32, I33, I34, I35, I38, I43, I47, I48 |
 | Validación Semantics | I18, I19, I20, I21, I22, I36, I37, I38, I39, I49, I50, I51 |
+| Trazabilidad Semantics | I52, I53, I54, I55 |
 | Extensión Semantics | I23, I24, I40, I41, I44, I45, I46 |
 
 ## Proceso Semantics
@@ -61,6 +63,7 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
 - **Transition and DeliveryStep**: Transition is the delivery preparation of built software; it conducts delivery steps for deployment, migration, training and stabilization, each requiring its own approval and evidence before a DeliveryRecord states what was delivered. v1 has no transition manifest or step contracts, so it offers no executable steps until EP-005 (I42, I43).
 
 - **ProcessStatus** is the read-only answer to where the work is: it reports the active domain, phase, iteration, active and pending steps and pending artifacts; with several active domains it names the active one and lists the others without changing the selection or mutating state (I47).
+- **Cross-references**: the General Model shows `Proceso` with incoming and outgoing cross-references to other subdomains using `package.name` aliases; each subdomain mirrors the same references without duplicating structure (I52, I53).
 
 ## Memoria Semantics
 
@@ -143,6 +146,14 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
 - **QualityPolicy** states the scope and blocking behaviour: under the approved blocking policy, every new non-allowlisted finding of the four classes blocks progression regardless of severity, while findings on legacy lines not touched by the iteration remain debt and do not block (I49, I50). Early feedback is a local read-only projection; it never substitutes for the final server quality gate (I51).
 - **QualityGate** is the evaluation result over a quality scope with its verdict; it aggregates the surviving findings after policy and allowlist checks for the iteration's new code. The gate at 14B/14D is authoritative for closure, while the early bridge only informs the microcycle loop (I50, I51).
 - **QualityAllowlistEntry** records an exact-location decision (rule, component, line) with reason, approver and date; it justifies only that location and is not a blanket waiver for new code (I50).
+
+## Trazabilidad Semantics
+
+- **Cross-references between subdomains**: the General Model is centered on the `Proceso` module; references to other subdomains use explicit `package.name` aliases (`Memoria.Domain`, `Validacion.Contract`, `Extension.Publication`, `Trazabilidad.TraceNode`, etc.). Each subdomain diagram mirrors its own classes and its incoming/outgoing cross-references without duplicating external attributes (I52, I53).
+- **ProblemIdea** is the origin of the traceability chain: the problem/idea statement that justifies requirements and subsequent artifacts. **TraceNode** is a traceable node for any artifact or element (requirements, use cases, scenarios, contracts, domain concepts, invariants, rules, Iteration Plan tasks, design artifacts, tests, code and `.md` documents); its `kind`, `phase`, `artifactPath` and `format` identify what it represents. **TraceLink** is a directed link between two `TraceNode` instances with a `relation` (derive, break down, satisfy, realize, verify, document, implement) and optional rationale; links never point to missing nodes (I52).
+- **PlanTask** represents a task of the Iteration Plan (id, scope, estimate, status) and is linked to the traced nodes it plans or verifies; it connects the `Trazabilidad` graph with `Proceso.Iteration` (I52, I55).
+- **DocumentArtifact** is a documentation artifact instance (`.md`, `.plantuml`, etc.) with path, format, discipline and phase; all `.md` artifacts, including those under `03 Design/Data Model`, are traceable documentation instances when present (I53). **DocumentationMetamodel** is the self-describing metamodel of the documentation data layer represented by `03 Design/Data Model`: it defines artifact types, formats, paths and disciplines at metamodel level and includes the Data Model itself as a self-referential instance. Metamodel level (`Memoria.ArtifactDefinition`, `Memoria.Schema`, `Memoria.Discipline`, documentation metamodel definitions) and instance level (`Memoria.Artifact`, `DocumentArtifact`, `.md` files) must remain distinct (I53, I54).
+- In the covered scope every design, test or code node traces back to at least one requirement or `ProblemIdea`, and every requirement traces forward to design/test/code or has an explicit deferral rationale (I55). The traceability graph is conceptual and read-only with respect to the artifacts it references.
 
 ## Validation Checklist
 

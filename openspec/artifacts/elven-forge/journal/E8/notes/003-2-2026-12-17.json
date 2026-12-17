@@ -1,0 +1,13 @@
+{
+  "chars": 2356,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E8",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 2 aprobado con 'OK PASO 2' (iteracion E8). Persistido delta E8 de Domain Model, Domain Semantics y Domain Invariants. General Model centrado en el modulo Proceso con sus clases completas (Phase, Iteration, Step, FlowMap, FlowManifest, Gate, Approval, Budget, Transition, DeliveryStep, ProcessStatus) y cross-references externas mediante alias paquete.nombre: salidas hacia Validacion.Check/Rubric/Contract/ParityCheck, Memoria.ArtifactDefinition/Artifact/Domain/JournalIndex y Trazabilidad.PlanTask/TraceNode; entradas desde Memoria.Domain/JournalEntry/Ledger, Extension.Publication y Trazabilidad.TraceNode. Cada subdominio incluye sus clases propias completas y cross-references entrantes/salientes con alias paquete.nombre: Proceso (completo con FlowMap/FlowManifest), Memoria (Domain/Router/SessionBinding/Schema/SeedMirror/Discipline/ArtifactDefinition/Artifact/JournalEntry/Ledger/Evidence/JournalIndex/ArtifactIndex/DeliveryRecord/ApprovalEvidence + refs a Proceso/Validacion/Extension/Trazabilidad), Validacion (Check/Rubric/Contract/ParityCheck/ParityFinding/QualityFinding/QualityPolicy/QualityGate/QualityAllowlistEntry + refs), Extension (Skill/Adapter/MethodRevision/Installation/Command/Subagent/PortabilityCheck/Publication + refs) y nuevo subdominio Trazabilidad (ProblemIdea, TraceNode, TraceLink, PlanTask, DocumentArtifact, DocumentationMetamodel) con cadena idea->requisitos->dominio/invariantes/rules->tareas del Iteration Plan->contratos/escenarios/diseno->Data Model .md->pruebas->codigo y autorreferencia del DocumentationMetamodel. Decisiones E8-1..E8-4 anadidas al Domain Model; Domain Semantics incorpora Trazabilidad Semantics y nota de cross-references en Proceso Semantics; Domain Invariants anade I52 (enlaces validos y cross-refs sin duplicar atributos), I53 (DocumentArtifact con tipo/formato/ruta y .md incluyendo 03 Design/Data Model), I54 (separacion nivel metamodelo/instancia y Data Model autorreferente) e I55 (trazabilidad ascendente/descendente en el alcance cubierto); sin renumerar ni retirar ids. Validacion: validate_step --step 2 OK (0 errores/0 avisos); PlantUML checkonly 6/6 bloques del Domain Model; 5 subdominios (Proceso, Memoria, Validacion, Extension, Trazabilidad); trace rows E8-S1..S4. Estado: current_step 17, last_approved_step 2, approved_steps [1, 2], pending [17, 18, 19]. Cobertura 18/18.",
+  "source": "gate.py + state.yaml + validate_step.py + check_puml_files.py",
+  "step": "2",
+  "token": "OK 2",
+  "type": "step-note"
+}

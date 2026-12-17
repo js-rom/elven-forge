@@ -20,6 +20,7 @@
 | E5 draft | 2026-12-17 | E5 delta scoped to S1-S3: Transition, DeliveryStep, DeliveryRecord, Command, Subagent, PortabilityCheck and Publication added; trace rows for UC05, UC13 and UC16 updated. | js-rom |
 | E6 draft | 2026-12-17 | E6 delta scoped to S1-S2: ProcessStatus and ApprovalEvidence added for UC17 and UC18; trace rows for UC17 and UC18 added; slice upgrades reuse existing concepts. | js-rom |
 | E7 draft | 2026-12-17 | E7 delta scoped to S1-S4: QualityFinding, QualityPolicy, QualityGate and QualityAllowlistEntry added for early quality feedback; support/tooling iteration, no new use cases. | js-rom |
+| E8 draft | 2026-12-17 | E8 delta scoped to S1-S4: General Model centered on Proceso with package.name cross-references, per-subdomain cross-references, Trazabilidad subdomain and documentation data metamodel (03 Design/Data Model) with .md artifact instances. | js-rom |
 
 ## Modeling Goal
 
@@ -62,6 +63,10 @@ are listed with their evidence.
 | E7-1 | Early quality feedback is scoped to the iteration's changed lines of test and production code; legacy findings on untouched lines are reported as debt but do not block. | `contracts/quality.md`; `steps/elaboration/14b-tdd.md`; `scripts/quality_report.py` |
 | E7-2 | Under blocking quality policy, any new non-allowlisted finding of type BUG, VULNERABILITY, SECURITY_HOTSPOT or CODE_SMELL blocks progression regardless of severity; allowlist entries are exact-location false-positive or reviewed-safe evidence records. | `contracts/quality.md`; `scripts/quality_report.py`; `scripts/test_gates.py` |
 | E7-3 | Early quality feedback is read-only local analysis through SonarQube MCP Server official + SonarQube for IDE Connected Mode (`analyze_file_list`); it never replaces the final server quality gate at 14B/14D and an unavailable bridge is never recorded as a pass. | `contracts/quality.md`; `steps/elaboration/14b-tdd.md`; `steps/elaboration/14d-conformance.md` |
+| E8-1 | The General Model is centered on the `Proceso` module; references to other subdomains are cross-references with `package.name` aliases (`Memoria.Domain`, `Validacion.Contract`, `Extension.Publication`, `Trazabilidad.TraceLink`, etc.) and do not duplicate external attributes. | `01 Business Modeling/Domain Model.md`; `skills/packages-logical-view` |
+| E8-2 | Every subdomain diagram shows its complete own classes and its incoming/outgoing cross-references to other subdomains using `package.name` aliases. | `01 Business Modeling/Domain Model.md`; `01 Business Modeling/Domain Semantics.md` |
+| E8-3 | `Trazabilidad` is a new subdomain modeling the end-to-end chain from `ProblemIdea` through requirements, domain/invariants/rules, Iteration Plan tasks, contracts/scenarios/design, tests and code, with `TraceNode` and `TraceLink` as core concepts. | `01 Business Modeling/Domain Model.md`; `01 Business Modeling/Domain Semantics.md`; `01 Business Modeling/Domain Invariants.md` |
+| E8-4 | `03 Design/Data Model` is modeled as the self-describing documentation data-layer metamodel: `DocumentationMetamodel` and `DocumentArtifact` distinguish metamodel and instance levels; `.md` artifacts are traceable instances and the Data Model includes itself as self-referential instance, not as the product database schema. | `01 Business Modeling/Domain Model.md`; `01 Business Modeling/Domain Invariants.md` |
 
 ## General Model
 
@@ -69,6 +74,9 @@ are listed with their evidence.
 @startuml
 hide empty methods
 skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor<<crossref>> #F7F7F7
+}
 
 package "Proceso" {
   class Phase {
@@ -128,171 +136,22 @@ package "Proceso" {
   }
 }
 
-package "Memoria" {
-  class Domain {
-    + name
-    + configPath
-    + phase
-    + iteration
-    + status
-    + artifactsRoot
-    + currentStep
-    + lastApprovedStep
-    + approvedSteps
-    + pendingSteps
-    + summary
-  }
-  class Router {
-    + path
-  }
-  class SessionBinding {
-    + sessionId
-    + boundAt
-  }
-  class Schema {
-    + name
-    + version
-  }
-  class SeedMirror {
-    + path
-  }
-  class Discipline {
-    + name
-  }
-  class ArtifactDefinition {
-    + id
-    + pathTemplate
-    + template
-    + instruction
-    + requires
-  }
-  class Artifact {
-    + id
-    + path
-    + status
-    + created_at_step
-  }
-  class JournalEntry {
-    + type
-    + step
-    + date
-    + chars
-    + raw
-  }
-  class Ledger {
-    + last_updated
-    + method
-  }
-  class Evidence {
-    + reference
-  }
-  class JournalIndex {
-    + iteration
-    + entries
-  }
-  class ArtifactIndex {
-    + entries
-  }
-  class DeliveryRecord {
-    + summary
-    + recordedAt
-  }
-  class ApprovalEvidence {
-    + phase
-    + step
-    + token
-    + approvedAt
-    + journalEntries
-  }
-}
+' Cross-references externas: alias paquete.nombre
+class "Memoria.Domain" as Memoria_Domain <<crossref>>
+class "Memoria.ArtifactDefinition" as Memoria_ArtifactDefinition <<crossref>>
+class "Memoria.Artifact" as Memoria_Artifact <<crossref>>
+class "Memoria.JournalEntry" as Memoria_JournalEntry <<crossref>>
+class "Memoria.Ledger" as Memoria_Ledger <<crossref>>
+class "Memoria.JournalIndex" as Memoria_JournalIndex <<crossref>>
+class "Validacion.Check" as Validacion_Check <<crossref>>
+class "Validacion.Rubric" as Validacion_Rubric <<crossref>>
+class "Validacion.Contract" as Validacion_Contract <<crossref>>
+class "Validacion.ParityCheck" as Validacion_ParityCheck <<crossref>>
+class "Extension.Publication" as Extension_Publication <<crossref>>
+class "Trazabilidad.PlanTask" as Trazabilidad_PlanTask <<crossref>>
+class "Trazabilidad.TraceNode" as Trazabilidad_TraceNode <<crossref>>
 
-package "Validacion" {
-  class Check {
-    + kind
-    + spec
-  }
-  class Rubric {
-    + criteria
-    + weight
-  }
-  class Contract {
-    + kind
-    + rules
-  }
-  class ParityCheck {
-    + scope
-    + status
-    + contentDifferences
-    + formatDifferences
-  }
-  class ParityFinding {
-    + path
-    + kind
-  }
-  class QualityFinding {
-    + rule
-    + kind
-    + severity
-    + component
-    + line
-    + source
-  }
-  class QualityPolicy {
-    + scope
-    + blockingTypes
-    + mode
-  }
-  class QualityGate {
-    + gate
-    + verdict
-    + scope
-  }
-  class QualityAllowlistEntry {
-    + rule
-    + component
-    + line
-    + reason
-    + approvedBy
-    + date
-  }
-}
-
-package "Extension" {
-  class Skill {
-    + name
-    + version
-  }
-  class Adapter {
-    + cli
-  }
-  class MethodRevision {
-    + id: RevisionId
-    + version
-  }
-  class Installation {
-    + path
-    + installedRevision
-    + status
-  }
-  class Command {
-    + name
-    + purpose
-  }
-  class Subagent {
-    + name
-    + role
-  }
-  class PortabilityCheck {
-    + status
-    + referenceAdapter
-  }
-  class Publication {
-    + tag
-    + status
-    + publishedAt
-  }
-}
-
+' Asociaciones internas de Proceso
 Phase "1" *-- "1..*" Iteration
 Phase "1" *-- "1..*" Step : ordena
 Iteration "1" -- "1" Phase
@@ -304,67 +163,28 @@ FlowMap "1" -- "1" FlowManifest : refleja
 Step "1" *-- "0..*" Gate : declara
 Gate "1" *-- "0..*" Approval : se registra como
 Approval "*" --> "1" Step : aprueba
-Step "1" *-- "0..*" Check : declara
-Check "*" --> "0..1" ArtifactDefinition : valida
-Step "1" -- "0..1" Rubric : evalua con
-Step "1" *-- "0..*" ArtifactDefinition : produce
-Step "1" -- "0..1" Contract : se rige por
 Phase "1" -- "0..1" Transition : se ejecuta en
-Domain "1" *-- "0..1" Transition : ejecuta
 Transition "1" *-- "1..*" DeliveryStep : conduce
 DeliveryStep "1" -- "0..*" Approval : requiere
-ProcessStatus "*" --> "1" Domain : describe
 ProcessStatus "*" --> "0..1" Step : paso en curso
-ProcessStatus "1" -- "0..*" Artifact : pendientes
 
-Skill "0..*" -- "0..*" Contract : aplica
-Adapter "1" -- "0..*" Skill : expone
-Adapter "1" *-- "0..*" Command : expone
-Adapter "1" *-- "0..*" Subagent : expone
-Adapter "1" -- "0..*" PortabilityCheck : se verifica con
-PortabilityCheck "*" --> "1..*" Contract : compara
-MethodRevision "1" o-- "0..*" Skill : incluye
-MethodRevision "1" o-- "0..*" SeedMirror : incluye
-MethodRevision "1" -- "0..*" Publication : se publica como
-Publication "*" --> "1" Iteration : certifica cierre de
-Publication "*" --> "1..*" ParityCheck : exige
-Publication "*" o-- "1..*" Evidence : respalda
-Installation "1" --> "1" MethodRevision : fija
-Installation "1" -- "0..*" Domain : sirve
+' Salidas de Proceso hacia otros subdominios (cross-references salientes)
+Step "1" *-- "0..*" Validacion_Check : declara
+Step "1" -- "0..1" Validacion_Rubric : evalua con
+Step "1" *-- "0..*" Memoria_ArtifactDefinition : produce
+Step "1" -- "0..1" Validacion_Contract : se rige por
+ProcessStatus "*" --> "1" Memoria_Domain : describe
+ProcessStatus "1" -- "0..*" Memoria_Artifact : pendientes
+Iteration "1" *-- "0..1" Memoria_JournalIndex : resume
+FlowManifest "0..1" -- "0..*" Validacion_ParityCheck : se valida con
+Iteration "1" *-- "0..*" Trazabilidad_PlanTask : planifica
 
-Domain "1" --> "1" Schema : usa
-Schema "1" -- "0..1" SeedMirror : se distribuye como
-Domain "1" *-- "0..*" Artifact : registra
-Domain "1" *-- "0..*" JournalEntry : registra
-Domain "1" *-- "0..1" Ledger
-Domain "1" -- "0..*" Contract : se rige por
-Router "1" o-- "0..*" Domain : enruta
-SessionBinding "*" --> "1" Domain : fija
-Schema "1" *-- "1..*" Discipline
-Schema "1" *-- "1..*" ArtifactDefinition
-Discipline "1" o-- "0..*" ArtifactDefinition : agrupa
-Artifact "*" --> "1" ArtifactDefinition : instancia
-JournalEntry "*" o-- "0..*" Evidence : contiene
-JournalEntry "*" --> "0..1" Iteration : pertenece a
-Iteration "1" *-- "0..1" JournalIndex : resume
-JournalIndex "1" o-- "0..*" JournalEntry : indiza
-Domain "1" *-- "0..1" ArtifactIndex : deriva
-ArtifactIndex "1" o-- "0..*" Artifact : inventaria
-ArtifactIndex "1" o-- "0..*" JournalEntry : enlaza
-Transition "1" -- "0..1" DeliveryRecord : deja constancia
-Domain "1" *-- "0..*" DeliveryRecord : conserva
-DeliveryStep "1" o-- "0..*" Evidence : respalda con
-ApprovalEvidence "*" --> "1" Domain : pertenece a
-ApprovalEvidence "*" --> "1" Approval : expone
-ApprovalEvidence "*" o-- "0..*" JournalEntry : decisiones
-Schema "1" -- "0..*" ParityCheck : se verifica con
-SeedMirror "1" -- "0..*" ParityCheck : se compara en
-FlowManifest "0..1" -- "0..*" ParityCheck : se valida con
-ParityCheck "1" *-- "0..*" ParityFinding : reporta
-Ledger "1" o-- "0..*" Iteration : registra
-QualityGate "1" *-- "0..*" QualityFinding : agrega
-QualityPolicy "1" --> "0..*" QualityGate : evalua
-QualityAllowlistEntry "*" o-- "0..1" QualityFinding : justifica
+' Entradas a Proceso desde otros subdominios (cross-references entrantes)
+Memoria_Domain "1" *-- "0..1" Transition : ejecuta
+Memoria_JournalEntry "*" --> "0..1" Iteration : pertenece a
+Memoria_Ledger "1" o-- "0..*" Iteration : registra
+Extension_Publication "*" --> "1" Iteration : certifica cierre de
+Trazabilidad_TraceNode "*" --> "0..1" Step : representa
 @enduml
 ```
 
@@ -375,6 +195,7 @@ QualityAllowlistEntry "*" o-- "0..1" QualityFinding : justifica
    `check_parity.py`, `build_index.py`), the contracts and the skill front matter.
 2. UML classes drawn with attributes only; no software classes, no methods.
 3. Associations and attributes added with multiplicities and a label on every cross-concept relation.
+4. E8 keeps the General Model centered on the `Proceso` module and renders references to other subdomains as `package.name` cross-reference aliases; each subdomain diagram mirrors its incoming and outgoing cross-references, and the new `Trazabilidad` subdomain models the documentation data metamodel, `.md` artifacts and the end-to-end trace chain.
 
 ## Sub-domain Diagrams
 
@@ -383,6 +204,9 @@ QualityAllowlistEntry "*" o-- "0..1" QualityFinding : justifica
 ```plantuml
 @startuml
 skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor<<crossref>> #F7F7F7
+}
 package "Proceso" {
   class Phase {
     + id
@@ -396,6 +220,14 @@ package "Proceso" {
     + id
     + title
     + contractPath
+  }
+  class FlowMap {
+    + phase
+    + stepIds
+  }
+  class FlowManifest {
+    + phase
+    + version
   }
   class Gate {
     + canonical
@@ -432,6 +264,21 @@ package "Proceso" {
     + pendingArtifacts
   }
 }
+
+class "Memoria.Domain" as Memoria_Domain <<crossref>>
+class "Memoria.ArtifactDefinition" as Memoria_ArtifactDefinition <<crossref>>
+class "Memoria.Artifact" as Memoria_Artifact <<crossref>>
+class "Memoria.JournalEntry" as Memoria_JournalEntry <<crossref>>
+class "Memoria.Ledger" as Memoria_Ledger <<crossref>>
+class "Memoria.JournalIndex" as Memoria_JournalIndex <<crossref>>
+class "Validacion.Check" as Validacion_Check <<crossref>>
+class "Validacion.Rubric" as Validacion_Rubric <<crossref>>
+class "Validacion.Contract" as Validacion_Contract <<crossref>>
+class "Validacion.ParityCheck" as Validacion_ParityCheck <<crossref>>
+class "Extension.Publication" as Extension_Publication <<crossref>>
+class "Trazabilidad.PlanTask" as Trazabilidad_PlanTask <<crossref>>
+class "Trazabilidad.TraceNode" as Trazabilidad_TraceNode <<crossref>>
+
 Phase "1" *-- "1..*" Iteration
 Phase "1" *-- "1..*" Step : ordena
 Iteration "1" -- "1" Phase
@@ -447,6 +294,24 @@ ProcessStatus "*" --> "0..1" Step : paso en curso
 Step "1" *-- "0..*" Gate : declara
 Gate "1" *-- "0..*" Approval : se registra como
 Approval "*" --> "1" Step : aprueba
+
+' Cross-references salientes de Proceso
+Step "1" *-- "0..*" Validacion_Check : declara
+Step "1" -- "0..1" Validacion_Rubric : evalua con
+Step "1" *-- "0..*" Memoria_ArtifactDefinition : produce
+Step "1" -- "0..1" Validacion_Contract : se rige por
+ProcessStatus "*" --> "1" Memoria_Domain : describe
+ProcessStatus "1" -- "0..*" Memoria_Artifact : pendientes
+Iteration "1" *-- "0..1" Memoria_JournalIndex : resume
+FlowManifest "0..1" -- "0..*" Validacion_ParityCheck : se valida con
+Iteration "1" *-- "0..*" Trazabilidad_PlanTask : planifica
+
+' Cross-references entrantes a Proceso
+Memoria_Domain "1" *-- "0..1" Transition : ejecuta
+Memoria_JournalEntry "*" --> "0..1" Iteration : pertenece a
+Memoria_Ledger "1" o-- "0..*" Iteration : registra
+Extension_Publication "*" --> "1" Iteration : certifica cierre de
+Trazabilidad_TraceNode "*" --> "0..1" Step : representa
 @enduml
 ```
 
@@ -532,6 +397,19 @@ package "Memoria" {
     + journalEntries
   }
 }
+
+class "Proceso.Step" as Proceso_Step <<crossref>>
+class "Proceso.Iteration" as Proceso_Iteration <<crossref>>
+class "Proceso.ProcessStatus" as Proceso_ProcessStatus <<crossref>>
+class "Validacion.Check" as Validacion_Check <<crossref>>
+class "Validacion.Contract" as Validacion_Contract <<crossref>>
+class "Validacion.ParityCheck" as Validacion_ParityCheck <<crossref>>
+class "Extension.MethodRevision" as Extension_MethodRevision <<crossref>>
+class "Extension.Installation" as Extension_Installation <<crossref>>
+class "Extension.Publication" as Extension_Publication <<crossref>>
+class "Trazabilidad.DocumentArtifact" as Trazabilidad_DocumentArtifact <<crossref>>
+class "Trazabilidad.TraceNode" as Trazabilidad_TraceNode <<crossref>>
+
 Domain "1" --> "1" Schema : usa
 Domain "1" *-- "0..*" DeliveryRecord : conserva
 ApprovalEvidence "*" --> "1" Domain : pertenece a
@@ -551,6 +429,26 @@ JournalEntry "*" o-- "0..*" Evidence : contiene
 JournalIndex "1" o-- "0..*" JournalEntry : indiza
 ArtifactIndex "1" o-- "0..*" Artifact : inventaria
 ArtifactIndex "1" o-- "0..*" JournalEntry : enlaza
+' Cross-references entrantes a Memoria
+Proceso_Step "1" *-- "0..*" ArtifactDefinition : produce
+Proceso_ProcessStatus "*" --> "1" Domain : describe
+Proceso_ProcessStatus "1" -- "0..*" Artifact : pendientes
+Proceso_Iteration "1" *-- "0..1" JournalIndex : resume
+Validacion_Check "*" --> "0..1" ArtifactDefinition : valida
+Extension_MethodRevision "1" o-- "0..*" SeedMirror : incluye
+Extension_Installation "1" -- "0..*" Domain : sirve
+Extension_Publication "*" o-- "1..*" Evidence : respalda
+Trazabilidad_DocumentArtifact "*" --> "1" Artifact : materializa
+Trazabilidad_TraceNode "*" --> "0..1" Artifact : referencia
+Trazabilidad_TraceNode "*" --> "0..1" ArtifactDefinition : tipo de
+Trazabilidad_TraceNode "*" --> "0..1" JournalEntry : evidencia
+
+' Cross-references salientes de Memoria
+Domain "1" *-- "0..1" Proceso_Transition : ejecuta
+JournalEntry "*" --> "0..1" Proceso_Iteration : pertenece a
+Ledger "1" o-- "0..*" Proceso_Iteration : registra
+Domain "1" -- "0..*" Validacion_Contract : se rige por
+Schema "1" -- "0..*" Validacion_ParityCheck : se verifica con
 @enduml
 ```
 
@@ -559,6 +457,9 @@ ArtifactIndex "1" o-- "0..*" JournalEntry : enlaza
 ```plantuml
 @startuml
 skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor<<crossref>> #F7F7F7
+}
 package "Validacion" {
   class Check {
     + kind
@@ -582,8 +483,65 @@ package "Validacion" {
     + path
     + kind
   }
+  class QualityFinding {
+    + rule
+    + kind
+    + severity
+    + component
+    + line
+    + source
+  }
+  class QualityPolicy {
+    + scope
+    + blockingTypes
+    + mode
+  }
+  class QualityGate {
+    + gate
+    + verdict
+    + scope
+  }
+  class QualityAllowlistEntry {
+    + rule
+    + component
+    + line
+    + reason
+    + approvedBy
+    + date
+  }
 }
+
+class "Proceso.Step" as Proceso_Step <<crossref>>
+class "Proceso.FlowManifest" as Proceso_FlowManifest <<crossref>>
+class "Memoria.ArtifactDefinition" as Memoria_ArtifactDefinition <<crossref>>
+class "Memoria.Artifact" as Memoria_Artifact <<crossref>>
+class "Memoria.Schema" as Memoria_Schema <<crossref>>
+class "Memoria.SeedMirror" as Memoria_SeedMirror <<crossref>>
+class "Extension.Skill" as Extension_Skill <<crossref>>
+class "Extension.PortabilityCheck" as Extension_PortabilityCheck <<crossref>>
+class "Extension.Publication" as Extension_Publication <<crossref>>
+class "Trazabilidad.TraceNode" as Trazabilidad_TraceNode <<crossref>>
+
+' Asociaciones internas de Validacion
 ParityCheck "1" *-- "0..*" ParityFinding : reporta
+QualityGate "1" *-- "0..*" QualityFinding : agrega
+QualityPolicy "1" --> "0..*" QualityGate : evalua
+QualityAllowlistEntry "*" o-- "0..1" QualityFinding : justifica
+
+' Cross-references entrantes a Validacion
+Proceso_Step "1" *-- "0..*" Check : declara
+Proceso_Step "1" -- "0..1" Rubric : evalua con
+Proceso_Step "1" -- "0..1" Contract : se rige por
+Proceso_FlowManifest "0..1" -- "0..*" ParityCheck : se valida con
+Memoria_Schema "1" -- "0..*" ParityCheck : se verifica con
+Memoria_SeedMirror "1" -- "0..*" ParityCheck : se compara en
+Extension_Skill "0..*" -- "0..*" Contract : aplica
+Extension_PortabilityCheck "*" --> "1..*" Contract : compara
+Extension_Publication "*" --> "1..*" ParityCheck : exige
+Trazabilidad_TraceNode "*" --> "0..1" Contract : referencia
+
+' Cross-references salientes de Validacion
+Check "*" --> "0..1" Memoria_ArtifactDefinition : valida
 @enduml
 ```
 
@@ -627,6 +585,15 @@ package "Extension" {
     + publishedAt
   }
 }
+
+class "Proceso.Iteration" as Proceso_Iteration <<crossref>>
+class "Memoria.SeedMirror" as Memoria_SeedMirror <<crossref>>
+class "Memoria.Evidence" as Memoria_Evidence <<crossref>>
+class "Memoria.Domain" as Memoria_Domain <<crossref>>
+class "Validacion.Contract" as Validacion_Contract <<crossref>>
+class "Validacion.ParityCheck" as Validacion_ParityCheck <<crossref>>
+class "Trazabilidad.TraceNode" as Trazabilidad_TraceNode <<crossref>>
+
 Skill "0..*" -- "0..*" Contract : aplica
 Adapter "1" -- "0..*" Skill : expone
 Adapter "1" *-- "0..*" Command : expone
@@ -635,6 +602,99 @@ Adapter "1" -- "0..*" PortabilityCheck : se verifica con
 MethodRevision "1" o-- "0..*" Skill : incluye
 MethodRevision "1" -- "0..*" Publication : se publica como
 Installation "1" --> "1" MethodRevision : fija
+' Cross-references entrantes a Extension
+Trazabilidad_TraceNode "*" --> "0..1" Publication : referencia
+
+' Cross-references salientes de Extension
+Skill "0..*" -- "0..*" Validacion_Contract : aplica
+PortabilityCheck "*" --> "1..*" Validacion_Contract : compara
+MethodRevision "1" o-- "0..*" Memoria_SeedMirror : incluye
+Publication "*" --> "1" Proceso_Iteration : certifica cierre de
+Publication "*" --> "1..*" Validacion_ParityCheck : exige
+Publication "*" o-- "1..*" Memoria_Evidence : respalda
+Installation "1" -- "0..*" Memoria_Domain : sirve
+@enduml
+```
+
+### Sub-domain Trazabilidad
+
+```plantuml
+@startuml
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor<<crossref>> #F7F7F7
+}
+package "Trazabilidad" {
+  class ProblemIdea {
+    + id
+    + statement
+    + source
+  }
+  class TraceNode {
+    + id
+    + kind
+    + phase
+    + artifactPath
+    + format
+    + status
+  }
+  class TraceLink {
+    + id
+    + relation
+    + rationale
+  }
+  class PlanTask {
+    + id
+    + scopeId
+    + estimateHours
+    + status
+  }
+  class DocumentArtifact {
+    + path
+    + format
+    + discipline
+    + phase
+  }
+  class DocumentationMetamodel {
+    + name
+    + version
+    + scope
+    + selfDescribing
+  }
+}
+
+class "Proceso.Step" as Proceso_Step <<crossref>>
+class "Proceso.Iteration" as Proceso_Iteration <<crossref>>
+class "Memoria.Artifact" as Memoria_Artifact <<crossref>>
+class "Memoria.ArtifactDefinition" as Memoria_ArtifactDefinition <<crossref>>
+class "Memoria.JournalEntry" as Memoria_JournalEntry <<crossref>>
+class "Memoria.Discipline" as Memoria_Discipline <<crossref>>
+class "Memoria.Schema" as Memoria_Schema <<crossref>>
+class "Validacion.Contract" as Validacion_Contract <<crossref>>
+class "Extension.Publication" as Extension_Publication <<crossref>>
+
+' Asociaciones internas de Trazabilidad
+ProblemIdea "1" -- "0..*" TraceNode : origina
+TraceLink "*" --> "1" TraceNode : origen
+TraceLink "*" --> "1" TraceNode : destino
+DocumentArtifact "*" --> "1" DocumentationMetamodel : instancia de
+DocumentationMetamodel "1" --> "1" DocumentationMetamodel : se describe a si mismo
+DocumentArtifact "0..1" -- "1" TraceNode : se traza como
+PlanTask "1" -- "0..*" TraceNode : se traza en
+
+' Cross-references entrantes a Trazabilidad
+Proceso_Iteration "1" *-- "0..*" PlanTask : planifica
+
+' Cross-references salientes de Trazabilidad
+TraceNode "*" --> "0..1" Proceso_Step : representa
+DocumentArtifact "*" --> "1" Memoria_Artifact : materializa
+TraceNode "*" --> "0..1" Memoria_Artifact : referencia
+TraceNode "*" --> "0..1" Memoria_ArtifactDefinition : tipo de
+TraceNode "*" --> "0..1" Memoria_JournalEntry : evidencia
+DocumentationMetamodel "*" --> "1" Memoria_Schema : describe
+DocumentationMetamodel "*" --> "0..*" Memoria_Discipline : organiza
+TraceNode "*" --> "0..1" Validacion_Contract : referencia
+TraceNode "*" --> "0..1" Extension_Publication : referencia
 @enduml
 ```
 
@@ -662,6 +722,10 @@ Installation "1" --> "1" MethodRevision : fija
 | UC18 | Domain, ApprovalEvidence, Approval, JournalEntry, JournalIndex, Evidence | I5, I13, I14, I35, I48 | Proceso Semantics, Memoria Semantics |
 | E7-S1 | QualityFinding, QualityPolicy, QualityGate, QualityAllowlistEntry, Check, Contract, Evidence | I49, I50, I51 | Validación Semantics |
 | E7-S3 | QualityFinding, QualityPolicy, QualityGate, QualityAllowlistEntry, Check, Evidence | I49, I50, I51 | Validación Semantics |
+| E8-S1 | Phase, Iteration, Step, FlowMap, FlowManifest, Gate, Approval, Budget, Transition, DeliveryStep, ProcessStatus | I1-I8, I30, I47 | Proceso Semantics |
+| E8-S2 | Cross-references Proceso/Memoria/Validacion/Extension/Trazabilidad via package.name aliases | I52, I53 | Proceso Semantics, Trazabilidad Semantics |
+| E8-S3 | ProblemIdea, TraceNode, TraceLink, PlanTask | I52, I55 | Trazabilidad Semantics |
+| E8-S4 | DocumentArtifact, DocumentationMetamodel | I53, I54 | Trazabilidad Semantics |
 
 ## Validation Checklist
 
