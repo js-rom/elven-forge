@@ -1,0 +1,13 @@
+{
+  "chars": 1407,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E8",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 1 aprobado con 'OK PASO 1' (iteracion E8). Persistidos Requirements Ranking (revision E8, prioridades sin cambios; S1-S4 refactor/soporte documental; cobertura 18/18 sin cambios), Iteration Plan 08 E8 Plan.md (S1 General Model centrado en Proceso con cross-references entrantes/salientes via alias paquete.nombre; S2 cross-references en cada subdominio; S3 nuevo subdominio Trazabilidad desde idea del problema a requisitos, diseno, pruebas y codigo; S4 03 Design/Data Model como metamodelo de la capa de datos de la documentacion incluyendo al propio Data Model y los artefactos .md como instancias; 23.0 h estimadas, buffer 10 h, capacidad restante 7 h; timebox 3 dias laborables 2026-12-17..2026-12-21; calibracion E1-E6 usada como referencia, no aplicada a refactor/soporte; tailoring de pasos 3, 4, 7, 8, 9A, 9B, 10, 11, 12, 13, 14A-14D, 15 y 16) y Elaboration Iterations Ledger (registro E8 in_progress abierto con start_ref 3fcc248ed1e4ae2f1df0ba070f0975b65aa69e45, include_in_average false, scope S1-S4 con delivery types refactor/support, counts_for_average false, planned_end 2026-12-21). Validacion: headings y enlaces del plan revisados; validate-iteration-history OK (7 iteraciones, media 0.44, 18 UCs; E8 no computa). Estado: current_step 2, last_approved_step 1, approved_steps [1], pending_steps [2, 17, 18, 19]. E1-E7 permanecen cerradas; fase elaboration in_progress; cobertura 18/18.",
+  "source": "gate.py + state.yaml + validate-iteration-history.ps1",
+  "step": "1",
+  "token": "OK 1",
+  "type": "step-note"
+}

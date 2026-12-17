@@ -14,7 +14,8 @@
     "E6 se abre tras la decision de no cerrar la fase (cobertura E1-E5 16/18 = 88.9%); alcance confirmado por el navegador: UCs pendientes UC17 y UC18 (full) y upgrade a full de los slices existentes UC10, UC03, UC01, UC04, UC15 y UC05 (8 UCs en total; cobertura objetivo 18/18). Calibracion E1+E2+E3+E4+E5 (5 iteraciones, 16 UCs, 7 dias efectivos, mediana 0.3333, ponderada 0.4375, confianza high). Timebox E6 derivado de la estimacion de horas de tareas calibradas (21.0 h = 3 dias laborables). Los upgrades S3-S8 no computan en la media acumulada (counts_for_average false).",
     "E6 cerrada el 2026-12-17: 12 commits y 1 dia efectivo (cdb1806..4a3ad1a); cobertura 18/18 UCs full (E1 4 + E2 3 + E3 3 + E4 3 + E5 3 + E6 2 nuevos; 6 slices elevados a full sin doble conteo en la media); sin UCs diferidos.",
     "E7 se abre tras la decision de no cerrar la fase (cobertura E1-E6 18/18 UCs full): iteracion de soporte/tooling para integrar feedback temprano de calidad con SonarQube Community local, SonarQube for IDE Connected Mode, SonarQube MCP Server oficial con analyze_file_list y politica estricta que bloquea todos los hallazgos nuevos de BUG, VULNERABILITY, SECURITY_HOTSPOT y CODE_SMELL; se conserva el gate final de 14B/14D. Alcance framework .agents + configuracion local del host; sin UCs nuevos; E7 no computa en la media (include_in_average false). Calibracion historica E1-E6 (6 iteraciones, 18 UCs, 8 dias efectivos, mediana 0.4167, ponderada 0.4444, confianza high) usada solo como referencia; estimacion por tareas 20.0 h = 3 dias laborables.",
-    "E7 cerrada el 2026-12-17: 11 commits y 1 dia efectivo (5f82655..50cd7e3); iteracion de soporte/tooling (SonarQube MCP/IDE, politica estricta, host config) sin UCs nuevos; cobertura 18/18 full se mantiene y E7 no computa en la media (include_in_average false). Arbol con cambios ajenos preexistentes en README/docs documentado como dirty al cierre."
+    "E7 cerrada el 2026-12-17: 11 commits y 1 dia efectivo (5f82655..50cd7e3); iteracion de soporte/tooling (SonarQube MCP/IDE, politica estricta, host config) sin UCs nuevos; cobertura 18/18 full se mantiene y E7 no computa en la media (include_in_average false). Arbol con cambios ajenos preexistentes en README/docs documentado como dirty al cierre.",
+    "E8 se abre tras la decision de no cerrar la fase (cobertura E1-E7 18/18 UCs full): iteracion de refactor/soporte documental con S1 General Model centrado en Proceso y cross-references via alias paquete.nombre, S2 cross-references entrantes/salientes en cada subdominio, S3 nuevo subdominio Trazabilidad (idea/requisitos/diseno/pruebas/codigo) y S4 metamodelo de datos de la documentacion (03 Design/Data Model autorreferente) con artefactos .md como instancias. Sin UCs nuevos; E8 no computa en la media (include_in_average false). Calibracion historica E1-E6 (6 iteraciones, 18 UCs, 8 dias efectivos, mediana 0.4167, ponderada 0.4444, confianza high) usada solo como referencia; estimacion por tareas 23.0 h = 3 dias laborables. Tailoring: pasos 3,4,7,8,9A,9B,10,11,12,13,14A-14D,15,16 fuera de ejecucion."
   ],
   "iterations": [
     {
@@ -1131,6 +1132,76 @@
       "start_ref": "5f82655bd14dc0c8632dde93bfca03bdbf54e35d",
       "status": "closed",
       "working_tree_clean_at_close": false
+    },
+    {
+      "actual_end": null,
+      "actual_start": "2026-12-17",
+      "branch": "main",
+      "calibration": {
+        "adjustment": "Iteracion de refactor/soporte sin UCs nuevos; no se aplica calibracion historica de UCs. Estimacion por tareas: 23.0 h = 2.875 dias de 8 h; timebox de 3 dias laborables.",
+        "applied_to": [],
+        "confidence": "medium",
+        "median_days_per_uc": 0.4167,
+        "range": [
+          0.3333,
+          0.6667
+        ],
+        "sample_iterations": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "sample_ucs": 18,
+        "source_cutoff": "2026-12-17",
+        "weighted_average_days_per_uc": 0.4444
+      },
+      "commit_count": 0,
+      "commit_days": [],
+      "commits": [],
+      "effective_days": 0,
+      "end_ref": null,
+      "excluded_reason": "Iteracion en curso",
+      "include_in_average": false,
+      "iteration": "E8",
+      "method": "commit_range_author_date_v1",
+      "notes": "E8 abierta en PASO 1 (2026-12-17) tras evaluacion del PASO 19 de E7 (cobertura 18/18 full; la fase no se cierra y se abre una iteracion de refactor/soporte). Alcance confirmado por el navegador: S1 General Model centrado en Proceso con cross-references entrantes/salientes mediante alias paquete.nombre; S2 cross-references entrantes/salientes en cada subdominio; S3 nuevo subdominio Trazabilidad de todos los artefactos desde idea/requisitos/diseno/pruebas/codigo; S4 03 Design/Data Model como metamodelo de la capa de datos de la documentacion (incluye al propio Data Model) y artefactos .md como instancias. Sin UCs nuevos; cobertura 18/18 sin cambios. S1/S2 refactor y S3/S4 support, counts_for_average false. Timebox E8 = 3 dias laborables (2026-12-17..2026-12-21; 23.0 h de tareas ~ 2.875 dias). start_ref = commit de transicion a E8 (3fcc248). Tailoring: pasos 3,4,7,8,9A,9B,10,11,12,13,14A-14D,15,16 fuera de ejecucion; pending [2,17,18,19].",
+      "phase": "elaboration",
+      "planned_end": "2026-12-21",
+      "planned_start": "2026-12-17",
+      "reliability": "open",
+      "scope": [
+        {
+          "counts_for_average": false,
+          "delivery_type": "refactor",
+          "name": "General Model centrado en Proceso con cross-references",
+          "uc": ""
+        },
+        {
+          "counts_for_average": false,
+          "delivery_type": "refactor",
+          "name": "Cross-references en cada subdominio",
+          "uc": ""
+        },
+        {
+          "counts_for_average": false,
+          "delivery_type": "support",
+          "name": "Nuevo subdominio Trazabilidad",
+          "uc": ""
+        },
+        {
+          "counts_for_average": false,
+          "delivery_type": "support",
+          "name": "Metamodelo de datos documental y artefactos .md",
+          "uc": ""
+        }
+      ],
+      "shared_boundary_days": [],
+      "start_ref": "3fcc248ed1e4ae2f1df0ba070f0975b65aa69e45",
+      "status": "in_progress",
+      "working_tree_clean_at_close": null
     }
   ],
   "last_updated": "2026-12-17",
