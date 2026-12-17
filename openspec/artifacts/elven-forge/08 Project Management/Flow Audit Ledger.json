@@ -23,6 +23,24 @@
                                 "impact":  "range_noise",
                                 "iteration":  "E1",
                                 "step":  "1/15"
+                            },
+                            {
+                                "finding":  "Correccion de alcance del navegador en PASO 1: de 14 UCs propuestos a los 3 primeros pendientes del ranking (UC08, UC02, UC01); 11 UCs diferidos a E3+.",
+                                "impact":  "scope_churn",
+                                "iteration":  "E2",
+                                "step":  "1"
+                            },
+                            {
+                                "finding":  "Se anadio la clase nueva CheckEngine y execution.validation.classDiagram en 9B; los gates 13 y 17 se registraron con --allow-any por tailoring de approved.12 y approved.16.",
+                                "impact":  "process_gap",
+                                "iteration":  "E2",
+                                "step":  "9B/13"
+                            },
+                            {
+                                "finding":  "Exportacion de 32 SVG en .agents/out y UCR UC08/UC02 con 44 imagenes embebidas; sin fallos de exportacion ni enlaces rotos.",
+                                "impact":  "evidence_ok",
+                                "iteration":  "E2",
+                                "step":  "10"
                             }
                         ],
     "project_timezone":  "Europe/Madrid",
@@ -33,6 +51,13 @@
                         "iteration":  "E1",
                         "partial":  false,
                         "start_ref":  "7988a282cc8740ededd0d5a4c276fc2350907ac0",
+                        "status":  "closed"
+                    },
+                    {
+                        "end_ref":  "56a3c9b5409471ff223928208a796847c906d72b",
+                        "iteration":  "E2",
+                        "partial":  false,
+                        "start_ref":  "d14954abf4d703b045f07af602509154c227b8ab",
                         "status":  "closed"
                     }
                 ],
@@ -58,37 +83,55 @@
                                                 "2026-12-15",
                                                 "2026-12-16"
                                             ]
+                       },
+                       {
+                           "iteration":  "E2",
+                           "status":  "closed",
+                           "partial":  false,
+                           "start_ref":  "d14954abf4d703b045f07af602509154c227b8ab",
+                           "end_ref":  "56a3c9b5409471ff223928208a796847c906d72b",
+                           "all_commit_days":  [
+                                                   "2026-12-16",
+                                                   "2026-12-17"
+                                               ],
+                           "dev_commit_days":  [
+                                                   "2026-12-16",
+                                                   "2026-12-17"
+                                               ],
+                           "all_commit_day_count":  2,
+                           "dev_commit_day_count":  2,
+                           "step_count":  10,
+                           "overlap_days":  [
+                                                "2026-12-16",
+                                                "2026-12-17"
+                                            ]
                        }
                    ],
     "steps":  [
                   {
-                      "iteration":  "E1",
-                      "step":  "3",
-                      "step_name":  "SSDs",
+                      "iteration":  "E2",
+                      "step":  "9A",
+                      "step_name":  "Domain-to-Design",
                       "commit_days":  [
-                                          "2026-12-15"
+                                          "2026-12-17"
                                       ],
                       "commit_day_count":  1,
                       "commit_count":  1,
-                      "first_commit_date":  "2026-12-15",
-                      "last_commit_date":  "2026-12-15",
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
                       "span_days":  1,
                       "primary_paths":  [
-                                            "openspec/artifacts/elven-forge/02 Requirements/SSDs/.gitkeep",
-                                            "openspec/artifacts/elven-forge/02 Requirements/SSDs/SSD UC03 Ejecutar una iteraci\\303\\263n de elaboraci\\303\\263n.md",
-                                            "openspec/artifacts/elven-forge/02 Requirements/SSDs/SSD UC06 Aprobar un paso del flujo.md",
-                                            "openspec/artifacts/elven-forge/02 Requirements/SSDs/SSD UC10 Validar un artefacto.md",
-                                            "openspec/artifacts/elven-forge/02 Requirements/SSDs/SSD UC11 Persistir los artefactos aprobados.md",
-                                            "openspec/artifacts/elven-forge/journal/E1/index.json",
-                                            "openspec/artifacts/elven-forge/journal/E1/notes/003-3-2026-12-15.json",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/02 E2 domain-to-design-transition.md",
+                                            "openspec/artifacts/elven-forge/journal/E2/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E2/notes/008-9A-2026-12-17.json",
                                             "openspec/artifacts/elven-forge/state.yaml"
                                         ],
                       "secondary_steps":  [
 
                                           ],
-                      "confidence":  "medium",
+                      "confidence":  "high",
                       "evidence":  [
-                                       "[Docs] Persist E1 system sequence diagrams (UC11, UC06, UC10, UC03)"
+                                       "[Docs] Persist E2 domain-to-design transition map (9A)"
                                    ]
                   },
                   {
@@ -156,27 +199,27 @@
                                    ]
                   },
                   {
-                      "iteration":  "E1",
-                      "step":  "8",
-                      "step_name":  "Logical View packages",
+                      "iteration":  "E2",
+                      "step":  "7",
+                      "step_name":  "Architectural Analysis",
                       "commit_days":  [
-                                          "2026-12-16"
+                                          "2026-12-17"
                                       ],
                       "commit_day_count":  1,
                       "commit_count":  1,
-                      "first_commit_date":  "2026-12-16",
-                      "last_commit_date":  "2026-12-16",
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
                       "span_days":  1,
                       "primary_paths":  [
-                                            "openspec/artifacts/elven-forge/03 Design/Logical View/.gitkeep",
-                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.adapters.packageDiagram.plantuml",
-                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.execution.packageDiagram.plantuml",
-                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.method.packageDiagram.plantuml",
-                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.orchestration.packageDiagram.plantuml",
-                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.packageDiagram.plantuml",
-                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.storage.packageDiagram.plantuml",
-                                            "openspec/artifacts/elven-forge/journal/E1/index.json",
-                                            "openspec/artifacts/elven-forge/journal/E1/notes/006-8-2026-12-16.json",
+                                            "openspec/artifacts/elven-forge/02 Requirements/Architectural Analysis/Architectural Analysis.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/Architectural Analysis/Architectural Decisions.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/Architectural Analysis/History/E2 Architectural Analysis.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/supplementary-specification.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/Technical memos/Issue - Reliability - Inception batch closure before handoff.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/Technical memos/Issue - Usability - Deterministic project bootstrap.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/Technical memos/Issue - Usability - Explicit domain selection and session binding.md",
+                                            "openspec/artifacts/elven-forge/journal/E2/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E2/notes/006-7-2026-12-17.json",
                                             "openspec/artifacts/elven-forge/state.yaml"
                                         ],
                       "secondary_steps":  [
@@ -184,7 +227,7 @@
                                           ],
                       "confidence":  "medium",
                       "evidence":  [
-                                       "[Docs] Persist E1 logical view package diagrams"
+                                       "[Docs] Persist E2 architectural analysis, decisions and memos (7)"
                                    ]
                   },
                   {
@@ -218,23 +261,22 @@
                   },
                   {
                       "iteration":  "E1",
-                      "step":  "2",
-                      "step_name":  "Domain Model",
+                      "step":  "10",
+                      "step_name":  "Use Case Realization",
                       "commit_days":  [
-                                          "2026-12-15"
+                                          "2026-12-16"
                                       ],
                       "commit_day_count":  1,
-                      "commit_count":  1,
-                      "first_commit_date":  "2026-12-15",
-                      "last_commit_date":  "2026-12-15",
+                      "commit_count":  2,
+                      "first_commit_date":  "2026-12-16",
+                      "last_commit_date":  "2026-12-16",
                       "span_days":  1,
                       "primary_paths":  [
-                                            "openspec/artifacts/elven-forge/01 Business Modeling/.gitkeep",
-                                            "openspec/artifacts/elven-forge/01 Business Modeling/Domain Invariants.md",
-                                            "openspec/artifacts/elven-forge/01 Business Modeling/Domain Model.md",
-                                            "openspec/artifacts/elven-forge/01 Business Modeling/Domain Semantics.md",
+                                            "openspec/artifacts/elven-forge/03 Design/Use Case Realization/.gitkeep",
+                                            "openspec/artifacts/elven-forge/03 Design/Use Case Realization/UCR UC06 Aprobar un paso del flujo.md",
+                                            "openspec/artifacts/elven-forge/03 Design/Use Case Realization/UCR UC11 Persistir los artefactos aprobados.md",
                                             "openspec/artifacts/elven-forge/journal/E1/index.json",
-                                            "openspec/artifacts/elven-forge/journal/E1/notes/002-2-2026-12-15.json",
+                                            "openspec/artifacts/elven-forge/journal/E1/notes/009-10-2026-12-16.json",
                                             "openspec/artifacts/elven-forge/state.yaml"
                                         ],
                       "secondary_steps":  [
@@ -242,13 +284,84 @@
                                           ],
                       "confidence":  "high",
                       "evidence":  [
-                                       "[Docs] Persist E1 domain model, semantics and invariants (I1-I24)"
+                                       "[Docs] Point elven-forge UCRs at .agents/out SVG exports",
+                                       "[Docs] Persist E1 use case realizations (UC11, UC06)"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E2",
+                      "step":  "9B",
+                      "step_name":  "Scenario design",
+                      "commit_days":  [
+                                          "2026-12-17"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/02 E2 domain-to-design-transition.md",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/DSD UC02 Ejecutar la fase de inception - S1.sequenceDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/DSD UC02 Ejecutar la fase de inception - S2.sequenceDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/DSD UC02 Ejecutar la fase de inception - S3.sequenceDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/DSD UC02 Ejecutar la fase de inception - S4.sequenceDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/DSD UC08 Gestionar los dominios del repositorio - S1.sequenceDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/DSD UC08 Gestionar los dominios del repositorio - S2.sequenceDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/DSD UC08 Gestionar los dominios del repositorio - S3.sequenceDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/DSD UC08 Gestionar los dominios del repositorio - S4.sequenceDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/DSD UC08 Gestionar los dominios del repositorio - S5.sequenceDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.execution.paths.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.execution.validation.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.orchestration.phases.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.storage.conventions.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/journal/E2/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E2/notes/009-9B-2026-12-17.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+                                              "9A"
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Docs] Persist E2 scenario design: DSDs and class diagram deltas (9B)"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E2",
+                      "step":  "13",
+                      "step_name":  "SW Architecture",
+                      "commit_days":  [
+                                          "2026-12-17"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/03 Design/Architecture/Deltas/E2 Architecture Delta.md",
+                                            "openspec/artifacts/elven-forge/03 Design/Architecture/Design Decisions.md",
+                                            "openspec/artifacts/elven-forge/03 Design/Architecture/Process Views/Domain Management.md",
+                                            "openspec/artifacts/elven-forge/03 Design/Architecture/Process Views/Inception Execution.md",
+                                            "openspec/artifacts/elven-forge/03 Design/Architecture/Process Views/Project Bootstrap.md",
+                                            "openspec/artifacts/elven-forge/03 Design/SW Architecture Document.md",
+                                            "openspec/artifacts/elven-forge/journal/E2/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E2/notes/011-13-2026-12-17.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Docs] Persist E2 SW architecture document and E2 delta (13)"
                                    ]
                   },
                   {
                       "iteration":  "E1",
-                      "step":  "9A",
-                      "step_name":  "Domain-to-Design",
+                      "step":  "8",
+                      "step_name":  "Logical View packages",
                       "commit_days":  [
                                           "2026-12-16"
                                       ],
@@ -258,46 +371,23 @@
                       "last_commit_date":  "2026-12-16",
                       "span_days":  1,
                       "primary_paths":  [
-                                            "openspec/artifacts/elven-forge/03 Design/Logical View/01 E1 domain-to-design-transition.md",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/.gitkeep",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.adapters.packageDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.execution.packageDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.method.packageDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.orchestration.packageDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.packageDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.storage.packageDiagram.plantuml",
                                             "openspec/artifacts/elven-forge/journal/E1/index.json",
-                                            "openspec/artifacts/elven-forge/journal/E1/notes/007-9A-2026-12-16.json",
+                                            "openspec/artifacts/elven-forge/journal/E1/notes/006-8-2026-12-16.json",
                                             "openspec/artifacts/elven-forge/state.yaml"
                                         ],
                       "secondary_steps":  [
 
                                           ],
-                      "confidence":  "high",
+                      "confidence":  "medium",
                       "evidence":  [
-                                       "[Docs] Persist E1 domain-to-design transition map (9A)"
-                                   ]
-                  },
-                  {
-                      "iteration":  "E1",
-                      "step":  "15",
-                      "step_name":  "Requirements Ranking",
-                      "commit_days":  [
-                                          "2026-12-15"
-                                      ],
-                      "commit_day_count":  1,
-                      "commit_count":  1,
-                      "first_commit_date":  "2026-12-15",
-                      "last_commit_date":  "2026-12-15",
-                      "span_days":  1,
-                      "primary_paths":  [
-                                            "docs/flow/gates.md",
-                                            "docs/flow/steps-elaboration.md",
-                                            "flows/step-checks.json",
-                                            "rubrics/ui-fidelity.md",
-                                            "scripts/validate_step.py",
-                                            "steps/elaboration/14c-acceptance-green.md",
-                                            "steps/elaboration/14d-conformance.md"
-                                        ],
-                      "secondary_steps":  [
-
-                                          ],
-                      "confidence":  "high",
-                      "evidence":  [
-                                       "[Elaboration][E23][Step 15] Add UI visual review checks to UP flow"
+                                       "[Docs] Persist E1 logical view package diagrams"
                                    ]
                   },
                   {
@@ -343,6 +433,266 @@
                   },
                   {
                       "iteration":  "E1",
+                      "step":  "2",
+                      "step_name":  "Domain Model",
+                      "commit_days":  [
+                                          "2026-12-15"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-15",
+                      "last_commit_date":  "2026-12-15",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/01 Business Modeling/.gitkeep",
+                                            "openspec/artifacts/elven-forge/01 Business Modeling/Domain Invariants.md",
+                                            "openspec/artifacts/elven-forge/01 Business Modeling/Domain Model.md",
+                                            "openspec/artifacts/elven-forge/01 Business Modeling/Domain Semantics.md",
+                                            "openspec/artifacts/elven-forge/journal/E1/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E1/notes/002-2-2026-12-15.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Docs] Persist E1 domain model, semantics and invariants (I1-I24)"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E2",
+                      "step":  "2",
+                      "step_name":  "Domain Model",
+                      "commit_days":  [
+                                          "2026-12-16"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-16",
+                      "last_commit_date":  "2026-12-16",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/01 Business Modeling/Domain Invariants.md",
+                                            "openspec/artifacts/elven-forge/01 Business Modeling/Domain Model.md",
+                                            "openspec/artifacts/elven-forge/01 Business Modeling/Domain Semantics.md",
+                                            "openspec/artifacts/elven-forge/journal/E2/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E2/notes/003-2-2026-12-16.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Docs] Persist E2 domain model delta for S1-S3 (2)"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E1",
+                      "step":  "15",
+                      "step_name":  "Requirements Ranking",
+                      "commit_days":  [
+                                          "2026-12-15"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-15",
+                      "last_commit_date":  "2026-12-15",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "docs/flow/gates.md",
+                                            "docs/flow/steps-elaboration.md",
+                                            "flows/step-checks.json",
+                                            "rubrics/ui-fidelity.md",
+                                            "scripts/validate_step.py",
+                                            "steps/elaboration/14c-acceptance-green.md",
+                                            "steps/elaboration/14d-conformance.md"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Elaboration][E23][Step 15] Add UI visual review checks to UP flow"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E1",
+                      "step":  "3",
+                      "step_name":  "SSDs",
+                      "commit_days":  [
+                                          "2026-12-15"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-15",
+                      "last_commit_date":  "2026-12-15",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/02 Requirements/SSDs/.gitkeep",
+                                            "openspec/artifacts/elven-forge/02 Requirements/SSDs/SSD UC03 Ejecutar una iteraci\\303\\263n de elaboraci\\303\\263n.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/SSDs/SSD UC06 Aprobar un paso del flujo.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/SSDs/SSD UC10 Validar un artefacto.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/SSDs/SSD UC11 Persistir los artefactos aprobados.md",
+                                            "openspec/artifacts/elven-forge/journal/E1/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E1/notes/003-3-2026-12-15.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "medium",
+                      "evidence":  [
+                                       "[Docs] Persist E1 system sequence diagrams (UC11, UC06, UC10, UC03)"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E2",
+                      "step":  "8",
+                      "step_name":  "Logical View packages",
+                      "commit_days":  [
+                                          "2026-12-17"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.adapters.packageDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.execution.packageDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.method.packageDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.orchestration.packageDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.packageDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.storage.packageDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/journal/E2/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E2/notes/007-8-2026-12-17.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "medium",
+                      "evidence":  [
+                                       "[Docs] Persist E2 logical view package diagrams (8)"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E2",
+                      "step":  "3",
+                      "step_name":  "SSDs",
+                      "commit_days":  [
+                                          "2026-12-17"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/02 Requirements/SSDs/SSD UC01 Iniciar un proyecto UP.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/SSDs/SSD UC02 Ejecutar la fase de inception.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/SSDs/SSD UC08 Gestionar los dominios del repositorio.md",
+                                            "openspec/artifacts/elven-forge/journal/E2/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E2/notes/004-3-2026-12-17.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "medium",
+                      "evidence":  [
+                                       "[Docs] Persist E2 system sequence diagrams for S1-S3 (3)"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E2",
+                      "step":  "1",
+                      "step_name":  "Iteration Plan",
+                      "commit_days":  [
+                                          "2026-12-16"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  2,
+                      "first_commit_date":  "2026-12-16",
+                      "last_commit_date":  "2026-12-16",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/08 Project Management/02 E2 Plan.md",
+                                            "openspec/artifacts/elven-forge/08 Project Management/Elaboration Iterations Ledger.json",
+                                            "openspec/artifacts/elven-forge/08 Project Management/Requirements Ranking.md",
+                                            "openspec/artifacts/elven-forge/journal/E2/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E2/notes/001-1-2026-12-16.json",
+                                            "openspec/artifacts/elven-forge/journal/E2/notes/002-1-revision-2026-12-16.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+                                              "15",
+                                              "18"
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Docs] Revise E2 iteration plan to the top three pending UCs (1)",
+                                       "[Docs] Persist E2 iteration plan and open ledger record (1)"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E2",
+                      "step":  "4",
+                      "step_name":  "Operation Contracts",
+                      "commit_days":  [
+                                          "2026-12-17"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/02 Requirements/Operation Contracts/UC01 Iniciar un proyecto UP - Operation Contracts.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/Operation Contracts/UC02 Ejecutar la fase de inception - Operation Contracts.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/Operation Contracts/UC08 Gestionar los dominios del repositorio - Operation Contracts.md",
+                                            "openspec/artifacts/elven-forge/journal/E2/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E2/notes/005-4-2026-12-17.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Docs] Persist E2 operation contracts for S1-S3 (4)"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E1",
+                      "step":  "9A",
+                      "step_name":  "Domain-to-Design",
+                      "commit_days":  [
+                                          "2026-12-16"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-16",
+                      "last_commit_date":  "2026-12-16",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/01 E1 domain-to-design-transition.md",
+                                            "openspec/artifacts/elven-forge/journal/E1/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E1/notes/007-9A-2026-12-16.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Docs] Persist E1 domain-to-design transition map (9A)"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E1",
                       "step":  "13",
                       "step_name":  "SW Architecture",
                       "commit_days":  [
@@ -375,23 +725,22 @@
                                    ]
                   },
                   {
-                      "iteration":  "E1",
+                      "iteration":  "E2",
                       "step":  "10",
                       "step_name":  "Use Case Realization",
                       "commit_days":  [
-                                          "2026-12-16"
+                                          "2026-12-17"
                                       ],
                       "commit_day_count":  1,
-                      "commit_count":  2,
-                      "first_commit_date":  "2026-12-16",
-                      "last_commit_date":  "2026-12-16",
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
                       "span_days":  1,
                       "primary_paths":  [
-                                            "openspec/artifacts/elven-forge/03 Design/Use Case Realization/.gitkeep",
-                                            "openspec/artifacts/elven-forge/03 Design/Use Case Realization/UCR UC06 Aprobar un paso del flujo.md",
-                                            "openspec/artifacts/elven-forge/03 Design/Use Case Realization/UCR UC11 Persistir los artefactos aprobados.md",
-                                            "openspec/artifacts/elven-forge/journal/E1/index.json",
-                                            "openspec/artifacts/elven-forge/journal/E1/notes/009-10-2026-12-16.json",
+                                            "openspec/artifacts/elven-forge/03 Design/Use Case Realization/UCR UC02 Ejecutar la fase de inception.md",
+                                            "openspec/artifacts/elven-forge/03 Design/Use Case Realization/UCR UC08 Gestionar los dominios del repositorio.md",
+                                            "openspec/artifacts/elven-forge/journal/E2/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E2/notes/010-10-2026-12-17.json",
                                             "openspec/artifacts/elven-forge/state.yaml"
                                         ],
                       "secondary_steps":  [
@@ -399,8 +748,7 @@
                                           ],
                       "confidence":  "high",
                       "evidence":  [
-                                       "[Docs] Point elven-forge UCRs at .agents/out SVG exports",
-                                       "[Docs] Persist E1 use case realizations (UC11, UC06)"
+                                       "[Docs] Persist E2 use case realizations (UC08, UC02) (10)"
                                    ]
                   }
               ],
@@ -463,6 +811,17 @@
                                            "scripts/build_docs.py",
                                            "scripts/test_build_docs.py"
                                        ]
+                         },
+                         {
+                             "iteration":  "E2",
+                             "date":  "2026-12-17",
+                             "hash":  "56a3c9b5409471ff223928208a796847c906d72b",
+                             "subject":  "[Docs] Record E2 cycle close (17)",
+                             "paths":  [
+                                           "openspec/artifacts/elven-forge/journal/E2/index.json",
+                                           "openspec/artifacts/elven-forge/journal/E2/notes/012-17-2026-12-17.json",
+                                           "openspec/artifacts/elven-forge/state.yaml"
+                                       ]
                          }
                      ],
     "tooling":  [
@@ -476,6 +835,6 @@
                                   ]
                     }
                 ],
-    "generated_at":  "2026-12-16T13:47:27+01:00",
+    "generated_at":  "2026-12-17T11:36:34+01:00",
     "method":  "retrospective_commit_path_v1"
 }

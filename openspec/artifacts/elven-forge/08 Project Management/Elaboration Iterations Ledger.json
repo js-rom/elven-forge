@@ -2,7 +2,8 @@
   "document_notes": [
     "E1 es la primera iteracion del dominio elven-forge; no existe baseline historico previo.",
     "El rango de E1 (7988a28..3d9c349) incluye commits de documentacion de uso del framework (Plan 2) y un parche del exportador dentro de .agents; no son trabajo de diseno E1 pero cuentan como commits del rango.",
-    "E2 se abre tras la decision de no cerrar la fase (cobertura E1 4/18 = 22.2%); revision del navegador en PASO 1: alcance limitado a UC08, UC02 y UC01 (3 UCs); la calibracion usa E1 como unica muestra (confianza baja)."
+    "E2 se abre tras la decision de no cerrar la fase (cobertura E1 4/18 = 22.2%); revision del navegador en PASO 1: alcance limitado a UC08, UC02 y UC01 (3 UCs); la calibracion usa E1 como unica muestra (confianza baja).",
+    "E2 cerrada el 2026-12-17: cobertura 7/18 (4 E1 + 3 E2); 11 UCs diferidos a E3+; alcance revisado en PASO 1 de E2."
   ],
   "iterations": [
     {
@@ -196,7 +197,7 @@
       "working_tree_clean_at_close": true
     },
     {
-      "actual_end": null,
+      "actual_end": "2026-12-17",
       "actual_start": "2026-12-16",
       "branch": "main",
       "calibration": {
@@ -219,20 +220,108 @@
         "source_cutoff": "2026-12-16",
         "weighted_average_days_per_uc": 0.5
       },
-      "commit_count": 0,
-      "commit_days": [],
-      "commits": [],
-      "effective_days": 0,
-      "end_ref": null,
-      "excluded_reason": "Iteracion en curso",
-      "include_in_average": false,
+      "commit_count": 12,
+      "commit_days": [
+        "2026-12-16",
+        "2026-12-17"
+      ],
+      "commits": [
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T11:31:16.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T11:31:16.0000000+01:00",
+          "hash": "56a3c9b5409471ff223928208a796847c906d72b"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T11:24:09.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T11:24:09.0000000+01:00",
+          "hash": "39519655c9bb3fafd40e0cea78ec99f1e70195c4"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T10:58:11.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T10:58:11.0000000+01:00",
+          "hash": "1c1e0b4ecdfd6f670859492394f1afe6cc19947c"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T10:54:59.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T10:54:59.0000000+01:00",
+          "hash": "91af8cb238f2833b091d3c3cfc7d6aec4c5424dc"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T10:49:25.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T10:49:25.0000000+01:00",
+          "hash": "2793853ce5541c30d682550e6a3b895b7845b1ae"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T10:45:16.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T10:45:16.0000000+01:00",
+          "hash": "f50ae44fec2364b5101f92d6331419486b4c748a"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T10:37:14.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T10:37:14.0000000+01:00",
+          "hash": "f791e0820e39e1d4e5e60f70c74174633c3a3c00"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T10:30:13.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T10:30:13.0000000+01:00",
+          "hash": "65c5ba3f8e96c403abc1b2080965a63680959d3a"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T10:27:26.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T10:27:26.0000000+01:00",
+          "hash": "485fefc7548cb32c9a74dae2263b01cd32e3d327"
+        },
+        {
+          "author_date": "2026-12-16",
+          "author_timestamp": "2026-12-16T15:18:28.0000000+01:00",
+          "committer_date": "2026-12-16",
+          "committer_timestamp": "2026-12-16T15:18:28.0000000+01:00",
+          "hash": "a281c67dc0e97743eecdcd613e9fc7744f0aa90b"
+        },
+        {
+          "author_date": "2026-12-16",
+          "author_timestamp": "2026-12-16T14:20:05.0000000+01:00",
+          "committer_date": "2026-12-16",
+          "committer_timestamp": "2026-12-16T14:20:05.0000000+01:00",
+          "hash": "2692179080f23c38d406fdabe5ea3b5eaf902025"
+        },
+        {
+          "author_date": "2026-12-16",
+          "author_timestamp": "2026-12-16T14:09:59.0000000+01:00",
+          "committer_date": "2026-12-16",
+          "committer_timestamp": "2026-12-16T14:09:59.0000000+01:00",
+          "hash": "9a1eae61b69f849cbb76050702293d59c1185375"
+        }
+      ],
+      "effective_days": 2,
+      "end_ref": "56a3c9b5409471ff223928208a796847c906d72b",
+      "excluded_reason": null,
+      "include_in_average": true,
       "iteration": "E2",
       "method": "commit_range_author_date_v1",
-      "notes": "E2 abierta en PASO 1 (2026-12-16) tras decision del navegador de no cerrar la fase (cobertura E1 4/18). Revision 1 del PASO 1: alcance limitado a los 3 primeros UC pendientes del ranking (S1 UC08, S2 UC02 full; S3 UC01 slice); 11 UCs diferidos a E3+. Cut line: T8 y despues S3. start_ref = commit de transicion a E2.",
+      "notes": "E2 cerrada en PASO 17 (2026-12-17): UC08 y UC02 full (SSD, contratos, DSD y UCR), UC01 slice (SSD y contratos); alcance revisado por el navegador en PASO 1 a los 3 primeros pendientes del ranking. 12 commits y 2 dias efectivos (d14954a..56a3c9b). Cobertura 7/18 UCs; 11 UCs diferidos a E3+.",
       "phase": "elaboration",
       "planned_end": "2026-12-29",
       "planned_start": "2026-12-16",
-      "reliability": "open",
+      "reliability": "high",
       "scope": [
         {
           "counts_for_average": true,
@@ -255,11 +344,11 @@
       ],
       "shared_boundary_days": [],
       "start_ref": "d14954abf4d703b045f07af602509154c227b8ab",
-      "status": "in_progress",
-      "working_tree_clean_at_close": null
+      "status": "closed",
+      "working_tree_clean_at_close": true
     }
   ],
-  "last_updated": "2026-12-16",
+  "last_updated": "2026-12-17",
   "method": "commit_range_author_date_v1",
   "project_timezone": "Europe/Madrid",
   "schema_version": 1
