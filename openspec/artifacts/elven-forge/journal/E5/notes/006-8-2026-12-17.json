@@ -1,0 +1,13 @@
+{
+  "chars": 750,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E5",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 8 aprobado con 'OK PASO 8' (iteracion E5). Persistidos 6 diagramas maestros de paquetes actualizados a E5: elvenforge general, adapters, orchestration, execution, method y storage. Sin paquetes nuevos (21 paquetes, 48 aristas); transition boundary, CLI porting y publicacion quedan en capas existentes. Se anaden las aristas adapters -> method (root), adapters -> method.contracts y adapters -> method.flows para la verificacion de contratos de portabilidad CLI (direccion hacia dentro, sin ciclo). Validacion: 21 paquetes, 48 aristas, 0 ciclos, 0 violaciones de capa, PlantUML checkonly 6/6. Estado: current_step 9A, last_approved_step 8, approved_steps [1, 2, 3, 4, 7, 8], pending [9A, 9B, 10, 13, 17, 18, 19]. Cobertura 13/18, esperada 16/18.",
+  "source": "gate.py + state.yaml + validate_e5_step8.py",
+  "step": "8",
+  "token": "OK 8",
+  "type": "step-note"
+}
