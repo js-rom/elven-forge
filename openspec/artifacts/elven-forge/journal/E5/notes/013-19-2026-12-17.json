@@ -1,0 +1,13 @@
+{
+  "chars": 795,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E5",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 19 (phase close) no ejecutado: cobertura E1+E2+E3+E4+E5 = 16/18 UCs (88.9%); 2 UCs pendientes (UC17, UC18). La cobertura objetivo no se alcanza y no hay aprobacion explicita para cerrar la fase. No se cambia status a completed; la fase elaboration sigue in_progress. E5 permanece cerrada como iteracion en Elaboration Iterations Ledger/History y Flow Audit (11 commits, 1 dia efectivo, media acumulada 7/16 = 0.44 -> 0.4 dias/UC). Se abre E6 desde PASO 1 con alcance propuesto conforme al ranking: UC17 y UC18 (2 UCs pendientes); tipo de entrega y alcance se confirman o corrigen en PASO 1. Estado: phase elaboration, iteration E6, status in_progress, current_step 1, last_approved_step 0, approved_steps [], pending_steps [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19], journal journal/E6.",
+  "source": "user decision + state.yaml + Elaboration Iterations Ledger/History",
+  "step": "19",
+  "token": "",
+  "type": "step-note"
+}

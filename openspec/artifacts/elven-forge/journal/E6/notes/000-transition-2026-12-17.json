@@ -1,0 +1,13 @@
+{
+  "chars": 666,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E6",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "Transicion E5 -> E6 en fase elaboration tras evaluacion de PASO 19: cobertura E1-E5 16/18 (88.9%), no se cierra la fase; 2 UCs pendientes (UC17 Consultar el estado del proceso y UC18 Consultar la evidencia de aprobaciones). E6 cubre como propuesta los 2 UCs pendientes del ranking; alcance y tipo de entrega pendientes de confirmacion en PASO 1. Estado: phase elaboration, iteration E6, status in_progress, current_step 1, last_approved_step 0, approved_steps [], pending_steps [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19], journal journal/E6. Se conservan los artefactos heredados en persisted. E5 permanece cerrada en ledger/history (11 commits, 1 dia efectivo).",
+  "source": "state.yaml + user decision",
+  "step": "0",
+  "token": "",
+  "type": "step-note"
+}
