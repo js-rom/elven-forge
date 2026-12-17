@@ -1,0 +1,13 @@
+{
+  "chars": 808,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E4",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "Transicion E3 -> E4 en fase elaboration tras decision explicita del navegador: cobertura E1+E2+E3 10/18 (55.6%), no se cierra la fase; E4 cubre los 3 siguientes UC pendientes del ranking: S1 UC12 Extender el flujo, S2 UC14 Verificar la paridad del metodo, S3 UC15 Instalar y actualizar el framework. Estado: phase elaboration, iteration E4, status in_progress, current_step 1, last_approved_step 0, approved_steps [], pending_steps [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19], journal journal/E4. Se conservan los artefactos heredados en persisted. Cobertura esperada al cierre de E4: 13/18; quedan 5 UCs para E5+ (UC05, UC13, UC16, UC17, UC18). E4 usara la calibracion E1+E2+E3 (10 UCs, 5 dias, mediana 0.50, confianza medium) y la convencion de timebox = estimacion de horas de las tareas ya calibradas.",
+  "source": "state.yaml + user decision",
+  "step": "0",
+  "token": "",
+  "type": "step-note"
+}

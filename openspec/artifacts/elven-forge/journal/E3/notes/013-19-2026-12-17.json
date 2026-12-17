@@ -1,0 +1,13 @@
+{
+  "chars": 671,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E3",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 19 (phase close) no ejecutado: cobertura E1+E2+E3 = 10/18 UCs (55.6%); 8 UCs pendientes. El navegador confirma abrir E4 desde PASO 1 con los 3 siguientes UC pendientes del ranking: UC12 Extender el flujo (rank 7, score 7), UC14 Verificar la paridad del metodo (rank 7, score 7) y UC15 Instalar y actualizar el framework (rank 7, score 7). No se cambia status a completed; la fase elaboration sigue in_progress. E3 permanece cerrada en ledger/history (11 commits, 1 dia efectivo, media 5/10 = 0.50 dias/UC). E4 usara la calibracion E1+E2+E3 (10 UCs, 5 dias, mediana 0.50, confianza medium) y la convencion de timebox = estimacion de horas de las tareas ya calibradas.",
+  "source": "user decision + state.yaml",
+  "step": "19",
+  "token": "",
+  "type": "step-note"
+}
