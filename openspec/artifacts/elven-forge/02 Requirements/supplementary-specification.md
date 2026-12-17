@@ -7,6 +7,7 @@
 | Inception draft | 2026-12-09 | First draft, recovered from the implementation. | js-rom |
 | E1 refinement | 2026-12-15 | Adds R-04 (session isolation) and maps open issues to evolution points EP-001 to EP-006. | js-rom |
 | E2 refinement | 2026-12-17 | Aligns U-01 with explicit domain selection, adds F-04/F-05, U-03 and R-05 for the E2 scope; adds EP-007 and EP-008. | js-rom |
+| E3 refinement | 2026-12-17 | Adds F-06 (active-step resolution) and F-07 (construction capability boundary), refines U-01 and R-03 (read-only recovery and index fallback) and adds EP-009 to open issues. | js-rom |
 
 ## Introduction
 
@@ -29,12 +30,14 @@ This document captures all requirements for **Elven-Forge** that are not fully e
 | F-03 CLI portability | Scenario: a new adapter executes the same step contracts with the same tokens. | Varies per CLI surface | Keeps the method independent from a vendor | High | Medium - adapter contract undocumented |
 | F-04 Inception batch closure and handoff | Scenario: inception closes only when every approved artifact of its batch is persisted and `batchComplete=true`; an incomplete batch blocks the handoff and reports pending artifacts. | Varies by phase batch policy | Protects the inception-to-elaboration handoff | Critical | Medium - batch consistency |
 | F-05 Deterministic project bootstrap | Scenario: `startProject` registers one domain entry, copies the seed and initializes state before returning the first step; duplicate domain or unknown stack rejects without side effects. | Varies by repository stack | First-run trust; prevents partial setup | High | Medium - stack detection profile |
+| F-06 Active-step resolution | Scenario: resolving state returns `current_step` while pending, otherwise the first pending step, and `noPendingStep` when `pending_steps` is empty; only that step's contract is loaded. | Varies by state shape and tailoring | Bounds context and gives every step one routing rule | Critical | Low - rule over state (I30) |
+| F-07 Construction capability boundary | Scenario: starting construction without manifest or step contracts returns `constructionNotAvailable(phase)` and creates no Step, Approval, Artifact or JournalEntry; construction contracts stay TBD. | Varies per phase manifest availability | Keeps the phase map honest until EP-005; costs a documented gap | High | Medium - manifests pending (EP-005) |
 
 ## U - Usability
 
 | Factor | Measures and Quality Scenarios | Variability | Impact on Stakeholders and Other Factors | Priority for Success | Difficulty / Risk |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| U-01 Actionable errors | Scenario: an unknown domain lists the registered ones; several active domains without selection return `activeDomainRequired`; an unknown session pin fails without fallback; invalid config returns `invalidDomainConfig`. | Varies by failure class | Reduces dead ends; costs message work | High | Low |
+| U-01 Actionable errors | Scenario: an unknown domain lists the registered ones; several active domains without selection return `activeDomainRequired`; an unknown session pin fails without fallback; invalid config returns `invalidDomainConfig`; construction without manifest returns `constructionNotAvailable(phase)`. | Varies by failure class | Reduces dead ends; costs message work | High | Low |
 | U-02 Controlled friction | 0 artifact writes before an approval gate. Scenario: asking to skip a gate requires explicit confirmation. | Varies by skill | Protects judgment; may feel slow | High | Medium - discipline depends on the agent |
 | U-03 Explicit active-domain selection | Scenario: with several active domains and no pin, resolution refuses to choose silently and requires an explicit selection. | Varies by active domains and sessions | Prevents cross-domain writes | High | Medium - session binding file |
 
@@ -44,7 +47,7 @@ This document captures all requirements for **Elven-Forge** that are not fully e
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | R-01 State integrity | Scenario: recording the same gate twice leaves exactly one approvals block and one entry. | Independent of phase | Silent data loss if broken; affects auditing | Critical | High - proven defect |
 | R-02 Persistence without loss | Scenario: a write failure marks only the affected artifact and reports an incomplete batch. | Varies by filesystem and OS | Prevents half-persisted state | Critical | High - no transactions |
-| R-03 Compaction recovery | Position recoverable from router, domain state and journal in at most three reads. | Independent of phase | Without it, sessions restart from scratch | High | Low |
+| R-03 Compaction recovery | Scenario: after compaction or a new session, recovery resolves the active domain, reads state and the last two journal entries (or all if fewer) in at most three reads, reports active, pending and approved steps and latest approvals, and modifies no state, artifact or journal; a missing journal index is rebuilt or read from the directory. | Independent of phase; journal index may be absent | Without it, sessions restart from scratch; recovery must stay read-only | High | Medium - read-only boundary and index fallback (I32-I35) |
 | R-04 Session isolation with several active domains | Scenario: two sessions pinned to different active domains resolve their own domain with no flag; a pin to an unknown domain fails without falling back. | Varies by number of active domains and sessions | Prevents cross-domain writes; adds a session binding file per session | High | Medium - session-keyed file under `.atl` |
 | R-05 Inception batch closure integrity | Scenario: an incomplete inception batch leaves the failed artifact in `approved`, reports `pendingArtifacts` and blocks `closeInception`; retry writes only pending artifacts. | Varies by batch size and filesystem | Prevents half-persisted phase handoff | Critical | High - no global transaction |
 
@@ -83,6 +86,7 @@ This document captures all requirements for **Elven-Forge** that are not fully e
 - R5 inception approvals carry `draft_hash: null`; aggregate hash is EP-004 (AD-010).
 - State structural validation: duplicate keys are read silently (EP-003).
 - Construction and transition manifests are pending (EP-005).
+- Automated recovery and active-step resolution helper is not a script (EP-009).
 - Metrics baseline for the business success criteria is not defined (E2 step 18).
 - Open-source governance model is not decided.
 - Router structural validation for duplicate entries and malformed config is not implemented (EP-007).

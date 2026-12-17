@@ -6,6 +6,7 @@
 - [Architectural Analysis](./Architectural%20Analysis.md)
 - [E1 — Architectural Analysis History](./History/E1%20Architectural%20Analysis.md)
 - [E2 Architectural Analysis History](./History/E2%20Architectural%20Analysis.md)
+- [E3 Architectural Analysis History](./History/E3%20Architectural%20Analysis.md)
 
 ## Revision History
 
@@ -13,6 +14,7 @@
 | :--- | :--- | :--- | :--- |
 | E1 draft | 2026-12-15 | Initial registry: AD-001 to AD-010, VP-001 to VP-004 and EP-001 to EP-006 recovered from the implementation. | js-rom |
 | E2 draft | 2026-12-17 | E2 delta: AD-011 to AD-013, VP-005 and EP-007 to EP-008 added; no supersessions. | js-rom |
+| E3 draft | 2026-12-17 | E3 delta: AD-014 to AD-016, VP-006 and EP-009 added; no supersessions. | js-rom |
 
 ## Decisions
 
@@ -31,6 +33,9 @@
 | AD-011 | Domain management is explicit: a Router holds one entry per Domain with its configPath, validates that the config declares an active Schema and resolves domain directory, state, journal and artifacts from it; a SessionBinding pins at most one active Domain per session and ambiguous or unknown bindings fail without fallback. | Supports several products per repository and parallel sessions without silent cross-domain writes; makes domain resolution deterministic and traceable (Drv-08, Drv-10). | Requires explicit selection when several domains are active; needs a session binding file outside the repository and config/schema validation before registration. | Silently choosing the first or only active domain; implicit last-registered domain; one shared active-domain file; storing the domain list in code. | E2 | Active | - | Memo Usability Explicit domain selection and session binding; invariants I25-I27; AD-009 |
 | AD-012 | Inception closes only after every approved artifact of its batch is persisted and verifyBatch returns batchComplete=true; an incomplete batch blocks closeInception, records incompleteBatch in a JournalEntry and retries only pending artifacts before handoff. | Avoids handing over to Elaboration with a half-persisted inception batch; reuses idempotent per-artifact persistence and journal evidence (Drv-11). | Close requires an explicit batch verification step; a partial batch delays handoff until retry completes; strict all-or-nothing remains EP-006. | Closing inception with warnings for missing artifacts; retrying the whole batch blindly; implicit close on the last approval. | E2 | Active | - | Memo Reliability Inception batch closure before handoff; invariants I12, I28; AD-004 |
 | AD-013 | Project start registers one Domain entry in the Router, copies the method seed for the detected stack and initializes the domain state (phase inception, iteration I1, in_progress) before offering the first step; duplicate domain or undetected stack rejects without partial writes. | Makes bootstrap deterministic and preserves a single router entry and valid initial state (Drv-12, I26, I29). | Stack detection limits which repositories can start; a failed start leaves no partial domain state; detection profiles need evolution (EP-008). | Lazy initialization at the first approved step; registering the domain before validating stack/config; allowing duplicate domain entries. | E2 | Active | - | Memo Usability Deterministic project bootstrap; invariants I26, I27, I29; AD-001 |
+| AD-014 | Resolve the active Step from Domain state: `current_step` while it remains in `pending_steps`; otherwise the first pending Step; no pending Step yields `noPendingStep`; only the active Step's contract is loaded and resolution is read-only. | Deterministic routing for every step; keeps context bounded to one contract (Drv-07, Drv-13; I6, I30). | Resolution is a rule over state, not a stored pointer; callers must tolerate a stale `current_step`; no step contract may be preloaded. | Storing a separate active-step file; loading all pending contracts; mutating `current_step` on every read. | E3 | Active | - | Memo Functionality Active step resolution; invariants I6, I30; Decision E3-1 |
+| AD-015 | Recover working context read-only: resolve the active Domain through router and session binding first, read state and the latest two journal entries, tolerate a missing journal index by rebuilding or reading its directory, keep the artifact index optional, and reject ambiguous or unknown domain without reading memory. | Correct recovery decides whether work survives compaction; derived indexes cannot be sources of truth (Drv-14; I32-I35). | Recovery remains an orchestrator procedure, reads two memory levels and needs explicit domain selection when several domains are active; no automated helper yet (EP-009). | Storing recovery history in state; treating `artifact-index.json` as required; falling back to another domain on an unknown pin; auto-selecting a domain. | E3 | Active | - | Memo Reliability Read-only context recovery; invariants I13, I14, I25, I26, I32-I35; Decision E3-2; AD-005, AD-009, AD-011 |
+| AD-016 | Treat construction as a declared phase with an explicit capability boundary: v1 has no construction manifest or step contracts, so `startConstructionIteration` returns `constructionNotAvailable(phase)` without offering a step or creating an Approval, Artifact or JournalEntry; UC04 contracts keep TBD until EP-005 is resolved. | Avoids inventing behavior or silently running an undefined phase; keeps the phase map honest and ready for EP-005 (Drv-15; I31). | Construction use cases stay slices with TBD; later manifest and contract work will revisit UC04 and add construction steps and gates. | Inventing placeholder construction steps and gates; treating construction as elaboration with renamed steps; omitting UC04 instead of documenting the boundary. | E3 | Active | - | Memo Functionality Construction phase capability boundary; invariants I3, I6, I7, I31; Decision E3-3; EP-005 |
 
 ### Decision Lineage
 
@@ -40,6 +45,9 @@
 | AD-011 | Created in E2 from Decision E2-1; no supersession. |
 | AD-012 | Created in E2 from Decision E2-2; no supersession. |
 | AD-013 | Created in E2 from Decision E2-3; no supersession. |
+| AD-014 | Created in E3 from Decision E3-1; no supersession. |
+| AD-015 | Created in E3 from Decision E3-2; no supersession. |
+| AD-016 | Created in E3 from Decision E3-3; no supersession. |
 
 ## Variation Points
 
@@ -50,6 +58,7 @@
 | VP-003 | `artifacts_root` per domain: artifacts may live in the domain directory or elsewhere (for example inside `.agents`). | `domain-config.template.yaml` | Active | - |
 | VP-004 | Gate aliases and subgates vary per phase in the gates manifest. | `flows/gates.json` | Active | - |
 | VP-005 | Domain resolution source precedence: flag, `UP_DOMAIN`, session binding or unique active domain; ambiguous resolution or an unknown pin fails loudly. | AD-009, AD-011 | Active | - |
+| VP-006 | Derived index availability: recovery rebuilds or reads the journal directory when `JournalIndex` is missing, and `ArtifactIndex` is optional and regenerated on demand. | AD-015, I35 | Active | - |
 
 ## Evolution Points
 
@@ -63,11 +72,12 @@
 | EP-006 | Strict batch atomicity (all-or-nothing persistence). | A requirement of strict atomicity on a batch. | Active | - |
 | EP-007 | Router structural validation: reject duplicate domain entries and malformed router/config files before resolution. | Manual router edits or concurrent domain registration. | Active | - |
 | EP-008 | Stack detection profiles for additional repository and CLI types. | A repository or CLI whose stack is not recognized during startProject. | Active | - |
+| EP-009 | Executable recovery and step-resolution helper: a script that resolves the active step and returns recovery context from router, state and journal. | A runtime needs deterministic automated recovery beyond the orchestrator procedure. | Active | - |
 
 ## Validation Checklist
 
 - [x] Every decision has rationale, trade-offs and rejected alternatives
 - [x] Every row has a stable id and a status
 - [x] No id is renumbered or reused
-- [x] Supersessions point to the replacing id (none in E1/E2)
+- [x] Supersessions point to the replacing id (none in E1/E2/E3)
 - [x] No decision is restated in the analysis or the history (they reference the ids)
