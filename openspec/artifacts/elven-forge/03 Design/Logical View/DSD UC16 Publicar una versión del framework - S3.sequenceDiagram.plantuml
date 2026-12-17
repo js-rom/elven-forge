@@ -1,0 +1,20 @@
+@startuml DSD_UC16_S3
+title DSD - UC16 Publicar una version del framework - S3 ITERACION ABIERTA O SIN HISTORIAL
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "ledger : LedgerDocument\n(elvenforge.storage.conventions)" as LedgerDocument
+
+[-> PhaseDriver : publishVersion(tag)
+activate PhaseDriver
+PhaseDriver -> LedgerDocument : recordFor(iteration)
+activate LedgerDocument
+LedgerDocument --> PhaseDriver : iterationRecord
+deactivate LedgerDocument
+PhaseDriver -> PhaseDriver : verifyIterationClosed(iteration)
+PhaseDriver -->] : publicationBlockedByIteration(iteration, findings)
+deactivate PhaseDriver
+note over PhaseDriver
+La iteracion no esta cerrada en el Ledger o falta su historial: no se declara
+la revision como publicada ni se crea tag (I8, I45; AD-022).
+end note
+@enduml

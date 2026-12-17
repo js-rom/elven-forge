@@ -1,0 +1,15 @@
+@startuml DSD_UC16_S4
+title DSD - UC16 Publicar una version del framework - S4 ETIQUETA YA EXISTENTE
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+
+[-> PhaseDriver : publishVersion(tag)
+activate PhaseDriver
+PhaseDriver -> PhaseDriver : tagRevision(tag, revision)
+PhaseDriver -->] : publicationTagExists(tag)
+deactivate PhaseDriver
+note over PhaseDriver
+La etiqueta ya identifica una revision publicada: no se reescribe ni se mueve
+el tag existente (I46; AD-022).
+end note
+@enduml

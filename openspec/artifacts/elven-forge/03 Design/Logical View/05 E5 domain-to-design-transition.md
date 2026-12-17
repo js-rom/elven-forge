@@ -172,4 +172,4 @@
 - [x] Transformation consistent with package boundaries from step 8
 - [x] Traceability preserved from design elements back to domain concepts
 - [x] Method signatures, algorithms, and implementation details are absent
-- [x] New design operations in E5 are recorded in section 7 for marking in 9B class diagrams
+- [x] New design operations in E5 are marked `NEW in E5` in class diagrams and recorded in section 7

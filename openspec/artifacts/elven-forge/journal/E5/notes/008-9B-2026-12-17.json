@@ -1,0 +1,13 @@
+{
+  "chars": 797,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E5",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 9B aprobado con 'OK PASO 9B' (iteracion E5). Persistidos 7 DSD (UC13 S1-S3, UC16 S1-S4), nuevo diagrama de clases elvenforge.adapters con AdapterSurface (NEW in E5 class; portFlow/describeCliSurface/mapSurfaceToAdapter/verifyAdapterContracts) y delta de orchestration.phases (PhaseDriver startTransition/verifyDeliveryStep/closeTransition/checkTransitionManifest/publishVersion/verifyIterationClosed/tagRevision NEW in E5) mas checklist de la seccion 7 del mapa E5. Validacion: design-consistency errors=0 warnings=0 dcds=25 dsds=38 source=no; PlantUML checkonly 9/9 en ficheros nuevos/cambiados; export-plantuml-svg exported=55 failed=0. Estado: current_step 10, last_approved_step 9B, approved_steps [1, 2, 3, 4, 7, 8, 9A, 9B], pending [10, 13, 17, 18, 19]. Cobertura 13/18, esperada 16/18.",
+  "source": "gate.py + state.yaml + design-consistency.ps1 + export-plantuml-svg.ps1",
+  "step": "9B",
+  "token": "OK 9B",
+  "type": "step-note"
+}

@@ -1,0 +1,17 @@
+@startuml DSD_UC13_S3
+title DSD - UC13 Portar el flujo a otro CLI - S3 CONTRATO DIVERGENTE RESPECTO AL ADAPTADOR DE REFERENCIA
+
+participant "surface : AdapterSurface\n(elvenforge.adapters)" as AdapterSurface
+
+[-> AdapterSurface : portFlow(cli, surface)
+activate AdapterSurface
+AdapterSurface -> AdapterSurface : mapSurfaceToAdapter(cli, surface)
+AdapterSurface -> AdapterSurface : verifyAdapterContracts(adapter)
+AdapterSurface -->] : contractDivergence(adapter, findings)
+deactivate AdapterSurface
+note over AdapterSurface
+Algun Step no se ejecuta con el mismo Contract que en el adaptador de
+referencia: se reporta la divergencia y no se cambian contratos de paso
+por CLI (I23, I44; AD-021).
+end note
+@enduml

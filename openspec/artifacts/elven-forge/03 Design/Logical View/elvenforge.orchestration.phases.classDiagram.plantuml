@@ -39,6 +39,14 @@ package "elvenforge.orchestration.phases" {
     + extendFlow(phase, extension): String
     + validateStepContract(step, contract): String
     + validateSkillOrRubric(extension): String
+    ' NEW in E5 operations
+    + startTransition(domain): String
+    + verifyDeliveryStep(step, evidence): String
+    + closeTransition(domain): String
+    + checkTransitionManifest(phase): boolean
+    + publishVersion(tag): String
+    + verifyIterationClosed(iteration): String
+    + tagRevision(tag, revision): String
   }
 
 }

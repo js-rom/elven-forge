@@ -1,0 +1,24 @@
+@startuml elvenforge.adapters.classDiagram
+allow_mixing
+
+package "elvenforge.adapters" {
+
+  ' NEW in E5 class
+  class AdapterSurface {
+    - cli: String
+    - commands: List<String>
+    - skills: List<String>
+    - subagents: List<String>
+    - contracts: ContractDocument
+    + portFlow(cli, surface): String
+    + describeCliSurface(cli, surface): String
+    + mapSurfaceToAdapter(cli, surface): String
+    + verifyAdapterContracts(adapter): String
+  }
+
+}
+
+AdapterSurface ..> ContractDocument
+AdapterSurface ..> FlowManifest
+AdapterSurface ..> FlowMap
+@enduml

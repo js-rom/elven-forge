@@ -1,0 +1,18 @@
+@startuml DSD_UC13_S1
+title DSD - UC13 Portar el flujo a otro CLI - S1 PORTAR EL FLUJO CON ADAPTADOR COMPLETO
+
+participant "surface : AdapterSurface\n(elvenforge.adapters)" as AdapterSurface
+
+[-> AdapterSurface : portFlow(cli, surface)
+activate AdapterSurface
+AdapterSurface -> AdapterSurface : describeCliSurface(cli, surface)
+AdapterSurface -> AdapterSurface : mapSurfaceToAdapter(cli, surface)
+AdapterSurface -> AdapterSurface : verifyAdapterContracts(adapter)
+AdapterSurface -->] : flowPorted(cli, adapter, contractStatus)
+deactivate AdapterSurface
+note over AdapterSurface
+El AdapterSurface expone comandos, skills y subagentes; la comprobacion
+confirma que cada Step ejecuta el mismo Contract que el adaptador de
+referencia (I23, I24, I44; AD-021).
+end note
+@enduml

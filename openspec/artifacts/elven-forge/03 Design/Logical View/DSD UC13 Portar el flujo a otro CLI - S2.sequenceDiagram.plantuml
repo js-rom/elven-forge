@@ -1,0 +1,15 @@
+@startuml DSD_UC13_S2
+title DSD - UC13 Portar el flujo a otro CLI - S2 SUPERFICIE DEL CLI INCOMPLETA
+
+participant "surface : AdapterSurface\n(elvenforge.adapters)" as AdapterSurface
+
+[-> AdapterSurface : portFlow(cli, surface)
+activate AdapterSurface
+AdapterSurface -> AdapterSurface : describeCliSurface(cli, surface)
+AdapterSurface -->] : adapterSurfaceIncomplete(cli, findings)
+deactivate AdapterSurface
+note over AdapterSurface
+Falta algun comando, skill o subagente declarado por el CLI: no se registra
+el Adapter ni se modifica ningun Step contract (I24, I44; AD-021).
+end note
+@enduml

@@ -1,0 +1,27 @@
+@startuml DSD_UC16_S1
+title DSD - UC16 Publicar una version del framework - S1 PUBLICACION DE UNA REVISION
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "parity : ParityChecker\n(elvenforge.execution.parity)" as ParityChecker
+participant "ledger : LedgerDocument\n(elvenforge.storage.conventions)" as LedgerDocument
+
+[-> PhaseDriver : publishVersion(tag)
+activate PhaseDriver
+PhaseDriver -> ParityChecker : checkParity()
+activate ParityChecker
+ParityChecker --> PhaseDriver : parityResult
+deactivate ParityChecker
+PhaseDriver -> LedgerDocument : recordFor(iteration)
+activate LedgerDocument
+LedgerDocument --> PhaseDriver : iterationRecord
+deactivate LedgerDocument
+PhaseDriver -> PhaseDriver : verifyIterationClosed(iteration)
+PhaseDriver -> PhaseDriver : tagRevision(tag, revision)
+PhaseDriver -->] : versionPublished(tag, revision)
+deactivate PhaseDriver
+note over PhaseDriver
+Paridad verde y cierre en el Ledger con historial: se registra Publication y
+tag inmutable sobre MethodRevision; ningun artefacto de dominio se reescribe
+(I8, I39, I45, I46; AD-022).
+end note
+@enduml

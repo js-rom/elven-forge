@@ -1,0 +1,19 @@
+@startuml DSD_UC16_S2
+title DSD - UC16 Publicar una version del framework - S2 PARIDAD NO VERDE
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "parity : ParityChecker\n(elvenforge.execution.parity)" as ParityChecker
+
+[-> PhaseDriver : publishVersion(tag)
+activate PhaseDriver
+PhaseDriver -> ParityChecker : checkParity()
+activate ParityChecker
+ParityChecker --> PhaseDriver : parityFailed(errors)
+deactivate ParityChecker
+PhaseDriver -->] : publicationBlockedByParity(errors)
+deactivate PhaseDriver
+note over PhaseDriver
+Hay errores de ausencia o contenido: no se crea Publication ni tag de
+revision (I39, I45; AD-022).
+end note
+@enduml
