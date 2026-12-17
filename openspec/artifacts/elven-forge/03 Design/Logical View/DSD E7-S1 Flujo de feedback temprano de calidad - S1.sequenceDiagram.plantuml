@@ -1,0 +1,17 @@
+@startuml DSD_E7_S1_S1
+title DSD - E7-S1 Flujo de feedback temprano de calidad - S1 MICROCICLO LIMPIO
+
+participant "engine : QualityGateEngine\n(elvenforge.execution.validation)" as QualityGateEngine
+
+[-> QualityGateEngine : runEarlyQualityCheck(changedPaths)
+activate QualityGateEngine
+QualityGateEngine -> QualityGateEngine : collectChangedLines(scope)
+QualityGateEngine -> QualityGateEngine : readQualityPolicy(policy)
+QualityGateEngine -> QualityGateEngine : analyzeChangedFiles(changedPaths)
+QualityGateEngine -->] : earlyQualityFindings(findings)
+deactivate QualityGateEngine
+note over QualityGateEngine
+Solo se evaluan lineas cambiadas; sin hallazgos nuevos bloqueantes se
+devuelve earlyQualityFindings sin mutar estado (I49, I50).
+end note
+@enduml

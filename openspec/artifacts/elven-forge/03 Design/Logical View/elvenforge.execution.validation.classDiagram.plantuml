@@ -11,9 +11,37 @@ package "elvenforge.execution.validation" {
     + applyChecks(artifact, checks): String
   }
 
+  ' NEW in E7 class
+  class QualityGateEngine {
+    - paths: DomainPaths
+    - policyMode: String
+    - findings: List<String>
+    + runEarlyQualityCheck(changedPaths): String
+    + collectChangedLines(scope): String
+    + readQualityPolicy(policy): String
+    + analyzeChangedFiles(changedPaths): String
+    + classifyFindings(findings): String
+    + requestLocalAnalysis(filePaths): String
+    + resolveIdeBinding(workspace): String
+    + analyzeFileList(filePaths): String
+    + evaluateQualityPolicy(scope, findings): String
+    + loadAllowlist(scope): String
+    + classifyFindingTypes(findings): String
+    + matchExactLocation(finding, allowlist): String
+    + verifyQualityIntegration(host): String
+    + readHostBinding(host): String
+    + probeEarlyBridge(): String
+    + probeServerGate(): String
+  }
+
 }
 
 CheckEngine ..> FlowManifest
 CheckEngine ..> ArtifactRecord
 CheckEngine ..> StateDocument
+QualityGateEngine ..> DomainPaths
+QualityGateEngine ..> StateDocument
+QualityGateEngine ..> FlowManifest
+QualityGateEngine ..> ContractDocument
+QualityGateEngine ..> CheckEngine
 @enduml

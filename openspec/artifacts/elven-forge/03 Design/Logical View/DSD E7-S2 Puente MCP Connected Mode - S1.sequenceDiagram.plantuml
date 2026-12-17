@@ -1,0 +1,16 @@
+@startuml DSD_E7_S2_S1
+title DSD - E7-S2 Puente MCP Connected Mode - S1 ANALISIS LOCAL DISPONIBLE
+
+participant "engine : QualityGateEngine\n(elvenforge.execution.validation)" as QualityGateEngine
+
+[-> QualityGateEngine : requestLocalAnalysis(filePaths)
+activate QualityGateEngine
+QualityGateEngine -> QualityGateEngine : resolveIdeBinding(workspace)
+QualityGateEngine -> QualityGateEngine : analyzeFileList(filePaths)
+QualityGateEngine -->] : localQualityFindings(findings)
+deactivate QualityGateEngine
+note over QualityGateEngine
+El puente MCP/SonarQube for IDE es read-only y devuelve hallazgos
+estructurados (I51).
+end note
+@enduml

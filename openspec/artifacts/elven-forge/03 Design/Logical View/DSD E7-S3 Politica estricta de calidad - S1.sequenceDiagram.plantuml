@@ -1,0 +1,16 @@
+@startuml DSD_E7_S3_S1
+title DSD - E7-S3 Politica estricta de calidad - S1 HALLAZGO NUEVO BLOQUEA
+
+participant "engine : QualityGateEngine\n(elvenforge.execution.validation)" as QualityGateEngine
+
+[-> QualityGateEngine : evaluateQualityPolicy(scope, findings)
+activate QualityGateEngine
+QualityGateEngine -> QualityGateEngine : loadAllowlist(scope)
+QualityGateEngine -> QualityGateEngine : classifyFindingTypes(findings)
+QualityGateEngine -->] : qualityVerdict(blockedFindings, verdict)
+deactivate QualityGateEngine
+note over QualityGateEngine
+Bajo politica blocking todo hallazgo nuevo no allowlistado de los cuatro
+tipos bloquea con independencia de severidad (I50).
+end note
+@enduml

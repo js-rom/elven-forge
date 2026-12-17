@@ -1,0 +1,17 @@
+@startuml DSD_E7_S4_S1
+title DSD - E7-S4 Verificacion del host - S1 VERIFICACION END-TO-END DISPONIBLE
+
+participant "engine : QualityGateEngine\n(elvenforge.execution.validation)" as QualityGateEngine
+
+[-> QualityGateEngine : verifyQualityIntegration(host)
+activate QualityGateEngine
+QualityGateEngine -> QualityGateEngine : readHostBinding(host)
+QualityGateEngine -> QualityGateEngine : probeEarlyBridge()
+QualityGateEngine -> QualityGateEngine : probeServerGate()
+QualityGateEngine -->] : qualityIntegrationEvidence(bridgeStatus, gateStatus, configStatus)
+deactivate QualityGateEngine
+note over QualityGateEngine
+Comprueba binding, MCP y scanner en modo read-only; ningun secreto se
+escribe en evidencia y un fallo no es PASS (I51).
+end note
+@enduml

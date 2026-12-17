@@ -1,0 +1,17 @@
+@startuml DSD_E7_S1_S2
+title DSD - E7-S1 Flujo de feedback temprano de calidad - S2 HALLAZGO NUEVO BLOQUEA EL MICROCICLO
+
+participant "engine : QualityGateEngine\n(elvenforge.execution.validation)" as QualityGateEngine
+
+[-> QualityGateEngine : runEarlyQualityCheck(changedPaths)
+activate QualityGateEngine
+QualityGateEngine -> QualityGateEngine : collectChangedLines(scope)
+QualityGateEngine -> QualityGateEngine : classifyFindings(findings)
+QualityGateEngine -> QualityGateEngine : runEarlyQualityCheck(correctedPaths)
+QualityGateEngine -->] : earlyQualityFindings(findings, blocked=true)
+deactivate QualityGateEngine
+note over QualityGateEngine
+Un hallazgo nuevo de BUG, VULNERABILITY, SECURITY_HOTSPOT o CODE_SMELL
+bloquea el microciclo hasta corregir o allowlistar exactamente (I50).
+end note
+@enduml

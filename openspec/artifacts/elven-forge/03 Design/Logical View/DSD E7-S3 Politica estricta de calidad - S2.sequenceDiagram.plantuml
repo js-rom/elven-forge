@@ -1,0 +1,16 @@
+@startuml DSD_E7_S3_S2
+title DSD - E7-S3 Politica estricta de calidad - S2 ALLOWLIST EXACTA NO BLOQUEA
+
+participant "engine : QualityGateEngine\n(elvenforge.execution.validation)" as QualityGateEngine
+
+[-> QualityGateEngine : evaluateQualityPolicy(scope, findings)
+activate QualityGateEngine
+QualityGateEngine -> QualityGateEngine : loadAllowlist(scope)
+QualityGateEngine -> QualityGateEngine : matchExactLocation(finding, allowlist)
+QualityGateEngine -->] : qualityVerdict(blockedFindings, verdict)
+deactivate QualityGateEngine
+note over QualityGateEngine
+La allowlist solo justifica rule#component:line exacta con razon,
+aprobador y fecha; no es una exencion global (I50).
+end note
+@enduml

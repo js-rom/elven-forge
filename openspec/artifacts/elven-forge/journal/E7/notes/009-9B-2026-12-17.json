@@ -1,0 +1,13 @@
+{
+  "chars": 1074,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E7",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 9B aprobado con 'OK PASO 9B' (iteracion E7). Persistidos 7 DSD nuevos para los escenarios de soporte (E7-S1 S1-S2, E7-S2 S1-S2, E7-S3 S1-S2, E7-S4 S1) y delta de la clase QualityGateEngine en el class diagram elvenforge.execution.validation con 16 operaciones NEW in E7 (runEarlyQualityCheck, collectChangedLines, readQualityPolicy, analyzeChangedFiles, classifyFindings, requestLocalAnalysis, resolveIdeBinding, analyzeFileList, evaluateQualityPolicy, loadAllowlist, classifyFindingTypes, matchExactLocation, verifyQualityIntegration, readHostBinding, probeEarlyBridge, probeServerGate) y dependencias hacia DomainPaths, StateDocument, FlowManifest, ContractDocument y CheckEngine. Sin clases o paquetes nuevos adicionales (26 clasificadores, 11 class diagrams, 65 DSDs). Validacion: design-consistency errors=0 warnings=0 dcds=26 dsds=65 source=no (slice E7); PlantUML export 82/82 SVG (7 DSD nuevos y class diagram actualizado). Estado: current_step 10, last_approved_step 9B, approved_steps [1, 2, 3, 4, 7, 8, 9A, 9B], pending [10, 13, 17, 18, 19]. Cobertura 18/18.",
+  "source": "gate.py + state.yaml + design-consistency.ps1 + export-plantuml-svg.ps1",
+  "step": "9B",
+  "token": "OK 9B",
+  "type": "step-note"
+}

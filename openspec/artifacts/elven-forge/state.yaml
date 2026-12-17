@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-17
 
-current_step: 9B
-last_approved_step: 9A
-approved_steps: [1, 2, 3, 4, 7, 8, 9A]
-pending_steps: [9B, 10, 13, 17, 18, 19]
+current_step: 10
+last_approved_step: 9B
+approved_steps: [1, 2, 3, 4, 7, 8, 9A, 9B]
+pending_steps: [10, 13, 17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -185,7 +185,7 @@ approvals:
 
 # --- Iteration Scope ---
 scope: "E7: integrate early SonarQube code-quality feedback (Community local, SonarQube for IDE Connected Mode, official MCP analyze_file_list, strict blocking policy) while preserving the 14B/14D quality gate; support/tooling iteration with coverage fixed at 18/18"
-summary: "Elaboration E7 step 9B in progress: DSDs and QualityGateEngine class delta. Step 9A persisted: E7 transition map (7 scenarios, 21/21 postconditions assigned)."
+summary: "Elaboration E7 step 10 in progress: Use Case Realizations for S1-S4 support features. Step 9B persisted: 7 DSDs and QualityGateEngine class delta (26 classifiers, 65 DSDs)."
 journal: "journal/E7"
 
 # --- Artifact Lifecycle Tracking ---
