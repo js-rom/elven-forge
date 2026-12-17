@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-17
 
-current_step: 10
-last_approved_step: 9B
-approved_steps: [1, 2, 3, 4, 7, 8, 9A, 9B]
-pending_steps: [10, 13, 17, 18, 19]
+current_step: 13
+last_approved_step: 10
+approved_steps: [1, 2, 3, 4, 7, 8, 9A, 9B, 10]
+pending_steps: [13, 17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -185,7 +185,7 @@ approvals:
 
 # --- Iteration Scope ---
 scope: "E2: cover the top three pending use cases (S1 UC08, S2 UC02, S3 UC01) to advance coverage from 4/18 to 7/18"
-summary: "Elaboration E2 step 10 in progress: Use Case Realization for UC08 and UC02. Step 9B persisted: 9 DSD, 4 class diagram deltas (CheckEngine new) and 9A section 7."
+summary: "Elaboration E2 step 13 in progress: SW Architecture Document, Design Decisions, Process Views and E2 Architecture Delta. Step 10 persisted: UCR UC08 and UC02 (33/33 postconditions, 44 embedded SVGs)."
 journal: "journal/E2"
 
 # --- Artifact Lifecycle Tracking ---
@@ -340,7 +340,7 @@ artifacts:
       path: 03 Design/Use Case Realization/UCR UC{{#}} {{use-case.name}}.md
       status: persisted
       created_at_step: 10
-      refined_at_steps: []
+      refined_at_steps: [10]
       depends_on: [Use Case Model, System Sequence Diagram, Operation Contracts, Supplementary Specification, Glossary, Design Sequence Diagram]
 
     - id: SW Architecture Document
