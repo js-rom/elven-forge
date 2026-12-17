@@ -28,6 +28,13 @@
       "file": "notes/003-3-2026-12-17.json",
       "step": "3",
       "type": "step-note"
+    },
+    {
+      "chars": 789,
+      "date": "2026-12-17",
+      "file": "notes/004-4-2026-12-17.json",
+      "step": "4",
+      "type": "step-note"
     }
   ]
 }

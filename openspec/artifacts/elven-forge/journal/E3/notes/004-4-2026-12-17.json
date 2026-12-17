@@ -1,0 +1,13 @@
+{
+  "chars": 789,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E3",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 4 aprobado con 'OK PASO 4' (iteracion E3). Persistidos 3 Operation Contracts con 33 postcondiciones: UC04 (2 escenarios, 4 secciones, 12 postcondiciones; TBD explicitos por EP-005 y approveStep reutilizado de UC06), UC07 (4 escenarios, 4 secciones, 13 postcondiciones: recuperacion, dominio ambiguo, pin desconocido, indice journal ausente) y UC09 (3 escenarios, 3 secciones, 8 postcondiciones: paso actual pendiente, primer pendiente, sin pendientes). Validacion: checks de paso 0 errores/0 avisos; enlaces 0 rotos; 9/9 escenarios coinciden con SSDs; cobertura de operaciones actor->sistema 100%. Estado: current_step 7, last_approved_step 4, approved_steps [1, 2, 3, 4], pending [7, 8, 9A, 9B, 10, 13, 17, 18, 19]. Pasos 5 y 6 omitidos por tailoring. Cobertura 7/18, esperada 10/18.",
+  "source": "gate.py + state.yaml + validate-e3-step4.py",
+  "step": "4",
+  "token": "OK 4",
+  "type": "step-note"
+}
