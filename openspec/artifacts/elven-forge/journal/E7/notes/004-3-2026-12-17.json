@@ -1,0 +1,13 @@
+{
+  "chars": 1063,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E7",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 3 aprobado con 'OK PASO 3' (iteracion E7). Persistidos 4 SSDs de soporte para los Scope IDs E7-S1..E7-S4: SSD E7-S1 Flujo de feedback temprano de calidad (S1 microciclo limpio; S2 hallazgo nuevo bloquea y obliga a repetir), SSD E7-S2 Puente MCP Connected Mode (S1 analisis local disponible via MCP/SonarQube for IDE; S2 puente no disponible con bridgeUnavailable), SSD E7-S3 Politica estricta de calidad (S1 hallazgo nuevo bloquea; S2 allowlist exacta no bloquea) y SSD E7-S4 Verificacion del host (S1 verificacion end-to-end). Total 4 ficheros y 7 escenarios; no se anaden UCs ni se modifican SSDs de E1-E6. Operaciones estables para contratos: runEarlyQualityCheck(changedPaths), requestLocalAnalysis(filePaths), evaluateQualityPolicy(scope, findings) y verifyQualityIntegration(host). Validacion: validate_step --step 3 OK en los 4 SSDs (headings Traceability, PlantUML >=1, 0 errores/0 avisos); PlantUML checkonly 7/7. Estado: current_step 4, last_approved_step 3, approved_steps [1, 2, 3], pending [4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]. Cobertura 18/18.",
+  "source": "gate.py + state.yaml + validate_step.py + check_puml_files.py",
+  "step": "3",
+  "token": "OK 3",
+  "type": "step-note"
+}
