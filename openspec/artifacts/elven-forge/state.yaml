@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-17
 
-current_step: 7
-last_approved_step: 4
-approved_steps: [1, 2, 3, 4]
-pending_steps: [7, 8, 9A, 9B, 10, 13, 17, 18, 19]
+current_step: 8
+last_approved_step: 7
+approved_steps: [1, 2, 3, 4, 7]
+pending_steps: [8, 9A, 9B, 10, 13, 17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -185,7 +185,7 @@ approvals:
 
 # --- Iteration Scope ---
 scope: "E2: cover the top three pending use cases (S1 UC08, S2 UC02, S3 UC01) to advance coverage from 4/18 to 7/18"
-summary: "Elaboration E2 step 7 in progress: Architectural Analysis for S1-S3 (UC08, UC02, UC01). Step 4 persisted: 3 Operation Contracts (44 postconditions)."
+summary: "Elaboration E2 step 8 in progress: Logical View package diagrams for S1-S3. Step 7 persisted: Architectural Analysis/Decisions/History E2, 3 memos and SS refinement."
 journal: "journal/E2"
 
 # --- Artifact Lifecycle Tracking ---
@@ -238,31 +238,31 @@ artifacts:
       path: 02 Requirements/Architectural Analysis/Architectural Analysis.md
       status: persisted
       created_at_step: 7
-      refined_at_steps: []
+      refined_at_steps: [7]
       depends_on: [Vision and Business Case, Use Case Model, Supplementary Specification]
 
     - id: Architectural Decisions
       path: 02 Requirements/Architectural Analysis/Architectural Decisions.md
       status: persisted
       created_at_step: 7
-      refined_at_steps: []
+      refined_at_steps: [7]
       depends_on: [Architectural Analysis]
 
     - id: Architectural Analysis History
       path: 02 Requirements/Architectural Analysis/History/{Iteration} Architectural Analysis.md
       status: persisted
       created_at_step: 7
-      refined_at_steps: []
+      refined_at_steps: [7]
       depends_on: [Architectural Analysis]
 
     - id: Technical Memo
       path: 02 Requirements/Technical memos/Issue - {{FURPS+ category}} - {{issue.name}}.md
       status: persisted
       created_at_step: 8
-      refined_at_steps: []
+      refined_at_steps: [7]
       depends_on: [Architectural Analysis]
       created_at_step: 8
-      refined_at_steps: []
+      refined_at_steps: [7]
       depends_on: [Vision and Business Case]
 
     - id: Domain Rules

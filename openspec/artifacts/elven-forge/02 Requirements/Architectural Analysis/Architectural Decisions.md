@@ -5,12 +5,14 @@
 
 - [Architectural Analysis](./Architectural%20Analysis.md)
 - [E1 — Architectural Analysis History](./History/E1%20Architectural%20Analysis.md)
+- [E2 Architectural Analysis History](./History/E2%20Architectural%20Analysis.md)
 
 ## Revision History
 
 | Version | Date | Description | Author |
 | :--- | :--- | :--- | :--- |
 | E1 draft | 2026-12-15 | Initial registry: AD-001 to AD-010, VP-001 to VP-004 and EP-001 to EP-006 recovered from the implementation. | js-rom |
+| E2 draft | 2026-12-17 | E2 delta: AD-011 to AD-013, VP-005 and EP-007 to EP-008 added; no supersessions. | js-rom |
 
 ## Decisions
 
@@ -26,12 +28,18 @@
 | AD-008 | Validation is declarative: JSON checks per step or artifact plus advisory rubrics; the orchestrator loads only the current step contract. | Rules change without code edits; bounded context per step. | Manifest and templates must be kept aligned (parity checks). | Validators hardcoded per step; loading all contracts at once. | E1 | Active | - | `flows/step-checks.json`; `flows/shared.checks.json`; invariants I18-I20 |
 | AD-009 | Several domains may be active at once; a session pins its domain under `.atl/sessions/<session-id>.domain`, with resolution order flag, `UP_DOMAIN`, pin, unique active domain. | Allows parallel sessions on different products without collisions; an unknown pin fails loudly. | One more piece of session state outside the repository; needs the session id to isolate. | Only one active domain per repository; always requiring `--domain`; one shared active-domain file. | E1 | Active | - | Memo Usability Session binding; `scripts/session_domain.py`; `scripts/paths.py` |
 | AD-010 | In batch mode the approval keeps `draft_hash: null`; evidence of what was persisted is the journal entry plus the artifact hashes when they exist. | Inception approves before anything is written, so no draft hash can exist; forcing a hash would break the batch model. | The approval is not cryptographically bound to the persisted content in batch mode; an aggregate hash remains an evolution point (EP-004). | Per-artifact hash at approval time; refusing approvals without hash. | E1 | Active | - | Memo Maintainability Approval to artifact binding; invariants I5, I14 |
+| AD-011 | Domain management is explicit: a Router holds one entry per Domain with its configPath, validates that the config declares an active Schema and resolves domain directory, state, journal and artifacts from it; a SessionBinding pins at most one active Domain per session and ambiguous or unknown bindings fail without fallback. | Supports several products per repository and parallel sessions without silent cross-domain writes; makes domain resolution deterministic and traceable (Drv-08, Drv-10). | Requires explicit selection when several domains are active; needs a session binding file outside the repository and config/schema validation before registration. | Silently choosing the first or only active domain; implicit last-registered domain; one shared active-domain file; storing the domain list in code. | E2 | Active | - | Memo Usability Explicit domain selection and session binding; invariants I25-I27; AD-009 |
+| AD-012 | Inception closes only after every approved artifact of its batch is persisted and verifyBatch returns batchComplete=true; an incomplete batch blocks closeInception, records incompleteBatch in a JournalEntry and retries only pending artifacts before handoff. | Avoids handing over to Elaboration with a half-persisted inception batch; reuses idempotent per-artifact persistence and journal evidence (Drv-11). | Close requires an explicit batch verification step; a partial batch delays handoff until retry completes; strict all-or-nothing remains EP-006. | Closing inception with warnings for missing artifacts; retrying the whole batch blindly; implicit close on the last approval. | E2 | Active | - | Memo Reliability Inception batch closure before handoff; invariants I12, I28; AD-004 |
+| AD-013 | Project start registers one Domain entry in the Router, copies the method seed for the detected stack and initializes the domain state (phase inception, iteration I1, in_progress) before offering the first step; duplicate domain or undetected stack rejects without partial writes. | Makes bootstrap deterministic and preserves a single router entry and valid initial state (Drv-12, I26, I29). | Stack detection limits which repositories can start; a failed start leaves no partial domain state; detection profiles need evolution (EP-008). | Lazy initialization at the first approved step; registering the domain before validating stack/config; allowing duplicate domain entries. | E2 | Active | - | Memo Usability Deterministic project bootstrap; invariants I26, I27, I29; AD-001 |
 
 ### Decision Lineage
 
 | Decision | Note |
 | :--- | :--- |
 | AD-001 to AD-010 | Initial registry created in E1; no prior decision to supersede. |
+| AD-011 | Created in E2 from Decision E2-1; no supersession. |
+| AD-012 | Created in E2 from Decision E2-2; no supersession. |
+| AD-013 | Created in E2 from Decision E2-3; no supersession. |
 
 ## Variation Points
 
@@ -41,6 +49,7 @@
 | VP-002 | CLI adapter surface (commands, skills, subagents) varies per agent tool without touching step contracts. | `adapters/opencode.md` | Active | - |
 | VP-003 | `artifacts_root` per domain: artifacts may live in the domain directory or elsewhere (for example inside `.agents`). | `domain-config.template.yaml` | Active | - |
 | VP-004 | Gate aliases and subgates vary per phase in the gates manifest. | `flows/gates.json` | Active | - |
+| VP-005 | Domain resolution source precedence: flag, `UP_DOMAIN`, session binding or unique active domain; ambiguous resolution or an unknown pin fails loudly. | AD-009, AD-011 | Active | - |
 
 ## Evolution Points
 
@@ -52,11 +61,13 @@
 | EP-004 | Aggregate persisted hash for batch mode recorded on the persistence entry. | An audit requirement stronger than the journal evidence. | Active | - |
 | EP-005 | Construction and transition manifests, step contracts and gates. | Start of the construction phase work. | Active | - |
 | EP-006 | Strict batch atomicity (all-or-nothing persistence). | A requirement of strict atomicity on a batch. | Active | - |
+| EP-007 | Router structural validation: reject duplicate domain entries and malformed router/config files before resolution. | Manual router edits or concurrent domain registration. | Active | - |
+| EP-008 | Stack detection profiles for additional repository and CLI types. | A repository or CLI whose stack is not recognized during startProject. | Active | - |
 
 ## Validation Checklist
 
 - [x] Every decision has rationale, trade-offs and rejected alternatives
 - [x] Every row has a stable id and a status
 - [x] No id is renumbered or reused
-- [x] Supersessions point to the replacing id (none in E1)
+- [x] Supersessions point to the replacing id (none in E1/E2)
 - [x] No decision is restated in the analysis or the history (they reference the ids)

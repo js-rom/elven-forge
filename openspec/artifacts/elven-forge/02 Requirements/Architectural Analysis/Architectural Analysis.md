@@ -6,12 +6,14 @@
 
 - [Architectural Decisions](./Architectural%20Decisions.md)
 - [E1 Architectural Analysis History](./History/E1%20Architectural%20Analysis.md)
+- [E2 Architectural Analysis History](./History/E2%20Architectural%20Analysis.md)
 
 ## Revision History
 
 | Version | Date | Description | Author |
 | :--- | :--- | :--- | :--- |
 | E1 draft | 2026-12-15 | Initial recovery: 9 drivers (Drv-01 to Drv-09), priorities, over/under-engineering risks and open issues. | js-rom |
+| E2 draft | 2026-12-17 | E2 delta: Drv-10 to Drv-12, AD-011 to AD-013, VP-005, EP-007 and EP-008 added; open issues retargeted. | js-rom |
 
 ## References
 
@@ -19,18 +21,18 @@
 | :--- | :--- | :--- |
 | Vision and Business Case | `02 Requirements/vision.md` | Persisted (inception) |
 | Use Case Model | `02 Requirements/Use Case Model.md` | Persisted (inception) |
-| Supplementary Specification | `02 Requirements/supplementary-specification.md` | Updated in E1 |
-| Domain Model | `01 Business Modeling/Domain Model.md` | Persisted (E1) |
-| Architectural Decisions | `02 Requirements/Architectural Analysis/Architectural Decisions.md` | Created in E1 |
-| Technical memos | `02 Requirements/Technical memos/` | 3 from inception, 3 created in E1 |
+| Supplementary Specification | `02 Requirements/supplementary-specification.md` | Updated in E1 and E2 |
+| Domain Model | `01 Business Modeling/Domain Model.md` | Persisted (E1, refined E2) |
+| Architectural Decisions | `02 Requirements/Architectural Analysis/Architectural Decisions.md` | Updated in E2 |
+| Technical memos | `02 Requirements/Technical memos/` | 3 from inception, 3 created in E1, 3 created in E2 |
 
 ## Scope and Objectives
 
-E1 recovers the architecture of Elven-Forge from its implementation and checks it against the
-recovered requirements. Scope: the riskiest core use cases S1-S4 (UC11, UC06, UC10, UC03). Objective:
-identify the architectural drivers with measurable scenarios, register the decisions that satisfy them
-with trade-offs and rejected alternatives, and make every gap explicit as an evolution point or open
-issue instead of hiding it.
+E2 focuses on the three highest-priority elaboration use cases remaining after E1: S1 UC08
+domain management, S2 UC02 inception phase execution and S3 UC01 project start. Objectives: make
+domain registration and active-domain selection explicit (Drv-10), guarantee inception batch closure
+before handoff (Drv-11) and define deterministic project bootstrap (Drv-12). The E1 drivers and
+decisions remain current; E2 adds Drv-10 to Drv-12 and AD-011 to AD-013.
 
 ## Architecture Drivers
 
@@ -45,16 +47,21 @@ issue instead of hiding it.
 | Drv-07 | Context economy and bounded validation cost | Performance | Scenario: the orchestrator loads only the contract of the current Step; validating one step takes under 2 seconds on a 44-artifact domain. Measure: 1 contract loaded per step. | E1 | Active | AD-008 |
 | Drv-08 | Isolated sessions over several active domains | Usability | Scenario: two sessions pinned to different active domains each resolve their own domain without `--domain`; an unknown pin fails loudly. Measure: 0 cross-domain writes. | E1 | Active | AD-009 |
 | Drv-09 | Method extensibility without code changes | Supportability | Scenario: adding a Step, Skill or Rubric touches only contracts and manifests; parity checks confirm alignment. Measure: 0 code changes required per new step. | E1 | Active | AD-008 |
+| Drv-10 | Explicit domain registry and unambiguous active-domain selection | Usability | Scenario: registering a domain with an invalid config writes no router entry; resolving with multiple active domains without selection returns activeDomainRequired; a session pin to an unknown domain returns unknownSessionBinding without fallback. Measure: 0 silent domain selections or cross-domain resolutions. | E2 | Active | AD-011 |
+| Drv-11 | Inception batch closure integrity | Reliability | Scenario: closing inception succeeds only when every approved artifact of the batch is persisted and verifyBatch returns batchComplete=true; an incomplete batch keeps closeInception blocked and reports pendingArtifacts. Measure: 0 closed inception iterations with an approved artifact outside persisted. | E2 | Active | AD-012 |
+| Drv-12 | Deterministic project bootstrap | Functionality | Scenario: startProject registers one domain entry, copies the seed and initializes state before returning the first step; duplicate domain or undetected stack rejects without router or state changes. Measure: 0 projects started with duplicate router entry, uninitialized state or partial seed. | E2 | Active | AD-013 |
 
 ## Prioritized Drivers
 
-1. **Drv-01** and **Drv-03**: integrity and persistence without loss had proven defects in this very
-   domain (duplicate `approvals` key; `artifacts_root` ignored); a failure is silent for the navigator.
-2. **Drv-02**: path resolution decides where every write lands; containment is still missing (EP-001).
-3. **Drv-04**: auditability is the product's differentiator against plain agent frameworks.
-4. **Drv-05** and **Drv-06**: the method is distributed as a submodule and must arrive intact and portable.
-5. **Drv-07**, **Drv-08**, **Drv-09**: context economy, concurrent sessions and extension cost stay
-   bounded by the manifest and contract layout.
+1. **Drv-01, Drv-03 and Drv-11**: integrity, persistence without loss and inception batch closure had
+   proven defects or gate the phase handoff.
+2. **Drv-08 and Drv-10**: explicit multi-domain isolation and selection prevent cross-domain writes.
+3. **Drv-02 and Drv-12**: deterministic path resolution and project bootstrap define where work lands
+   and how a project starts.
+4. **Drv-04**: evidence and auditability remain the product's differentiator against plain agent
+   frameworks.
+5. **Drv-05, Drv-06, Drv-07 and Drv-09**: parity, portability, context economy and extension cost stay
+   bounded by the declarative layout.
 
 ## Over-Engineering / Under-Engineering Risks
 
@@ -66,17 +73,23 @@ issue instead of hiding it.
 | Expanding placeholder grammar for every per-instance artifact now | Over | Drv-02 | Deferred to EP-002; explicit `--file` works today (AD-002) |
 | Forcing one active domain or mandatory `--domain` on every command | Over | Drv-08 | Rejected: session pin keeps several active domains usable (AD-009) |
 | Computing a cryptographic aggregate hash on every batch right now | Over | Drv-04 | Deferred to EP-004; journal evidence plus hashes when present is accepted (AD-010) |
+| Router duplicate entries and malformed config have no structural validation | Under | Drv-10 | Tracked as EP-007; unique entry and active schema are required on registration (AD-011, I26, I27) |
+| Stack detection covers only known repository/CLI profiles | Under | Drv-12 | Tracked as EP-008; unknown stack rejects without partial writes (AD-013) |
+| Auto-selecting a domain when several are active to reduce friction | Over | Drv-10 | Rejected: ambiguous resolution returns activeDomainRequired and requires explicit selection (AD-011, I25) |
+| Lazy state initialization on the first approved step | Over | Drv-12 | Rejected: domain state is initialized before the first step is offered (AD-013, I29) |
 
 ## Unresolved Issues
 
 | Issue | Target | Ref |
 | :--- | :--- | :--- |
-| Path containment is not implemented before writing artifacts | E2 / step 7 | EP-001 |
-| Placeholders for per-instance artifacts are not expanded from state | E2 / step 7 | EP-002 |
-| State files have no structural validation | E2 / step 7 | EP-003 |
-| Batch mode keeps `draft_hash: null` without an aggregate hash | E2 / step 7 | EP-004 |
+| Path containment is not implemented before writing artifacts | E3+ / step 7 | EP-001 |
+| Placeholders for per-instance artifacts are not expanded from state | E3+ / step 7 | EP-002 |
+| State files have no structural validation | E3+ / step 7 | EP-003 |
+| Batch mode keeps `draft_hash: null` without an aggregate hash | E3+ / step 7 | EP-004 |
 | Construction and transition have no manifests or step contracts | construction phase | EP-005 |
 | Strict batch atomicity would need rollback or staging | later iteration | EP-006 |
+| Router structural validation for duplicate entries and malformed config | E3+ / step 7 | EP-007 |
+| Stack detection profiles for additional repository and CLI types | E3+ / step 7 | EP-008 |
 | Metrics baseline for the business success criteria | E2 / step 18 | SS Open Issues |
 
 ## Iteration Index
@@ -84,6 +97,7 @@ issue instead of hiding it.
 | Iteration | Scope | Decisions | Evolution points | Memos | History |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | E1 | Architecture recovery of Elven-Forge, S1-S4 | AD-001 to AD-010 | VP-001 to VP-004 / EP-001 to EP-006 | 3 new + 3 inherited | [E1](History/E1%20Architectural%20Analysis.md) |
+| E2 | Domain management, inception lifecycle and project start, S1-S3 | AD-011 to AD-013 | VP-005 / EP-007 to EP-008 | 3 new | [E2](History/E2%20Architectural%20Analysis.md) |
 
 ## Validation Checklist
 
