@@ -1,0 +1,13 @@
+{
+  "chars": 752,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E3",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 8 aprobado con 'OK PASO 8' (iteracion E3). Persistidos 6 diagramas maestros de paquetes actualizados a E3: elvenforge general, adapters, orchestration, execution, method y storage. Sin paquetes nuevos; recovery y resolucion del paso activo quedan en orchestration.phases, execution.paths, execution.indexing, method.flows, method.steps y storage.conventions. Se anade la arista orchestration.phases -> execution.indexing para ArtifactIndex opcional en recuperacion (direccion hacia dentro, sin ciclo). Validacion: 21 paquetes, 43 aristas, 0 ciclos, 0 violaciones de capa, PlantUML checkonly 6/6. Estado: current_step 9A, last_approved_step 8, approved_steps [1, 2, 3, 4, 7, 8], pending [9A, 9B, 10, 13, 17, 18, 19]. Cobertura 7/18, esperada 10/18.",
+  "source": "gate.py + state.yaml + validate-e3-step8.py",
+  "step": "8",
+  "token": "OK 8",
+  "type": "step-note"
+}
