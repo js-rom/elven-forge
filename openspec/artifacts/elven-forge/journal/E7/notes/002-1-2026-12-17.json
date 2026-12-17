@@ -1,0 +1,13 @@
+{
+  "chars": 1468,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E7",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 1 aprobado con 'OK PASO 1' (iteracion E7). Persistidos Requirements Ranking (revision E7, prioridades sin cambios; iteracion de soporte/tooling para SonarQube y calidad temprana; cobertura 18/18 sin cambios), Iteration Plan 07 E7 Plan.md (S1 flujo y contratos 14A-14D; S2 puente SonarQube MCP Server oficial + SonarQube for IDE Connected Mode; S3 politica estricta quality_report.py y test_gates.py; S4 config local host y smoke; 20.0 h estimadas, buffer 10 h, capacidad restante 10 h; timebox 3 dias laborables 2026-12-17..2026-12-21; calibracion E1-E6: 6 iteraciones, 18 UCs, 8 dias efectivos, mediana 0.4167, ponderada 0.4444, rango 0.33-0.67, confianza high, no aplicada a soporte) y Elaboration Iterations Ledger (registro E7 in_progress abierto con start_ref 5f82655bd14dc0c8632dde93bfca03bdbf54e35d, include_in_average false, scope S1-S4 support, counts_for_average false, planned_end 2026-12-21). Decisiones del navegador registradas: SonarQube Community local, MCP oficial analyze_file_list, bloqueo de todos los hallazgos nuevos de BUG/VULNERABILITY/SECURITY_HOTSPOT/CODE_SMELL con independencia de severidad, framework y host. Validacion: headings del plan y enlaces revisados; validate-iteration-history OK (6 iteraciones, media 0.44, 18 UCs; E7 no computa). Estado: current_step 2, last_approved_step 1, approved_steps [1], pending [2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]. E1-E6 permanecen cerradas; fase elaboration in_progress; cobertura 18/18.",
+  "source": "gate.py + state.yaml + validate-iteration-history.ps1",
+  "step": "1",
+  "token": "OK 1",
+  "type": "step-note"
+}
