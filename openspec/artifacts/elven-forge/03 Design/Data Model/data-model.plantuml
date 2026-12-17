@@ -1,0 +1,141 @@
+@startuml data_model_overview
+title Elven-Forge - UP Artifact Documentation Data Model (Overview)
+hide circle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+legend top
+<<Physical Data Model>>
+<<Documentation Data Layer>>
+This overview links the core tables of the Unified Process documentation
+data model across process, documentation and traceability domains.
+Full columns, constraints and intra-domain relationships live in:
+- process-data-model.plantuml
+- documentation-data-model.plantuml
+- traceability-data-model.plantuml
+Storage target: versioned documentation repository (Markdown, YAML,
+PlantUML, JSON journal, git history).
+end legend
+
+package "process" as processPkg {
+  class phases <<Table>> {
+    phase_id : string <<PK>> <<Not Null>>
+    name : string <<Not Null>>
+    order_index : int <<Not Null>>
+  }
+  class iterations <<Table>> {
+    iteration_id : string <<PK>> <<Not Null>>
+    phase_id : string <<FK>> <<Not Null>>
+    domain_id : string <<Not Null>>
+    status : string <<Not Null>>
+  }
+  class steps <<Table>> {
+    step_id : string <<PK>> <<Not Null>>
+    phase_id : string <<FK>> <<Not Null>>
+    title : string <<Not Null>>
+  }
+  class plan_tasks <<Table>> {
+    task_id : string <<PK>> <<Not Null>>
+    iteration_id : string <<FK>> <<Not Null>>
+    scope_id : string <<Not Null>>
+    status : string <<Not Null>>
+  }
+}
+
+package "documentation" as documentationPkg {
+  class schemas <<Table>> {
+    schema_id : string <<PK>> <<Not Null>>
+    schema_name : string <<Not Null>>
+    version : string <<Not Null>>
+  }
+  class disciplines <<Table>> {
+    discipline_id : string <<PK>> <<Not Null>>
+    schema_id : string <<FK>> <<Not Null>>
+    name : string <<Not Null>>
+  }
+  class artifact_definitions <<Table>> {
+    artifact_def_id : string <<PK>> <<Not Null>>
+    schema_id : string <<FK>> <<Not Null>>
+    discipline_id : string <<FK>> <<Not Null>>
+    artifact_key : string <<Not Null>>
+  }
+  class artifacts <<Table>> {
+    artifact_id : string <<PK>> <<Not Null>>
+    artifact_def_id : string <<FK>> <<Not Null>>
+    iteration_id : string <<FK>> <<Nullable>>
+    created_at_step_id : string <<FK>> <<Nullable>>
+  }
+  class document_artifacts <<Table>> {
+    document_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    discipline_id : string <<FK>> <<Not Null>>
+    phase_id : string <<FK>> <<Not Null>>
+  }
+  class documentation_metamodels <<Table>> {
+    model_id : string <<PK>> <<Not Null>>
+    schema_id : string <<FK>> <<Not Null>>
+    parent_model_id : string <<FK>> <<Nullable>>
+    self_describing : boolean <<Not Null>>
+  }
+}
+
+package "traceability" as traceabilityPkg {
+  class problem_ideas <<Table>> {
+    idea_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Nullable>>
+  }
+  class trace_nodes <<Table>> {
+    node_id : string <<PK>> <<Not Null>>
+    node_kind : string <<Not Null>>
+    phase_id : string <<FK>> <<Nullable>>
+    step_id : string <<FK>> <<Nullable>>
+    artifact_id : string <<FK>> <<Nullable>>
+    document_id : string <<FK>> <<Nullable>>
+    plan_task_id : string <<FK>> <<Nullable>>
+    test_id : string <<FK>> <<Nullable>>
+    code_unit_id : string <<FK>> <<Nullable>>
+  }
+  class trace_links <<Table>> {
+    link_id : string <<PK>> <<Not Null>>
+    source_node_id : string <<FK>> <<Not Null>>
+    target_node_id : string <<FK>> <<Not Null>>
+    relation : string <<Not Null>>
+  }
+  class test_cases <<Table>> {
+    test_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Nullable>>
+  }
+  class code_units <<Table>> {
+    code_unit_id : string <<PK>> <<Not Null>>
+  }
+}
+
+phases "1" *-- "0..*" iterations : contains
+phases "1" *-- "0..*" steps : orders
+iterations "1" *-- "0..*" plan_tasks : plans
+iterations "0..1" -- "0..*" artifacts : owns
+steps "0..1" -- "0..*" artifacts : creates
+phases "1" -- "0..*" document_artifacts : phase
+
+schemas "1" *-- "0..*" disciplines : groups
+schemas "1" *-- "0..*" artifact_definitions : defines
+disciplines "1" -- "0..*" artifact_definitions : groups
+disciplines "1" -- "0..*" document_artifacts : classifies
+artifact_definitions "1" -- "0..*" artifacts : instantiates
+artifacts "1" *-- "0..*" document_artifacts : materializes
+schemas "1" -- "0..*" documentation_metamodels : describes
+documentation_metamodels "0..1" -- "0..*" documentation_metamodels : parent_model
+
+problem_ideas "0..*" --> "0..1" artifacts : source_document
+test_cases "0..*" --> "0..1" artifacts : documents
+trace_nodes "0..*" --> "0..1" artifacts : references
+trace_nodes "0..*" --> "0..1" document_artifacts : references
+trace_nodes "0..*" --> "0..1" phases : phase
+trace_nodes "0..*" --> "0..1" steps : represents
+trace_nodes "0..*" --> "0..1" plan_tasks : planned_by
+trace_links "0..*" --> "1" trace_nodes : source
+trace_links "0..*" --> "1" trace_nodes : target
+problem_ideas "1" -- "0..*" trace_nodes : originates
+test_cases "1" -- "0..*" trace_nodes : represented_by
+code_units "1" -- "0..*" trace_nodes : represented_by
+@enduml

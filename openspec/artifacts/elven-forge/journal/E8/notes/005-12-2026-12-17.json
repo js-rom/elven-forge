@@ -1,0 +1,13 @@
+{
+  "chars": 2010,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E8",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 12 aprobado con 'OK PASO 12' (iteracion E8, --allow-any porque el paso 11 esta tailoring-out y no fue aprobado; reapertura ordenada por el navegador). Creados los artefactos de 03 Design/Data Model: data-model.plantuml (vista maestra de relaciones entre process/documentation/traceability con tablas nucleares, PK/FK, cardinalidades y leyenda de destino documental versionado), process-data-model.plantuml (phases, iterations, steps, gates, approvals, journal_entries, ledger_iterations y plan_tasks con columnas completas, PK/FK, indices/constraints y notas), documentation-data-model.plantuml (schemas, disciplines, artifact_definitions, artifacts, document_artifacts, documentation_metamodels autorreferente y metamodel_artifact_types con separacion metamodelo/instancia y .md/.plantuml como DocumentArtifact) y traceability-data-model.plantuml (problem_ideas, test_cases, code_units, trace_nodes con FKs opcionales a artefactos/documentos/fases/pasos/tareas/pruebas/codigo y trace_links dirigidos con unique y indices). Creado jpa-mapping.md con boundaries, ownership, claves, ciclo de vida, constraints/indices, estrategia de fetch, concurrencia/migracion y skip rationale explicito: Elven-Forge no tiene runtime Spring Data JPA ni base de datos; el mapeo es contrato de persistencia logico para la capa de documentacion versionada en git y los indices derivados son reconstruibles. La documentacion de artefactos UP queda modelada como metamodelo de datos documental, no como base de datos de producto. Validacion: validate_step --phase elaboration --step 12 no declara checks para el paso 12; se aplico el checklist de la skill data-model (PK en todas las tablas, FKs y cardinalidades explicitas, relaciones etiquetadas, tablas asociativas, sin anotaciones JPA en diagramas) y PlantUML checkonly 4/4 (data-model, process-data-model, documentation-data-model, traceability-data-model). Estado: current_step 17, last_approved_step 12, approved_steps [1, 2, 12], pending [17, 18, 19]. Cobertura 18/18.",
+  "source": "gate.py + state.yaml + PlantUML checkonly + data-model skill checklist",
+  "step": "12",
+  "token": "OK 12",
+  "type": "step-note"
+}

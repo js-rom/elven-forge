@@ -1,0 +1,89 @@
+@startuml traceability_data_model
+title Elven-Forge - UP Traceability Documentation Data Model (Detail)
+hide circle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+legend top
+<<Physical Data Model>>
+<<Documentation Data Layer>>
+Traceability-domain tables connecting problem ideas, trace nodes,
+directed trace links, test cases and code units.
+end legend
+
+package "traceability" as traceabilityPkg {
+  class problem_ideas <<Table>> {
+    idea_id : string <<PK>> <<Not Null>>
+    statement : text <<Not Null>>
+    source : string <<Nullable>>
+    artifact_id : string <<FK>> <<Nullable>>
+  }
+  class test_cases <<Table>> {
+    test_id : string <<PK>> <<Not Null>>
+    test_kind : string <<Not Null>>
+    name : string <<Not Null>>
+    test_file : string <<Nullable>>
+    status : string <<Not Null>>
+    artifact_id : string <<FK>> <<Nullable>>
+  }
+  class code_units <<Table>> {
+    code_unit_id : string <<PK>> <<Not Null>>
+    qualified_name : string <<Not Null>>
+    path : string <<Not Null>>
+    kind : string <<Not Null>>
+    language : string <<Nullable>>
+  }
+  class trace_nodes <<Table>> {
+    node_id : string <<PK>> <<Not Null>>
+    node_kind : string <<Not Null>>
+    label : string <<Not Null>>
+    phase_id : string <<FK>> <<Nullable>>
+    step_id : string <<FK>> <<Nullable>>
+    artifact_id : string <<FK>> <<Nullable>>
+    document_id : string <<FK>> <<Nullable>>
+    plan_task_id : string <<FK>> <<Nullable>>
+    test_id : string <<FK>> <<Nullable>>
+    code_unit_id : string <<FK>> <<Nullable>>
+    source_path : string <<Nullable>>
+    format : string <<Nullable>>
+    status : string <<Not Null>>
+  }
+  class trace_links <<Table>> {
+    link_id : string <<PK>> <<Not Null>>
+    source_node_id : string <<FK>> <<Not Null>>
+    target_node_id : string <<FK>> <<Not Null>>
+    relation : string <<Not Null>>
+    rationale : text <<Nullable>>
+  }
+}
+
+problem_ideas "1" -- "0..*" trace_nodes : originates
+test_cases "1" -- "0..*" trace_nodes : represented_by
+code_units "1" -- "0..*" trace_nodes : represented_by
+trace_links "0..*" --> "1" trace_nodes : source
+trace_links "0..*" --> "1" trace_nodes : target
+
+note right of trace_nodes
+node_kind covers PROBLEM_IDEA, REQUIREMENT, USE_CASE, SSD,
+OPERATION_CONTRACT, DOMAIN_CONCEPT, INVARIANT, RULE, PLAN_TASK,
+DESIGN_ARTIFACT, DOCUMENT, METAMODEL, TEST and CODE. The target FK
+columns refer to process/documentation tables (phase_id, step_id,
+artifact_id, document_id, plan_task_id) and local test_id/code_unit_id;
+at least one target reference is required per node.
+Indexes: (node_kind), (artifact_id), (document_id), (plan_task_id),
+(phase_id, step_id).
+end note
+note right of trace_links
+UNIQUE (source_node_id, target_node_id, relation); indexes on
+(source_node_id) and (target_node_id); no self-origin requirement
+except explicit self-reference links for metamodel self-description.
+end note
+note right of problem_ideas
+artifact_id references documentation.artifacts when the idea is
+captured in a Vision or problem statement document.
+end note
+note right of test_cases
+artifact_id references the Test Plan/Acceptance Test Plan artifact
+when documentation exists; test_file records executable test location.
+end note
+@enduml

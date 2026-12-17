@@ -1,0 +1,114 @@
+@startuml process_data_model
+title Elven-Forge - UP Process Documentation Data Model (Detail)
+hide circle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+legend top
+<<Physical Data Model>>
+<<Documentation Data Layer>>
+Process-domain tables for UP phases, iterations, steps, gates,
+approvals, journal, ledger and Iteration Plan tasks.
+end legend
+
+package "process" as processPkg {
+  class phases <<Table>> {
+    phase_id : string <<PK>> <<Not Null>>
+    name : string <<Not Null>>
+    order_index : int <<Not Null>>
+  }
+  class iterations <<Table>> {
+    iteration_id : string <<PK>> <<Not Null>>
+    phase_id : string <<FK>> <<Not Null>>
+    domain_id : string <<Not Null>>
+    status : string <<Not Null>>
+    planned_start : date <<Nullable>>
+    planned_end : date <<Nullable>>
+    actual_start : date <<Nullable>>
+    actual_end : date <<Nullable>>
+  }
+  class steps <<Table>> {
+    step_id : string <<PK>> <<Not Null>>
+    phase_id : string <<FK>> <<Not Null>>
+    title : string <<Not Null>>
+    contract_path : string <<Not Null>>
+    order_index : int <<Not Null>>
+  }
+  class gates <<Table>> {
+    gate_id : string <<PK>> <<Not Null>>
+    step_id : string <<FK>> <<Not Null>>
+    canonical : string <<Not Null>>
+    subgates : string <<Nullable>>
+  }
+  class approvals <<Table>> {
+    approval_id : string <<PK>> <<Not Null>>
+    gate_id : string <<FK>> <<Not Null>>
+    canonical : string <<Not Null>>
+    token : string <<Not Null>>
+    draft_hash : string <<Nullable>>
+    persisted_hash : string <<Nullable>>
+    approved_at : timestamp <<Not Null>>
+  }
+  class journal_entries <<Table>> {
+    entry_id : string <<PK>> <<Not Null>>
+    iteration_id : string <<FK>> <<Not Null>>
+    step_id : string <<FK>> <<Nullable>>
+    entry_type : string <<Not Null>>
+    entry_date : date <<Not Null>>
+    chars : int <<Not Null>>
+    file_path : string <<Not Null>>
+    raw : text <<Not Null>>
+  }
+  class ledger_iterations <<Table>> {
+    ledger_iteration_id : string <<PK>> <<Not Null>>
+    iteration_id : string <<FK>> <<Not Null>>
+    planned_start : date <<Nullable>>
+    planned_end : date <<Nullable>>
+    actual_start : date <<Nullable>>
+    actual_end : date <<Nullable>>
+    effective_days : int <<Not Null>>
+    commit_count : int <<Not Null>>
+    reliability : string <<Not Null>>
+    include_in_average : boolean <<Not Null>>
+    status : string <<Not Null>>
+    method : string <<Not Null>>
+    working_tree_clean_at_close : boolean <<Nullable>>
+    notes : text <<Nullable>>
+  }
+  class plan_tasks <<Table>> {
+    task_id : string <<PK>> <<Not Null>>
+    iteration_id : string <<FK>> <<Not Null>>
+    scope_id : string <<Not Null>>
+    title : string <<Not Null>>
+    estimate_hours : decimal <<Nullable>>
+    owner : string <<Nullable>>
+    status : string <<Not Null>>
+  }
+}
+
+phases "1" *-- "0..*" iterations : contains
+phases "1" *-- "0..*" steps : orders
+iterations "1" *-- "0..*" journal_entries : records
+iterations "1" *-- "0..1" ledger_iterations : summarizes
+iterations "1" *-- "0..*" plan_tasks : plans
+steps "1" *-- "0..*" gates : declares
+steps "0..1" -- "0..*" journal_entries : records
+gates "1" *-- "0..*" approvals : registered_as
+
+note right of approvals
+UNIQUE (gate_id, canonical, approved_at) for approval audit;
+approval_id is assigned; draft_hash and persisted_hash are nullable
+in batch mode.
+end note
+note right of journal_entries
+Index (iteration_id, entry_date) and (step_id); raw entry is
+append-only; index.json is derived and not a table here.
+end note
+note right of ledger_iterations
+UNIQUE (iteration_id); status, reliability and include_in_average
+follow the elaboration-history contract.
+end note
+note right of plan_tasks
+Index (iteration_id, scope_id); task scope_id links to trace nodes.
+end note
+@enduml

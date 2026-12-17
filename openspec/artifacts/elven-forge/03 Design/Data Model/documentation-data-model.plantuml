@@ -1,0 +1,102 @@
+@startuml documentation_data_model
+title Elven-Forge - UP Artifact Documentation Data Model (Detail)
+hide circle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+legend top
+<<Physical Data Model>>
+<<Documentation Data Layer>>
+Documentation-domain tables for schemas, disciplines, artifact
+definitions, artifacts, .md/.plantuml documents and the self-describing
+documentation metamodel (03 Design/Data Model).
+end legend
+
+package "documentation" as documentationPkg {
+  class schemas <<Table>> {
+    schema_id : string <<PK>> <<Not Null>>
+    schema_name : string <<Not Null>>
+    version : string <<Not Null>>
+    active : boolean <<Not Null>>
+  }
+  class disciplines <<Table>> {
+    discipline_id : string <<PK>> <<Not Null>>
+    schema_id : string <<FK>> <<Not Null>>
+    name : string <<Not Null>>
+    order_index : int <<Not Null>>
+  }
+  class artifact_definitions <<Table>> {
+    artifact_def_id : string <<PK>> <<Not Null>>
+    schema_id : string <<FK>> <<Not Null>>
+    discipline_id : string <<FK>> <<Not Null>>
+    artifact_key : string <<Not Null>>
+    path_template : string <<Not Null>>
+    template : string <<Nullable>>
+    instruction : string <<Nullable>>
+    requires_json : text <<Nullable>>
+  }
+  class artifacts <<Table>> {
+    artifact_id : string <<PK>> <<Not Null>>
+    domain_id : string <<Not Null>>
+    artifact_def_id : string <<FK>> <<Not Null>>
+    iteration_id : string <<FK>> <<Nullable>>
+    created_at_step_id : string <<FK>> <<Nullable>>
+    path : string <<Not Null>>
+    status : string <<Not Null>>
+    content_hash : string <<Nullable>>
+    format : string <<Not Null>>
+  }
+  class document_artifacts <<Table>> {
+    document_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    discipline_id : string <<FK>> <<Not Null>>
+    phase_id : string <<FK>> <<Not Null>>
+    path : string <<Not Null>>
+    format : string <<Not Null>>
+    status : string <<Not Null>>
+  }
+  class documentation_metamodels <<Table>> {
+    model_id : string <<PK>> <<Not Null>>
+    name : string <<Not Null>>
+    version : string <<Not Null>>
+    scope : string <<Not Null>>
+    self_describing : boolean <<Not Null>>
+    schema_id : string <<FK>> <<Not Null>>
+    parent_model_id : string <<FK>> <<Nullable>>
+  }
+  class metamodel_artifact_types <<Table>> {
+    model_id : string <<PK>> <<FK>> <<Not Null>>
+    artifact_def_id : string <<PK>> <<FK>> <<Not Null>>
+  }
+}
+
+schemas "1" *-- "0..*" disciplines : groups
+schemas "1" *-- "0..*" artifact_definitions : defines
+disciplines "1" -- "0..*" artifact_definitions : groups
+disciplines "1" -- "0..*" document_artifacts : classifies
+artifact_definitions "1" -- "0..*" artifacts : instantiates
+artifacts "1" *-- "0..*" document_artifacts : materializes
+schemas "1" -- "0..*" documentation_metamodels : described_by
+documentation_metamodels "1" *-- "0..*" metamodel_artifact_types : includes
+artifact_definitions "1" -- "0..*" metamodel_artifact_types : typed_as
+documentation_metamodels "0..1" -- "0..*" documentation_metamodels : parent_model
+
+note right of artifacts
+UNIQUE (domain_id, path); index (artifact_def_id, iteration_id);
+created_at_step_id and iteration_id are cross-domain references to
+process-domain tables in the master overview.
+end note
+note right of document_artifacts
+Index (artifact_id, discipline_id, phase_id); format distinguishes
+.md, .plantuml, .json, .yaml and other documentation instances.
+end note
+note right of documentation_metamodels
+A row with self_describing = true and parent_model_id = model_id
+represents the Data Model including itself (03 Design/Data Model).
+Metamodel level and instance level stay separate.
+end note
+note right of metamodel_artifact_types
+Primary key (model_id, artifact_def_id); associative table for N:N
+between documentation metamodels and artifact definitions.
+end note
+@enduml
