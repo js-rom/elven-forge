@@ -2,13 +2,14 @@
 skinparam packageStyle rectangle
 left to right direction
 
-title elvenforge.method - Package Diagram (E6)
+title elvenforge.method - Package Diagram (E7)
 
 ' Layer: method. Depends only on storage; never on execution, orchestration or adapters.
 ' E3 revision: no new method subpackages; construction manifests and step contracts remain absent (EP-005).
 ' E4 revision: no new method subpackages; flow map/manifest and step contracts are extended declaratively in existing packages.
 ' E5 revision: no new method subpackages; adapters depend inward on method.contracts and method.flows for porting checks.
 ' E6 revision: no new method subpackages; slice-to-full upgrades reuse existing flows/contracts/steps.
+' E7 revision: quality contract, 14A-14D contracts and rubric changes stay in existing method.contracts/steps/rubrics; no new subpackages.
 ' Subpackages: steps = steps/; flows = flows/; rubrics = rubrics/; contracts = contracts/; skills = discipline skills, templates and utils.
 
 package "elvenforge.method.steps" {}

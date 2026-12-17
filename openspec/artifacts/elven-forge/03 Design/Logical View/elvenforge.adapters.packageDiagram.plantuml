@@ -2,13 +2,14 @@
 skinparam packageStyle rectangle
 left to right direction
 
-title elvenforge.adapters - Package Diagram (E6)
+title elvenforge.adapters - Package Diagram (E7)
 
 ' Layer: adapters. Depends on orchestration, and on method contracts/flows for CLI porting verification.
 ' E3 revision: no new adapter surface or packages; recovery uses the existing orchestration rules.
 ' E4 revision: no new adapter surface or packages; extension, parity and install flows stay in orchestration/method/execution.
 ' E5 revision: adds the elvenforge.adapters surface for CLI porting and edges to method.contracts and method.flows; no new subpackages.
 ' E6 revision: no new adapter subpackages or edges; status/evidence queries stay in orchestration/execution/storage.
+' E7 revision: no new adapter subpackages or edges; Sonar MCP/IDE bridge and host config stay as local tooling around the existing adapter surface.
 ' Subpackage: elvenforge.adapters.opencode = adapters/opencode.md + .opencode commands and subagents.
 
 package "elvenforge.adapters" {}

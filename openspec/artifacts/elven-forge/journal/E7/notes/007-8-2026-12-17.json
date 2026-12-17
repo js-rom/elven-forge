@@ -1,0 +1,13 @@
+{
+  "chars": 845,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E7",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 8 aprobado con 'OK PASO 8' (iteracion E7). Actualizados los 6 diagramas maestros de paquetes a la revision E7: elvenforge (capas), adapters, orchestration, execution, method y storage. Sin paquetes nuevos (21 paquetes, 48 aristas) ni aristas nuevas: el loop de calidad temprana, el puente MCP/IDE externo, los contratos 14A-14D y la politica estricta se apoyan en las capas y aristas existentes; execution.indexing y execution.validation mantienen quality_report.py y test_gates.py; method.contracts/steps/rubrics reciben los cambios documentales; storage.conventions conserva baseline/allowlist. Validacion: 21 paquetes, 48 aristas, 0 ciclos, 0 violaciones de direccion de capa; PlantUML checkonly 6/6. Estado: current_step 9A, last_approved_step 8, approved_steps [1, 2, 3, 4, 7, 8], pending [9A, 9B, 10, 13, 17, 18, 19]. Cobertura 18/18.",
+  "source": "gate.py + state.yaml + validate_e7_step8.py",
+  "step": "8",
+  "token": "OK 8",
+  "type": "step-note"
+}

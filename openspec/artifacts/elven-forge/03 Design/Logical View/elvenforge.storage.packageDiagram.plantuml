@@ -2,13 +2,14 @@
 skinparam packageStyle rectangle
 left to right direction
 
-title elvenforge.storage - Package Diagram (E6)
+title elvenforge.storage - Package Diagram (E7)
 
 ' Layer: storage (innermost). Depends on nothing outside itself.
 ' E3 revision: Working memory and derived indexes stay in conventions; schema layouts unchanged.
 ' E4 revision: SeedMirror comparison uses the existing schema and conventions packages; no new storage packages.
 ' E5 revision: publication/transition records use existing conventions and schema packages; no new storage packages.
 ' E6 revision: process status/approval evidence read existing conventions records; no new storage packages.
+' E7 revision: quality baseline/allowlist files follow existing storage.conventions records; no new storage packages.
 ' Subpackages: schema = active schema and seed (schema.yaml, templates, instructions, state template);
 ' conventions = storage skill, openspec convention, persistence contract, router and config templates.
 
