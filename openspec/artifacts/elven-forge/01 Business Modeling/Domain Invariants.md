@@ -32,6 +32,7 @@ instead of restating the constraint.
 | E2 draft | 2026-12-16 | Added I25-I29 for domain management, schema resolution, inception closure and project start; no ids renumbered or retired. | js-rom |
 | E3 draft | 2026-12-17 | Added I30-I35 for current step resolution, undeclared construction steps and recovery boundaries; no ids renumbered or retired. | js-rom |
 | E4 draft | 2026-12-17 | Added I36-I41 for flow extension/manifest alignment, method parity and installation/update revision rules; no ids renumbered or retired. | js-rom |
+| E5 draft | 2026-12-17 | Added I42-I46 for transition gap/evidence, CLI portability and publication revision rules; no ids renumbered or retired. | js-rom |
 
 ## Invariants
 
@@ -78,18 +79,23 @@ instead of restating the constraint.
 | I39 | A parity check reports findings separately by path and kind (missing, content, format); a non-green parity blocks a method change from being considered finished. | UC14 | Decision E4-2 | integration | Active |
 | I40 | An installation pins one submodule revision; installing or updating moves method and execution to the same revision without rewriting existing domain artifacts. | UC15 | Decision E4-3 | integration | Active |
 | I41 | An installed method can be compared with the revision the method declares; installed and declared revisions match for a consistent installation and a mismatch is reported rather than silently resolved. | UC15 | Decision E4-3 | integration | Active |
+| I42 | Transition has no declared manifest or step contracts in v1, so it offers no executable transition steps and cannot approve transition gates until EP-005 defines them. | UC05 | Decision E5-1 | static | Active |
+| I43 | Each transition delivery step (deployment, migration, training, stabilization) requires its own approval and evidence before the transition can record what was delivered. | UC05 | Decision E5-1 | integration | Active |
+| I44 | Porting to another CLI maps commands, skills and subagents to an adapter and passes only when every step executes with the same contract as the reference adapter; step contracts are not changed per CLI. | UC13 | Decision E5-2 | integration | Active |
+| I45 | A publication is declared only from a MethodRevision with green parity and a closed iteration with its ledger and history evidence; it leaves one tagged revision for consumers. | UC16 | Decision E5-3 | integration | Active |
+| I46 | A publication tag identifies one coherent and reproducible MethodRevision; republishing never rewrites an existing publication tag. | UC16 | Decision E5-3 | audit | Active |
 
 ## Retired or Unassigned Identifiers
 
 | # | Status | Note |
 | :--- | :--- | :--- |
-| - | Unassigned | No identifier has been retired and there are no gaps in E1, E2, E3 or E4. |
+| - | Unassigned | No identifier has been retired and there are no gaps in E1, E2, E3, E4 or E5. |
 
 ## Validation Checklist
 
 - [x] Every row has a stable id, a scope, a source and a verification level
 - [x] Ids are unique and in ascending order; none is renumbered or reused
-- [x] Every `RULE##` cited exists in `domain-rules.md` (no RULE## cited in E1/E2/E3/E4; sources are Decision E1-##, Decision E2-##, Decision E3-## and Decision E4-##)
+- [x] Every `RULE##` cited exists in `domain-rules.md` (no RULE## cited in E1/E2/E3/E4/E5; sources are Decision E1-##, Decision E2-##, Decision E3-##, Decision E4-## and Decision E5-##)
 - [x] Every `Decision E##` cited exists in the Domain Model decisions table
 - [x] No row restates a use case flow or an implementation choice
 - [x] Retired and unassigned ids are documented in the last section

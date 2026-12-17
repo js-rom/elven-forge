@@ -1,0 +1,13 @@
+{
+  "chars": 1178,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E5",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 2 aprobado con 'OK PASO 2' (iteracion E5). Persistido delta E5 de Domain Model, Domain Semantics y Domain Invariants para UC05, UC13 y UC16. Nuevos conceptos: Transition, DeliveryStep y DeliveryRecord (flujo de transicion: despliegue, migracion, formacion y estabilizacion, con aprobacion y evidencia por paso; v1 sin manifiesto EP-005); Command, Subagent y PortabilityCheck (mapeo de comandos, skills y subagentes a Adapter y comprobacion contra el contrato del adaptador de referencia); Publication (revision etiquetada y reproducible para consumidores). Decisiones E5-1..E5-3 anadidas al Domain Model; invariantes I42-I46 (transicion sin manifiesto, evidencia/aprobacion por paso, portabilidad CLI, publicacion con paridad verde y cierre, tag no reescrito); trace rows UC05/UC13/UC16 actualizadas; semantica de Proceso/Memoria/Extension ampliada. Validacion: validate_step --step 2 OK (14 checks headings/plantuml/table_columns/links/registry_table 0 errores/0 avisos); PlantUML checkonly 5/5 bloques del Domain Model. Estado: current_step 3, last_approved_step 2, approved_steps [1, 2], pending [3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]. Cobertura 13/18, esperada 16/18.",
+  "source": "gate.py + state.yaml + validate_step.py + plantuml checkonly",
+  "step": "2",
+  "token": "OK 2",
+  "type": "step-note"
+}

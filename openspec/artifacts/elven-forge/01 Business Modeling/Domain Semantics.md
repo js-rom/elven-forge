@@ -21,15 +21,16 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
 | E2 draft | 2026-12-16 | E2 delta scoped to S1-S3: Router, SessionBinding, domain resolution lifecycle, project start and inception closure. | js-rom |
 | E3 draft | 2026-12-17 | E3 delta scoped to S1-S3: active step lifecycle, construction phase gap, working memory, derived indexes and recovery meaning. | js-rom |
 | E4 draft | 2026-12-17 | E4 delta scoped to S1-S3: flow map/manifest meaning, seed mirror, parity check and findings, method revision and installation/update semantics. | js-rom |
+| E5 draft | 2026-12-17 | E5 delta scoped to S1-S3: transition delivery meaning, adapter portability and publication of a method revision. | js-rom |
 
 ## Related Invariants
 
 | Section | Related invariants |
 | :--- | :--- |
-| Proceso Semantics | I1, I2, I3, I4, I5, I6, I7, I8, I28, I30, I31, I36 |
-| Memoria Semantics | I9, I10, I11, I12, I13, I14, I15, I16, I17, I25, I26, I27, I29, I32, I33, I34, I35, I38 |
+| Proceso Semantics | I1, I2, I3, I4, I5, I6, I7, I8, I28, I30, I31, I36, I42, I43 |
+| Memoria Semantics | I9, I10, I11, I12, I13, I14, I15, I16, I17, I25, I26, I27, I29, I32, I33, I34, I35, I38, I43 |
 | Validación Semantics | I18, I19, I20, I21, I22, I36, I37, I38, I39 |
-| Extensión Semantics | I23, I24, I40, I41 |
+| Extensión Semantics | I23, I24, I40, I41, I44, I45, I46 |
 
 ## Proceso Semantics
 
@@ -54,6 +55,8 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
 
 - **FlowMap and FlowManifest** describe one Phase in two aligned views: FlowMap is the readable map of steps and gates, FlowManifest is the machine-readable configuration declaring the same step identifiers and gates; a phase may have neither, as construction in v1, and a flow extension must keep both aligned (I36, I31).
 - **Inception closure** means the phase hands over to elaboration only after every approved artifact of its batch is verified persisted; an incomplete batch blocks the closure (I28).
+
+- **Transition and DeliveryStep**: Transition is the delivery preparation of built software; it conducts delivery steps for deployment, migration, training and stabilization, each requiring its own approval and evidence before a DeliveryRecord states what was delivered. v1 has no transition manifest or step contracts, so it offers no executable steps until EP-005 (I42, I43).
 
 ## Memoria Semantics
 
@@ -92,6 +95,8 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
 - **Router and SessionBinding** are the meaning of domain management: the router records where each domain configuration lives and resolves the domain directory from there; a session may bind one active domain, and an unknown binding fails without falling back to another domain. An unregistered domain or a domain whose active schema does not exist cannot be resolved (I25, I26, I27).
 - **Project start** registers the domain in the router and leaves its initial state initialized so that the first step can be resolved; the seed copy and stack detection happen before that first step is offered (I29).
 
+- **DeliveryRecord** is the record of what was delivered in a transition; the domain keeps it as memory backed by the approvals and evidence of the delivery steps (I43).
+
 ## Validación Semantics
 
 - **Check** is a declared validation rule. It is attached to a step or shared by an artifact definition,
@@ -120,6 +125,9 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
   copy); **Installation** is a consumer project's pinned submodule of that method. Installing or updating
   moves the Installation to a MethodRevision without rewriting existing domain artifacts, and the
   installed revision can be checked against the revision the method declares (I40, I41).
+
+- **Adapter porting** maps the commands, skills and subagents of a CLI to an Adapter; a PortabilityCheck verifies that every step executes with the same Contract as the reference adapter, without changing step contracts per CLI (I23, I44).
+- **Publication** declares that a MethodRevision is ready for third parties: it requires green parity and a closed iteration with ledger and history evidence and leaves a tagged revision for consumer projects; it is not a file copy (I45, I46).
 
 ## Validation Checklist
 

@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-17
 
-current_step: 2
-last_approved_step: 1
-approved_steps: [1]
-pending_steps: [2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]
+current_step: 3
+last_approved_step: 2
+approved_steps: [1, 2]
+pending_steps: [3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -185,7 +185,7 @@ approvals:
 
 # --- Iteration Scope ---
 scope: "E5: cover the next three pending use cases (UC05 slice; UC13, UC16 full) to advance coverage from 13/18 to 16/18"
-summary: "Elaboration E5 step 2 in progress: Domain Model. Step 1 persisted: 04 E5 Plan (UC05 slice; UC13, UC16 full), ranking revision and E5 ledger record open."
+summary: "Elaboration E5 step 3 in progress: SSDs for UC05, UC13 and UC16. Step 2 persisted: Domain Model/Semantics/Invariants E5 delta (E5-1..E5-3, I42-I46)."
 journal: "journal/E5"
 
 # --- Artifact Lifecycle Tracking ---

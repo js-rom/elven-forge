@@ -17,6 +17,7 @@
 | E2 draft | 2026-12-16 | E2 delta scoped to S1-S3: Router and SessionBinding added; Domain gains configPath; trace rows for UC08, UC02 and UC01 updated. | js-rom |
 | E3 draft | 2026-12-17 | E3 delta scoped to S1-S3: Domain gains working-memory fields; JournalIndex and ArtifactIndex added; trace rows for UC04, UC07 and UC09 updated. | js-rom |
 | E4 draft | 2026-12-17 | E4 delta scoped to S1-S3: FlowMap, FlowManifest, SeedMirror, ParityCheck, ParityFinding, MethodRevision and Installation added; trace rows for UC12, UC14 and UC15 updated. | js-rom |
+| E5 draft | 2026-12-17 | E5 delta scoped to S1-S3: Transition, DeliveryStep, DeliveryRecord, Command, Subagent, PortabilityCheck and Publication added; trace rows for UC05, UC13 and UC16 updated. | js-rom |
 
 ## Modeling Goal
 
@@ -51,6 +52,9 @@ are listed with their evidence.
 | E4-1 | Flow extension is declarative: a new step, skill or rubric updates its contract, the readable FlowMap and the machine FlowManifest/Gates while keeping identifiers aligned with the active Schema. | `flows/elaboration.flow.yaml`; `flows/elaboration.checks.json`; `scripts/check_parity.py` `check_phase`; `docs/flow/steps-elaboration.md` |
 | E4-2 | Parity compares the host schema and flow data with the seed mirror shipped in the submodule: missing/content differences are errors, EOL/BOM differences are format warnings, and findings are reported per path and kind. | `scripts/check_parity.py` `check_schema_mirror`; `docs/03-how-it-runs.md` |
 | E4-3 | Installation and update use a pinned git submodule revision; moving to a method revision changes method and execution without rewriting domain artifacts, and the installed revision can be checked against the declared one. | `docs/git-submodules.md`; `README.md`; `docs/03-how-it-runs.md` |
+| E5-1 | Transition is declared as a phase but v1 defines no transition manifest or step contracts; deployment, migration, training and stabilization remain delivery steps with approval and evidence per step, and the flow stays TBD (EP-005). | `docs/flow/transition.md`; `02 Requirements/use-cases/UC05 Ejecutar la transición.md`; `docs/03-how-it-runs.md` |
+| E5-2 | Porting the method to another CLI maps commands, skills and subagents to an Adapter and a PortabilityCheck verifies that steps execute with the same Contract as the reference adapter; step contracts do not change per CLI. | `adapters/opencode.md`; `skills/up-elaboration/SKILL.md`; `docs/03-how-it-runs.md` |
+| E5-3 | Publication declares a coherent, reproducible MethodRevision for third parties: parity must be green and the iteration closed with its ledger/history evidence, leaving one tagged revision that consumers can use. | `docs/git-submodules.md`; `scripts/check_parity.py`; `skills/elaboration-history/SKILL.md`; `02 Requirements/use-cases/UC16 Publicar una versión del framework.md` |
 
 ## General Model
 
@@ -98,6 +102,14 @@ package "Proceso" {
     + tokens
     + toolCalls
     + wallClockMinutes
+  }
+  class Transition {
+    + id
+    + status
+  }
+  class DeliveryStep {
+    + kind
+    + status
   }
 }
 
@@ -166,6 +178,10 @@ package "Memoria" {
   class ArtifactIndex {
     + entries
   }
+  class DeliveryRecord {
+    + summary
+    + recordedAt
+  }
 }
 
 package "Validacion" {
@@ -210,6 +226,23 @@ package "Extension" {
     + installedRevision
     + status
   }
+  class Command {
+    + name
+    + purpose
+  }
+  class Subagent {
+    + name
+    + role
+  }
+  class PortabilityCheck {
+    + status
+    + referenceAdapter
+  }
+  class Publication {
+    + tag
+    + status
+    + publishedAt
+  }
 }
 
 Phase "1" *-- "1..*" Iteration
@@ -228,11 +261,23 @@ Check "*" --> "0..1" ArtifactDefinition : valida
 Step "1" -- "0..1" Rubric : evalua con
 Step "1" *-- "0..*" ArtifactDefinition : produce
 Step "1" -- "0..1" Contract : se rige por
+Phase "1" -- "0..1" Transition : se ejecuta en
+Domain "1" *-- "0..1" Transition : ejecuta
+Transition "1" *-- "1..*" DeliveryStep : conduce
+DeliveryStep "1" -- "0..*" Approval : requiere
 
 Skill "0..*" -- "0..*" Contract : aplica
 Adapter "1" -- "0..*" Skill : expone
+Adapter "1" *-- "0..*" Command : expone
+Adapter "1" *-- "0..*" Subagent : expone
+Adapter "1" -- "0..*" PortabilityCheck : se verifica con
+PortabilityCheck "*" --> "1..*" Contract : compara
 MethodRevision "1" o-- "0..*" Skill : incluye
 MethodRevision "1" o-- "0..*" SeedMirror : incluye
+MethodRevision "1" -- "0..*" Publication : se publica como
+Publication "*" --> "1" Iteration : certifica cierre de
+Publication "*" --> "1..*" ParityCheck : exige
+Publication "*" o-- "1..*" Evidence : respalda
 Installation "1" --> "1" MethodRevision : fija
 Installation "1" -- "0..*" Domain : sirve
 
@@ -255,6 +300,9 @@ JournalIndex "1" o-- "0..*" JournalEntry : indiza
 Domain "1" *-- "0..1" ArtifactIndex : deriva
 ArtifactIndex "1" o-- "0..*" Artifact : inventaria
 ArtifactIndex "1" o-- "0..*" JournalEntry : enlaza
+Transition "1" -- "0..1" DeliveryRecord : deja constancia
+Domain "1" *-- "0..*" DeliveryRecord : conserva
+DeliveryStep "1" o-- "0..*" Evidence : respalda con
 Schema "1" -- "0..*" ParityCheck : se verifica con
 SeedMirror "1" -- "0..*" ParityCheck : se compara en
 FlowManifest "0..1" -- "0..*" ParityCheck : se valida con
@@ -310,6 +358,14 @@ package "Proceso" {
     + toolCalls
     + wallClockMinutes
   }
+  class Transition {
+    + id
+    + status
+  }
+  class DeliveryStep {
+    + kind
+    + status
+  }
 }
 Phase "1" *-- "1..*" Iteration
 Phase "1" *-- "1..*" Step : ordena
@@ -319,6 +375,9 @@ Step "0..1" -- "0..1" Budget : override
 Phase "1" -- "0..1" FlowMap : se documenta en
 Phase "1" -- "0..1" FlowManifest : se configura en
 FlowMap "1" -- "1" FlowManifest : refleja
+Phase "1" -- "0..1" Transition : se ejecuta en
+Transition "1" *-- "1..*" DeliveryStep : conduce
+DeliveryStep "1" -- "0..*" Approval : requiere
 Step "1" *-- "0..*" Gate : declara
 Gate "1" *-- "0..*" Approval : se registra como
 Approval "*" --> "1" Step : aprueba
@@ -395,8 +454,13 @@ package "Memoria" {
   class ArtifactIndex {
     + entries
   }
+  class DeliveryRecord {
+    + summary
+    + recordedAt
+  }
 }
 Domain "1" --> "1" Schema : usa
+Domain "1" *-- "0..*" DeliveryRecord : conserva
 Schema "1" -- "0..1" SeedMirror : se distribuye como
 Domain "1" *-- "0..*" Artifact : registra
 Domain "1" *-- "0..*" JournalEntry : registra
@@ -470,10 +534,31 @@ package "Extension" {
     + installedRevision
     + status
   }
+  class Command {
+    + name
+    + purpose
+  }
+  class Subagent {
+    + name
+    + role
+  }
+  class PortabilityCheck {
+    + status
+    + referenceAdapter
+  }
+  class Publication {
+    + tag
+    + status
+    + publishedAt
+  }
 }
 Skill "0..*" -- "0..*" Contract : aplica
 Adapter "1" -- "0..*" Skill : expone
+Adapter "1" *-- "0..*" Command : expone
+Adapter "1" *-- "0..*" Subagent : expone
+Adapter "1" -- "0..*" PortabilityCheck : se verifica con
 MethodRevision "1" o-- "0..*" Skill : incluye
+MethodRevision "1" -- "0..*" Publication : se publica como
 Installation "1" --> "1" MethodRevision : fija
 @enduml
 ```
@@ -487,16 +572,17 @@ Installation "1" --> "1" MethodRevision : fija
 | UC10 | Check, Rubric, Artifact, ArtifactDefinition, Evidence | I10, I11, I18, I19, I20 | Validación Semantics |
 | UC03 | Phase, Iteration, Step, Budget, Contract, JournalEntry, Ledger | I3, I6, I7, I8, I12, I13, I14, I16, I17, I19, I22 | Proceso Semantics, Memoria Semantics |
 | UC04 | Phase, Iteration, Step, Gate, Approval, Budget, Contract | I3, I6, I7, I8, I31 | Proceso Semantics |
+| UC05 | Phase, Iteration, Step, Gate, Approval, Contract, Transition, DeliveryStep, DeliveryRecord, Evidence | I3, I6, I7, I8, I42, I43 | Proceso Semantics, Memoria Semantics |
 | UC01 | Domain, Router, Schema, Artifact | I9, I15, I26, I27, I29 | Memoria Semantics |
 | UC02 | Phase, Iteration, Step, Gate, Approval, JournalEntry, Ledger, Domain | I1, I2, I3, I4, I5, I7, I8, I12, I13, I14, I28 | Proceso Semantics, Memoria Semantics |
 | UC07 | Router, SessionBinding, Domain, Step, JournalEntry, JournalIndex, ArtifactIndex, Artifact, Evidence | I9, I13, I14, I25, I26, I30, I32, I33, I34, I35 | Memoria Semantics, Proceso Semantics |
 | UC08 | Domain, Router, SessionBinding, Schema, Discipline | I9, I15, I25, I26, I27 | Memoria Semantics |
 | UC09 | Domain, Phase, Step, Contract | I3, I6, I7, I30 | Proceso Semantics, Memoria Semantics |
 | UC12 | Step, FlowMap, FlowManifest, Gate, Check, Contract, Skill, Rubric, ArtifactDefinition | I6, I19, I20, I22, I24, I36, I37 | Proceso Semantics, Validación Semantics, Extensión Semantics |
-| UC13 | Adapter, Skill | I23, I24 | Extensión Semantics |
+| UC13 | Adapter, Command, Subagent, Skill, Contract, PortabilityCheck | I23, I24, I44 | Extensión Semantics |
 | UC14 | Schema, SeedMirror, FlowMap, FlowManifest, ParityCheck, ParityFinding, Evidence | I15, I21, I22, I36, I38, I39 | Validación Semantics, Memoria Semantics |
 | UC15 | Installation, MethodRevision, Domain, Schema, SeedMirror, Skill, Adapter | I21, I24, I40, I41 | Extensión Semantics, Memoria Semantics |
-| UC16 | Contract, Skill, Adapter, Ledger | I8, I21, I24 | Extensión Semantics |
+| UC16 | MethodRevision, Publication, ParityCheck, Iteration, Ledger, Evidence, Schema, SeedMirror | I8, I21, I39, I45, I46 | Extensión Semantics, Validación Semantics, Memoria Semantics |
 
 ## Validation Checklist
 
