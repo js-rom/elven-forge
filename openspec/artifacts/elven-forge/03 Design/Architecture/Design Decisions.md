@@ -6,6 +6,7 @@
 - [E1 Architecture Delta](Deltas/E1%20Architecture%20Delta.md)
 - [E2 Architecture Delta](Deltas/E2%20Architecture%20Delta.md)
 - [E3 Architecture Delta](Deltas/E3%20Architecture%20Delta.md)
+- [E4 Architecture Delta](Deltas/E4%20Architecture%20Delta.md)
 - [Process Views](Process%20Views)
 - [Architectural Decisions](../../02%20Requirements/Architectural%20Analysis/Architectural%20Decisions.md)
 
@@ -16,6 +17,7 @@
 | E1 draft | 2026-12-16 | Registro inicial: D01-D12 mapeados a AD-001..AD-010, recuperados de la implementacion y del diseno E1. | js-rom |
 | E2 draft | 2026-12-17 | E2 delta: D13-D15 mapeados a AD-011..AD-013; sin supersesiones. | js-rom |
 | E3 draft | 2026-12-17 | E3 delta: D16-D18 mapeados a AD-014..AD-016; sin supersesiones. | js-rom |
+| E4 draft | 2026-12-17 | E4 delta: D19-D21 mapeados a AD-017..AD-019; sin supersesiones. | js-rom |
 
 ## Decisions
 
@@ -40,6 +42,10 @@
 | D17 | Read-only context recovery with derived-index fallback | `PhaseDriver.recoverContext` resolves the active domain via router and session binding, reads `StateDocument` and the last two journal entries, rebuilds or reads the journal directory when `JournalIndex` is absent and treats `ArtifactIndex` as optional; ambiguous or unknown domain fails without memory access and no state, artifact or journal is modified. | Correct recovery decides whether work survives compaction and keeps derived indexes disposable (Drv-14; I32-I35; VP-006). | Recovery remains an orchestrator procedure (EP-009); extra memory read; explicit domain selection when multiple domains active. | Store recovery report in state; require `artifact-index.json`; fall back to another domain on unknown pin; auto-select a domain. | E3 | Active | - | AD-015 |
 | D18 | Explicit construction capability boundary | `PhaseDriver.startConstructionIteration` returns `constructionNotAvailable(phase)` when no construction manifest or step contracts exist; no Step, Approval, Artifact or JournalEntry is created and UC04 S1 contracts remain TBD until EP-005. | Avoids inventing unsupported steps or gates and keeps the phase map honest (Drv-15; I31; EP-005). | UC04 stays a slice with TBD postconditions; future manifest work revisits UC04 and construction steps/gates. | Invent placeholder construction steps and gates; reuse elaboration steps under construction names; omit UC04. | E3 | Active | - | AD-016 |
 
+| D19 | Declarative, parity-gated flow extension | `PhaseDriver.extendFlow` valida la extension con `FlowManifest.validateExtension`, comprueba artifact ids contra `SchemaCatalog.templateFor` y `validateStepContract`, valida skills/rubricas con `validateSkillOrRubric` y confirma paridad con `ParityChecker.checkFlowParity`; si el mapa y el manifiesto no coinciden devuelve `flowParityMismatch(findings)` y un contrato incompleto `invalidStepContract(step, findings)` sin crear el Step ni modificar flujos o artefactos. | Mantener alineados FlowMap, FlowManifest, gates, contratos y Schema sin cambios de codigo y sin estados a medias (Drv-16; I6, I22, I24, I36, I37). | Rechazar una extension invalida cuesta un camino de error explicito; la edicion sigue siendo manual hasta EP-010; no hay transaccion global, la extension se aplica solo tras todas las comprobaciones. | Permitir deriva entre mapa y manifiesto; dejar artifact ids desconocidos al fallo en runtime; generar pasos por codigo en E4. | E4 | Active | - | AD-017 |
+| D20 | Read-only parity separating content errors from format warnings | `ParityChecker.checkParity` ejecuta comparaciones read-only `compareSchemaMirror` (via `DomainPaths.seedMirrorPath`) y `compareFlowParity` (FlowMap, FlowManifest, contratos y Schema) y devuelve hallazgos por ruta y tipo: ausencia/contenido devuelven `parityFailed(errors)`, solo EOL/BOM devuelven `parityPassedWithWarnings(warnings)` y la coincidencia total `parityResult(ok=true, errors=[], warnings=[])`. | La copia distribuida debe ser verificablemente la usada y un cambio de metodo no se cierra con paridad no verde, sin bloquear checkouts por formato (Drv-17; I21, I22, I36-I39; VP-007). | Un solo punto de entrada con dos ambitos; los hallazgos quedan embebidos en el resultado hasta que se justifique un tipo propio; la paridad no corrige diferencias. | Tratar todo byte distinto como error; comparar solo schema.yaml e ignorar flujos; corregir diferencias automaticamente. | E4 | Active | - | AD-018 |
+| D21 | Revision-pinned installation and update with explicit mismatch reporting | `Installation` registra ruta, `installedRevision`, `declaredRevision` y estado; `installFramework(revision)` fija una MethodRevision y pone metodo y ejecucion en la misma revision sin alterar artefactos de dominio; `updateFramework(revision)` mueve la revision sin reescribir artefactos; `verifyInstallation()` compara instalado y declarado y devuelve `installationConsistent(revision)` o `installationMismatch(installedRevision, declaredRevision)` sin fallback ni resolucion silenciosa. | Hace reproducible la adopcion por revision y protege la historia del dominio consumidor (Drv-18; I21, I40, I41). | El pin vive fuera de los artefactos de dominio; la automatizacion de install/update y la gobernanza de versiones quedan en EP-010; un mismatch se reporta, no se repara. | Reescribir artefactos del dominio en update; resolver el mismatch con otra revision o fallback; copiar el metodo como ficheros sueltos sin pin. | E4 | Active | - | AD-019 |
+
 ## Decision Lineage
 
 | Decision | Note |
@@ -62,6 +68,9 @@
 | D16 | Creada en E3; sin supersesion. |
 | D17 | Creada en E3; sin supersesion. |
 | D18 | Creada en E3; sin supersesion. |
+| D19 | Creada en E4; sin supersesion. |
+| D20 | Creada en E4; sin supersesion. |
+| D21 | Creada en E4; sin supersesion. |
 
 ## Architecture to Design Mapping
 
@@ -83,6 +92,9 @@
 | AD-014 | D16 |
 | AD-015 | D17 |
 | AD-016 | D18 |
+| AD-017 | D19 |
+| AD-018 | D20 |
+| AD-019 | D21 |
 
 ## Validation Checklist
 
@@ -90,4 +102,4 @@
 - [x] Every decision has an iteration, a status and a stable id
 - [x] No id is renumbered or reused
 - [x] Every `AD-##` referenced exists in the architecture registry
-- [x] Supersessions point to the replacing id (none in E1/E2/E3)
+- [x] Supersessions point to the replacing id (none in E1/E2/E3/E4)
