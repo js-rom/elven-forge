@@ -20,15 +20,16 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
 | E1 draft | 2026-12-15 | First semantics of the Elven-Forge domain: Process, Memory, Validation and Extension. | js-rom |
 | E2 draft | 2026-12-16 | E2 delta scoped to S1-S3: Router, SessionBinding, domain resolution lifecycle, project start and inception closure. | js-rom |
 | E3 draft | 2026-12-17 | E3 delta scoped to S1-S3: active step lifecycle, construction phase gap, working memory, derived indexes and recovery meaning. | js-rom |
+| E4 draft | 2026-12-17 | E4 delta scoped to S1-S3: flow map/manifest meaning, seed mirror, parity check and findings, method revision and installation/update semantics. | js-rom |
 
 ## Related Invariants
 
 | Section | Related invariants |
 | :--- | :--- |
-| Proceso Semantics | I1, I2, I3, I4, I5, I6, I7, I8, I28, I30, I31 |
-| Memoria Semantics | I9, I10, I11, I12, I13, I14, I15, I16, I17, I25, I26, I27, I29, I32, I33, I34, I35 |
-| Validación Semantics | I18, I19, I20, I21, I22 |
-| Extensión Semantics | I23, I24 |
+| Proceso Semantics | I1, I2, I3, I4, I5, I6, I7, I8, I28, I30, I31, I36 |
+| Memoria Semantics | I9, I10, I11, I12, I13, I14, I15, I16, I17, I25, I26, I27, I29, I32, I33, I34, I35, I38 |
+| Validación Semantics | I18, I19, I20, I21, I22, I36, I37, I38, I39 |
+| Extensión Semantics | I23, I24, I40, I41 |
 
 ## Proceso Semantics
 
@@ -51,6 +52,7 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
 - **Budget** is the procedural allowance for a step or a phase (tokens, tool calls, wall clock). It is a
   guide for the driver, not a stored constraint on the work.
 
+- **FlowMap and FlowManifest** describe one Phase in two aligned views: FlowMap is the readable map of steps and gates, FlowManifest is the machine-readable configuration declaring the same step identifiers and gates; a phase may have neither, as construction in v1, and a flow extension must keep both aligned (I36, I31).
 - **Inception closure** means the phase hands over to elaboration only after every approved artifact of its batch is verified persisted; an incomplete batch blocks the closure (I28).
 
 ## Memoria Semantics
@@ -61,6 +63,9 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
   latest approvals and summary); recovery reads it first (I13, I34).
 - **Schema** is the authority for artifact layout: which artifact ids exist, under which discipline and
   path, and with which template and instruction (I15).
+- **SeedMirror** is the copy of the active Schema, its templates and flow files shipped with the method
+  revision in the submodule; it is what a consumer project receives on install and what parity
+  compares against the project copy (I21, I38).
 - **Discipline** groups artifact definitions for a phase or concern; it is a schema concept, not a folder
   convention (I15).
 - **ArtifactDefinition** is the schema-level concept of an artifact: its id, path pattern, template,
@@ -95,8 +100,12 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
   advisory unless the step or the navigator promotes its verdict to blocking (I20).
 - **Contract** is a cross-cutting agreement (roles, evidence, staging, handoff) that steps and skills obey.
   It is declarative: it describes what is required, not how it is implemented (I22).
-- **Parity** is a correctness property of the method: the schema shipped with the agent and the schema in
-  use stay identical up to line endings, and each manifest stays aligned with the schema (I21, I22).
+- **Parity** is a correctness property of the method: host and seed schema copies stay identical up to
+  line endings or BOM, the flow map, manifest and step contracts stay aligned, and each manifest stays
+  aligned with the schema (I21, I22, I36, I37). A **ParityCheck** evaluates a scope and reports
+  **ParityFinding** entries per path; missing or content differences are errors and line-ending or BOM
+  differences are format warnings, so a non-green parity blocks the change from being considered
+  finished (I38, I39).
 
 ## Extensión Semantics
 
@@ -104,6 +113,13 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
   with a declared identity (name, description, version) (I24).
 - **Adapter** carries the CLI-specific surface (commands, skills, subagents) so the step contracts stay
   independent of the tool. Porting the method to a new CLI is writing an adapter, not rewriting steps (I23).
+- **Flow extension** is the declarative addition of a Step, Skill or Rubric to a Phase: it updates the
+  Step contract, the readable FlowMap, the machine FlowManifest and the Gates while keeping produced
+  artifact ids aligned with the active Schema (I36, I37).
+- **MethodRevision** is a versioned snapshot of the method (schemas, steps, skills, adapters and seed
+  copy); **Installation** is a consumer project's pinned submodule of that method. Installing or updating
+  moves the Installation to a MethodRevision without rewriting existing domain artifacts, and the
+  installed revision can be checked against the revision the method declares (I40, I41).
 
 ## Validation Checklist
 

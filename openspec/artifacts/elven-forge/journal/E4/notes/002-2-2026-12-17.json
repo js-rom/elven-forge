@@ -1,0 +1,13 @@
+{
+  "chars": 784,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E4",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 2 aprobado con 'OK PASO 2' (iteracion E4). Persistidos Domain Model, Domain Semantics y Domain Invariants (delta E4 scoped UC12/UC14/UC15): nuevos FlowMap, FlowManifest, SeedMirror, ParityCheck, ParityFinding, MethodRevision e Installation; decisiones E4-1..E4-3; invariantes I36-I41 (alineacion mapa/manifiesto y contrato de paso, paridad host/seed y hallazgos, revision de instalacion y actualizacion); trazas UC12 actualizada y UC14/UC15 anadidas; glosario propuesto sin persistir porque Glossary sigue not_started. Validacion: checks compartidos 0 errores/0 avisos; PlantUML checkonly 5/5; ids I1-I41 ascendentes. Estado: current_step 3, last_approved_step 2, approved_steps [1, 2], pending [3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]. Cobertura 10/18, esperada 13/18 al cierre.",
+  "source": "gate.py + state.yaml + validate-e4-step2.py",
+  "step": "2",
+  "token": "OK 2",
+  "type": "step-note"
+}

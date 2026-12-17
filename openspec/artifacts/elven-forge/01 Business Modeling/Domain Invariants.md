@@ -31,6 +31,7 @@ instead of restating the constraint.
 | E1 draft | 2026-12-15 | Initial invariant registry I1-I24 recovered from the implementation. | js-rom |
 | E2 draft | 2026-12-16 | Added I25-I29 for domain management, schema resolution, inception closure and project start; no ids renumbered or retired. | js-rom |
 | E3 draft | 2026-12-17 | Added I30-I35 for current step resolution, undeclared construction steps and recovery boundaries; no ids renumbered or retired. | js-rom |
+| E4 draft | 2026-12-17 | Added I36-I41 for flow extension/manifest alignment, method parity and installation/update revision rules; no ids renumbered or retired. | js-rom |
 
 ## Invariants
 
@@ -71,18 +72,24 @@ instead of restating the constraint.
 | I33 | Recovery does not modify domain state, approvals, artifacts or journal; only the derived artifact index may be regenerated. | UC07 | Decision E3-2 | integration | Active |
 | I34 | Recovery reports the active step, pending and approved steps, the latest approvals and the last two journal entries, or all entries when fewer exist. | UC07 | Decision E3-2 | integration | Active |
 | I35 | A missing journal index or artifact index does not block recovery: the journal index is rebuilt or the journal directory is read directly, and the artifact index is regenerated only when a step needs it. | UC07 | Decision E3-2 | integration | Active |
+| I36 | A flow extension keeps the readable flow map and the machine manifest aligned: both declare the same step identifiers and gates; a new step is not valid until its contract exists and both views list it. | UC12, UC14 | Decision E4-1 | static | Active |
+| I37 | Every step contract contains the six required sections (Inputs, Output contract, Preconditions, Rubric, Evidence required, Anti-patterns), and every artifact id a step declares as produced exists in the active schema. | UC12 | Decision E4-1 | static | Active |
+| I38 | A missing file or a content difference between the project schema copy and the seed mirror is a parity error; a line-ending or BOM difference is a format warning and does not block parity. | UC14 | Decision E4-2 | integration | Active |
+| I39 | A parity check reports findings separately by path and kind (missing, content, format); a non-green parity blocks a method change from being considered finished. | UC14 | Decision E4-2 | integration | Active |
+| I40 | An installation pins one submodule revision; installing or updating moves method and execution to the same revision without rewriting existing domain artifacts. | UC15 | Decision E4-3 | integration | Active |
+| I41 | An installed method can be compared with the revision the method declares; installed and declared revisions match for a consistent installation and a mismatch is reported rather than silently resolved. | UC15 | Decision E4-3 | integration | Active |
 
 ## Retired or Unassigned Identifiers
 
 | # | Status | Note |
 | :--- | :--- | :--- |
-| - | Unassigned | No identifier has been retired and there are no gaps in E1, E2 or E3. |
+| - | Unassigned | No identifier has been retired and there are no gaps in E1, E2, E3 or E4. |
 
 ## Validation Checklist
 
 - [x] Every row has a stable id, a scope, a source and a verification level
 - [x] Ids are unique and in ascending order; none is renumbered or reused
-- [x] Every `RULE##` cited exists in `domain-rules.md` (no RULE## cited in E1/E2/E3; sources are Decision E1-##, Decision E2-## and Decision E3-##)
+- [x] Every `RULE##` cited exists in `domain-rules.md` (no RULE## cited in E1/E2/E3/E4; sources are Decision E1-##, Decision E2-##, Decision E3-## and Decision E4-##)
 - [x] Every `Decision E##` cited exists in the Domain Model decisions table
 - [x] No row restates a use case flow or an implementation choice
 - [x] Retired and unassigned ids are documented in the last section

@@ -16,6 +16,7 @@
 | E1 draft | 2026-12-15 | First model of the Elven-Forge domain recovered from the implementation: Process, Memory, Validation and Extension. | js-rom |
 | E2 draft | 2026-12-16 | E2 delta scoped to S1-S3: Router and SessionBinding added; Domain gains configPath; trace rows for UC08, UC02 and UC01 updated. | js-rom |
 | E3 draft | 2026-12-17 | E3 delta scoped to S1-S3: Domain gains working-memory fields; JournalIndex and ArtifactIndex added; trace rows for UC04, UC07 and UC09 updated. | js-rom |
+| E4 draft | 2026-12-17 | E4 delta scoped to S1-S3: FlowMap, FlowManifest, SeedMirror, ParityCheck, ParityFinding, MethodRevision and Installation added; trace rows for UC12, UC14 and UC15 updated. | js-rom |
 
 ## Modeling Goal
 
@@ -47,6 +48,9 @@ are listed with their evidence.
 | E3-1 | Current step resolution: `current_step` while still pending, otherwise the first pending step; only the active step's contract is loaded. | `skills/up-elaboration/SKILL.md`; `skills/up-inception/SKILL.md`; `scripts/gate.py` |
 | E3-2 | Recovery resolves the active domain, reads its working memory and latest journal entries, treats indexes as derived and stays read-only over state, approvals, artifacts and journal. | `docs/03-how-it-runs.md`; `skills/storage/SKILL.md`; `skills/storage/openspec-convention.md`; `scripts/build_index.py` |
 | E3-3 | Construction is declared as a phase but v1 defines no construction manifest or step contracts; its flow stays TBD (EP-005). | `docs/flow/construction.md`; `flows/*.json`; `02 Requirements/Architectural Analysis/Architectural Analysis.md` |
+| E4-1 | Flow extension is declarative: a new step, skill or rubric updates its contract, the readable FlowMap and the machine FlowManifest/Gates while keeping identifiers aligned with the active Schema. | `flows/elaboration.flow.yaml`; `flows/elaboration.checks.json`; `scripts/check_parity.py` `check_phase`; `docs/flow/steps-elaboration.md` |
+| E4-2 | Parity compares the host schema and flow data with the seed mirror shipped in the submodule: missing/content differences are errors, EOL/BOM differences are format warnings, and findings are reported per path and kind. | `scripts/check_parity.py` `check_schema_mirror`; `docs/03-how-it-runs.md` |
+| E4-3 | Installation and update use a pinned git submodule revision; moving to a method revision changes method and execution without rewriting domain artifacts, and the installed revision can be checked against the declared one. | `docs/git-submodules.md`; `README.md`; `docs/03-how-it-runs.md` |
 
 ## General Model
 
@@ -68,6 +72,14 @@ package "Proceso" {
     + id: StepId
     + title
     + contractPath
+  }
+  class FlowMap {
+    + phase
+    + stepIds
+  }
+  class FlowManifest {
+    + phase
+    + version
   }
   class Gate {
     + canonical
@@ -113,6 +125,9 @@ package "Memoria" {
   class Schema {
     + name
     + version
+  }
+  class SeedMirror {
+    + path
   }
   class Discipline {
     + name
@@ -166,6 +181,16 @@ package "Validacion" {
     + kind
     + rules
   }
+  class ParityCheck {
+    + scope
+    + status
+    + contentDifferences
+    + formatDifferences
+  }
+  class ParityFinding {
+    + path
+    + kind
+  }
 }
 
 package "Extension" {
@@ -176,6 +201,15 @@ package "Extension" {
   class Adapter {
     + cli
   }
+  class MethodRevision {
+    + id: RevisionId
+    + version
+  }
+  class Installation {
+    + path
+    + installedRevision
+    + status
+  }
 }
 
 Phase "1" *-- "1..*" Iteration
@@ -183,6 +217,9 @@ Phase "1" *-- "1..*" Step : ordena
 Iteration "1" -- "1" Phase
 Iteration "1" *-- "0..1" Budget
 Step "0..1" -- "0..1" Budget : override
+Phase "1" -- "0..1" FlowMap : se documenta en
+Phase "1" -- "0..1" FlowManifest : se configura en
+FlowMap "1" -- "1" FlowManifest : refleja
 Step "1" *-- "0..*" Gate : declara
 Gate "1" *-- "0..*" Approval : se registra como
 Approval "*" --> "1" Step : aprueba
@@ -194,8 +231,13 @@ Step "1" -- "0..1" Contract : se rige por
 
 Skill "0..*" -- "0..*" Contract : aplica
 Adapter "1" -- "0..*" Skill : expone
+MethodRevision "1" o-- "0..*" Skill : incluye
+MethodRevision "1" o-- "0..*" SeedMirror : incluye
+Installation "1" --> "1" MethodRevision : fija
+Installation "1" -- "0..*" Domain : sirve
 
 Domain "1" --> "1" Schema : usa
+Schema "1" -- "0..1" SeedMirror : se distribuye como
 Domain "1" *-- "0..*" Artifact : registra
 Domain "1" *-- "0..*" JournalEntry : registra
 Domain "1" *-- "0..1" Ledger
@@ -213,6 +255,10 @@ JournalIndex "1" o-- "0..*" JournalEntry : indiza
 Domain "1" *-- "0..1" ArtifactIndex : deriva
 ArtifactIndex "1" o-- "0..*" Artifact : inventaria
 ArtifactIndex "1" o-- "0..*" JournalEntry : enlaza
+Schema "1" -- "0..*" ParityCheck : se verifica con
+SeedMirror "1" -- "0..*" ParityCheck : se compara en
+FlowManifest "0..1" -- "0..*" ParityCheck : se valida con
+ParityCheck "1" *-- "0..*" ParityFinding : reporta
 Ledger "1" o-- "0..*" Iteration : registra
 @enduml
 ```
@@ -270,6 +316,9 @@ Phase "1" *-- "1..*" Step : ordena
 Iteration "1" -- "1" Phase
 Iteration "1" *-- "0..1" Budget
 Step "0..1" -- "0..1" Budget : override
+Phase "1" -- "0..1" FlowMap : se documenta en
+Phase "1" -- "0..1" FlowManifest : se configura en
+FlowMap "1" -- "1" FlowManifest : refleja
 Step "1" *-- "0..*" Gate : declara
 Gate "1" *-- "0..*" Approval : se registra como
 Approval "*" --> "1" Step : aprueba
@@ -305,6 +354,9 @@ package "Memoria" {
   class Schema {
     + name
     + version
+  }
+  class SeedMirror {
+    + path
   }
   class Discipline {
     + name
@@ -345,6 +397,7 @@ package "Memoria" {
   }
 }
 Domain "1" --> "1" Schema : usa
+Schema "1" -- "0..1" SeedMirror : se distribuye como
 Domain "1" *-- "0..*" Artifact : registra
 Domain "1" *-- "0..*" JournalEntry : registra
 Domain "1" *-- "0..1" Ledger
@@ -380,7 +433,18 @@ package "Validacion" {
     + kind
     + rules
   }
+  class ParityCheck {
+    + scope
+    + status
+    + contentDifferences
+    + formatDifferences
+  }
+  class ParityFinding {
+    + path
+    + kind
+  }
 }
+ParityCheck "1" *-- "0..*" ParityFinding : reporta
 @enduml
 ```
 
@@ -397,9 +461,20 @@ package "Extension" {
   class Adapter {
     + cli
   }
+  class MethodRevision {
+    + id: RevisionId
+    + version
+  }
+  class Installation {
+    + path
+    + installedRevision
+    + status
+  }
 }
 Skill "0..*" -- "0..*" Contract : aplica
 Adapter "1" -- "0..*" Skill : expone
+MethodRevision "1" o-- "0..*" Skill : incluye
+Installation "1" --> "1" MethodRevision : fija
 @enduml
 ```
 
@@ -417,8 +492,10 @@ Adapter "1" -- "0..*" Skill : expone
 | UC07 | Router, SessionBinding, Domain, Step, JournalEntry, JournalIndex, ArtifactIndex, Artifact, Evidence | I9, I13, I14, I25, I26, I30, I32, I33, I34, I35 | Memoria Semantics, Proceso Semantics |
 | UC08 | Domain, Router, SessionBinding, Schema, Discipline | I9, I15, I25, I26, I27 | Memoria Semantics |
 | UC09 | Domain, Phase, Step, Contract | I3, I6, I7, I30 | Proceso Semantics, Memoria Semantics |
-| UC12 | Step, Check, Contract, Skill | I6, I19, I20, I24 | Validación Semantics, Extensión Semantics |
+| UC12 | Step, FlowMap, FlowManifest, Gate, Check, Contract, Skill, Rubric, ArtifactDefinition | I6, I19, I20, I22, I24, I36, I37 | Proceso Semantics, Validación Semantics, Extensión Semantics |
 | UC13 | Adapter, Skill | I23, I24 | Extensión Semantics |
+| UC14 | Schema, SeedMirror, FlowMap, FlowManifest, ParityCheck, ParityFinding, Evidence | I15, I21, I22, I36, I38, I39 | Validación Semantics, Memoria Semantics |
+| UC15 | Installation, MethodRevision, Domain, Schema, SeedMirror, Skill, Adapter | I21, I24, I40, I41 | Extensión Semantics, Memoria Semantics |
 | UC16 | Contract, Skill, Adapter, Ledger | I8, I21, I24 | Extensión Semantics |
 
 ## Validation Checklist
