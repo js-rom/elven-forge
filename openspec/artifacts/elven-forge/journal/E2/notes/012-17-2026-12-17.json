@@ -1,0 +1,13 @@
+{
+  "chars": 573,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E2",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 17 aprobado con 'OK PASO 17'. Gate registrado con --allow-any por tailoring de E2 (pasos 14A-14D, 15 y 16 fuera del alcance; el manifest exige approved.16). Cycle close verificado: 29 artefactos del estado en persisted (0 en approved), 47 ficheros de dominio actualizados en E2 agrupados en 01 Business Modeling (3), 02 Requirements (13), 03 Design (28) y 08 Project Management (3); sin carpetas openspec/iterations ni delta-merge; phase elaboration, iteration E2, status in_progress; cobertura 7/18 UCs (11 diferidos a E3+). Estado: current_step 18, pending [18, 19].",
+  "source": "gate.py + state.yaml",
+  "step": "17",
+  "token": "OK 17",
+  "type": "step-note"
+}
