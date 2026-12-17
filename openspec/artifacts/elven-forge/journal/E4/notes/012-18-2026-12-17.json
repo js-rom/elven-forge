@@ -1,0 +1,13 @@
+{
+  "chars": 1517,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E4",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 18 aprobado con 'OK 18' (iteracion E4). Cierre de iteracion E4 persistido. Evidencia git: start_ref b5e69c90f08c70ac483e1b74c9d44ab40a9ec809, end_ref 598912e0abcdc90dacf165b7fc932d87bcbb0e65 (commit de cierre de ciclo PASO 17), 11 commits, 1 dia efectivo (2026-12-17), ancestro valido y arbol limpio al cierre. Ledger: E4 cerrada (status closed, reliability high, include_in_average true, actual 2026-12-17..2026-12-17, planned_end 2026-12-18, desviacion -1 dia). Historial renderizado desde el ledger: E4 1 dia / 3 UCs (UC12 full, UC14 full, UC15 slice); acumulado E1-E4 6 dias / 13 UCs = 0.5 dias efectivos por UC; validate-iteration-history OK (iterations=4 average_days=0.46 total_days=6 total_ucs=13). Flow audit actualizado: sources=4 (E1-E4), steps=42, unclassified=7, tooling=1; E4 detecta 11 pasos en 1 dia con 1 dia de solape; validate-flow-audit OK. Agent Metrics E4: gate_rejections=0, validator_errors=20 (tres invocaciones transitorias de validate_step --file en 13, 0 errores en la validacion final), routes_back=0, events=32. Hallazgos manuales E4 anadidos al Flow Audit Ledger (scope_decision, process_gap de tailoring y clasificacion del commit de cierre, evidence_ok, estimation_convention, telemetry_noise). Snapshot de estado: phase elaboration, iteration E4, status in_progress, current_step 19, last_approved_step 18, approved_steps [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18], pending_steps [19]; cobertura 13/18 UCs; la fase no se cierra. Se solicita OK 19 para evaluar el cierre de fase.",
+  "source": "gate.py + collect-iteration-git.ps1 + render/validate-iteration-history + build/render/validate-flow-audit + agent_metrics.py",
+  "step": "18",
+  "token": "OK 18",
+  "type": "step-note"
+}

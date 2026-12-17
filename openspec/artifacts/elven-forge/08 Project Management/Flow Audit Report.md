@@ -9,7 +9,7 @@
 - **Clasificacion:** mensaje del commit, rutas cambiadas y evidencia de `state.yaml`.
 - **Exclusiones:** frontend generado, `out/`, `todo/`, schemas y submodulo `.agents` se registran como tooling.
 - **Limite retrospectivo:** no hay timestamps de aprobacion; no se calculan esperas ni latencia de revision.
-- **Corte:** 2026-12-17T13:05:29+01:00.
+- **Corte:** 2026-12-17T14:29:18+01:00.
 
 ## Cobertura
 
@@ -18,6 +18,7 @@
 | E1 | Cerrada | 2 | 11 | 2 |
 | E2 | Cerrada | 2 | 10 | 2 |
 | E3 | Cerrada | 1 | 10 | 1 |
+| E4 | Cerrada | 1 | 11 | 1 |
 
 ## Resumen por iteracion
 
@@ -42,18 +43,25 @@
 - Dias con solape entre pasos: **1**.
 - Pasos con mas actividad: 9B Scenario design (1d/1c); 13 SW Architecture (1d/1c); 4 Operation Contracts (1d/1c)
 
+### E4
+
+- Dias con commits: **1**.
+- Pasos detectados: **11**.
+- Dias con solape entre pasos: **1**.
+- Pasos con mas actividad: 3 SSDs (1d/1c); 10 Use Case Realization (1d/1c); 7 Architectural Analysis (1d/1c)
+
 ## Top pasos por actividad
 
 | Iteracion | Paso | Nombre | Dias con commits | Commits | Span | Confianza |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- |
 | E1 | 10 | Use Case Realization | 1 | 2 | 1 | Alta |
 | E2 | 1 | Iteration Plan | 1 | 2 | 1 | Alta |
-| E3 | 9B | Scenario design | 1 | 1 | 1 | Alta |
+| E4 | 7 | Architectural Analysis | 1 | 1 | 1 | Media |
+| E1 | 4 | Operation Contracts | 1 | 1 | 1 | Alta |
+| E2 | 9B | Scenario design | 1 | 1 | 1 | Alta |
 | E1 | 2 | Domain Model | 1 | 1 | 1 | Alta |
 | E2 | 3 | SSDs | 1 | 1 | 1 | Media |
-| E1 | 13 | SW Architecture | 1 | 1 | 1 | Alta |
-| E1 | 7 | Architectural Analysis | 1 | 1 | 1 | Media |
-| E2 | 9B | Scenario design | 1 | 1 | 1 | Alta |
+| E4 | 3 | SSDs | 1 | 1 | 1 | Media |
 
 ## Mapa de calor por fecha
 
@@ -90,11 +98,22 @@
 | E3 | 8 |  |  | X |
 | E3 | 9A |  |  | X |
 | E3 | 9B |  |  | X |
+| E4 | 1 |  |  | X |
+| E4 | 10 |  |  | X |
+| E4 | 13 |  |  | X |
+| E4 | 18 |  |  | X |
+| E4 | 2 |  |  | X |
+| E4 | 3 |  |  | X |
+| E4 | 4 |  |  | X |
+| E4 | 7 |  |  | X |
+| E4 | 8 |  |  | X |
+| E4 | 9A |  |  | X |
+| E4 | 9B |  |  | X |
 
 ## Metricas de agente
 
-- Gate rechazados: **2**.
-- Errores de validador: **0**.
+- Gate rechazados: **0**.
+- Errores de validador: **20**.
 - Rutas atras: **0**.
 - Cambios de test tras aprobacion: **0**.
 - Cambios de feature tras aprobacion: **0**.
@@ -107,8 +126,8 @@
 - Hallazgos criticos: **0**.
 - Cobertura: **-**.
 - Duplicacion: **-**.
-- Bytes de state: **15381**.
-- Eventos registrados: **29**.
+- Bytes de state: **15346**.
+- Eventos registrados: **32**.
 
 | Paso | Gate rechazados | Errores de validador | Rutas atras | Cambios test | Cambios feature | Reopens | Mut score | Quality | Crit |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- | ---: |
@@ -121,8 +140,8 @@
 | 9A | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 | 9B | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
-| 13 | 1 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
-| 17 | 1 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
+| 13 | 0 | 20 | 0 | 0 | 0 | 0 | - | - | 0 |
+| 17 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 
 ## Hallazgos manuales
@@ -141,6 +160,12 @@
 | E3 | 9B/10 | Exportacion de 39 SVG en .agents/out; UCR UC07/UC09 con 33 imagenes embebidas y 21/21 postcondiciones; design-consistency 0 errores/0 avisos (21 clasificadores, 24 DSD). | evidence_ok |
 | E3 | 17 | El commit de cycle close E3 (c636a0c) queda unclassified en el flow audit porque su asunto no contiene PASO/STEP ni patron de paso, igual que E2; mejorar la convencion de mensajes de cierre. | process_gap |
 | E3 | 1/18 | Leccion para E4: fijar el timebox del Iteration Plan desde la estimacion de horas de las tareas ya calibradas (15.5 h en E3) en lugar de una ventana fija de 2 semanas; E3 planifico hasta 2026-12-30 y cerro en 1 dia (-13 dias). | estimation_convention |
+| E4 | 1 | PASO 1 sin correccion de alcance: el navegador confirmo los 3 siguientes UC pendientes del ranking (UC12 full, UC14 full, UC15 slice) y 5 UCs diferidos a E5+ (UC05, UC13, UC16, UC17, UC18). | scope_decision |
+| E4 | 9B/13/17 | Tailoring de E4: gates 13 y 17 registrados con --allow-any (approved.12/approved.16 no aplicables); 9B anadio las clases FlowMap, ParityChecker (execution.parity) e Installation y las aristas orchestration.phases -> execution.parity y -> storage.schema sin paquetes nuevos. | process_gap |
+| E4 | 9B/10/13 | Exportacion de 47/47 SVG en .agents/out (0 fallos); UCR UC12/UC14 con 39 imagenes embebidas y 22/22 postcondiciones; design-consistency 0 errores/0 avisos (24 clasificadores, 31 DSD); validate_step --step 13 OK (10 checks). | evidence_ok |
+| E4 | 1/18 | Timebox E4 derivado de la estimacion calibrada (15.5 h -> 2 dias laborables: 2026-12-17..2026-12-18); cierre en 1 dia efectivo (-1 dia). | estimation_convention |
+| E4 | 17 | El commit de cycle close E4 (598912e) incluye 'advance to step 18' en el asunto y la regla de mensaje lo clasifica como paso 18 dentro del rango E4; la convencion de mensajes de cierre sigue pendiente. | process_gap |
+| E4 | 13 | Tres invocaciones transitorias de validate_step --file en 13 (patron de artefacto no aplicable al archivo indicado) registraron 20 errores de telemetria (12+4+4) y 0 errores en la validacion final de 13; Agent Metrics los computa como validator_errors. | telemetry_noise |
 
 ## Tooling y no clasificado
 
@@ -172,4 +197,4 @@ Repetir la auditoria tras la siguiente iteracion cerrada y comparar mediana de d
 
 <!-- END GENERATED:flow-audit -->
 
-_Actualizado: 2026-12-17T13:05:29+01:00._
+_Actualizado: 2026-12-17T14:29:18+01:00._

@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-17
 
-current_step: 18
-last_approved_step: 17
-approved_steps: [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17]
-pending_steps: [18, 19]
+current_step: 19
+last_approved_step: 18
+approved_steps: [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18]
+pending_steps: [19]
 
 # --- Approvals (gate binding) ---
 
@@ -185,7 +185,7 @@ approvals:
 
 # --- Iteration Scope ---
 scope: "E4: cover the next three pending use cases (UC12, UC14, UC15) to advance coverage from 10/18 to 13/18"
-summary: "Elaboration E4 step 18 in progress: iteration ledger closure, history, flow audit and metrics. Step 17 cycle close reported: 74 files (57 artifacts/journal/state + 17 SVGs); coverage 13/18."
+summary: "Elaboration E4 step 19 in progress: Phase Close evaluation. Step 18 persisted: E4 ledger, history, flow audit and metrics closed; coverage 13/18 (<100%), phase remains in_progress."
 journal: "journal/E4"
 
 # --- Artifact Lifecycle Tracking ---

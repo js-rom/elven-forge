@@ -7,7 +7,8 @@
     "E3 se abre tras la decision de no cerrar la fase (cobertura E1+E2 7/18 = 38.9%); alcance confirmado: UC04 (slice), UC07 y UC09 (full); 8 UCs diferidos a E4+. La calibracion usa E1+E2 (2 iteraciones, 7 UCs, confianza baja).",
     "E3 cerrada el 2026-12-17: 11 commits y 1 dia efectivo (5464a4a..c636a0c); cobertura 10/18 (E1 4 + E2 3 + E3 3); 8 UCs diferidos a E4+ (UC05, UC12, UC13, UC14, UC15, UC16, UC17, UC18).",
     "Leccion E3 -> E4: el timebox del Iteration Plan debe ser la estimacion de horas de las tareas ya calibradas, no una ventana fija de 2 semanas; E3 planifico 2026-12-17..2026-12-30 pese a una estimacion calibrada de 1.75 dias (15.5 h de tareas) y cerro en 1 dia (-13 dias).",
-    "E4 se abre tras la decision de no cerrar la fase (cobertura E1-E3 10/18 = 55.6%); alcance confirmado: UC12 (full), UC14 (full), UC15 (slice); 5 UCs diferidos a E5+. Calibracion E1+E2+E3 (3 iteraciones, 10 UCs, confianza medium). Timebox E4 derivado de la estimacion de horas de tareas calibradas (15.5 h = 2 dias laborables) segun leccion E3->E4."
+    "E4 se abre tras la decision de no cerrar la fase (cobertura E1-E3 10/18 = 55.6%); alcance confirmado: UC12 (full), UC14 (full), UC15 (slice); 5 UCs diferidos a E5+. Calibracion E1+E2+E3 (3 iteraciones, 10 UCs, confianza medium). Timebox E4 derivado de la estimacion de horas de tareas calibradas (15.5 h = 2 dias laborables) segun leccion E3->E4.",
+    "E4 cerrada el 2026-12-17: 11 commits y 1 dia efectivo (b5e69c9..598912e); cobertura 13/18 (E1 4 + E2 3 + E3 3 + E4 3); 5 UCs diferidos a E5+ (UC05, UC13, UC16, UC17, UC18)."
   ],
   "iterations": [
     {
@@ -496,7 +497,7 @@
       "working_tree_clean_at_close": true
     },
     {
-      "actual_end": null,
+      "actual_end": "2026-12-17",
       "actual_start": "2026-12-17",
       "branch": "main",
       "calibration": {
@@ -521,20 +522,100 @@
         "source_cutoff": "2026-12-17",
         "weighted_average_days_per_uc": 0.5
       },
-      "commit_count": 0,
-      "commit_days": [],
-      "commits": [],
-      "effective_days": 0,
-      "end_ref": null,
-      "excluded_reason": "Iteracion en curso",
-      "include_in_average": false,
+      "commit_count": 11,
+      "commit_days": [
+        "2026-12-17"
+      ],
+      "commits": [
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T14:23:08.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T14:23:08.0000000+01:00",
+          "hash": "598912e0abcdc90dacf165b7fc932d87bcbb0e65"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T14:22:20.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T14:22:20.0000000+01:00",
+          "hash": "a13cd09a85d821c873583ba07f4ac972158bffb4"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T14:14:30.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T14:14:30.0000000+01:00",
+          "hash": "f98a398208eb41b6387a61ddae197af3336118e1"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T14:11:08.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T14:11:08.0000000+01:00",
+          "hash": "c039719271689fdbe5ff27c2a9dc321623c9ac30"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T14:09:15.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T14:09:15.0000000+01:00",
+          "hash": "3b22e1a71366ed1d00730d92cd80ab047e2891a5"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T14:06:38.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T14:06:38.0000000+01:00",
+          "hash": "8810ddbdf636d6520e73dd79e2f082de87bbc060"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T14:04:42.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T14:04:42.0000000+01:00",
+          "hash": "a15bb1750afeadf7abe967c4d3e8a47a0d1ce21e"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T14:02:19.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T14:02:19.0000000+01:00",
+          "hash": "aa8a217e937bd8bf0f2aa13e46b7699c44f92228"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T13:46:23.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T13:46:23.0000000+01:00",
+          "hash": "05fbc043c06c8e2b4e9371fc6a40b7aa5fce2b3c"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T13:22:12.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T13:22:12.0000000+01:00",
+          "hash": "cbd89cf65275667d445393886250a5fc8320b931"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T13:13:29.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T13:13:29.0000000+01:00",
+          "hash": "5539086e4548bbb473d8e6126e19220b773f85ec"
+        }
+      ],
+      "effective_days": 1,
+      "end_ref": "598912e0abcdc90dacf165b7fc932d87bcbb0e65",
+      "excluded_reason": null,
+      "include_in_average": true,
       "iteration": "E4",
       "method": "commit_range_author_date_v1",
-      "notes": "E4 abierta en PASO 1 (2026-12-17) tras decision del navegador de no cerrar la fase (cobertura E1-E3 10/18). Alcance confirmado: 3 siguientes UC pendientes del ranking; S1 UC12 full (SSD, contratos, DSD, UCR), S2 UC14 full (SSD, contratos, DSD, UCR) y S3 UC15 slice (SSD y contratos); 5 UCs diferidos a E5+. Timebox E4 = 2 dias laborables (2026-12-17..2026-12-18; 15.5 h de tareas calibradas ~ 1.94 dias, leccion E3->E4). Cut line: T8 y despues contrato de S3. start_ref = commit de transicion a E4 (b5e69c9).",
+      "notes": "E4 cerrada en PASO 17 (2026-12-17): UC12 Extender el flujo y UC14 Verificar la paridad del metodo full (SSD, contratos, DSD y UCR), UC15 Instalar y actualizar el framework slice (SSD y contratos). 11 commits y 1 dia efectivo (b5e69c9..598912e). Cobertura 13/18 UCs; 5 UCs diferidos a E5+ (UC05, UC13, UC16, UC17, UC18).",
       "phase": "elaboration",
       "planned_end": "2026-12-18",
       "planned_start": "2026-12-17",
-      "reliability": "open",
+      "reliability": "high",
       "scope": [
         {
           "counts_for_average": true,
@@ -557,8 +638,8 @@
       ],
       "shared_boundary_days": [],
       "start_ref": "b5e69c90f08c70ac483e1b74c9d44ab40a9ec809",
-      "status": "in_progress",
-      "working_tree_clean_at_close": null
+      "status": "closed",
+      "working_tree_clean_at_close": true
     }
   ],
   "last_updated": "2026-12-17",

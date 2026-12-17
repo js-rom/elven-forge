@@ -71,6 +71,42 @@
                                 "impact":  "estimation_convention",
                                 "iteration":  "E3",
                                 "step":  "1/18"
+                            },
+                            {
+                                "finding":  "PASO 1 sin correccion de alcance: el navegador confirmo los 3 siguientes UC pendientes del ranking (UC12 full, UC14 full, UC15 slice) y 5 UCs diferidos a E5+ (UC05, UC13, UC16, UC17, UC18).",
+                                "impact":  "scope_decision",
+                                "iteration":  "E4",
+                                "step":  "1"
+                            },
+                            {
+                                "finding":  "Tailoring de E4: gates 13 y 17 registrados con --allow-any (approved.12/approved.16 no aplicables); 9B anadio las clases FlowMap, ParityChecker (execution.parity) e Installation y las aristas orchestration.phases -\u003e execution.parity y -\u003e storage.schema sin paquetes nuevos.",
+                                "impact":  "process_gap",
+                                "iteration":  "E4",
+                                "step":  "9B/13/17"
+                            },
+                            {
+                                "finding":  "Exportacion de 47/47 SVG en .agents/out (0 fallos); UCR UC12/UC14 con 39 imagenes embebidas y 22/22 postcondiciones; design-consistency 0 errores/0 avisos (24 clasificadores, 31 DSD); validate_step --step 13 OK (10 checks).",
+                                "impact":  "evidence_ok",
+                                "iteration":  "E4",
+                                "step":  "9B/10/13"
+                            },
+                            {
+                                "finding":  "Timebox E4 derivado de la estimacion calibrada (15.5 h -\u003e 2 dias laborables: 2026-12-17..2026-12-18); cierre en 1 dia efectivo (-1 dia).",
+                                "impact":  "estimation_convention",
+                                "iteration":  "E4",
+                                "step":  "1/18"
+                            },
+                            {
+                                "finding":  "El commit de cycle close E4 (598912e) incluye \u0027advance to step 18\u0027 en el asunto y la regla de mensaje lo clasifica como paso 18 dentro del rango E4; la convencion de mensajes de cierre sigue pendiente.",
+                                "impact":  "process_gap",
+                                "iteration":  "E4",
+                                "step":  "17"
+                            },
+                            {
+                                "finding":  "Tres invocaciones transitorias de validate_step --file en 13 (patron de artefacto no aplicable al archivo indicado) registraron 20 errores de telemetria (12+4+4) y 0 errores en la validacion final de 13; Agent Metrics los computa como validator_errors.",
+                                "impact":  "telemetry_noise",
+                                "iteration":  "E4",
+                                "step":  "13"
                             }
                         ],
     "project_timezone":  "Europe/Madrid",
@@ -95,6 +131,13 @@
                         "iteration":  "E3",
                         "partial":  false,
                         "start_ref":  "5464a4a2e9a5ea0ad654475bf068ed8403a16826",
+                        "status":  "closed"
+                    },
+                    {
+                        "end_ref":  "598912e0abcdc90dacf165b7fc932d87bcbb0e65",
+                        "iteration":  "E4",
+                        "partial":  false,
+                        "start_ref":  "b5e69c90f08c70ac483e1b74c9d44ab40a9ec809",
                         "status":  "closed"
                     }
                 ],
@@ -161,6 +204,25 @@
                            "overlap_days":  [
                                                 "2026-12-17"
                                             ]
+                       },
+                       {
+                           "iteration":  "E4",
+                           "status":  "closed",
+                           "partial":  false,
+                           "start_ref":  "b5e69c90f08c70ac483e1b74c9d44ab40a9ec809",
+                           "end_ref":  "598912e0abcdc90dacf165b7fc932d87bcbb0e65",
+                           "all_commit_days":  [
+                                                   "2026-12-17"
+                                               ],
+                           "dev_commit_days":  [
+                                                   "2026-12-17"
+                                               ],
+                           "all_commit_day_count":  1,
+                           "dev_commit_day_count":  1,
+                           "step_count":  11,
+                           "overlap_days":  [
+                                                "2026-12-17"
+                                            ]
                        }
                    ],
     "steps":  [
@@ -197,6 +259,62 @@
                                    ]
                   },
                   {
+                      "iteration":  "E4",
+                      "step":  "13",
+                      "step_name":  "SW Architecture",
+                      "commit_days":  [
+                                          "2026-12-17"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/03 Design/Architecture/Deltas/E4 Architecture Delta.md",
+                                            "openspec/artifacts/elven-forge/03 Design/Architecture/Design Decisions.md",
+                                            "openspec/artifacts/elven-forge/03 Design/Architecture/Process Views/Flow Extension.md",
+                                            "openspec/artifacts/elven-forge/03 Design/Architecture/Process Views/Installation and Update.md",
+                                            "openspec/artifacts/elven-forge/03 Design/Architecture/Process Views/Method Parity.md",
+                                            "openspec/artifacts/elven-forge/03 Design/SW Architecture Document.md",
+                                            "openspec/artifacts/elven-forge/journal/E4/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E4/notes/010-13-2026-12-17.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "medium",
+                      "evidence":  [
+                                       "[Docs] Persist E4 software architecture document and architecture delta (13)"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E4",
+                      "step":  "18",
+                      "step_name":  "Elaboration history",
+                      "commit_days":  [
+                                          "2026-12-17"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/journal/E4/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E4/notes/011-17-2026-12-17.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Docs] Record E4 cycle close snapshot and advance to step 18 (17)"
+                                   ]
+                  },
+                  {
                       "iteration":  "E1",
                       "step":  "10",
                       "step_name":  "Use Case Realization",
@@ -223,6 +341,34 @@
                       "evidence":  [
                                        "[Docs] Point elven-forge UCRs at .agents/out SVG exports",
                                        "[Docs] Persist E1 use case realizations (UC11, UC06)"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E4",
+                      "step":  "4",
+                      "step_name":  "Operation Contracts",
+                      "commit_days":  [
+                                          "2026-12-17"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/02 Requirements/Operation Contracts/UC12 Extender el flujo - Operation Contracts.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/Operation Contracts/UC14 Verificar la paridad del m\\303\\251todo - Operation Contracts.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/Operation Contracts/UC15 Instalar y actualizar el framework - Operation Contracts.md",
+                                            "openspec/artifacts/elven-forge/journal/E4/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E4/notes/004-4-2026-12-17.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Docs] Persist E4 operation contracts for UC12, UC14 and UC15 (4)"
                                    ]
                   },
                   {
@@ -283,6 +429,65 @@
                       "confidence":  "medium",
                       "evidence":  [
                                        "[Docs] Persist E2 architectural analysis, decisions and memos (7)"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E4",
+                      "step":  "8",
+                      "step_name":  "Logical View packages",
+                      "commit_days":  [
+                                          "2026-12-17"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.adapters.packageDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.execution.packageDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.method.packageDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.orchestration.packageDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.packageDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.storage.packageDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/journal/E4/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E4/notes/006-8-2026-12-17.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "medium",
+                      "evidence":  [
+                                       "[Docs] Persist E4 logical view package diagrams (8)"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E4",
+                      "step":  "2",
+                      "step_name":  "Domain Model",
+                      "commit_days":  [
+                                          "2026-12-17"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/01 Business Modeling/Domain Invariants.md",
+                                            "openspec/artifacts/elven-forge/01 Business Modeling/Domain Model.md",
+                                            "openspec/artifacts/elven-forge/01 Business Modeling/Domain Semantics.md",
+                                            "openspec/artifacts/elven-forge/journal/E4/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E4/notes/002-2-2026-12-17.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Docs] Persist E4 domain model delta for UC12, UC14 and UC15 (2)"
                                    ]
                   },
                   {
@@ -403,6 +608,32 @@
                                    ]
                   },
                   {
+                      "iteration":  "E4",
+                      "step":  "9A",
+                      "step_name":  "Domain-to-Design",
+                      "commit_days":  [
+                                          "2026-12-17"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/04 E4 domain-to-design-transition.md",
+                                            "openspec/artifacts/elven-forge/journal/E4/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E4/notes/007-9A-2026-12-17.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Docs] Persist E4 domain-to-design transition map (9A)"
+                                   ]
+                  },
+                  {
                       "iteration":  "E3",
                       "step":  "9A",
                       "step_name":  "Domain-to-Design",
@@ -481,6 +712,33 @@
                       "confidence":  "high",
                       "evidence":  [
                                        "[Elaboration][E23][Step 15] Add UI visual review checks to UP flow"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E4",
+                      "step":  "10",
+                      "step_name":  "Use Case Realization",
+                      "commit_days":  [
+                                          "2026-12-17"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/03 Design/Use Case Realization/UCR UC12 Extender el flujo.md",
+                                            "openspec/artifacts/elven-forge/03 Design/Use Case Realization/UCR UC14 Verificar la paridad del m\\303\\251todo.md",
+                                            "openspec/artifacts/elven-forge/journal/E4/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E4/notes/009-10-2026-12-17.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Docs] Persist E4 use case realizations for UC12 and UC14 (10)"
                                    ]
                   },
                   {
@@ -629,6 +887,34 @@
                                    ]
                   },
                   {
+                      "iteration":  "E4",
+                      "step":  "3",
+                      "step_name":  "SSDs",
+                      "commit_days":  [
+                                          "2026-12-17"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/02 Requirements/SSDs/SSD UC12 Extender el flujo.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/SSDs/SSD UC14 Verificar la paridad del m\\303\\251todo.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/SSDs/SSD UC15 Instalar y actualizar el framework.md",
+                                            "openspec/artifacts/elven-forge/journal/E4/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E4/notes/003-3-2026-12-17.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "medium",
+                      "evidence":  [
+                                       "[Docs] Persist E4 SSDs for UC12, UC14 and UC15 (3)"
+                                   ]
+                  },
+                  {
                       "iteration":  "E2",
                       "step":  "13",
                       "step_name":  "SW Architecture",
@@ -757,6 +1043,38 @@
                                    ]
                   },
                   {
+                      "iteration":  "E4",
+                      "step":  "7",
+                      "step_name":  "Architectural Analysis",
+                      "commit_days":  [
+                                          "2026-12-17"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/02 Requirements/Architectural Analysis/Architectural Analysis.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/Architectural Analysis/Architectural Decisions.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/Architectural Analysis/History/E4 Architectural Analysis.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/supplementary-specification.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/Technical memos/Issue - Functionality - Revision-pinned installation and update.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/Technical memos/Issue - Reliability - Method parity content versus format.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/Technical memos/Issue - Supportability - Declarative flow extension.md",
+                                            "openspec/artifacts/elven-forge/journal/E4/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E4/notes/005-7-2026-12-17.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "medium",
+                      "evidence":  [
+                                       "[Docs] Persist E4 architectural analysis, decisions and memos (7)"
+                                   ]
+                  },
+                  {
                       "iteration":  "E2",
                       "step":  "9B",
                       "step_name":  "Scenario design",
@@ -850,6 +1168,43 @@
                       "confidence":  "medium",
                       "evidence":  [
                                        "[Docs] Persist E2 system sequence diagrams for S1-S3 (3)"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E4",
+                      "step":  "9B",
+                      "step_name":  "Scenario design",
+                      "commit_days":  [
+                                          "2026-12-17"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/04 E4 domain-to-design-transition.md",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/DSD UC12 Extender el flujo - S1.sequenceDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/DSD UC12 Extender el flujo - S2.sequenceDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/DSD UC12 Extender el flujo - S3.sequenceDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/DSD UC12 Extender el flujo - S4.sequenceDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/DSD UC14 Verificar la paridad del m\\303\\251todo - S1.sequenceDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/DSD UC14 Verificar la paridad del m\\303\\251todo - S2.sequenceDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/DSD UC14 Verificar la paridad del m\\303\\251todo - S3.sequenceDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.execution.parity.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.execution.paths.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.method.flows.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.orchestration.phases.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/journal/E4/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E4/notes/008-9B-2026-12-17.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+                                              "9A"
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Docs] Persist E4 scenario design: DSDs and class diagram deltas (9B)"
                                    ]
                   },
                   {
@@ -1011,6 +1366,35 @@
                       "confidence":  "high",
                       "evidence":  [
                                        "[Docs] Persist E2 operation contracts for S1-S3 (4)"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E4",
+                      "step":  "1",
+                      "step_name":  "Iteration Plan",
+                      "commit_days":  [
+                                          "2026-12-17"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/08 Project Management/04 E4 Plan.md",
+                                            "openspec/artifacts/elven-forge/08 Project Management/Elaboration Iterations Ledger.json",
+                                            "openspec/artifacts/elven-forge/08 Project Management/Requirements Ranking.md",
+                                            "openspec/artifacts/elven-forge/journal/E4/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E4/notes/001-1-2026-12-17.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+                                              "15",
+                                              "18"
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Docs] Persist E4 iteration plan and open ledger record (1)"
                                    ]
                   },
                   {
@@ -1198,6 +1582,6 @@
                                   ]
                     }
                 ],
-    "generated_at":  "2026-12-17T13:05:29+01:00",
+    "generated_at":  "2026-12-17T14:29:18+01:00",
     "method":  "retrospective_commit_path_v1"
 }
