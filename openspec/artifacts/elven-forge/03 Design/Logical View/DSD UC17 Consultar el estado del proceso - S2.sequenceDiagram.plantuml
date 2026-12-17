@@ -1,0 +1,19 @@
+@startuml DSD_UC17_S2
+title DSD - UC17 Consultar el estado del proceso - S2 VARIOS DOMINIOS ACTIVOS
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "paths : DomainPaths\n(elvenforge.execution.paths)" as DomainPaths
+
+[-> PhaseDriver : inspectProcessStatus()
+activate PhaseDriver
+PhaseDriver -> PhaseDriver : readProcessState(domain)
+PhaseDriver -> PhaseDriver : listOtherDomains(activeDomain)
+PhaseDriver -> DomainPaths : listDomains()
+DomainPaths --> PhaseDriver : registeredDomains
+PhaseDriver -->] : processStatus(activeDomain, phase, iteration, activeStep, pendingSteps, pendingArtifacts)
+deactivate PhaseDriver
+note over PhaseDriver
+Con varios dominios se distingue el activo de los demas sin cambiar la
+seleccion ni leer estado ajeno (I25, I47).
+end note
+@enduml

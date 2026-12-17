@@ -1,0 +1,20 @@
+@startuml DSD_UC15_S1
+title DSD - UC15 Instalar y actualizar el framework - S1 INSTALACION DEL METODO
+
+participant "install : Installation\n(elvenforge.execution.paths)" as Installation
+participant "paths : DomainPaths\n(elvenforge.execution.paths)" as DomainPaths
+participant "schema : SchemaCatalog\n(elvenforge.storage.schema)" as SchemaCatalog
+
+[-> Installation : installFramework(revision)
+activate Installation
+Installation -> DomainPaths : schemaPath(schema)
+DomainPaths --> Installation : schemaPath
+Installation -> SchemaCatalog : schemaPath()
+SchemaCatalog --> Installation : seedPath
+Installation -->] : frameworkInstalled(revision, method, execution)
+deactivate Installation
+note over Installation
+Instala metodo y ejecucion en la misma revision sin alterar artefactos de
+dominio existentes (I21, I40).
+end note
+@enduml

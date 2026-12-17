@@ -1,0 +1,17 @@
+@startuml DSD_UC01_S2
+title DSD - UC01 Iniciar un proyecto UP - S2 DOMINIO YA REGISTRADO
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "paths : DomainPaths\n(elvenforge.execution.paths)" as DomainPaths
+
+[-> PhaseDriver : startProject(idea, context)
+activate PhaseDriver
+PhaseDriver -> DomainPaths : checkDomainEntry(router, domain)
+DomainPaths --> PhaseDriver : alreadyRegistered
+PhaseDriver -->] : domainAlreadyRegistered(domain)
+deactivate PhaseDriver
+note over PhaseDriver
+El router admite una sola entrada por dominio; no se sobrescribe seed ni
+estado de un dominio ya registrado (I26).
+end note
+@enduml

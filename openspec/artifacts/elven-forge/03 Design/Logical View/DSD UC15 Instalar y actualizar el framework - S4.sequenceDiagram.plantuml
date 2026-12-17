@@ -1,0 +1,13 @@
+@startuml DSD_UC15_S4
+title DSD - UC15 Instalar y actualizar el framework - S4 DISCREPANCIA INSTALADO DECLARADO
+
+participant "install : Installation\n(elvenforge.execution.paths)" as Installation
+
+[-> Installation : verifyInstallation()
+activate Installation
+Installation -->] : installationMismatch(installedRevision, declaredRevision)
+deactivate Installation
+note over Installation
+La discrepancia se reporta sin resolverla en silencio a otra revision (I41).
+end note
+@enduml

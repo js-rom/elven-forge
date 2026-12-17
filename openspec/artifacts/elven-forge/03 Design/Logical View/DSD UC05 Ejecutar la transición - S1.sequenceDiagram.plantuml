@@ -1,0 +1,15 @@
+@startuml DSD_UC05_S1
+title DSD - UC05 Ejecutar la transicion - S1 TRANSICION NO DISPONIBLE EN V1
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+
+[-> PhaseDriver : startTransition(domain)
+activate PhaseDriver
+PhaseDriver -> PhaseDriver : checkTransitionManifest(phase)
+PhaseDriver -->] : transitionNotAvailable(phase)
+deactivate PhaseDriver
+note over PhaseDriver
+v1 no declara manifiesto ni contratos de transicion: no se crea DeliveryStep,
+Approval, DeliveryRecord ni JournalEntry (I42, EP-005).
+end note
+@enduml

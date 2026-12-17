@@ -1,0 +1,17 @@
+@startuml DSD_UC15_S2
+title DSD - UC15 Instalar y actualizar el framework - S2 ACTUALIZACION DEL METODO
+
+participant "install : Installation\n(elvenforge.execution.paths)" as Installation
+participant "schema : SchemaCatalog\n(elvenforge.storage.schema)" as SchemaCatalog
+
+[-> Installation : updateFramework(revision)
+activate Installation
+Installation -> SchemaCatalog : schemaPath()
+SchemaCatalog --> Installation : seedPath
+Installation -->] : frameworkUpdated(revision)
+deactivate Installation
+note over Installation
+La actualizacion recibe cambios del metodo sin reescribir artefactos del
+dominio (I40).
+end note
+@enduml

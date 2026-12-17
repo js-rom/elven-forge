@@ -1,0 +1,22 @@
+@startuml DSD_UC18_S1
+title DSD - UC18 Consultar la evidencia de aprobaciones - S1 CONSULTA DE EVIDENCIA DE APROBACIONES
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "state : StateDocument\n(elvenforge.storage.conventions)" as StateDocument
+participant "jindex : JournalIndex\n(elvenforge.storage.conventions)" as JournalIndex
+
+[-> PhaseDriver : getApprovalEvidence()
+activate PhaseDriver
+PhaseDriver -> PhaseDriver : readApprovals()
+PhaseDriver -> StateDocument : approvals()
+StateDocument --> PhaseDriver : approvals
+PhaseDriver -> PhaseDriver : readJournalDecisions()
+PhaseDriver -> JournalIndex : entries()
+JournalIndex --> PhaseDriver : journalEntries
+PhaseDriver -->] : approvalEvidence(approvals, journalEntries)
+deactivate PhaseDriver
+note over PhaseDriver
+La respuesta es un registro consultable con pasos aprobados, token, fecha y
+decisiones del journal; no reconstruye memoria ni muta estado (I48, AD-024).
+end note
+@enduml

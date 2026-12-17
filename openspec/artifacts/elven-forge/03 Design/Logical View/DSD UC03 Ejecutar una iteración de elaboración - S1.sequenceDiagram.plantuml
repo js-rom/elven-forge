@@ -1,0 +1,34 @@
+@startuml DSD_UC03_S1
+title DSD - UC03 Ejecutar una iteracion de elaboracion - S1 FLUJO PRINCIPAL DE LA ITERACION
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "engine : CheckEngine\n(elvenforge.execution.validation)" as CheckEngine
+participant "gates : ApprovalRegistry\n(elvenforge.execution.gates)" as ApprovalRegistry
+participant "state : StateDocument\n(elvenforge.storage.conventions)" as StateDocument
+participant "ledger : LedgerDocument\n(elvenforge.storage.conventions)" as LedgerDocument
+
+[-> PhaseDriver : startIteration(domain)
+activate PhaseDriver
+PhaseDriver -> StateDocument : startIteration(phase)
+StateDocument --> PhaseDriver : started
+PhaseDriver -> PhaseDriver : resolveCurrentStep(state)
+loop por cada paso del alcance
+  PhaseDriver -> CheckEngine : validateArtifact(step, artifact)
+  CheckEngine --> PhaseDriver : validationResult(errors, warnings)
+  PhaseDriver -> PhaseDriver : approveStep(token)
+  PhaseDriver -> ApprovalRegistry : recordApproval(phase, step, token, state)
+  ApprovalRegistry --> PhaseDriver : approval
+  PhaseDriver -> PhaseDriver : persistStep(step, artifacts)
+end
+PhaseDriver -> PhaseDriver : closeIteration(domain)
+PhaseDriver -> LedgerDocument : closeIteration(iteration)
+LedgerDocument --> PhaseDriver : closed
+PhaseDriver -> StateDocument : completeIteration()
+PhaseDriver -->] : iterationSummary(approvedSteps, evidence)
+deactivate PhaseDriver
+note over PhaseDriver
+La validacion, aprobacion y persistencia se delegan en CheckEngine,
+ApprovalRegistry y PhaseDriver; el cierre deja historial en LedgerDocument
+(I3, I6, I7, I8, I18, I19).
+end note
+@enduml

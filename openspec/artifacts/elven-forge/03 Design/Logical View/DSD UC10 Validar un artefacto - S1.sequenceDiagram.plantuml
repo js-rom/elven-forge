@@ -1,0 +1,15 @@
+@startuml DSD_UC10_S1
+title DSD - UC10 Validar un artefacto - S1 VALIDACION CONFORME
+
+participant "engine : CheckEngine\n(elvenforge.execution.validation)" as CheckEngine
+
+[-> CheckEngine : validateArtifact(step, artifact)
+activate CheckEngine
+CheckEngine -> CheckEngine : locateArtifact(step, artifact)
+CheckEngine -> CheckEngine : applyChecks(artifact, checks)
+CheckEngine -->] : validationResult(errors, warnings)
+deactivate CheckEngine
+note over CheckEngine
+Errores vacio; los avisos no bloquean la validacion ni mutan estado (I18, I19).
+end note
+@enduml

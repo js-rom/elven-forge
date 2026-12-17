@@ -1,0 +1,27 @@
+@startuml DSD_UC04_S1
+title DSD - UC04 Ejecutar una iteracion de construccion - S1 FLUJO PLANIFICADO DE CONSTRUCCION (TBD)
+
+actor "Desarrollador (navigator)" as Dev
+actor "Agente (driver)" as Agent
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "ledger : LedgerDocument\n(elvenforge.storage.conventions)" as LedgerDocument
+
+[-> PhaseDriver : startConstructionIteration(domain)
+activate PhaseDriver
+PhaseDriver -> PhaseDriver : proposeConstructionStep(iteration)
+PhaseDriver -> PhaseDriver : checkConstructionManifest(phase)
+PhaseDriver --> Dev : currentStep(step, contract) [TBD]
+Agent -> PhaseDriver : verifyConstructionStep(step, evidence)
+PhaseDriver --> Agent : verificationResult(errors, warnings) [TBD]
+Dev -> PhaseDriver : approveStep(token)
+PhaseDriver --> Dev : approvalResult(estado, nextStep)
+Dev -> PhaseDriver : closeConstructionIteration(domain)
+PhaseDriver -> PhaseDriver : verifyIteration(iteration)
+PhaseDriver -> LedgerDocument : closeIteration(iteration)
+PhaseDriver -->] : iterationClosed(summary) [TBD]
+deactivate PhaseDriver
+note over PhaseDriver
+Flujo planificado TBD por EP-005: no se inventan manifiesto, contratos de paso
+ni verificacion de iteracion (I31, AD-020).
+end note
+@enduml

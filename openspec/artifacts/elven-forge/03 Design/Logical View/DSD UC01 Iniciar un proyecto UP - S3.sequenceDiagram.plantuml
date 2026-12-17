@@ -1,0 +1,14 @@
+@startuml DSD_UC01_S3
+title DSD - UC01 Iniciar un proyecto UP - S3 STACK NO DETECTADO
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+
+[-> PhaseDriver : startProject(idea, context)
+activate PhaseDriver
+PhaseDriver -->] : stackUndetected(repository)
+deactivate PhaseDriver
+note over PhaseDriver
+Sin stack identificable no se copia seed ni se registra dominio; no hay
+escrituras parciales (I29).
+end note
+@enduml

@@ -1,0 +1,13 @@
+@startuml DSD_UC15_S3
+title DSD - UC15 Instalar y actualizar el framework - S3 INSTALACION CONSISTENTE
+
+participant "install : Installation\n(elvenforge.execution.paths)" as Installation
+
+[-> Installation : verifyInstallation()
+activate Installation
+Installation -->] : installationConsistent(revision)
+deactivate Installation
+note over Installation
+La revision instalada coincide con la declarada por el metodo (I41).
+end note
+@enduml

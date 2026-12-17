@@ -47,6 +47,17 @@ package "elvenforge.orchestration.phases" {
     + publishVersion(tag): String
     + verifyIterationClosed(iteration): String
     + tagRevision(tag, revision): String
+    ' NEW in E6 operations
+    + startIteration(domain): String
+    + closeIteration(domain): String
+    + inspectProcessStatus(): String
+    + readProcessState(domain): String
+    + listOtherDomains(activeDomain): String
+    + listActiveDomains(): String
+    + getApprovalEvidence(): String
+    + readApprovals(): String
+    + readJournalDecisions(): String
+    + rebuildJournalIndex(): String
   }
 
 }

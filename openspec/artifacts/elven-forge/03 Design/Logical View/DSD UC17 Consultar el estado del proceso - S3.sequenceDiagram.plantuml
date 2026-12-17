@@ -1,0 +1,18 @@
+@startuml DSD_UC17_S3
+title DSD - UC17 Consultar el estado del proceso - S3 DOMINIO ACTIVO AMBIGUO
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "paths : DomainPaths\n(elvenforge.execution.paths)" as DomainPaths
+
+[-> PhaseDriver : inspectProcessStatus()
+activate PhaseDriver
+PhaseDriver -> PhaseDriver : listActiveDomains()
+PhaseDriver -> DomainPaths : listDomains()
+DomainPaths --> PhaseDriver : registeredDomains
+PhaseDriver -->] : activeDomainRequired(registeredDomains)
+deactivate PhaseDriver
+note over PhaseDriver
+Sin dominio activo resuelto no se lee estado de ningun dominio ni se muta la
+seleccion (I25, I47).
+end note
+@enduml

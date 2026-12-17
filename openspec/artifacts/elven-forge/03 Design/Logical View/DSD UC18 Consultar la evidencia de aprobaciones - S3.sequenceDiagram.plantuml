@@ -1,0 +1,25 @@
+@startuml DSD_UC18_S3
+title DSD - UC18 Consultar la evidencia de aprobaciones - S3 INDICE DE JOURNAL AUSENTE
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "state : StateDocument\n(elvenforge.storage.conventions)" as StateDocument
+participant "jindex : JournalIndex\n(elvenforge.storage.conventions)" as JournalIndex
+
+[-> PhaseDriver : getApprovalEvidence()
+activate PhaseDriver
+PhaseDriver -> PhaseDriver : readApprovals()
+PhaseDriver -> StateDocument : approvals()
+StateDocument --> PhaseDriver : approvals
+PhaseDriver -> PhaseDriver : rebuildJournalIndex()
+PhaseDriver -> JournalIndex : rebuild()
+JournalIndex --> PhaseDriver : done
+PhaseDriver -> PhaseDriver : readJournalDecisions()
+PhaseDriver -> JournalIndex : entries()
+JournalIndex --> PhaseDriver : journalEntries
+PhaseDriver -->] : approvalEvidence(approvals, journalEntries)
+deactivate PhaseDriver
+note over PhaseDriver
+Si falta el indice derivado se reconstruye o se lee el directorio sin bloquear
+la consulta ni mutar memoria ajena (I35, I48).
+end note
+@enduml

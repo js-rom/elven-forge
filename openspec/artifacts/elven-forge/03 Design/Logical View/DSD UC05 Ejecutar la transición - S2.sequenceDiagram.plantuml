@@ -1,0 +1,18 @@
+@startuml DSD_UC05_S2
+title DSD - UC05 Ejecutar la transicion - S2 FLUJO PLANIFICADO DE TRANSICION (TBD)
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+
+[-> PhaseDriver : startTransition(domain)
+activate PhaseDriver
+PhaseDriver -> PhaseDriver : checkTransitionManifest(phase)
+PhaseDriver -> PhaseDriver : verifyDeliveryStep(step, evidence)
+PhaseDriver -> PhaseDriver : approveStep(token)
+PhaseDriver -> PhaseDriver : closeTransition(domain)
+PhaseDriver -->] : deliveryRecorded(record) [TBD]
+deactivate PhaseDriver
+note over PhaseDriver
+Flujo planificado TBD por EP-005: cada DeliveryStep exige aprobacion y
+evidencia antes de registrar la entrega (I42, I43).
+end note
+@enduml

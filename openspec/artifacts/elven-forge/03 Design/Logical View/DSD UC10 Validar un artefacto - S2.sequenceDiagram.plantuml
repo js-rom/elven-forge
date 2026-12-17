@@ -1,0 +1,20 @@
+@startuml DSD_UC10_S2
+title DSD - UC10 Validar un artefacto - S2 VALIDACION CON INCUMPLIMIENTOS
+
+participant "engine : CheckEngine\n(elvenforge.execution.validation)" as CheckEngine
+
+[-> CheckEngine : validateArtifact(step, artifact)
+activate CheckEngine
+CheckEngine -> CheckEngine : locateArtifact(step, artifact)
+CheckEngine -> CheckEngine : applyChecks(artifact, checks)
+CheckEngine --> CheckEngine : validationResult(errors, warnings)
+CheckEngine -> CheckEngine : validateArtifact(step, correctedArtifact)
+CheckEngine -> CheckEngine : locateArtifact(step, correctedArtifact)
+CheckEngine -> CheckEngine : applyChecks(correctedArtifact, checks)
+CheckEngine -->] : validationResult(noErrors, warnings)
+deactivate CheckEngine
+note over CheckEngine
+Un check declarado que falla es error, nunca aviso; la repeticion no muta
+estado ni artefactos (I18, I19).
+end note
+@enduml

@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-17
 
-current_step: 9B
-last_approved_step: 9A
-approved_steps: [1, 2, 3, 4, 7, 8, 9A]
-pending_steps: [9B, 10, 13, 17, 18, 19]
+current_step: 10
+last_approved_step: 9B
+approved_steps: [1, 2, 3, 4, 7, 8, 9A, 9B]
+pending_steps: [10, 13, 17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -185,7 +185,7 @@ approvals:
 
 # --- Iteration Scope ---
 scope: "E6: cover pending UC17 and UC18 (full) and upgrade slice UCs UC10, UC03, UC01, UC04, UC15 and UC05 to full to advance coverage from 16/18 to 18/18"
-summary: "Elaboration E6 step 9B in progress: Scenario Design for 6 slice upgrades and UC17/UC18, plus PhaseDriver class delta. Step 9A persisted: E6 transition map (20 scenarios, 78/78 postconditions assigned)."
+summary: "Elaboration E6 step 10 in progress: Use Case Realization for all 8 E6 UCs. Step 9B persisted: 20 DSDs and PhaseDriver E6 operations."
 journal: "journal/E6"
 
 # --- Artifact Lifecycle Tracking ---

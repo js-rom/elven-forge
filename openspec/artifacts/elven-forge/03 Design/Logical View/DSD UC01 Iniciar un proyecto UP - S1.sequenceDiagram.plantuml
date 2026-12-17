@@ -1,0 +1,26 @@
+@startuml DSD_UC01_S1
+title DSD - UC01 Iniciar un proyecto UP - S1 INICIO DE PROYECTO
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "paths : DomainPaths\n(elvenforge.execution.paths)" as DomainPaths
+participant "schema : SchemaCatalog\n(elvenforge.storage.schema)" as SchemaCatalog
+participant "state : StateDocument\n(elvenforge.storage.conventions)" as StateDocument
+
+[-> PhaseDriver : startProject(idea, context)
+activate PhaseDriver
+PhaseDriver -> DomainPaths : checkDomainEntry(router, domain)
+DomainPaths --> PhaseDriver : entryFree
+PhaseDriver -> SchemaCatalog : schemaPath()
+SchemaCatalog --> PhaseDriver : schemaPath
+PhaseDriver -> DomainPaths : registerRouterEntry(domain, configPath)
+DomainPaths --> PhaseDriver : registered
+PhaseDriver -> StateDocument : startIteration(phase)
+StateDocument --> PhaseDriver : started
+PhaseDriver -> PhaseDriver : resolveCurrentStep(state)
+PhaseDriver -->] : projectInitialized(domain, stack, currentStep)
+deactivate PhaseDriver
+note over PhaseDriver
+Seed y estado inicial se crean antes del primer paso (I29); el dominio queda
+registrado en el router con su config_path (I26, I27).
+end note
+@enduml

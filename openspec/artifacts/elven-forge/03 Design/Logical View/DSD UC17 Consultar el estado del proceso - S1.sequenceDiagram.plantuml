@@ -1,0 +1,22 @@
+@startuml DSD_UC17_S1
+title DSD - UC17 Consultar el estado del proceso - S1 CONSULTA DEL ESTADO DEL DOMINIO ACTIVO
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "state : StateDocument\n(elvenforge.storage.conventions)" as StateDocument
+
+[-> PhaseDriver : inspectProcessStatus()
+activate PhaseDriver
+PhaseDriver -> PhaseDriver : readProcessState(domain)
+PhaseDriver -> StateDocument : currentStep()
+StateDocument --> PhaseDriver : currentStep
+PhaseDriver -> StateDocument : pendingSteps()
+StateDocument --> PhaseDriver : pendingSteps
+PhaseDriver -> StateDocument : approvedSteps()
+StateDocument --> PhaseDriver : approvedSteps
+PhaseDriver -->] : processStatus(activeDomain, phase, iteration, activeStep, pendingSteps, pendingArtifacts)
+deactivate PhaseDriver
+note over PhaseDriver
+La consulta es read-only y deriva el estado de StateDocument y artefactos sin
+persistir una vista nueva (I47, AD-023).
+end note
+@enduml

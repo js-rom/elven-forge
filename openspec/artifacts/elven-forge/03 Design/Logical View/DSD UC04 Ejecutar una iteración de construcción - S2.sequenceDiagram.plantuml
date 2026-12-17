@@ -1,0 +1,15 @@
+@startuml DSD_UC04_S2
+title DSD - UC04 Ejecutar una iteracion de construccion - S2 CONSTRUCCION NO DISPONIBLE EN V1
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+
+[-> PhaseDriver : startConstructionIteration(domain)
+activate PhaseDriver
+PhaseDriver -> PhaseDriver : checkConstructionManifest(phase)
+PhaseDriver -->] : constructionNotAvailable(phase)
+deactivate PhaseDriver
+note over PhaseDriver
+v1 no declara manifiesto ni contratos de construccion: no se ofrece Step ni
+se aprueba Gate; sin efectos (I31, EP-005).
+end note
+@enduml
