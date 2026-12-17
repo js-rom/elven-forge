@@ -1,0 +1,13 @@
+{
+  "chars": 1073,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E6",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 9A aprobado con 'OK PASO 9A' (iteracion E6). Persistido 06 E6 domain-to-design-transition.md: Scenario Queue de 20 escenarios (UC17 3, UC18 3, UC10 2, UC03 1, UC01 3, UC04 2, UC15 4, UC05 2), Transformation Map (ProcessStatus y ApprovalEvidence como proyecciones read-only sobre PhaseDriver + StateDocument + ArtifactIndex/DomainPaths/JournalIndex; reutilizacion de mapeos E1-E5 para los 6 slices), Responsibility Matrix de 18 clases, Postcondition Traceability Matrix 78/78 (0 TBD), 3 pattern candidates (Facade, Query Object/Projection, Special Case activeDomainRequired), Transformation Rationale, Operation Name Registry de las operaciones de los 8 UCs y 10 Design Operations NEW in E6 en PhaseDriver (startIteration/closeIteration wrappers y 8 operaciones de consulta/evidencia). Validacion: 20 filas de cola, 78 filas de postcondiciones, 0 TBD, 10 operaciones NEW in E6, enlaces a plan/modelo/mapa resueltos. Estado: current_step 9B, last_approved_step 9A, approved_steps [1, 2, 3, 4, 7, 8, 9A], pending [9B, 10, 13, 17, 18, 19]. Cobertura 16/18, esperada 18/18.",
+  "source": "gate.py + state.yaml + gen_e6_step9a_map.py",
+  "step": "9A",
+  "token": "OK 9A",
+  "type": "step-note"
+}
