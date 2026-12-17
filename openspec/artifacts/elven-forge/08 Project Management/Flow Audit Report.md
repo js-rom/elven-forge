@@ -9,7 +9,7 @@
 - **Clasificacion:** mensaje del commit, rutas cambiadas y evidencia de `state.yaml`.
 - **Exclusiones:** frontend generado, `out/`, `todo/`, schemas y submodulo `.agents` se registran como tooling.
 - **Limite retrospectivo:** no hay timestamps de aprobacion; no se calculan esperas ni latencia de revision.
-- **Corte:** 2026-12-17T14:59:33+01:00.
+- **Corte:** 2026-12-17T16:03:50+01:00.
 
 ## Cobertura
 
@@ -20,6 +20,7 @@
 | E3 | Cerrada | 1 | 10 | 1 |
 | E4 | Cerrada | 1 | 11 | 1 |
 | E5 | Cerrada | 1 | 11 | 1 |
+| E6 | Cerrada | 1 | 11 | 1 |
 
 ## Resumen por iteracion
 
@@ -58,18 +59,25 @@
 - Dias con solape entre pasos: **1**.
 - Pasos con mas actividad: 17 Cycle close (1d/1c); 13 SW Architecture (1d/1c); 8 Logical View packages (1d/1c)
 
+### E6
+
+- Dias con commits: **1**.
+- Pasos detectados: **11**.
+- Dias con solape entre pasos: **1**.
+- Pasos con mas actividad: 10 Use Case Realization (1d/1c); 2 Domain Model (1d/1c); 8 Logical View packages (1d/1c)
+
 ## Top pasos por actividad
 
 | Iteracion | Paso | Nombre | Dias con commits | Commits | Span | Confianza |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- |
 | E1 | 10 | Use Case Realization | 1 | 2 | 1 | Alta |
 | E2 | 1 | Iteration Plan | 1 | 2 | 1 | Alta |
-| E2 | 9B | Scenario design | 1 | 1 | 1 | Alta |
-| E1 | 2 | Domain Model | 1 | 1 | 1 | Alta |
-| E5 | 17 | Cycle close | 1 | 1 | 1 | Alta |
-| E2 | 3 | SSDs | 1 | 1 | 1 | Media |
-| E5 | 13 | SW Architecture | 1 | 1 | 1 | Media |
 | E4 | 7 | Architectural Analysis | 1 | 1 | 1 | Media |
+| E1 | 4 | Operation Contracts | 1 | 1 | 1 | Alta |
+| E6 | 8 | Logical View packages | 1 | 1 | 1 | Media |
+| E1 | 2 | Domain Model | 1 | 1 | 1 | Alta |
+| E5 | 13 | SW Architecture | 1 | 1 | 1 | Media |
+| E2 | 9B | Scenario design | 1 | 1 | 1 | Alta |
 
 ## Mapa de calor por fecha
 
@@ -128,11 +136,22 @@
 | E5 | 8 |  |  | X |
 | E5 | 9A |  |  | X |
 | E5 | 9B |  |  | X |
+| E6 | 1 |  |  | X |
+| E6 | 10 |  |  | X |
+| E6 | 13 |  |  | X |
+| E6 | 17 |  |  | X |
+| E6 | 2 |  |  | X |
+| E6 | 3 |  |  | X |
+| E6 | 4 |  |  | X |
+| E6 | 7 |  |  | X |
+| E6 | 8 |  |  | X |
+| E6 | 9A |  |  | X |
+| E6 | 9B |  |  | X |
 
 ## Metricas de agente
 
 - Gate rechazados: **0**.
-- Errores de validador: **0**.
+- Errores de validador: **107**.
 - Rutas atras: **0**.
 - Cambios de test tras aprobacion: **0**.
 - Cambios de feature tras aprobacion: **0**.
@@ -145,8 +164,8 @@
 - Hallazgos criticos: **0**.
 - Cobertura: **-**.
 - Duplicacion: **-**.
-- Bytes de state: **15357**.
-- Eventos registrados: **36**.
+- Bytes de state: **15388**.
+- Eventos registrados: **48**.
 
 | Paso | Gate rechazados | Errores de validador | Rutas atras | Cambios test | Cambios feature | Reopens | Mut score | Quality | Crit |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- | ---: |
@@ -158,7 +177,7 @@
 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 | 9A | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 | 9B | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
-| 10 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
+| 10 | 0 | 107 | 0 | 0 | 0 | 0 | - | - | 0 |
 | 13 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
@@ -191,11 +210,18 @@
 | E5 | 9B/10/13 | Exportacion de 55/55 SVG en .agents/out (0 fallos); UCR UC13/UC16 con 33 imagenes embebidas y 21/21 postcondiciones; design-consistency 0 errores/0 avisos (25 clasificadores, 38 DSD); validate_step --step 13 OK (10 checks). | evidence_ok |
 | E5 | 1/18 | Timebox E5 derivado de la estimacion calibrada (15.5 h -> 2 dias laborables: 2026-12-17..2026-12-18); cierre en 1 dia efectivo (-1 dia). | estimation_convention |
 | E5 | 17 | El commit de cycle close E5 (47791d4) incluye PASO 17 en el asunto y la regla de mensaje lo clasifica como paso 17 en el flow audit (mejora respecto a E3/E4). | process_improvement |
+| E6 | 0/1 | Ampliacion de alcance E6 antes del PASO 1: ademas de UC17/UC18 (full), el navegador anadio los 6 slices existentes UC10/UC03/UC01/UC04/UC15/UC05 para elevarlos a full; objetivo 18/18 UCs full. | scope_decision |
+| E6 | 9B/13/17 | Tailoring de E6: gates 13 y 17 con --allow-any (approved.12/approved.16 no aplicables); 20 DSD nuevos (14 upgrades + 6 UC17/UC18) y 10 operaciones E6 en PhaseDriver sin clases/paquetes nuevos; 6 package diagrams E6 sin aristas; 2 Process Views nuevos (18 total). | process_gap |
+| E6 | 9B/10/13 | Exportacion de 75/75 SVG en .agents/out (0 fallos); 8 UCR E6 con 103 imagenes embebidas y 78/78 postcondiciones; design-consistency 0 errores/0 avisos (25 clasificadores, 58 DSD); validate_step --step 13 OK (10 checks); PlantUML 18/18 process views. | evidence_ok |
+| E6 | 1/18 | Timebox E6 de 3 dias laborables derivado de 21.0 h de tareas calibradas (2026-12-17..2026-12-21); cierre real en 1 dia efectivo (-4 dias planificados, -2 dias laborables). | estimation_convention |
+| E6 | 17 | El commit de cycle close E6 (4a3ad1a) incluye PASO 17 en el asunto y se clasifica como paso 17; el commit de ampliacion de alcance (a9b32fb) queda unclassified en el flow audit. | process_improvement |
+| E6 | 18 | Cobertura cerrada 18/18 UCs full con 18 UCR y 206/206 postcondiciones verificadas; 6 slices elevados a full sin reabrir iteraciones cerradas y sin doble conteo en la media (counts_for_average false). | scope_completion |
+| E6 | 10 | La primera generacion de 8 UCR escribio enlaces de class diagram/SVG con prefijo duplicado (elvenforge.elvenforge...); validate_step registro 107 errores de telemetria antes de corregir el generador. Validacion final de los 8 UCR: 0 errores/0 avisos; las UCR persistidas resuelven 103/103 SVG y 78/78 postcondiciones. | telemetry_noise |
 
 ## Tooling y no clasificado
 
 - Commits de tooling: **1**.
-- Commits no clasificados: **7**.
+- Commits no clasificados: **8**.
 - Los commits de tooling no se usan para diagnosticar cuellos de botella de desarrollo.
 
 ## Hipotesis de mejora
@@ -222,4 +248,4 @@ Repetir la auditoria tras la siguiente iteracion cerrada y comparar mediana de d
 
 <!-- END GENERATED:flow-audit -->
 
-_Actualizado: 2026-12-17T14:59:33+01:00._
+_Actualizado: 2026-12-17T16:03:50+01:00._

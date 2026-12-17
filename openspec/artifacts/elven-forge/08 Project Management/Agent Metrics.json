@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "domain": "elven-forge",
-  "iteration": "E5",
+  "iteration": "E6",
   "summary": {
     "gate_rejections": 0,
-    "validator_errors": 0,
+    "validator_errors": 107,
     "routes_back": 0,
     "test_guard_failures": 0,
     "test_changes_after_approval": 0,
@@ -18,7 +18,7 @@
     "quality_critical": 0,
     "quality_coverage": null,
     "quality_duplication": null,
-    "state_read_bytes": 15357
+    "state_read_bytes": 15388
   },
   "steps": [
     {
@@ -168,7 +168,7 @@
     {
       "step": "10",
       "gate_rejections": 0,
-      "validator_errors": 0,
+      "validator_errors": 107,
       "routes_back": 0,
       "test_guard_failures": 0,
       "test_changes_after_approval": 0,
@@ -257,9 +257,9 @@
     }
   ],
   "events": {
-    "total": 36,
-    "first": "2026-12-17T14:35:42",
-    "last": "2026-12-17T14:59:07"
+    "total": 48,
+    "first": "2026-12-17T15:39:50",
+    "last": "2026-12-17T16:02:46"
   },
   "method": {
     "gate_rejections": "gate.py runs with ok=false",
