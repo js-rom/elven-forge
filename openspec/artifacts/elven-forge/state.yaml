@@ -29,15 +29,15 @@
 # --- Phase & Step Tracking ---
 
 phase: elaboration
-iteration: E4
+iteration: E5
 domain: elven-forge                            # project domain as defined in inception
 status: in_progress
 date: 2026-12-17
 
-current_step: 19
-last_approved_step: 18
-approved_steps: [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18]
-pending_steps: [19]
+current_step: 1
+last_approved_step: 0
+approved_steps: []
+pending_steps: [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -184,9 +184,9 @@ approvals:
     at: 2026-12-16T13:46:52
 
 # --- Iteration Scope ---
-scope: "E4: cover the next three pending use cases (UC12, UC14, UC15) to advance coverage from 10/18 to 13/18"
-summary: "Elaboration E4 step 19 in progress: Phase Close evaluation. Step 18 persisted: E4 ledger, history, flow audit and metrics closed; coverage 13/18 (<100%), phase remains in_progress."
-journal: "journal/E4"
+scope: "E5: cover the next three pending use cases (UC05, UC13, UC16) to advance coverage from 13/18 to 16/18 (scope subject to confirmation in step 1)"
+summary: "Elaboration E5 step 1 in progress: Iteration Plan for UC05, UC13 and UC16. E4 closed at 13/18 without phase close."
+journal: "journal/E5"
 
 # --- Artifact Lifecycle Tracking ---
 # Populated from schema.yaml at phase start.

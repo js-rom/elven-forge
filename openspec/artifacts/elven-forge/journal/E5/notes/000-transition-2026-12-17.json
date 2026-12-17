@@ -1,0 +1,13 @@
+{
+  "chars": 778,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E5",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "Transicion E4 -> E5 en fase elaboration tras evaluacion de PASO 19: cobertura E1-E4 13/18 (72.2%), no se cierra la fase; 5 UCs pendientes (UC05, UC13, UC16, UC17, UC18). E5 cubre como propuesta los 3 siguientes UC pendientes del ranking: UC05 Ejecutar la transicion, UC13 Portar el flujo a otro CLI y UC16 Publicar una version del framework; alcance y tipo de entrega pendientes de confirmacion en PASO 1. Si se confirma, quedan 2 UCs para E6+ (UC17, UC18). Estado: phase elaboration, iteration E5, status in_progress, current_step 1, last_approved_step 0, approved_steps [], pending_steps [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19], journal journal/E5. Se conservan los artefactos heredados en persisted. E4 permanece cerrada en ledger/history (11 commits, 1 dia efectivo).",
+  "source": "state.yaml + user decision",
+  "step": "0",
+  "token": "",
+  "type": "step-note"
+}
