@@ -18,6 +18,7 @@
 | E3 draft | 2026-12-17 | E3 delta scoped to S1-S3: Domain gains working-memory fields; JournalIndex and ArtifactIndex added; trace rows for UC04, UC07 and UC09 updated. | js-rom |
 | E4 draft | 2026-12-17 | E4 delta scoped to S1-S3: FlowMap, FlowManifest, SeedMirror, ParityCheck, ParityFinding, MethodRevision and Installation added; trace rows for UC12, UC14 and UC15 updated. | js-rom |
 | E5 draft | 2026-12-17 | E5 delta scoped to S1-S3: Transition, DeliveryStep, DeliveryRecord, Command, Subagent, PortabilityCheck and Publication added; trace rows for UC05, UC13 and UC16 updated. | js-rom |
+| E6 draft | 2026-12-17 | E6 delta scoped to S1-S2: ProcessStatus and ApprovalEvidence added for UC17 and UC18; trace rows for UC17 and UC18 added; slice upgrades reuse existing concepts. | js-rom |
 
 ## Modeling Goal
 
@@ -55,6 +56,8 @@ are listed with their evidence.
 | E5-1 | Transition is declared as a phase but v1 defines no transition manifest or step contracts; deployment, migration, training and stabilization remain delivery steps with approval and evidence per step, and the flow stays TBD (EP-005). | `docs/flow/transition.md`; `02 Requirements/use-cases/UC05 Ejecutar la transición.md`; `docs/03-how-it-runs.md` |
 | E5-2 | Porting the method to another CLI maps commands, skills and subagents to an Adapter and a PortabilityCheck verifies that steps execute with the same Contract as the reference adapter; step contracts do not change per CLI. | `adapters/opencode.md`; `skills/up-elaboration/SKILL.md`; `docs/03-how-it-runs.md` |
 | E5-3 | Publication declares a coherent, reproducible MethodRevision for third parties: parity must be green and the iteration closed with its ledger/history evidence, leaving one tagged revision that consumers can use. | `docs/git-submodules.md`; `scripts/check_parity.py`; `skills/elaboration-history/SKILL.md`; `02 Requirements/use-cases/UC16 Publicar una versión del framework.md` |
+| E6-1 | Process status is a derived read-only view of the active domain: phase, iteration, active and pending steps and pending artifacts; with several active domains the active one is named and the others are listed without changing the selection or mutating state. | `skills/storage/SKILL.md`; `templates/state.template.yaml`; `scripts/paths.py`; `02 Requirements/use-cases/UC17 Consultar el estado del proceso.md` |
+| E6-2 | Approval evidence is a consultable read-only record that combines Approval entries (phase, step, canonical token, date) with related journal decisions; it is derived on read from approvals and journal indexes, never reconstructed from memory or mutated. | `templates/state.template.yaml`; `scripts/build_index.py`; `02 Requirements/use-cases/UC18 Consultar la evidencia de aprobaciones.md` |
 
 ## General Model
 
@@ -110,6 +113,14 @@ package "Proceso" {
   class DeliveryStep {
     + kind
     + status
+  }
+  class ProcessStatus {
+    + activeDomain
+    + phase
+    + iteration
+    + activeStep
+    + pendingSteps
+    + pendingArtifacts
   }
 }
 
@@ -181,6 +192,13 @@ package "Memoria" {
   class DeliveryRecord {
     + summary
     + recordedAt
+  }
+  class ApprovalEvidence {
+    + phase
+    + step
+    + token
+    + approvedAt
+    + journalEntries
   }
 }
 
@@ -265,6 +283,9 @@ Phase "1" -- "0..1" Transition : se ejecuta en
 Domain "1" *-- "0..1" Transition : ejecuta
 Transition "1" *-- "1..*" DeliveryStep : conduce
 DeliveryStep "1" -- "0..*" Approval : requiere
+ProcessStatus "*" --> "1" Domain : describe
+ProcessStatus "*" --> "0..1" Step : paso en curso
+ProcessStatus "1" -- "0..*" Artifact : pendientes
 
 Skill "0..*" -- "0..*" Contract : aplica
 Adapter "1" -- "0..*" Skill : expone
@@ -303,6 +324,9 @@ ArtifactIndex "1" o-- "0..*" JournalEntry : enlaza
 Transition "1" -- "0..1" DeliveryRecord : deja constancia
 Domain "1" *-- "0..*" DeliveryRecord : conserva
 DeliveryStep "1" o-- "0..*" Evidence : respalda con
+ApprovalEvidence "*" --> "1" Domain : pertenece a
+ApprovalEvidence "*" --> "1" Approval : expone
+ApprovalEvidence "*" o-- "0..*" JournalEntry : decisiones
 Schema "1" -- "0..*" ParityCheck : se verifica con
 SeedMirror "1" -- "0..*" ParityCheck : se compara en
 FlowManifest "0..1" -- "0..*" ParityCheck : se valida con
@@ -366,6 +390,14 @@ package "Proceso" {
     + kind
     + status
   }
+  class ProcessStatus {
+    + activeDomain
+    + phase
+    + iteration
+    + activeStep
+    + pendingSteps
+    + pendingArtifacts
+  }
 }
 Phase "1" *-- "1..*" Iteration
 Phase "1" *-- "1..*" Step : ordena
@@ -378,6 +410,7 @@ FlowMap "1" -- "1" FlowManifest : refleja
 Phase "1" -- "0..1" Transition : se ejecuta en
 Transition "1" *-- "1..*" DeliveryStep : conduce
 DeliveryStep "1" -- "0..*" Approval : requiere
+ProcessStatus "*" --> "0..1" Step : paso en curso
 Step "1" *-- "0..*" Gate : declara
 Gate "1" *-- "0..*" Approval : se registra como
 Approval "*" --> "1" Step : aprueba
@@ -458,9 +491,18 @@ package "Memoria" {
     + summary
     + recordedAt
   }
+  class ApprovalEvidence {
+    + phase
+    + step
+    + token
+    + approvedAt
+    + journalEntries
+  }
 }
 Domain "1" --> "1" Schema : usa
 Domain "1" *-- "0..*" DeliveryRecord : conserva
+ApprovalEvidence "*" --> "1" Domain : pertenece a
+ApprovalEvidence "*" o-- "0..*" JournalEntry : decisiones
 Schema "1" -- "0..1" SeedMirror : se distribuye como
 Domain "1" *-- "0..*" Artifact : registra
 Domain "1" *-- "0..*" JournalEntry : registra
@@ -583,6 +625,8 @@ Installation "1" --> "1" MethodRevision : fija
 | UC14 | Schema, SeedMirror, FlowMap, FlowManifest, ParityCheck, ParityFinding, Evidence | I15, I21, I22, I36, I38, I39 | Validación Semantics, Memoria Semantics |
 | UC15 | Installation, MethodRevision, Domain, Schema, SeedMirror, Skill, Adapter | I21, I24, I40, I41 | Extensión Semantics, Memoria Semantics |
 | UC16 | MethodRevision, Publication, ParityCheck, Iteration, Ledger, Evidence, Schema, SeedMirror | I8, I21, I39, I45, I46 | Extensión Semantics, Validación Semantics, Memoria Semantics |
+| UC17 | Domain, Router, ProcessStatus, Phase, Iteration, Step, Artifact | I9, I25, I26, I30, I47 | Proceso Semantics, Memoria Semantics |
+| UC18 | Domain, ApprovalEvidence, Approval, JournalEntry, JournalIndex, Evidence | I5, I13, I14, I35, I48 | Proceso Semantics, Memoria Semantics |
 
 ## Validation Checklist
 

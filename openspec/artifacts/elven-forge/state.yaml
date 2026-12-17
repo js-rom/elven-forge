@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-17
 
-current_step: 2
-last_approved_step: 1
-approved_steps: [1]
-pending_steps: [2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]
+current_step: 3
+last_approved_step: 2
+approved_steps: [1, 2]
+pending_steps: [3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -185,7 +185,7 @@ approvals:
 
 # --- Iteration Scope ---
 scope: "E6: cover pending UC17 and UC18 (full) and upgrade slice UCs UC10, UC03, UC01, UC04, UC15 and UC05 to full to advance coverage from 16/18 to 18/18"
-summary: "Elaboration E6 step 2 in progress: Domain Model. Step 1 persisted: 05 E6 Plan (8 UCs: UC17, UC18 full + six slice-to-full upgrades), ranking revision and E6 ledger record open."
+summary: "Elaboration E6 step 3 in progress: SSDs for UC17 and UC18. Step 2 persisted: Domain Model/Semantics/Invariants E6 delta (E6-1..E6-2, I47-I48)."
 journal: "journal/E6"
 
 # --- Artifact Lifecycle Tracking ---

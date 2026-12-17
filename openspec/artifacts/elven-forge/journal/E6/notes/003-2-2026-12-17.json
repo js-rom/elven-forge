@@ -1,0 +1,13 @@
+{
+  "chars": 1119,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E6",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 2 aprobado con 'OK PASO 2' (iteracion E6). Persistido delta E6 de Domain Model, Domain Semantics y Domain Invariants para UC17 y UC18. Nuevos conceptos: ProcessStatus (vista read-only del dominio activo: phase, iteration, activeStep, pendingSteps, pendingArtifacts y distincion del activo frente a otros dominios) y ApprovalEvidence (registro consultable de aprobaciones con phase, step, token, fecha y decisiones del journal). Decisiones E6-1 y E6-2 anadidas al Domain Model; invariantes I47-I48 (consulta de estado read-only sin mutar seleccion/estado; evidencia de aprobaciones consultable derivada en lectura sin mutar approvals, journal ni estado); trace rows UC17/UC18 anadidas; semantica de Proceso/Memoria y nota de upgrades slice->full sin cambiar contratos ni eliminar TBD EP-005. Validacion: validate_step --step 2 OK (14 checks headings/plantuml/table_columns/links/registry_table 0 errores/0 avisos); PlantUML checkonly 5/5 bloques del Domain Model. Estado: current_step 3, last_approved_step 2, approved_steps [1, 2], pending [3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]. Cobertura 16/18, esperada 18/18.",
+  "source": "gate.py + state.yaml + validate_step.py + plantuml checkonly",
+  "step": "2",
+  "token": "OK 2",
+  "type": "step-note"
+}

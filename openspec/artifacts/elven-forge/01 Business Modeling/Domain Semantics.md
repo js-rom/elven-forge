@@ -22,13 +22,14 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
 | E3 draft | 2026-12-17 | E3 delta scoped to S1-S3: active step lifecycle, construction phase gap, working memory, derived indexes and recovery meaning. | js-rom |
 | E4 draft | 2026-12-17 | E4 delta scoped to S1-S3: flow map/manifest meaning, seed mirror, parity check and findings, method revision and installation/update semantics. | js-rom |
 | E5 draft | 2026-12-17 | E5 delta scoped to S1-S3: transition delivery meaning, adapter portability and publication of a method revision. | js-rom |
+| E6 draft | 2026-12-17 | E6 delta scoped to S1-S2: read-only process status view and approval evidence record; slice upgrades reuse existing semantics. | js-rom |
 
 ## Related Invariants
 
 | Section | Related invariants |
 | :--- | :--- |
-| Proceso Semantics | I1, I2, I3, I4, I5, I6, I7, I8, I28, I30, I31, I36, I42, I43 |
-| Memoria Semantics | I9, I10, I11, I12, I13, I14, I15, I16, I17, I25, I26, I27, I29, I32, I33, I34, I35, I38, I43 |
+| Proceso Semantics | I1, I2, I3, I4, I5, I6, I7, I8, I28, I30, I31, I36, I42, I43, I47 |
+| Memoria Semantics | I9, I10, I11, I12, I13, I14, I15, I16, I17, I25, I26, I27, I29, I32, I33, I34, I35, I38, I43, I47, I48 |
 | Validación Semantics | I18, I19, I20, I21, I22, I36, I37, I38, I39 |
 | Extensión Semantics | I23, I24, I40, I41, I44, I45, I46 |
 
@@ -57,6 +58,8 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
 - **Inception closure** means the phase hands over to elaboration only after every approved artifact of its batch is verified persisted; an incomplete batch blocks the closure (I28).
 
 - **Transition and DeliveryStep**: Transition is the delivery preparation of built software; it conducts delivery steps for deployment, migration, training and stabilization, each requiring its own approval and evidence before a DeliveryRecord states what was delivered. v1 has no transition manifest or step contracts, so it offers no executable steps until EP-005 (I42, I43).
+
+- **ProcessStatus** is the read-only answer to where the work is: it reports the active domain, phase, iteration, active and pending steps and pending artifacts; with several active domains it names the active one and lists the others without changing the selection or mutating state (I47).
 
 ## Memoria Semantics
 
@@ -97,6 +100,8 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
 
 - **DeliveryRecord** is the record of what was delivered in a transition; the domain keeps it as memory backed by the approvals and evidence of the delivery steps (I43).
 
+- **ApprovalEvidence** is the consultable audit record of approvals: for each approved step it exposes phase, step, canonical token, date and related journal decisions; it is derived on read and never mutates approvals, journal or state (I48).
+
 ## Validación Semantics
 
 - **Check** is a declared validation rule. It is attached to a step or shared by an artifact definition,
@@ -128,6 +133,8 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
 
 - **Adapter porting** maps the commands, skills and subagents of a CLI to an Adapter; a PortabilityCheck verifies that every step executes with the same Contract as the reference adapter, without changing step contracts per CLI (I23, I44).
 - **Publication** declares that a MethodRevision is ready for third parties: it requires green parity and a closed iteration with ledger and history evidence and leaves a tagged revision for consumer projects; it is not a file copy (I45, I46).
+
+- **Slice-to-full upgrades** reuse the existing SSD, Operation Contracts and Process Views of the slice; completing DSD and UCR adds design traceability without changing the original contract identifiers or removing TBD markers that still depend on EP-005.
 
 ## Validation Checklist
 
