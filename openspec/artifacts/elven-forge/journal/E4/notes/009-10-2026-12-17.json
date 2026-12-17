@@ -1,0 +1,13 @@
+{
+  "chars": 889,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E4",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 10 aprobado con 'OK PASO 10' (iteracion E4). Persistidos UCR UC12 Extender el flujo (4 escenarios, 13/13 postcondiciones, 20 imagenes SVG) y UCR UC14 Verificar la paridad del metodo (3 escenarios, 9/9 postcondiciones, 19 imagenes SVG). Cada UCR incluye Revision History, Goal, Inputs and References con enlaces de texto plano a DSD/class diagrams, Scenario Mapping, realizaciones por escenario con DSD y class diagrams SVG embebidos, checklist de postcondiciones y Consolidated Design Class View. UC15 slice sin UCR. Validacion: validate_step --step 10 ok en ambos UCR; checks de headings y links 0 errores/0 avisos; 0 imagenes SVG ausentes; cobertura 22/22 postcondiciones (UC12 13, UC14 9). Estado: current_step 13, last_approved_step 10, approved_steps [1, 2, 3, 4, 7, 8, 9A, 9B, 10], pending [13, 17, 18, 19]. Pasos 11 y 12 omitidos por tailoring. Cobertura 10/18, esperada 13/18.",
+  "source": "gate.py + state.yaml + validate_step.py",
+  "step": "10",
+  "token": "OK 10",
+  "type": "step-note"
+}
