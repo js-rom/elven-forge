@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-17
 
-current_step: 9B
-last_approved_step: 9A
-approved_steps: [1, 2, 3, 4, 7, 8, 9A]
-pending_steps: [9B, 10, 13, 17, 18, 19]
+current_step: 10
+last_approved_step: 9B
+approved_steps: [1, 2, 3, 4, 7, 8, 9A, 9B]
+pending_steps: [10, 13, 17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -185,7 +185,7 @@ approvals:
 
 # --- Iteration Scope ---
 scope: "E2: cover the top three pending use cases (S1 UC08, S2 UC02, S3 UC01) to advance coverage from 4/18 to 7/18"
-summary: "Elaboration E2 step 9B in progress: DSD and class diagram deltas for S1 UC08 and S2 UC02. Step 9A persisted: transition map with 44/44 postconditions and operation registry."
+summary: "Elaboration E2 step 10 in progress: Use Case Realization for UC08 and UC02. Step 9B persisted: 9 DSD, 4 class diagram deltas (CheckEngine new) and 9A section 7."
 journal: "journal/E2"
 
 # --- Artifact Lifecycle Tracking ---
@@ -319,21 +319,21 @@ artifacts:
       path: 03 Design/Logical View/DSD UC{{#}} {{use-case.name}} - S{{scenario.#}}.sequenceDiagram.plantuml
       status: persisted
       created_at_step: 9B
-      refined_at_steps: []
+      refined_at_steps: [9B]
       depends_on: [System Sequence Diagram, Operation Contracts, Glossary]
 
     - id: Logical View Class Diagram
       path: 03 Design/Logical View/{{fully.qualified.package}}.classDiagram.plantuml
       status: persisted
       created_at_step: 9B
-      refined_at_steps: []
+      refined_at_steps: [9B]
       depends_on: [Supplementary Specification, Use Case Model, Design Sequence Diagram]
 
     - id: Domain-to-Design Transition Map
       path: 03 Design/Logical View/{{#}} {Iteration} domain-to-design-transition.md
       status: persisted
       created_at_step: 9A
-      refined_at_steps: [9A]
+      refined_at_steps: [9A, 9B]
       depends_on: [Domain Model, System Sequence Diagram, Operation Contracts]
 
     - id: Use Case Realization

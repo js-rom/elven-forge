@@ -1,0 +1,9 @@
+@startuml DSD_UC08_S4
+title DSD - UC08 Gestionar los dominios del repositorio - S4 DOMINIO ACTIVO AMBIGUO
+
+participant "paths : DomainPaths\n(elvenforge.execution.paths)" as DomainPaths
+
+[-> DomainPaths : resolveActiveDomain()
+DomainPaths -> DomainPaths : checkDomainEntry(router, domain)
+DomainPaths -->] : activeDomainRequired(registeredDomains)
+@enduml

@@ -1,0 +1,13 @@
+@startuml DSD_UC08_S5
+title DSD - UC08 Gestionar los dominios del repositorio - S5 PIN DE SESION DESCONOCIDO
+
+participant "paths : DomainPaths\n(elvenforge.execution.paths)" as DomainPaths
+participant "pin : SessionPin\n(elvenforge.execution.paths)" as SessionPin
+
+[-> DomainPaths : resolveActiveDomain(sessionId)
+DomainPaths -> SessionPin : current()
+activate SessionPin
+SessionPin --> DomainPaths : binding
+deactivate SessionPin
+DomainPaths -->] : unknownSessionBinding(sessionId)
+@enduml

@@ -11,6 +11,17 @@ package "elvenforge.execution.paths" {
     + artifactsRoot(domainDir): String
     + schemaPath(schema): String
     + resolveArtifactPath(domainDir, path): String
+    ' NEW in E2 operations
+    + registerDomain(domain, configPath): String
+    + listDomains(): List<String>
+    + selectActiveDomain(domain): String
+    + resolveActiveDomain(): String
+    + resolveActiveDomain(sessionId): String
+    + validateDomainConfig(domain, configPath): boolean
+    + resolveDomainPaths(domain): String
+    + resolveDomainFromRouter(domain): String
+    + registerRouterEntry(domain, configPath): boolean
+    + checkDomainEntry(router, domain): boolean
   }
 
   class SessionPin {

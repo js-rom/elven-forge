@@ -159,6 +159,32 @@
 | UC02 `validateArtifact(step, artifact)` (include UC10) | `CheckEngine.validateArtifact` | `CheckEngine` (reused UC10) |
 | UC01 `startProject(idea, context)` | `PhaseDriver.startProject` | `PhaseDriver` (new E2) |
 
+## 7. Design Operations NEW in E2
+
+| Design Operation | Class | Package | Scenario / Registry Use |
+| :--- | :--- | :--- | :--- |
+| `registerDomain(domain, configPath)` | `DomainPaths` | `elvenforge.execution.paths` | UC08 S1/S3 |
+| `listDomains()` | `DomainPaths` | `elvenforge.execution.paths` | UC08 S1 |
+| `selectActiveDomain(domain)` | `DomainPaths` | `elvenforge.execution.paths` | UC08 S2 |
+| `resolveActiveDomain()` | `DomainPaths` | `elvenforge.execution.paths` | UC08 S4 |
+| `resolveActiveDomain(sessionId)` | `DomainPaths` | `elvenforge.execution.paths` | UC08 S5 |
+| `validateDomainConfig(domain, configPath)` | `DomainPaths` | `elvenforge.execution.paths` | UC08 S1/S3 (self) |
+| `resolveDomainPaths(domain)` | `DomainPaths` | `elvenforge.execution.paths` | UC08 S1/S2 (self) |
+| `resolveDomainFromRouter(domain)` | `DomainPaths` | `elvenforge.execution.paths` | UC08 S2 (self) |
+| `registerRouterEntry(domain, configPath)` | `DomainPaths` | `elvenforge.execution.paths` | UC08 S1 (self) |
+| `checkDomainEntry(router, domain)` | `DomainPaths` | `elvenforge.execution.paths` | UC08 S4 (self) |
+| `startProject(idea, context)` | `PhaseDriver` | `elvenforge.orchestration.phases` | UC01 S1-S3 (9A registry) |
+| `startInception(domain)` | `PhaseDriver` | `elvenforge.orchestration.phases` | UC02 S1 |
+| `persistBatch(artifacts)` | `PhaseDriver` | `elvenforge.orchestration.phases` | UC02 S1/S4 |
+| `closeInception(domain)` | `PhaseDriver` | `elvenforge.orchestration.phases` | UC02 S1 |
+| `resolveCurrentStep(state)` | `PhaseDriver` | `elvenforge.orchestration.phases` | UC02 S1 (self) |
+| `startIteration(phase)` | `StateDocument` | `elvenforge.storage.conventions` | UC02 S1 |
+| `completeIteration()` | `StateDocument` | `elvenforge.storage.conventions` | UC02 S1 |
+| `registerIteration(iteration)` | `LedgerDocument` | `elvenforge.storage.conventions` | UC02 S1 |
+| `validateArtifact(step, artifact)` | `CheckEngine` (NEW in E2 class) | `elvenforge.execution.validation` | UC02 S3 |
+| `locateArtifact(step, artifact)` | `CheckEngine` | `elvenforge.execution.validation` | UC02 S3 (self) |
+| `applyChecks(artifact, checks)` | `CheckEngine` | `elvenforge.execution.validation` | UC02 S3 (self) |
+
 ## Validation Checklist
 
 - [x] Every domain concept in scope mapped to a software class/interface
@@ -171,4 +197,5 @@
 - [x] Transformation consistent with package boundaries from step 8
 - [x] Traceability preserved from design elements back to domain concepts
 - [x] Method signatures, algorithms, and implementation details are absent
+- [x] New design operations in E2 are marked `NEW in E2` in class diagrams and recorded in section 7
 

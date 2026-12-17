@@ -1,0 +1,14 @@
+@startuml DSD_UC02_S3
+title DSD - UC02 Ejecutar la fase de inception - S3 CHECK INCUMPLIDO
+
+participant "engine : CheckEngine\n(elvenforge.execution.validation)" as CheckEngine
+
+[-> CheckEngine : validateArtifact(step, artifact)
+CheckEngine -> CheckEngine : locateArtifact(step, artifact)
+CheckEngine -> CheckEngine : applyChecks(artifact, checks)
+CheckEngine -->] : validationResult(errors, warnings)
+
+[-> CheckEngine : validateArtifact(step, correctedArtifact)
+CheckEngine -> CheckEngine : applyChecks(correctedArtifact, checks)
+CheckEngine -->] : validationResult(noErrors, warnings)
+@enduml

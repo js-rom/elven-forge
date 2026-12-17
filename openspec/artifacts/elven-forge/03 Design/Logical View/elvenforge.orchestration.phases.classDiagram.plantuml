@@ -7,8 +7,21 @@ package "elvenforge.orchestration.phases" {
     - paths: DomainPaths
     - approvals: ApprovalRegistry
     - index: ArtifactIndex
+    - schema: SchemaCatalog
+    - state: StateDocument
+    - ledger: LedgerDocument
+    - journal: JournalRecord
+    - journalIndex: JournalIndex
+    - validation: CheckEngine
+    - contracts: ContractDocument
     + persistStep(step, artifacts): boolean
     + approveStep(token): boolean
+    ' NEW in E2 operations
+    + startProject(idea, context): String
+    + startInception(domain): String
+    + persistBatch(artifacts): String
+    + closeInception(domain): String
+    + resolveCurrentStep(state): String
   }
 
 }
@@ -16,4 +29,11 @@ package "elvenforge.orchestration.phases" {
 PhaseDriver ..> DomainPaths
 PhaseDriver ..> ApprovalRegistry
 PhaseDriver ..> ArtifactIndex
+PhaseDriver ..> SchemaCatalog
+PhaseDriver ..> StateDocument
+PhaseDriver ..> LedgerDocument
+PhaseDriver ..> JournalRecord
+PhaseDriver ..> JournalIndex
+PhaseDriver ..> CheckEngine
+PhaseDriver ..> ContractDocument
 @enduml

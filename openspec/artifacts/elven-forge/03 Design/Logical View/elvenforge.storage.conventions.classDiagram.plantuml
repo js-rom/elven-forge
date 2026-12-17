@@ -26,6 +26,9 @@ package "elvenforge.storage.conventions" {
     + markPersisted(artifact): void
     + save(): void
     + journalDir(): String
+    ' NEW in E2 operations
+    + startIteration(phase): String
+    + completeIteration(): void
   }
 
   class ApprovalRecord {
@@ -70,6 +73,8 @@ package "elvenforge.storage.conventions" {
     - iterations: List<String>
     + recordFor(iteration): String
     + closeIteration(iteration): void
+    ' NEW in E2 operation
+    + registerIteration(iteration): void
   }
 
 }

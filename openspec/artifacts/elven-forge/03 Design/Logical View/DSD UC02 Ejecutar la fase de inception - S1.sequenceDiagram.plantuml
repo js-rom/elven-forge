@@ -1,0 +1,63 @@
+@startuml DSD_UC02_S1
+title DSD - UC02 Ejecutar la fase de inception - S1 FLUJO PRINCIPAL DE INCEPTION
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "paths : DomainPaths\n(elvenforge.execution.paths)" as DomainPaths
+participant "schema : SchemaCatalog\n(elvenforge.storage.schema)" as SchemaCatalog
+participant "state : StateDocument\n(elvenforge.storage.conventions)" as StateDocument
+participant "ledger : LedgerDocument\n(elvenforge.storage.conventions)" as LedgerDocument
+participant "engine : CheckEngine\n(elvenforge.execution.validation)" as CheckEngine
+participant "registry : ApprovalRegistry\n(elvenforge.execution.gates)" as ApprovalRegistry
+participant "artifact : ArtifactRecord\n(elvenforge.storage.conventions)" as ArtifactRecord
+participant "journal : JournalRecord\n(elvenforge.storage.conventions)" as JournalRecord
+participant "jindex : JournalIndex\n(elvenforge.storage.conventions)" as JournalIndex
+participant "index : ArtifactIndex\n(elvenforge.execution.indexing)" as ArtifactIndex
+participant "contract : ContractDocument\n(elvenforge.method.contracts)" as ContractDocument
+
+[-> PhaseDriver : startInception(domain)
+PhaseDriver -> DomainPaths : resolveDomain(domain)
+DomainPaths --> PhaseDriver : domainDir
+PhaseDriver -> SchemaCatalog : schemaPath()
+SchemaCatalog --> PhaseDriver : schemaPath
+PhaseDriver -> StateDocument : startIteration(phase)
+StateDocument --> PhaseDriver : iterationId
+PhaseDriver -> LedgerDocument : registerIteration(iteration)
+PhaseDriver -> PhaseDriver : resolveCurrentStep(state)
+PhaseDriver -->] : currentStep(step, contract)
+
+loop por cada paso de inception
+  PhaseDriver -> CheckEngine : validateArtifact(step, artifact)
+  CheckEngine --> PhaseDriver : validationResult
+  PhaseDriver -> ApprovalRegistry : normalizeToken(token)
+  ApprovalRegistry --> PhaseDriver : canonical
+  PhaseDriver -> ApprovalRegistry : checkOrder(token, state)
+  ApprovalRegistry --> PhaseDriver : true
+  PhaseDriver -> ApprovalRegistry : recordApproval(phase, step, token, state)
+  ApprovalRegistry --> PhaseDriver : approval
+  PhaseDriver -> StateDocument : appendApproval(approval)
+  PhaseDriver -> StateDocument : advanceStep(step)
+end
+
+[-> PhaseDriver : persistBatch(artifacts)
+loop por cada artifact aprobado
+  PhaseDriver -> DomainPaths : resolveArtifactPath(domainDir, path)
+  DomainPaths -> SchemaCatalog : pathTemplate(artifactId)
+  SchemaCatalog --> DomainPaths : template
+  PhaseDriver -> ArtifactRecord : markPersisted()
+end
+PhaseDriver -> JournalRecord : create(step, evidence)
+PhaseDriver -> JournalIndex : rebuild()
+PhaseDriver -> StateDocument : save()
+PhaseDriver -> ArtifactIndex : verifyBatch(step, state)
+ArtifactIndex --> PhaseDriver : batchComplete
+PhaseDriver -->] : batchPersisted(writtenPaths, batchComplete)
+
+[-> PhaseDriver : closeInception(domain)
+PhaseDriver -> LedgerDocument : closeIteration(iteration)
+PhaseDriver -> JournalRecord : create(step, evidence)
+PhaseDriver -> ContractDocument : rules()
+ContractDocument --> PhaseDriver : handoffRules
+PhaseDriver -> StateDocument : completeIteration()
+PhaseDriver -> StateDocument : save()
+PhaseDriver -->] : inceptionClosed(handoffContract)
+@enduml

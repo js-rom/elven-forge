@@ -1,0 +1,19 @@
+@startuml elvenforge.execution.validation.classDiagram
+allow_mixing
+
+package "elvenforge.execution.validation" {
+
+  ' NEW in E2 class
+  class CheckEngine {
+    - checks: FlowManifest
+    + validateArtifact(step, artifact): String
+    + locateArtifact(step, artifact): String
+    + applyChecks(artifact, checks): String
+  }
+
+}
+
+CheckEngine ..> FlowManifest
+CheckEngine ..> ArtifactRecord
+CheckEngine ..> StateDocument
+@enduml

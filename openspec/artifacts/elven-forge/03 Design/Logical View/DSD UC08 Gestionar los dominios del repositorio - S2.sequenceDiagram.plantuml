@@ -1,0 +1,20 @@
+@startuml DSD_UC08_S2
+title DSD - UC08 Gestionar los dominios del repositorio - S2 CAMBIO DE DOMINIO ACTIVO
+
+participant "paths : DomainPaths\n(elvenforge.execution.paths)" as DomainPaths
+participant "pin : SessionPin\n(elvenforge.execution.paths)" as SessionPin
+participant "schema : SchemaCatalog\n(elvenforge.storage.schema)" as SchemaCatalog
+
+[-> DomainPaths : selectActiveDomain(domain)
+DomainPaths -> DomainPaths : resolveDomainFromRouter(domain)
+DomainPaths -> SchemaCatalog : schemaPath()
+activate SchemaCatalog
+SchemaCatalog --> DomainPaths : schemaPath
+deactivate SchemaCatalog
+DomainPaths -> SessionPin : set(domain)
+activate SessionPin
+SessionPin --> DomainPaths : activeDomain
+deactivate SessionPin
+DomainPaths -> DomainPaths : resolveDomainPaths(domain)
+DomainPaths -->] : activeDomainChanged(domain, statePath, journalDir, artifactsRoot)
+@enduml

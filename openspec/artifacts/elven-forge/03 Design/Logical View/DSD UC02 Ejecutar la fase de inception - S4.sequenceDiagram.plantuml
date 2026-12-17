@@ -1,0 +1,24 @@
+@startuml DSD_UC02_S4
+title DSD - UC02 Ejecutar la fase de inception - S4 LOTE DE PERSISTENCIA INCOMPLETO
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "paths : DomainPaths\n(elvenforge.execution.paths)" as DomainPaths
+participant "schema : SchemaCatalog\n(elvenforge.storage.schema)" as SchemaCatalog
+participant "artifact : ArtifactRecord\n(elvenforge.storage.conventions)" as ArtifactRecord
+participant "journal : JournalRecord\n(elvenforge.storage.conventions)" as JournalRecord
+participant "jindex : JournalIndex\n(elvenforge.storage.conventions)" as JournalIndex
+participant "state : StateDocument\n(elvenforge.storage.conventions)" as StateDocument
+participant "index : ArtifactIndex\n(elvenforge.execution.indexing)" as ArtifactIndex
+
+[-> PhaseDriver : persistBatch(artifacts)
+PhaseDriver -> DomainPaths : resolveArtifactPath(domainDir, path)
+DomainPaths -> SchemaCatalog : pathTemplate(artifactId)
+SchemaCatalog --> DomainPaths : template
+PhaseDriver -> ArtifactRecord : markPersisted()
+PhaseDriver -> JournalRecord : create(step, evidence)
+PhaseDriver -> JournalIndex : rebuild()
+PhaseDriver -> StateDocument : save()
+PhaseDriver -> ArtifactIndex : verifyBatch(step, state)
+ArtifactIndex --> PhaseDriver : pendingArtifacts
+PhaseDriver -->] : incompleteBatch(pendingArtifacts)
+@enduml

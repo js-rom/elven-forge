@@ -1,0 +1,24 @@
+@startuml DSD_UC08_S1
+title DSD - UC08 Gestionar los dominios del repositorio - S1 ALTA Y CONSULTA DE DOMINIO
+
+participant "paths : DomainPaths\n(elvenforge.execution.paths)" as DomainPaths
+participant "config : DomainConfig\n(elvenforge.storage.conventions)" as DomainConfig
+participant "schema : SchemaCatalog\n(elvenforge.storage.schema)" as SchemaCatalog
+
+[-> DomainPaths : registerDomain(domain, configPath)
+DomainPaths -> DomainPaths : validateDomainConfig(domain, configPath)
+DomainPaths -> SchemaCatalog : schemaPath()
+activate SchemaCatalog
+SchemaCatalog --> DomainPaths : schemaPath
+deactivate SchemaCatalog
+DomainPaths -> DomainPaths : registerRouterEntry(domain, configPath)
+DomainPaths -> DomainPaths : resolveDomainPaths(domain)
+DomainPaths -> DomainConfig : artifactsRoot()
+activate DomainConfig
+DomainConfig --> DomainPaths : artifactsRoot
+deactivate DomainConfig
+DomainPaths -->] : domainRegistered(domain, statePath, journalDir, artifactsRoot)
+
+[-> DomainPaths : listDomains()
+DomainPaths -->] : registeredDomains(domains, activeDomain)
+@enduml

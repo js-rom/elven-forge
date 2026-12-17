@@ -1,0 +1,13 @@
+@startuml DSD_UC02_S2
+title DSD - UC02 Ejecutar la fase de inception - S2 GATE RECHAZADO
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "registry : ApprovalRegistry\n(elvenforge.execution.gates)" as ApprovalRegistry
+
+[-> PhaseDriver : approveStep(token)
+PhaseDriver -> ApprovalRegistry : isValidToken(token)
+ApprovalRegistry --> PhaseDriver : true
+PhaseDriver -> ApprovalRegistry : normalizeToken(token)
+ApprovalRegistry --> PhaseDriver : canonical
+PhaseDriver -->] : invalidToken(expectedToken)
+@enduml

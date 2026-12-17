@@ -1,0 +1,9 @@
+@startuml DSD_UC08_S3
+title DSD - UC08 Gestionar los dominios del repositorio - S3 CONFIGURACION DE DOMINIO INVALIDA
+
+participant "paths : DomainPaths\n(elvenforge.execution.paths)" as DomainPaths
+
+[-> DomainPaths : registerDomain(domain, configPath)
+DomainPaths -> DomainPaths : validateDomainConfig(domain, configPath)
+DomainPaths -->] : invalidDomainConfig(configPath)
+@enduml
