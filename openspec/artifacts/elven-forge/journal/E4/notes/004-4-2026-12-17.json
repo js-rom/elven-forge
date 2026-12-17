@@ -1,0 +1,13 @@
+{
+  "chars": 849,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E4",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 4 aprobado con 'OK PASO 4' (iteracion E4). Persistidos 3 Operation Contracts con 32 postcondiciones: UC12 (4 escenarios, 4 secciones, 13 postcondiciones: alta de paso, alta de skill/rubrica, mapa/manifiesto desalineados, contrato de paso incompleto), UC14 (3 escenarios, 3 secciones, 9 postcondiciones: paridad verde, fallo por ausencia/contenido, avisos de formato) y UC15 (4 escenarios, 4 secciones, 10 postcondiciones: instalacion, actualizacion, instalacion consistente, discrepancia instalado/declarado). Validacion: checks de paso 0 errores/0 avisos; enlaces 0 rotos; 11/11 escenarios coinciden con SSDs; cobertura de operaciones actor->sistema 100%. Estado: current_step 7, last_approved_step 4, approved_steps [1, 2, 3, 4], pending [7, 8, 9A, 9B, 10, 13, 17, 18, 19]. Pasos 5 y 6 omitidos por tailoring. Cobertura 10/18, esperada 13/18.",
+  "source": "gate.py + state.yaml + validate-e4-step4.py",
+  "step": "4",
+  "token": "OK 4",
+  "type": "step-note"
+}
