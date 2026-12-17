@@ -34,6 +34,7 @@ instead of restating the constraint.
 | E4 draft | 2026-12-17 | Added I36-I41 for flow extension/manifest alignment, method parity and installation/update revision rules; no ids renumbered or retired. | js-rom |
 | E5 draft | 2026-12-17 | Added I42-I46 for transition gap/evidence, CLI portability and publication revision rules; no ids renumbered or retired. | js-rom |
 | E6 draft | 2026-12-17 | Added I47-I48 for read-only process status and consultable approval evidence; no ids renumbered or retired. | js-rom |
+| E7 draft | 2026-12-17 | Added I49-I51 for early quality scope, strict blocking policy and read-only bridge/final gate boundary; no ids renumbered or retired. | js-rom |
 
 ## Invariants
 
@@ -87,18 +88,21 @@ instead of restating the constraint.
 | I46 | A publication tag identifies one coherent and reproducible MethodRevision; republishing never rewrites an existing publication tag. | UC16 | Decision E5-3 | audit | Active |
 | I47 | A process status query reports the active domain, phase, iteration, active and pending steps and pending artifacts from the current state; with several active domains it names the active one and lists the others without changing selection or mutating state, journal, artifacts or approvals. | UC17 | Decision E6-1 | integration | Active |
 | I48 | Approval evidence is a consultable read-only record of approved steps with phase, step, canonical token, date and related journal decisions; querying it is derived on read and never mutates approvals, journal or state. | UC18 | Decision E6-2 | integration | Active |
+| I49 | Early quality findings are scoped to files and lines changed by the iteration; findings on untouched legacy lines are reported as debt and never block the iteration. | E7-S1, E7-S3 | Decision E7-1 | integration | Active |
+| I50 | Under blocking quality policy, any new non-allowlisted finding of type BUG, VULNERABILITY, SECURITY_HOTSPOT or CODE_SMELL blocks progression regardless of severity; an allowlist entry applies only to its exact rule#component:line with rationale, approver and date. | E7-S1, E7-S3 | Decision E7-2 | integration | Active |
+| I51 | Early quality feedback is read-only local MCP analysis through SonarQube for IDE Connected Mode and never replaces the final server quality gate; an unavailable bridge is recorded as skipped and never as a pass. | E7-S1, E7-S2 | Decision E7-3 | integration | Active |
 
 ## Retired or Unassigned Identifiers
 
 | # | Status | Note |
 | :--- | :--- | :--- |
-| - | Unassigned | No identifier has been retired and there are no gaps in E1, E2, E3, E4, E5 or E6. |
+| - | Unassigned | No identifier has been retired and there are no gaps in E1, E2, E3, E4, E5, E6 or E7. |
 
 ## Validation Checklist
 
 - [x] Every row has a stable id, a scope, a source and a verification level
 - [x] Ids are unique and in ascending order; none is renumbered or reused
-- [x] Every `RULE##` cited exists in `domain-rules.md` (no RULE## cited in E1/E2/E3/E4/E5/E6; sources are Decision E1-##, Decision E2-##, Decision E3-##, Decision E4-##, Decision E5-## and Decision E6-##)
+- [x] Every `RULE##` cited exists in `domain-rules.md` (no RULE## cited in E1/E2/E3/E4/E5/E6/E7; sources are Decision E1-##, Decision E2-##, Decision E3-##, Decision E4-##, Decision E5-##, Decision E6-## and Decision E7-##)
 - [x] Every `Decision E##` cited exists in the Domain Model decisions table
 - [x] No row restates a use case flow or an implementation choice
 - [x] Retired and unassigned ids are documented in the last section

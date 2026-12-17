@@ -19,6 +19,7 @@
 | E4 draft | 2026-12-17 | E4 delta scoped to S1-S3: FlowMap, FlowManifest, SeedMirror, ParityCheck, ParityFinding, MethodRevision and Installation added; trace rows for UC12, UC14 and UC15 updated. | js-rom |
 | E5 draft | 2026-12-17 | E5 delta scoped to S1-S3: Transition, DeliveryStep, DeliveryRecord, Command, Subagent, PortabilityCheck and Publication added; trace rows for UC05, UC13 and UC16 updated. | js-rom |
 | E6 draft | 2026-12-17 | E6 delta scoped to S1-S2: ProcessStatus and ApprovalEvidence added for UC17 and UC18; trace rows for UC17 and UC18 added; slice upgrades reuse existing concepts. | js-rom |
+| E7 draft | 2026-12-17 | E7 delta scoped to S1-S4: QualityFinding, QualityPolicy, QualityGate and QualityAllowlistEntry added for early quality feedback; support/tooling iteration, no new use cases. | js-rom |
 
 ## Modeling Goal
 
@@ -58,6 +59,9 @@ are listed with their evidence.
 | E5-3 | Publication declares a coherent, reproducible MethodRevision for third parties: parity must be green and the iteration closed with its ledger/history evidence, leaving one tagged revision that consumers can use. | `docs/git-submodules.md`; `scripts/check_parity.py`; `skills/elaboration-history/SKILL.md`; `02 Requirements/use-cases/UC16 Publicar una versión del framework.md` |
 | E6-1 | Process status is a derived read-only view of the active domain: phase, iteration, active and pending steps and pending artifacts; with several active domains the active one is named and the others are listed without changing the selection or mutating state. | `skills/storage/SKILL.md`; `templates/state.template.yaml`; `scripts/paths.py`; `02 Requirements/use-cases/UC17 Consultar el estado del proceso.md` |
 | E6-2 | Approval evidence is a consultable read-only record that combines Approval entries (phase, step, canonical token, date) with related journal decisions; it is derived on read from approvals and journal indexes, never reconstructed from memory or mutated. | `templates/state.template.yaml`; `scripts/build_index.py`; `02 Requirements/use-cases/UC18 Consultar la evidencia de aprobaciones.md` |
+| E7-1 | Early quality feedback is scoped to the iteration's changed lines of test and production code; legacy findings on untouched lines are reported as debt but do not block. | `contracts/quality.md`; `steps/elaboration/14b-tdd.md`; `scripts/quality_report.py` |
+| E7-2 | Under blocking quality policy, any new non-allowlisted finding of type BUG, VULNERABILITY, SECURITY_HOTSPOT or CODE_SMELL blocks progression regardless of severity; allowlist entries are exact-location false-positive or reviewed-safe evidence records. | `contracts/quality.md`; `scripts/quality_report.py`; `scripts/test_gates.py` |
+| E7-3 | Early quality feedback is read-only local analysis through SonarQube MCP Server official + SonarQube for IDE Connected Mode (`analyze_file_list`); it never replaces the final server quality gate at 14B/14D and an unavailable bridge is never recorded as a pass. | `contracts/quality.md`; `steps/elaboration/14b-tdd.md`; `steps/elaboration/14d-conformance.md` |
 
 ## General Model
 
@@ -225,6 +229,32 @@ package "Validacion" {
     + path
     + kind
   }
+  class QualityFinding {
+    + rule
+    + kind
+    + severity
+    + component
+    + line
+    + source
+  }
+  class QualityPolicy {
+    + scope
+    + blockingTypes
+    + mode
+  }
+  class QualityGate {
+    + gate
+    + verdict
+    + scope
+  }
+  class QualityAllowlistEntry {
+    + rule
+    + component
+    + line
+    + reason
+    + approvedBy
+    + date
+  }
 }
 
 package "Extension" {
@@ -332,6 +362,9 @@ SeedMirror "1" -- "0..*" ParityCheck : se compara en
 FlowManifest "0..1" -- "0..*" ParityCheck : se valida con
 ParityCheck "1" *-- "0..*" ParityFinding : reporta
 Ledger "1" o-- "0..*" Iteration : registra
+QualityGate "1" *-- "0..*" QualityFinding : agrega
+QualityPolicy "1" --> "0..*" QualityGate : evalua
+QualityAllowlistEntry "*" o-- "0..1" QualityFinding : justifica
 @enduml
 ```
 
@@ -627,6 +660,8 @@ Installation "1" --> "1" MethodRevision : fija
 | UC16 | MethodRevision, Publication, ParityCheck, Iteration, Ledger, Evidence, Schema, SeedMirror | I8, I21, I39, I45, I46 | Extensión Semantics, Validación Semantics, Memoria Semantics |
 | UC17 | Domain, Router, ProcessStatus, Phase, Iteration, Step, Artifact | I9, I25, I26, I30, I47 | Proceso Semantics, Memoria Semantics |
 | UC18 | Domain, ApprovalEvidence, Approval, JournalEntry, JournalIndex, Evidence | I5, I13, I14, I35, I48 | Proceso Semantics, Memoria Semantics |
+| E7-S1 | QualityFinding, QualityPolicy, QualityGate, QualityAllowlistEntry, Check, Contract, Evidence | I49, I50, I51 | Validación Semantics |
+| E7-S3 | QualityFinding, QualityPolicy, QualityGate, QualityAllowlistEntry, Check, Evidence | I49, I50, I51 | Validación Semantics |
 
 ## Validation Checklist
 

@@ -1,0 +1,13 @@
+{
+  "chars": 1282,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E7",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 2 aprobado con 'OK PASO 2' (iteracion E7). Persistido delta E7 de Domain Model, Domain Semantics y Domain Invariants para el feedback temprano de calidad. Nuevos conceptos en Validacion: QualityFinding (rule, kind, severity, component, line, source), QualityPolicy (scope, blockingTypes, mode), QualityGate (gate, verdict, scope) y QualityAllowlistEntry (rule, component, line, reason, approvedBy, date). Decisiones E7-1 (alcance por lineas cambiadas; legacy no bloquea), E7-2 (politica blocking bloquea todos los hallazgos nuevos de BUG, VULNERABILITY, SECURITY_HOTSPOT y CODE_SMELL con independencia de severidad; allowlist exacta con evidencia, aprobador y fecha) y E7-3 (feedback temprano read-only via MCP/SonarQube for IDE; no sustituye el gate final de 14B/14D y una averia no se registra como PASS). Invariantes I49-I51 anadidas; trace rows E7-S1 y E7-S3; semantica Quality Feedback anadida; sin renumerar ni retirar ids. Glosario propuesto (no persistido): QualityFinding, QualityPolicy, QualityGate, QualityAllowlistEntry. Validacion: validate_step --step 2 OK (0 errores/0 avisos); PlantUML checkonly 5/5 bloques del Domain Model. Estado: current_step 3, last_approved_step 2, approved_steps [1, 2], pending [3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]. Cobertura 18/18.",
+  "source": "gate.py + state.yaml + validate_step.py + check_puml_files.py",
+  "step": "2",
+  "token": "OK 2",
+  "type": "step-note"
+}

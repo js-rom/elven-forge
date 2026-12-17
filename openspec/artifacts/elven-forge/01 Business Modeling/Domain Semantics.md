@@ -23,6 +23,7 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
 | E4 draft | 2026-12-17 | E4 delta scoped to S1-S3: flow map/manifest meaning, seed mirror, parity check and findings, method revision and installation/update semantics. | js-rom |
 | E5 draft | 2026-12-17 | E5 delta scoped to S1-S3: transition delivery meaning, adapter portability and publication of a method revision. | js-rom |
 | E6 draft | 2026-12-17 | E6 delta scoped to S1-S2: read-only process status view and approval evidence record; slice upgrades reuse existing semantics. | js-rom |
+| E7 draft | 2026-12-17 | E7 delta scoped to S1-S4: early quality findings, strict policy and allowlist semantics; read-only MCP bridge and final gate boundary. | js-rom |
 
 ## Related Invariants
 
@@ -30,7 +31,7 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
 | :--- | :--- |
 | Proceso Semantics | I1, I2, I3, I4, I5, I6, I7, I8, I28, I30, I31, I36, I42, I43, I47 |
 | Memoria Semantics | I9, I10, I11, I12, I13, I14, I15, I16, I17, I25, I26, I27, I29, I32, I33, I34, I35, I38, I43, I47, I48 |
-| Validación Semantics | I18, I19, I20, I21, I22, I36, I37, I38, I39 |
+| Validación Semantics | I18, I19, I20, I21, I22, I36, I37, I38, I39, I49, I50, I51 |
 | Extensión Semantics | I23, I24, I40, I41, I44, I45, I46 |
 
 ## Proceso Semantics
@@ -135,6 +136,13 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
 - **Publication** declares that a MethodRevision is ready for third parties: it requires green parity and a closed iteration with ledger and history evidence and leaves a tagged revision for consumer projects; it is not a file copy (I45, I46).
 
 - **Slice-to-full upgrades** reuse the existing SSD, Operation Contracts and Process Views of the slice; completing DSD and UCR adds design traceability without changing the original contract identifiers or removing TBD markers that still depend on EP-005.
+
+## Quality Feedback Semantics
+
+- **QualityFinding** is one reported static-analysis finding in the iteration slice: it identifies the rule, kind (BUG, VULNERABILITY, SECURITY_HOTSPOT or CODE_SMELL), severity, component path, line and whether it came from local IDE analysis or the server gate. Its lifecycle is reported, triaged, fixed or allowlisted; a finding disappears only when the next analysis no longer reports it or an exact allowlist entry justifies it (I49, I50).
+- **QualityPolicy** states the scope and blocking behaviour: under the approved blocking policy, every new non-allowlisted finding of the four classes blocks progression regardless of severity, while findings on legacy lines not touched by the iteration remain debt and do not block (I49, I50). Early feedback is a local read-only projection; it never substitutes for the final server quality gate (I51).
+- **QualityGate** is the evaluation result over a quality scope with its verdict; it aggregates the surviving findings after policy and allowlist checks for the iteration's new code. The gate at 14B/14D is authoritative for closure, while the early bridge only informs the microcycle loop (I50, I51).
+- **QualityAllowlistEntry** records an exact-location decision (rule, component, line) with reason, approver and date; it justifies only that location and is not a blanket waiver for new code (I50).
 
 ## Validation Checklist
 
