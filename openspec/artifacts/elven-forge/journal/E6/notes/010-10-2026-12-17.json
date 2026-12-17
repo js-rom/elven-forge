@@ -1,0 +1,13 @@
+{
+  "chars": 1207,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E6",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 10 aprobado con 'OK PASO 10' (iteracion E6). Persistidos 8 UCR: upgrades de slices UC10 Validar un artefacto (2 escenarios, 6 postcondiciones, 11 SVG), UC03 Ejecutar una iteracion de elaboracion (1 escenario, 9 postcondiciones, 9 SVG), UC01 Iniciar un proyecto UP (3 escenarios, 11 postcondiciones, 19 SVG), UC04 Ejecutar una iteracion de construccion (2 escenarios, 12 postcondiciones, 8 SVG, TBD EP-005 preservado), UC15 Instalar y actualizar el framework (4 escenarios, 10 postcondiciones, 14 SVG) y UC05 Ejecutar la transicion (2 escenarios, 12 postcondiciones, 8 SVG, TBD EP-005 preservado); y nuevos UC17 Consultar el estado del proceso (3 escenarios, 9 postcondiciones, 19 SVG) y UC18 Consultar la evidencia de aprobaciones (3 escenarios, 9 postcondiciones, 15 SVG). Total 20 escenarios, 78/78 postcondiciones y 103 imagenes SVG embebidas. Validacion: validate_step --step 10 OK en los 8 UCR; check de headings/links 0 errores/0 avisos; 0 imagenes SVG ausentes; contratos E1-E5 reutilizados sin cambios. Estado: current_step 13, last_approved_step 10, approved_steps [1, 2, 3, 4, 7, 8, 9A, 9B, 10], pending [13, 17, 18, 19]. Pasos 11 y 12 omitidos por tailoring. Cobertura 16/18, esperada 18/18.",
+  "source": "gate.py + state.yaml + validate_step.py + validate_e6_step10.py",
+  "step": "10",
+  "token": "OK 10",
+  "type": "step-note"
+}
