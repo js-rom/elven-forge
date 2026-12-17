@@ -1,0 +1,13 @@
+{
+  "chars": 814,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E6",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 3 aprobado con 'OK PASO 3' (iteracion E6). Persistidos 2 SSDs nuevos: SSD UC17 Consultar el estado del proceso (3 escenarios: consulta del dominio activo, varios dominios activos y dominio activo ambiguo con activeDomainRequired) y SSD UC18 Consultar la evidencia de aprobaciones (3 escenarios: consulta de evidencia, sin aprobaciones registradas e indice de journal ausente). Total 6 escenarios nuevos; los 6 slices UC10/UC03/UC01/UC04/UC15/UC05 conservan sus SSDs existentes sin cambios. Validacion: validate_step --step 3 OK en ambos SSDs (headings Traceability, plantuml min 1, 0 errores/0 avisos); enlaces a use-cases resueltos; PlantUML checkonly 6/6. Estado: current_step 4, last_approved_step 3, approved_steps [1, 2, 3], pending [4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]. Cobertura 16/18, esperada 18/18.",
+  "source": "gate.py + state.yaml + validate_step.py + plantuml checkonly",
+  "step": "3",
+  "token": "OK 3",
+  "type": "step-note"
+}
