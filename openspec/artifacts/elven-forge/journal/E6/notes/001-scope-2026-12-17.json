@@ -1,0 +1,13 @@
+{
+  "chars": 881,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E6",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "Decision de alcance E6 (previa a PASO 1): el navegador anade al alcance de E6, ademas de los UCs pendientes UC17 y UC18, los casos de uso ya implementados como slice parcial en E1-E5 para elevarlos a full: UC10 Validar un artefacto (E1 slice), UC03 Ejecutar una iteracion de elaboracion (E1 slice), UC01 Iniciar un proyecto UP (E2 slice), UC04 Ejecutar una iteracion de construccion (E3 slice), UC15 Instalar y actualizar el framework (E4 slice) y UC05 Ejecutar la transicion (E5 slice). Total 8 UCs en E6 (2 nuevos + 6 upgrades a full); cobertura objetivo al cierre 18/18. Los tipos de entrega, el plan, la calibracion y el timebox se detallan en PASO 1. Estado sin cambios de aprobacion: phase elaboration, iteration E6, status in_progress, current_step 1, last_approved_step 0, approved_steps [], pending_steps [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19], journal journal/E6.",
+  "source": "state.yaml + user decision",
+  "step": "0",
+  "token": "",
+  "type": "step-note"
+}

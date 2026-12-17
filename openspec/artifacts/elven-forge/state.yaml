@@ -184,8 +184,8 @@ approvals:
     at: 2026-12-16T13:46:52
 
 # --- Iteration Scope ---
-scope: "E6: cover the pending use cases (UC17, UC18) to advance coverage from 16/18 to 18/18 (scope subject to confirmation in step 1)"
-summary: "Elaboration E6 step 1 in progress: Iteration Plan for UC17 and UC18. E5 closed at 16/18 without phase close."
+scope: "E6: cover pending UC17 and UC18 (full) and upgrade slice UCs UC10, UC03, UC01, UC04, UC15 and UC05 to full to advance coverage from 16/18 to 18/18 (scope subject to confirmation in step 1)"
+summary: "Elaboration E6 step 1 in progress: Iteration Plan for UC17, UC18 and slice-to-full upgrades (UC10, UC03, UC01, UC04, UC15, UC05). E5 closed at 16/18 without phase close."
 journal: "journal/E6"
 
 # --- Artifact Lifecycle Tracking ---
