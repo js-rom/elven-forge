@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-17
 
-current_step: 17
-last_approved_step: 13
-approved_steps: [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13]
-pending_steps: [17, 18, 19]
+current_step: 18
+last_approved_step: 17
+approved_steps: [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17]
+pending_steps: [18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -185,7 +185,7 @@ approvals:
 
 # --- Iteration Scope ---
 scope: "E5: cover the next three pending use cases (UC05 slice; UC13, UC16 full) to advance coverage from 13/18 to 16/18"
-summary: "Elaboration E5 step 17 in progress: Cycle Close review. Step 13 persisted: SW Architecture Document E5, Design Decisions D22-D24, 3 Process Views and E5 Architecture Delta."
+summary: "Elaboration E5 step 18 in progress: iteration ledger closure, history, flow audit and metrics. Step 17 cycle close reported: 70 files (55 artifacts/journal/state + 15 SVGs); coverage 16/18."
 journal: "journal/E5"
 
 # --- Artifact Lifecycle Tracking ---
