@@ -8,6 +8,7 @@
 - [E1 Architectural Analysis History](./History/E1%20Architectural%20Analysis.md)
 - [E2 Architectural Analysis History](./History/E2%20Architectural%20Analysis.md)
 - [E3 Architectural Analysis History](./History/E3%20Architectural%20Analysis.md)
+- [E4 Architectural Analysis History](./History/E4%20Architectural%20Analysis.md)
 
 ## Revision History
 
@@ -16,6 +17,7 @@
 | E1 draft | 2026-12-15 | Initial recovery: 9 drivers (Drv-01 to Drv-09), priorities, over/under-engineering risks and open issues. | js-rom |
 | E2 draft | 2026-12-17 | E2 delta: Drv-10 to Drv-12, AD-011 to AD-013, VP-005, EP-007 and EP-008 added; open issues retargeted. | js-rom |
 | E3 draft | 2026-12-17 | E3 delta: Drv-13 to Drv-15, AD-014 to AD-016, VP-006 and EP-009 added; open issues retargeted. | js-rom |
+| E4 draft | 2026-12-17 | E4 delta: Drv-16 to Drv-18, AD-017 to AD-019, VP-007 and EP-010 added; open issues retargeted to E5+. | js-rom |
 
 ## References
 
@@ -23,19 +25,19 @@
 | :--- | :--- | :--- |
 | Vision and Business Case | `02 Requirements/vision.md` | Persisted (inception) |
 | Use Case Model | `02 Requirements/Use Case Model.md` | Persisted (inception) |
-| Supplementary Specification | `02 Requirements/supplementary-specification.md` | Updated in E1, E2 and E3 |
-| Domain Model | `01 Business Modeling/Domain Model.md` | Persisted (E1, refined E2 and E3) |
-| Architectural Decisions | `02 Requirements/Architectural Analysis/Architectural Decisions.md` | Updated in E3 |
-| Technical memos | `02 Requirements/Technical memos/` | 3 from inception, 3 created in E1, 3 created in E2, 3 created in E3 |
+| Supplementary Specification | `02 Requirements/supplementary-specification.md` | Updated in E1, E2, E3 and E4 |
+| Domain Model | `01 Business Modeling/Domain Model.md` | Persisted (E1, refined E2, E3 and E4) |
+| Architectural Decisions | `02 Requirements/Architectural Analysis/Architectural Decisions.md` | Updated in E4 |
+| Technical memos | `02 Requirements/Technical memos/` | 3 from inception, 3 created in E1, 3 created in E2, 3 created in E3, 3 created in E4 |
 
 ## Scope and Objectives
 
-E3 focuses on the next three pending ranking use cases: S1 UC04 construction iteration (slice with
-TBD manifests), S2 UC07 context recovery and S3 UC09 current-step resolution. Objectives: resolve
-the active step from state and load only its contract (Drv-13), recover working context read-only
-from router, state and journal with derived-index fallback (Drv-14) and keep an explicit construction
-capability boundary while manifests are absent (Drv-15). The E1 and E2 drivers and decisions remain
-current; E3 adds Drv-13 to Drv-15 and AD-014 to AD-016.
+E4 focuses on the next three pending ranking use cases: S1 UC12 Extender el flujo, S2 UC14 Verificar la
+paridad del metodo and S3 UC15 Instalar y actualizar el framework. Objectives: keep flow extensions
+aligned across readable map, machine manifest, contracts and schema (Drv-16), verify method parity
+separating content errors from format warnings (Drv-17) and make installation/update reproducible by
+pinned method revision without rewriting domain artifacts (Drv-18). The E1-E3 drivers and decisions
+remain current; E4 adds Drv-16 to Drv-18 and AD-017 to AD-019.
 
 ## Architecture Drivers
 
@@ -56,19 +58,24 @@ current; E3 adds Drv-13 to Drv-15 and AD-014 to AD-016.
 | Drv-13 | Deterministic active-step resolution with minimal context | Functionality | Scenario: resolving a state returns `current_step` when it is still pending, the first pending step when it is not, and `noPendingStep` when `pending_steps` is empty; only the resolved step's contract is loaded. Measure: 100% of resolutions match I30; 1 contract loaded per active step. | E3 | Active | AD-014 |
 | Drv-14 | Read-only recovery of working context | Reliability | Scenario: recovery after compaction or a new session resolves the active domain, reads state and the last two journal entries, returns active, pending and approved steps plus latest approvals, and modifies no state, artifact or journal; a missing journal index is rebuilt from the directory. Measure: 0 memory mutations during recovery; 0 recovery failures caused by a missing derived index. | E3 | Active | AD-015 |
 | Drv-15 | Explicit construction-phase capability boundary | Functionality | Scenario: starting construction with no construction manifest or step contracts returns `constructionNotAvailable(phase)` without offering a step, recording an approval or creating an artifact; construction-dependent postconditions remain TBD until EP-005. Measure: 0 construction steps offered or approved without manifest and contracts. | E3 | Active | AD-016 |
+| Drv-16 | Declarative flow extension with aligned map, manifest and contracts | Supportability | Scenario: adding a step, skill or rubric updates the contract and both FlowMap and FlowManifest/Gates; parity checks step ids, gate ids, contract sections and produced artifact ids, rejecting mismatches without partial state. Measure: 0 extensions with mismatched step/gate ids or unknown artifact ids; 0 code changes required per extension. | E4 | Active | AD-017 |
+| Drv-17 | Method parity separates content errors from format warnings | Reliability | Scenario: parity compares host schema with the seed mirror and validates flow map, manifest and contracts; missing files or content differences fail with findings by path, while only EOL/BOM differences warn and do not block. Measure: 0 content differences reported as warnings; 0 format-only warnings blocking parity. | E4 | Active | AD-018 |
+| Drv-18 | Revision-pinned installation and update without artifact rewrites | Functionality | Scenario: install pins one MethodRevision and brings method and execution in the same revision; update moves the installation to the new revision while preserving existing domain artifacts; verifyInstallation reports match or mismatch against the declared revision. Measure: 0 artifact rewrites during install/update; 0 silent revision mismatches. | E4 | Active | AD-019 |
 
 ## Prioritized Drivers
 
 1. **Drv-01, Drv-03, Drv-11 and Drv-14**: state integrity, persistence without loss, closure and
    read-only recovery protect work survival across sessions.
-2. **Drv-08 and Drv-10**: explicit multi-domain isolation and selection prevent cross-domain writes.
-3. **Drv-13**: deterministic active-step resolution is the entry point of every step and bounds loaded
-   context.
-4. **Drv-02, Drv-12 and Drv-15**: deterministic paths, bootstrap and explicit phase capability
+2. **Drv-16 and Drv-17**: flow extension alignment and method parity protect the distributed method from
+   silent drift.
+3. **Drv-08 and Drv-10**: explicit multi-domain isolation and selection prevent cross-domain writes.
+4. **Drv-13 and Drv-18**: deterministic active-step resolution and revision-pinned installation make
+   every run reproducible and resumable.
+5. **Drv-02, Drv-12 and Drv-15**: deterministic paths, bootstrap and explicit phase capability
    boundaries define where work lands and what cannot run yet.
-5. **Drv-04**: evidence and auditability remain the product's differentiator against plain agent
+6. **Drv-04**: evidence and auditability remain the product's differentiator against plain agent
    frameworks.
-6. **Drv-05, Drv-06, Drv-07 and Drv-09**: parity, portability, context economy and extension cost stay
+7. **Drv-05, Drv-06, Drv-07 and Drv-09**: parity, portability, context economy and extension cost stay
    bounded by the declarative layout.
 
 ## Over-Engineering / Under-Engineering Risks
@@ -89,21 +96,26 @@ current; E3 adds Drv-13 to Drv-15 and AD-014 to AD-016.
 | Auto-switching to another domain when a recovery pin is unknown | Over | Drv-14 | Rejected: unknown pin fails without memory access (AD-015, I32) |
 | Loading all pending step contracts to choose the active one | Over | Drv-13 | Rejected: only the resolved step contract is loaded (AD-014, I6, I30) |
 | Implementing construction manifests and gates during E3 | Over | Drv-15 | Deferred to EP-005; UC04 slice keeps TBD and constructionNotAvailable (AD-016, I31) |
+| Treating EOL or BOM differences as parity errors | Under | Drv-17 | Parity separates format warnings from content errors and reports by path (AD-018, I38, I39) |
+| Allowing map/manifest drift during flow extension | Under | Drv-16 | Flow parity checks both views and rejects mismatched ids without partial state (AD-017, I36) |
+| Scaffolding flow extensions with a code generator in E4 | Over | Drv-16 | Deferred to EP-010; declarative contract/manifest edits plus parity validation cover E4 (AD-017) |
+| Auto-rewriting artifacts or silently resolving revision mismatch on update | Over | Drv-18 | Rejected: update preserves artifacts and mismatch is reported explicitly (AD-019, I40, I41) |
 
 ## Unresolved Issues
 
 | Issue | Target | Ref |
 | :--- | :--- | :--- |
-| Path containment is not implemented before writing artifacts | E4+ / step 7 | EP-001 |
-| Placeholders for per-instance artifacts are not expanded from state | E4+ / step 7 | EP-002 |
-| State files have no structural validation | E4+ / step 7 | EP-003 |
-| Batch mode keeps `draft_hash: null` without an aggregate hash | E4+ / step 7 | EP-004 |
+| Path containment is not implemented before writing artifacts | E5+ / step 7 | EP-001 |
+| Placeholders for per-instance artifacts are not expanded from state | E5+ / step 7 | EP-002 |
+| State files have no structural validation | E5+ / step 7 | EP-003 |
+| Batch mode keeps `draft_hash: null` without an aggregate hash | E5+ / step 7 | EP-004 |
 | Construction and transition have no manifests or step contracts; E3 UC04 documents the expected flow with TBD | construction phase | EP-005 |
 | Strict batch atomicity would need rollback or staging | later iteration | EP-006 |
-| Router structural validation for duplicate entries and malformed config | E4+ / step 7 | EP-007 |
-| Stack detection profiles for additional repository and CLI types | E4+ / step 7 | EP-008 |
-| Automated recovery and active-step resolution helper is not a script | E4+ / step 7 | EP-009 |
-| Metrics baseline for the business success criteria | E4+ / step 18 | SS Open Issues |
+| Router structural validation for duplicate entries and malformed config | E5+ / step 7 | EP-007 |
+| Stack detection profiles for additional repository and CLI types | E5+ / step 7 | EP-008 |
+| Automated recovery and active-step resolution helper is not a script | E5+ / step 7 | EP-009 |
+| Flow-extension scaffolding and install/update automation plus release/version governance | E5+ / step 7 | EP-010 |
+| Metrics baseline for the business success criteria | E5+ / step 18 | SS Open Issues |
 
 ## Iteration Index
 
@@ -112,6 +124,7 @@ current; E3 adds Drv-13 to Drv-15 and AD-014 to AD-016.
 | E1 | Architecture recovery of Elven-Forge, S1-S4 | AD-001 to AD-010 | VP-001 to VP-004 / EP-001 to EP-006 | 3 new + 3 inherited | [E1](History/E1%20Architectural%20Analysis.md) |
 | E2 | Domain management, inception lifecycle and project start, S1-S3 | AD-011 to AD-013 | VP-005 / EP-007 to EP-008 | 3 new | [E2](History/E2%20Architectural%20Analysis.md) |
 | E3 | Construction slice, context recovery and active-step resolution, S1-S3 | AD-014 to AD-016 | VP-006 / EP-009 | 3 new | [E3](History/E3%20Architectural%20Analysis.md) |
+| E4 | Flow extension, method parity and revision-pinned install/update, S1-S3 | AD-017 to AD-019 | VP-007 / EP-010 | 3 new | [E4](History/E4%20Architectural%20Analysis.md) |
 
 ## Validation Checklist
 

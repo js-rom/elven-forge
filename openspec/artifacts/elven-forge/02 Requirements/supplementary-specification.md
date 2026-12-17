@@ -8,6 +8,7 @@
 | E1 refinement | 2026-12-15 | Adds R-04 (session isolation) and maps open issues to evolution points EP-001 to EP-006. | js-rom |
 | E2 refinement | 2026-12-17 | Aligns U-01 with explicit domain selection, adds F-04/F-05, U-03 and R-05 for the E2 scope; adds EP-007 and EP-008. | js-rom |
 | E3 refinement | 2026-12-17 | Adds F-06 (active-step resolution) and F-07 (construction capability boundary), refines U-01 and R-03 (read-only recovery and index fallback) and adds EP-009 to open issues. | js-rom |
+| E4 refinement | 2026-12-17 | Refines S-01 parity (content vs format, findings by path) and S-02 flow extension; adds F-08 revision-pinned installation/update and EP-010. | js-rom |
 
 ## Introduction
 
@@ -32,6 +33,7 @@ This document captures all requirements for **Elven-Forge** that are not fully e
 | F-05 Deterministic project bootstrap | Scenario: `startProject` registers one domain entry, copies the seed and initializes state before returning the first step; duplicate domain or unknown stack rejects without side effects. | Varies by repository stack | First-run trust; prevents partial setup | High | Medium - stack detection profile |
 | F-06 Active-step resolution | Scenario: resolving state returns `current_step` while pending, otherwise the first pending step, and `noPendingStep` when `pending_steps` is empty; only that step's contract is loaded. | Varies by state shape and tailoring | Bounds context and gives every step one routing rule | Critical | Low - rule over state (I30) |
 | F-07 Construction capability boundary | Scenario: starting construction without manifest or step contracts returns `constructionNotAvailable(phase)` and creates no Step, Approval, Artifact or JournalEntry; construction contracts stay TBD. | Varies per phase manifest availability | Keeps the phase map honest until EP-005; costs a documented gap | High | Medium - manifests pending (EP-005) |
+| F-08 Revision-pinned installation and update | Scenario: install pins the submodule to a MethodRevision bringing method and execution in the same revision; update preserves existing domain artifacts; verifyInstallation reports consistent or mismatch. | Varies by consumer project and pinned revision | Adoption path; protects consumer domain history | Critical | Medium - install automation pending (EP-010) |
 
 ## U - Usability
 
@@ -63,8 +65,8 @@ This document captures all requirements for **Elven-Forge** that are not fully e
 
 | Factor | Measures and Quality Scenarios | Variability | Impact on Stakeholders and Other Factors | Priority for Success | Difficulty / Risk |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| S-01 Seed mirror parity | Host and seed are byte-identical except EOL or BOM; CI fails on content differences. | Independent of project | Guarantees the distributed method is the used one | Critical | Low |
-| S-02 Method extensibility | Adding a step touches contracts, manifests and checks without touching code. | Varies by step kind | Lowers cost of evolution | High | Medium - parity burden |
+| S-01 Seed mirror and flow parity | Scenario: host schema and seed mirror compare byte-wise except EOL/BOM and FlowMap/FlowManifest/contracts stay aligned; missing or content differences fail with findings by path, format differences only warn. | Varies by project checkout and phase tree | Guarantees the distributed method and flow definitions are the ones in use | Critical | Medium - dual schema/flow scope (VP-007) |
+| S-02 Method extensibility | Scenario: adding a step, skill or rubric updates contract, FlowMap, FlowManifest and gates without code changes; mismatched ids or incomplete contracts reject without partial state. | Varies by step or skill/rubric kind | Lowers cost of evolution; protects method coherence | High | Medium - parity burden |
 | S-03 Flow observability | Gate and validation runs are recorded as events; the flow audit reconstructs days per step. | Varies by project | Enables process improvement | Medium | Medium - metrics baseline missing |
 | S-04 No external dependencies | Runtime requires only the Python standard library. | Independent of project | Zero installation; may limit libraries | High | Low |
 
@@ -87,6 +89,7 @@ This document captures all requirements for **Elven-Forge** that are not fully e
 - State structural validation: duplicate keys are read silently (EP-003).
 - Construction and transition manifests are pending (EP-005).
 - Automated recovery and active-step resolution helper is not a script (EP-009).
+- Flow-extension scaffolding, install/update automation and release governance are pending (EP-010).
 - Metrics baseline for the business success criteria is not defined (E2 step 18).
 - Open-source governance model is not decided.
 - Router structural validation for duplicate entries and malformed config is not implemented (EP-007).
