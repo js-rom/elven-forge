@@ -4,7 +4,9 @@
     "El rango de E1 (7988a28..3d9c349) incluye commits de documentacion de uso del framework (Plan 2) y un parche del exportador dentro de .agents; no son trabajo de diseno E1 pero cuentan como commits del rango.",
     "E2 se abre tras la decision de no cerrar la fase (cobertura E1 4/18 = 22.2%); revision del navegador en PASO 1: alcance limitado a UC08, UC02 y UC01 (3 UCs); la calibracion usa E1 como unica muestra (confianza baja).",
     "E2 cerrada el 2026-12-17: cobertura 7/18 (4 E1 + 3 E2); 11 UCs diferidos a E3+; alcance revisado en PASO 1 de E2.",
-    "E3 se abre tras la decision de no cerrar la fase (cobertura E1+E2 7/18 = 38.9%); alcance confirmado: UC04 (slice), UC07 y UC09 (full); 8 UCs diferidos a E4+. La calibracion usa E1+E2 (2 iteraciones, 7 UCs, confianza baja)."
+    "E3 se abre tras la decision de no cerrar la fase (cobertura E1+E2 7/18 = 38.9%); alcance confirmado: UC04 (slice), UC07 y UC09 (full); 8 UCs diferidos a E4+. La calibracion usa E1+E2 (2 iteraciones, 7 UCs, confianza baja).",
+    "E3 cerrada el 2026-12-17: 11 commits y 1 dia efectivo (5464a4a..c636a0c); cobertura 10/18 (E1 4 + E2 3 + E3 3); 8 UCs diferidos a E4+ (UC05, UC12, UC13, UC14, UC15, UC16, UC17, UC18).",
+    "Leccion E3 -> E4: el timebox del Iteration Plan debe ser la estimacion de horas de las tareas ya calibradas, no una ventana fija de 2 semanas; E3 planifico 2026-12-17..2026-12-30 pese a una estimacion calibrada de 1.75 dias (15.5 h de tareas) y cerro en 1 dia (-13 dias)."
   ],
   "iterations": [
     {
@@ -349,7 +351,7 @@
       "working_tree_clean_at_close": true
     },
     {
-      "actual_end": null,
+      "actual_end": "2026-12-17",
       "actual_start": "2026-12-17",
       "branch": "main",
       "calibration": {
@@ -373,20 +375,100 @@
         "source_cutoff": "2026-12-17",
         "weighted_average_days_per_uc": 0.5714
       },
-      "commit_count": 0,
-      "commit_days": [],
-      "commits": [],
-      "effective_days": 0,
-      "end_ref": null,
-      "excluded_reason": "Iteracion en curso",
-      "include_in_average": false,
+      "commit_count": 11,
+      "commit_days": [
+        "2026-12-17"
+      ],
+      "commits": [
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T12:58:04.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T12:58:04.0000000+01:00",
+          "hash": "c636a0ca2057b0d628e07dfaf36409c35b32212e"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T12:38:57.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T12:38:57.0000000+01:00",
+          "hash": "cf3e11d03a21d509ef0a216244fdab8386ba84ba"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T12:32:31.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T12:32:31.0000000+01:00",
+          "hash": "6a1e752b1ccb73bde8b35e00e2cb4bdbd33fead8"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T12:29:22.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T12:29:22.0000000+01:00",
+          "hash": "0eb2465ae79276b1072e0af865293e8c404bd8dd"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T12:24:46.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T12:24:46.0000000+01:00",
+          "hash": "a8fca67641a9be4de10b2c9781e2adcd70abd3f0"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T12:19:49.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T12:19:49.0000000+01:00",
+          "hash": "66c9c406c580d0c393fef42d660368d5f08bc203"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T12:14:41.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T12:14:41.0000000+01:00",
+          "hash": "23ae33b6933440599ee5370316d0d937c38232bd"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T12:09:41.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T12:09:41.0000000+01:00",
+          "hash": "5094494ca30e56a99cf79eb2902182f1873b4464"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T12:02:46.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T12:02:46.0000000+01:00",
+          "hash": "3761f96af5cd682bb72c9cd0e14be66358a4670d"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T11:57:38.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T11:57:38.0000000+01:00",
+          "hash": "6aeca2a5e1551a7dbd7f954ede53c58c9f58b77d"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T11:45:13.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T11:45:13.0000000+01:00",
+          "hash": "5a4bf657d6924152ca5114fb77fee6979db949a5"
+        }
+      ],
+      "effective_days": 1,
+      "end_ref": "c636a0ca2057b0d628e07dfaf36409c35b32212e",
+      "excluded_reason": null,
+      "include_in_average": true,
       "iteration": "E3",
       "method": "commit_range_author_date_v1",
-      "notes": "E3 abierta en PASO 1 (2026-12-17) tras decision del navegador de no cerrar la fase (cobertura E1+E2 7/18). Alcance confirmado: 3 siguientes UC pendientes del ranking; S1 UC04 slice (SSD+contratos con TBD de manifiestos, EP-005), S2 UC07 full y S3 UC09 full; 8 UCs diferidos a E4+. Cut line: T8 y despues S1. start_ref = commit de transicion a E3 (5464a4a).",
+      "notes": "E3 cerrada en PASO 17 (2026-12-17): UC04 slice (SSD y contratos con TBD EP-005), UC07 Recuperar el contexto de trabajo y UC09 Resolver el paso actual full (SSD, contratos, DSD y UCR). 11 commits y 1 dia efectivo (5464a4a..c636a0c). Cobertura 10/18 UCs; 8 UCs diferidos a E4+ (UC05, UC12, UC13, UC14, UC15, UC16, UC17, UC18).",
       "phase": "elaboration",
       "planned_end": "2026-12-30",
       "planned_start": "2026-12-17",
-      "reliability": "open",
+      "reliability": "high",
       "scope": [
         {
           "counts_for_average": true,
@@ -409,8 +491,8 @@
       ],
       "shared_boundary_days": [],
       "start_ref": "5464a4a2e9a5ea0ad654475bf068ed8403a16826",
-      "status": "in_progress",
-      "working_tree_clean_at_close": null
+      "status": "closed",
+      "working_tree_clean_at_close": true
     }
   ],
   "last_updated": "2026-12-17",

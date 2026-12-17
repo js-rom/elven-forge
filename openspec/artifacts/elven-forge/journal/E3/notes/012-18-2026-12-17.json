@@ -1,0 +1,13 @@
+{
+  "chars": 1155,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E3",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 18 aprobado con 'OK PASO 18' (iteracion E3). Persistidos Elaboration Iterations Ledger (E3 cerrada: start_ref 5464a4a..end_ref c636a0c, 11 commits, 1 dia efectivo, reliability high, include_in_average true, 3 UCs: UC04 slice, UC07 full, UC09 full; media acumulada 5/10 = 0.50 dias/UC; nota leccion E3->E4: timebox del Iteration Plan = estimacion de horas de tareas ya calibradas, no ventana fija de 2 semanas), Elaboration Iterations History (E1+E2+E3 renderizado desde ledger; media 0.50), Flow Audit Ledger y Flow Audit Report (3 fuentes, 31 pasos, 7 no clasificados, 1 tooling; E3 1 dia/10 pasos; 5 hallazgos manuales E3 incluido estimation_convention) y Agent Metrics E3 (2 gate rejections, 0 validator errors, 0 rutas atras, 27 eventos). Validacion: validate-iteration-history OK (iterations=3 average_days=0.5 total_days=5 total_ucs=10); validate-flow-audit OK (sources=3 steps=31 unclassified=7 tooling=1). Estado: current_step 19, last_approved_step 18, approved_steps [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18], pending [19]. Cobertura 10/18 (8 UCs diferidos a E4+: UC05, UC12, UC13, UC14, UC15, UC16, UC17, UC18); la fase sigue in_progress.",
+  "source": "gate.py + state.yaml + collect-iteration-git.ps1 + render-iteration-history.ps1 + build-flow-audit.ps1 + agent_metrics.py",
+  "step": "18",
+  "token": "OK 18",
+  "type": "step-note"
+}
