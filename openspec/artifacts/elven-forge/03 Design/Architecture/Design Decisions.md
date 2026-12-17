@@ -7,6 +7,7 @@
 - [E2 Architecture Delta](Deltas/E2%20Architecture%20Delta.md)
 - [E3 Architecture Delta](Deltas/E3%20Architecture%20Delta.md)
 - [E4 Architecture Delta](Deltas/E4%20Architecture%20Delta.md)
+- [E5 Architecture Delta](Deltas/E5%20Architecture%20Delta.md)
 - [Process Views](Process%20Views)
 - [Architectural Decisions](../../02%20Requirements/Architectural%20Analysis/Architectural%20Decisions.md)
 
@@ -18,6 +19,7 @@
 | E2 draft | 2026-12-17 | E2 delta: D13-D15 mapeados a AD-011..AD-013; sin supersesiones. | js-rom |
 | E3 draft | 2026-12-17 | E3 delta: D16-D18 mapeados a AD-014..AD-016; sin supersesiones. | js-rom |
 | E4 draft | 2026-12-17 | E4 delta: D19-D21 mapeados a AD-017..AD-019; sin supersesiones. | js-rom |
+| E5 draft | 2026-12-17 | E5 delta: D22-D24 mapeados a AD-020..AD-022; sin supersesiones. | js-rom |
 
 ## Decisions
 
@@ -45,6 +47,9 @@
 | D19 | Declarative, parity-gated flow extension | `PhaseDriver.extendFlow` valida la extension con `FlowManifest.validateExtension`, comprueba artifact ids contra `SchemaCatalog.templateFor` y `validateStepContract`, valida skills/rubricas con `validateSkillOrRubric` y confirma paridad con `ParityChecker.checkFlowParity`; si el mapa y el manifiesto no coinciden devuelve `flowParityMismatch(findings)` y un contrato incompleto `invalidStepContract(step, findings)` sin crear el Step ni modificar flujos o artefactos. | Mantener alineados FlowMap, FlowManifest, gates, contratos y Schema sin cambios de codigo y sin estados a medias (Drv-16; I6, I22, I24, I36, I37). | Rechazar una extension invalida cuesta un camino de error explicito; la edicion sigue siendo manual hasta EP-010; no hay transaccion global, la extension se aplica solo tras todas las comprobaciones. | Permitir deriva entre mapa y manifiesto; dejar artifact ids desconocidos al fallo en runtime; generar pasos por codigo en E4. | E4 | Active | - | AD-017 |
 | D20 | Read-only parity separating content errors from format warnings | `ParityChecker.checkParity` ejecuta comparaciones read-only `compareSchemaMirror` (via `DomainPaths.seedMirrorPath`) y `compareFlowParity` (FlowMap, FlowManifest, contratos y Schema) y devuelve hallazgos por ruta y tipo: ausencia/contenido devuelven `parityFailed(errors)`, solo EOL/BOM devuelven `parityPassedWithWarnings(warnings)` y la coincidencia total `parityResult(ok=true, errors=[], warnings=[])`. | La copia distribuida debe ser verificablemente la usada y un cambio de metodo no se cierra con paridad no verde, sin bloquear checkouts por formato (Drv-17; I21, I22, I36-I39; VP-007). | Un solo punto de entrada con dos ambitos; los hallazgos quedan embebidos en el resultado hasta que se justifique un tipo propio; la paridad no corrige diferencias. | Tratar todo byte distinto como error; comparar solo schema.yaml e ignorar flujos; corregir diferencias automaticamente. | E4 | Active | - | AD-018 |
 | D21 | Revision-pinned installation and update with explicit mismatch reporting | `Installation` registra ruta, `installedRevision`, `declaredRevision` y estado; `installFramework(revision)` fija una MethodRevision y pone metodo y ejecucion en la misma revision sin alterar artefactos de dominio; `updateFramework(revision)` mueve la revision sin reescribir artefactos; `verifyInstallation()` compara instalado y declarado y devuelve `installationConsistent(revision)` o `installationMismatch(installedRevision, declaredRevision)` sin fallback ni resolucion silenciosa. | Hace reproducible la adopcion por revision y protege la historia del dominio consumidor (Drv-18; I21, I40, I41). | El pin vive fuera de los artefactos de dominio; la automatizacion de install/update y la gobernanza de versiones quedan en EP-010; un mismatch se reporta, no se repara. | Reescribir artefactos del dominio en update; resolver el mismatch con otra revision o fallback; copiar el metodo como ficheros sueltos sin pin. | E4 | Active | - | AD-019 |
+| D22 | Declarative transition capability boundary with per-step approval and evidence | `PhaseDriver.startTransition` returns `transitionNotAvailable(phase)` when no transition manifest or step contracts exist, without offering a DeliveryStep or creating Approval, DeliveryRecord or JournalEntry; once manifest and contracts exist, `verifyDeliveryStep` records evidence per delivery step and `closeTransition` closes only after each DeliveryStep has its Approval and Evidence, recording what was delivered; UC05 contracts keep TBD until EP-005. | Keeps the transition map honest and avoids placeholder delivery steps; prepares per-step approval and evidence for EP-005 (Drv-19; I42, I43). | UC05 stays a slice with TBD; future manifest work revisits UC05; no delivery automation yet (EP-005). | Inventing placeholder transition steps and gates; treating transition as elaboration with renamed steps; recording deliveries without per-step approval and evidence. | E5 | Active | - | AD-020 |
+| D23 | CLI porting through AdapterSurface with contract conformance | `AdapterSurface.portFlow(cli, surface)` describes CLI commands, skills and subagents, maps them to an adapter and `verifyAdapterContracts` checks that every Step executes the same Contract as the reference adapter; incomplete surface returns `adapterSurfaceIncomplete(cli, findings)` and divergence returns `contractDivergence(adapter, findings)` without registering the adapter or changing step Contracts; adapters may depend inward on method.contracts and method.flows; descriptor and tooling stay in EP-011. | Keeps the method independent of a particular CLI and detects contract drift when adopting another agent tool (Drv-20; I23, I24, I44). | CLI surface must be described to port; verification is declarative over Contract comparison; no descriptor compiler or tooling yet (EP-011); adds three inward package edges. | Changing step contracts per CLI; accepting incomplete CLI surfaces; coupling step execution to a CLI. | E5 | Active | - | AD-021 |
+| D24 | Publication gated by green parity, closed iteration and immutable tag | `PhaseDriver.publishVersion(tag)` registers a Publication on the current MethodRevision only when `ParityChecker.checkParity` is green and the iteration is closed in `LedgerDocument` with its history evidence; `tagRevision` leaves an immutable tag; parity errors return `publicationBlockedByParity(errors)`, open or history-less iterations return `publicationBlockedByIteration(iteration, findings)` and existing tags return `publicationTagExists(tag)`; rejections rewrite no tag or domain artifacts. | Makes releases coherent and reproducible for consumer projects and protects published identifiers (Drv-21; I8, I39, I45, I46; VP-008). | Publication is a declaration, not a file copy; tag/release automation and governance remain EP-010; no new class is added for UC16. | Publishing with non-green parity or an open iteration; copying files instead of tagging a revision; rewriting or moving an existing tag. | E5 | Active | - | AD-022 |
 
 ## Decision Lineage
 
@@ -71,6 +76,9 @@
 | D19 | Creada en E4; sin supersesion. |
 | D20 | Creada en E4; sin supersesion. |
 | D21 | Creada en E4; sin supersesion. |
+| D22 | Creada en E5; sin supersesion. |
+| D23 | Creada en E5; sin supersesion. |
+| D24 | Creada en E5; sin supersesion. |
 
 ## Architecture to Design Mapping
 
@@ -95,6 +103,9 @@
 | AD-017 | D19 |
 | AD-018 | D20 |
 | AD-019 | D21 |
+| AD-020 | D22 |
+| AD-021 | D23 |
+| AD-022 | D24 |
 
 ## Validation Checklist
 
@@ -102,4 +113,4 @@
 - [x] Every decision has an iteration, a status and a stable id
 - [x] No id is renumbered or reused
 - [x] Every `AD-##` referenced exists in the architecture registry
-- [x] Supersessions point to the replacing id (none in E1/E2/E3/E4)
+- [x] Supersessions point to the replacing id (none in E1/E2/E3/E4/E5)
