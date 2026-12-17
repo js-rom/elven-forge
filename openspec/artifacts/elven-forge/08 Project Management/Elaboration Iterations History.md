@@ -19,6 +19,7 @@
 | E2 | 2026-12-16 | 2026-12-17 | 2 | 2 | UC08 Gestionar los dominios del repositorio (full); UC02 Ejecutar la fase de inception (full); UC01 Iniciar un proyecto UP (slice) | Cerrada | Alta | Si |
 | E3 | 2026-12-17 | 2026-12-17 | 1 | 1 | UC04 Ejecutar una iteracion de construccion (slice); UC07 Recuperar el contexto de trabajo (full); UC09 Resolver el paso actual (full) | Cerrada | Alta | Si |
 | E4 | 2026-12-17 | 2026-12-17 | 1 | 1 | UC12 Extender el flujo (full); UC14 Verificar la paridad del metodo (full); UC15 Instalar y actualizar el framework (slice) | Cerrada | Alta | Si |
+| E5 | 2026-12-17 | 2026-12-17 | 1 | 1 | UC05 Ejecutar la transición (slice); UC13 Portar el flujo a otro CLI (full); UC16 Publicar una versión del framework (full) | Cerrada | Alta | Si |
 
 ## Planificado frente a real
 
@@ -28,6 +29,7 @@
 | E2 | 2026-12-29 | 2026-12-17 | -12 dias |
 | E3 | 2026-12-30 | 2026-12-17 | -13 dias |
 | E4 | 2026-12-18 | 2026-12-17 | -1 dias |
+| E5 | 2026-12-18 | 2026-12-17 | -1 dias |
 
 ## Evidencia git
 
@@ -37,6 +39,7 @@
 | E2 | d14954abf4d703b045f07af602509154c227b8ab | 56a3c9b5409471ff223928208a796847c906d72b | 12 | 2 | 2026-12-16, 2026-12-17 |
 | E3 | 5464a4a2e9a5ea0ad654475bf068ed8403a16826 | c636a0ca2057b0d628e07dfaf36409c35b32212e | 11 | 1 | 2026-12-17 |
 | E4 | b5e69c90f08c70ac483e1b74c9d44ab40a9ec809 | 598912e0abcdc90dacf165b7fc932d87bcbb0e65 | 11 | 1 | 2026-12-17 |
+| E5 | 5e436a5f435ee53bd962eb2018b6ade141588b56 | 47791d4cb16728b4ef7433475e91ea2860417a47 | 11 | 1 | 2026-12-17 |
 
 ## Media de dias efectivos por caso de uso
 
@@ -48,9 +51,10 @@ Solo se incluyen iteraciones cerradas, con alcance de casos de uso identificable
 | E2 | 2 | UC08 Gestionar los dominios del repositorio (full); UC02 Ejecutar la fase de inception (full); UC01 Iniciar un proyecto UP (slice) | 0,7 |
 | E3 | 1 | UC04 Ejecutar una iteracion de construccion (slice); UC07 Recuperar el contexto de trabajo (full); UC09 Resolver el paso actual (full) | 0,3 |
 | E4 | 1 | UC12 Extender el flujo (full); UC14 Verificar la paridad del metodo (full); UC15 Instalar y actualizar el framework (slice) | 0,3 |
-| **Total** | **6** | **13** | **0,5** |
+| E5 | 1 | UC05 Ejecutar la transición (slice); UC13 Portar el flujo a otro CLI (full); UC16 Publicar una versión del framework (full) | 0,3 |
+| **Total** | **7** | **16** | **0,4** |
 
-**Media: 0,5 dias efectivos por caso de uso** (`6 / 13`).
+**Media: 0,4 dias efectivos por caso de uso** (`7 / 16`).
 
 ## Datos excluidos de la media
 
@@ -68,6 +72,8 @@ Solo se incluyen iteraciones cerradas, con alcance de casos de uso identificable
 - Leccion E3 -> E4: el timebox del Iteration Plan debe ser la estimacion de horas de las tareas ya calibradas, no una ventana fija de 2 semanas; E3 planifico 2026-12-17..2026-12-30 pese a una estimacion calibrada de 1.75 dias (15.5 h de tareas) y cerro en 1 dia (-13 dias).
 - E4 se abre tras la decision de no cerrar la fase (cobertura E1-E3 10/18 = 55.6%); alcance confirmado: UC12 (full), UC14 (full), UC15 (slice); 5 UCs diferidos a E5+. Calibracion E1+E2+E3 (3 iteraciones, 10 UCs, confianza medium). Timebox E4 derivado de la estimacion de horas de tareas calibradas (15.5 h = 2 dias laborables) segun leccion E3->E4.
 - E4 cerrada el 2026-12-17: 11 commits y 1 dia efectivo (b5e69c9..598912e); cobertura 13/18 (E1 4 + E2 3 + E3 3 + E4 3); 5 UCs diferidos a E5+ (UC05, UC13, UC16, UC17, UC18).
+- E5 se abre tras la decision de no cerrar la fase (cobertura E1-E4 13/18 = 72.2%); alcance confirmado por el navegador: UC05 (slice), UC13 (full), UC16 (full); 2 UCs diferidos a E6+ (UC17, UC18). Calibracion E1+E2+E3+E4 (4 iteraciones, 13 UCs, 6 dias efectivos, mediana 0.4167, ponderada 0.4615, confianza medium). Timebox E5 derivado de la estimacion de horas de tareas calibradas (15.5 h = 2 dias laborables).
+- E5 cerrada el 2026-12-17: 11 commits y 1 dia efectivo (5e436a5..47791d4); cobertura 16/18 (E1 4 + E2 3 + E3 3 + E4 3 + E5 3); 2 UCs diferidos a E6+ (UC17, UC18).
 
 <!-- END GENERATED:iteration-history -->
 

@@ -9,7 +9,8 @@
     "Leccion E3 -> E4: el timebox del Iteration Plan debe ser la estimacion de horas de las tareas ya calibradas, no una ventana fija de 2 semanas; E3 planifico 2026-12-17..2026-12-30 pese a una estimacion calibrada de 1.75 dias (15.5 h de tareas) y cerro en 1 dia (-13 dias).",
     "E4 se abre tras la decision de no cerrar la fase (cobertura E1-E3 10/18 = 55.6%); alcance confirmado: UC12 (full), UC14 (full), UC15 (slice); 5 UCs diferidos a E5+. Calibracion E1+E2+E3 (3 iteraciones, 10 UCs, confianza medium). Timebox E4 derivado de la estimacion de horas de tareas calibradas (15.5 h = 2 dias laborables) segun leccion E3->E4.",
     "E4 cerrada el 2026-12-17: 11 commits y 1 dia efectivo (b5e69c9..598912e); cobertura 13/18 (E1 4 + E2 3 + E3 3 + E4 3); 5 UCs diferidos a E5+ (UC05, UC13, UC16, UC17, UC18).",
-    "E5 se abre tras la decision de no cerrar la fase (cobertura E1-E4 13/18 = 72.2%); alcance confirmado por el navegador: UC05 (slice), UC13 (full), UC16 (full); 2 UCs diferidos a E6+ (UC17, UC18). Calibracion E1+E2+E3+E4 (4 iteraciones, 13 UCs, 6 dias efectivos, mediana 0.4167, ponderada 0.4615, confianza medium). Timebox E5 derivado de la estimacion de horas de tareas calibradas (15.5 h = 2 dias laborables)."
+    "E5 se abre tras la decision de no cerrar la fase (cobertura E1-E4 13/18 = 72.2%); alcance confirmado por el navegador: UC05 (slice), UC13 (full), UC16 (full); 2 UCs diferidos a E6+ (UC17, UC18). Calibracion E1+E2+E3+E4 (4 iteraciones, 13 UCs, 6 dias efectivos, mediana 0.4167, ponderada 0.4615, confianza medium). Timebox E5 derivado de la estimacion de horas de tareas calibradas (15.5 h = 2 dias laborables).",
+    "E5 cerrada el 2026-12-17: 11 commits y 1 dia efectivo (5e436a5..47791d4); cobertura 16/18 (E1 4 + E2 3 + E3 3 + E4 3 + E5 3); 2 UCs diferidos a E6+ (UC17, UC18)."
   ],
   "iterations": [
     {
@@ -643,7 +644,7 @@
       "working_tree_clean_at_close": true
     },
     {
-      "actual_end": null,
+      "actual_end": "2026-12-17",
       "actual_start": "2026-12-17",
       "branch": "main",
       "calibration": {
@@ -669,20 +670,100 @@
         "source_cutoff": "2026-12-17",
         "weighted_average_days_per_uc": 0.4615
       },
-      "commit_count": 0,
-      "commit_days": [],
-      "commits": [],
-      "effective_days": 0,
-      "end_ref": null,
-      "excluded_reason": "Iteracion en curso",
-      "include_in_average": false,
+      "commit_count": 11,
+      "commit_days": [
+        "2026-12-17"
+      ],
+      "commits": [
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T14:58:46.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T14:58:46.0000000+01:00",
+          "hash": "47791d4cb16728b4ef7433475e91ea2860417a47"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T14:58:05.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T14:58:11.0000000+01:00",
+          "hash": "252cdd52495af839bd0208ad8b3f4048112069af"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T14:53:05.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T14:53:05.0000000+01:00",
+          "hash": "a8f7ce06636550db6c998dca0916c712c2465942"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T14:51:54.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T14:51:54.0000000+01:00",
+          "hash": "f72266e1d24e5ef88a5d27e461be989c4f4673fd"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T14:50:21.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T14:50:21.0000000+01:00",
+          "hash": "87b7b9eeeefcdc94cd61005305f0ab56f8c40449"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T14:48:30.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T14:48:30.0000000+01:00",
+          "hash": "ca77358c4a991639c4ea4e279254d8541a2f6ecb"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T14:46:08.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T14:46:08.0000000+01:00",
+          "hash": "61dd5a07622d4e7e6a7c603b4973795a65c1240e"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T14:43:08.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T14:43:08.0000000+01:00",
+          "hash": "f558d1057a2193f39584df5147dc121db377d86e"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T14:41:53.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T14:41:53.0000000+01:00",
+          "hash": "0bea0d9acb5388c65c0ec2960a38763c04d640c3"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T14:40:20.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T14:40:20.0000000+01:00",
+          "hash": "fed44ddd5556811e27e51868616da6cf1fc9a815"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T14:37:00.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T14:37:00.0000000+01:00",
+          "hash": "5c022f97cc5c844ceb60eca881c02b437e419613"
+        }
+      ],
+      "effective_days": 1,
+      "end_ref": "47791d4cb16728b4ef7433475e91ea2860417a47",
+      "excluded_reason": null,
+      "include_in_average": true,
       "iteration": "E5",
       "method": "commit_range_author_date_v1",
-      "notes": "E5 abierta en PASO 1 (2026-12-17) tras evaluacion del PASO 19 de E4 (cobertura E1-E4 13/18). Alcance confirmado por el navegador: S1 UC05 slice (SSD y contratos, manifiestos de transicion TBD EP-005), S2 UC13 full (SSD, contratos, DSD, UCR) y S3 UC16 full (SSD, contratos, DSD, UCR); 2 UCs diferidos a E6+ (UC17, UC18). Timebox E5 = 2 dias laborables (2026-12-17..2026-12-18; 15.5 h de tareas calibradas ~ 1.94 dias, leccion E3->E4). Cut line: T8 y despues S3 UC16. start_ref = commit de transicion a E5 (5e436a5).",
+      "notes": "E5 cerrada en PASO 17 (2026-12-17): UC05 Ejecutar la transicion slice (SSD y contratos con TBD EP-005), UC13 Portar el flujo a otro CLI full y UC16 Publicar una version del framework full (SSD, contratos, DSD y UCR). 11 commits y 1 dia efectivo (5e436a5..47791d4). Cobertura 16/18 UCs; 2 UCs diferidos a E6+ (UC17, UC18).",
       "phase": "elaboration",
       "planned_end": "2026-12-18",
       "planned_start": "2026-12-17",
-      "reliability": "open",
+      "reliability": "high",
       "scope": [
         {
           "counts_for_average": true,
@@ -705,8 +786,8 @@
       ],
       "shared_boundary_days": [],
       "start_ref": "5e436a5f435ee53bd962eb2018b6ade141588b56",
-      "status": "in_progress",
-      "working_tree_clean_at_close": null
+      "status": "closed",
+      "working_tree_clean_at_close": true
     }
   ],
   "last_updated": "2026-12-17",

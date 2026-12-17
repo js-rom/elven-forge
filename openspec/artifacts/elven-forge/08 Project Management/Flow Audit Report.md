@@ -9,7 +9,7 @@
 - **Clasificacion:** mensaje del commit, rutas cambiadas y evidencia de `state.yaml`.
 - **Exclusiones:** frontend generado, `out/`, `todo/`, schemas y submodulo `.agents` se registran como tooling.
 - **Limite retrospectivo:** no hay timestamps de aprobacion; no se calculan esperas ni latencia de revision.
-- **Corte:** 2026-12-17T14:29:18+01:00.
+- **Corte:** 2026-12-17T14:59:33+01:00.
 
 ## Cobertura
 
@@ -19,6 +19,7 @@
 | E2 | Cerrada | 2 | 10 | 2 |
 | E3 | Cerrada | 1 | 10 | 1 |
 | E4 | Cerrada | 1 | 11 | 1 |
+| E5 | Cerrada | 1 | 11 | 1 |
 
 ## Resumen por iteracion
 
@@ -50,18 +51,25 @@
 - Dias con solape entre pasos: **1**.
 - Pasos con mas actividad: 3 SSDs (1d/1c); 10 Use Case Realization (1d/1c); 7 Architectural Analysis (1d/1c)
 
+### E5
+
+- Dias con commits: **1**.
+- Pasos detectados: **11**.
+- Dias con solape entre pasos: **1**.
+- Pasos con mas actividad: 17 Cycle close (1d/1c); 13 SW Architecture (1d/1c); 8 Logical View packages (1d/1c)
+
 ## Top pasos por actividad
 
 | Iteracion | Paso | Nombre | Dias con commits | Commits | Span | Confianza |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- |
 | E1 | 10 | Use Case Realization | 1 | 2 | 1 | Alta |
 | E2 | 1 | Iteration Plan | 1 | 2 | 1 | Alta |
-| E4 | 7 | Architectural Analysis | 1 | 1 | 1 | Media |
-| E1 | 4 | Operation Contracts | 1 | 1 | 1 | Alta |
 | E2 | 9B | Scenario design | 1 | 1 | 1 | Alta |
 | E1 | 2 | Domain Model | 1 | 1 | 1 | Alta |
+| E5 | 17 | Cycle close | 1 | 1 | 1 | Alta |
 | E2 | 3 | SSDs | 1 | 1 | 1 | Media |
-| E4 | 3 | SSDs | 1 | 1 | 1 | Media |
+| E5 | 13 | SW Architecture | 1 | 1 | 1 | Media |
+| E4 | 7 | Architectural Analysis | 1 | 1 | 1 | Media |
 
 ## Mapa de calor por fecha
 
@@ -109,11 +117,22 @@
 | E4 | 8 |  |  | X |
 | E4 | 9A |  |  | X |
 | E4 | 9B |  |  | X |
+| E5 | 1 |  |  | X |
+| E5 | 10 |  |  | X |
+| E5 | 13 |  |  | X |
+| E5 | 17 |  |  | X |
+| E5 | 2 |  |  | X |
+| E5 | 3 |  |  | X |
+| E5 | 4 |  |  | X |
+| E5 | 7 |  |  | X |
+| E5 | 8 |  |  | X |
+| E5 | 9A |  |  | X |
+| E5 | 9B |  |  | X |
 
 ## Metricas de agente
 
 - Gate rechazados: **0**.
-- Errores de validador: **20**.
+- Errores de validador: **0**.
 - Rutas atras: **0**.
 - Cambios de test tras aprobacion: **0**.
 - Cambios de feature tras aprobacion: **0**.
@@ -126,8 +145,8 @@
 - Hallazgos criticos: **0**.
 - Cobertura: **-**.
 - Duplicacion: **-**.
-- Bytes de state: **15346**.
-- Eventos registrados: **32**.
+- Bytes de state: **15357**.
+- Eventos registrados: **36**.
 
 | Paso | Gate rechazados | Errores de validador | Rutas atras | Cambios test | Cambios feature | Reopens | Mut score | Quality | Crit |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- | ---: |
@@ -140,7 +159,8 @@
 | 9A | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 | 9B | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
-| 13 | 0 | 20 | 0 | 0 | 0 | 0 | - | - | 0 |
+| 13 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
+| 15 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 
@@ -166,6 +186,11 @@
 | E4 | 1/18 | Timebox E4 derivado de la estimacion calibrada (15.5 h -> 2 dias laborables: 2026-12-17..2026-12-18); cierre en 1 dia efectivo (-1 dia). | estimation_convention |
 | E4 | 17 | El commit de cycle close E4 (598912e) incluye 'advance to step 18' en el asunto y la regla de mensaje lo clasifica como paso 18 dentro del rango E4; la convencion de mensajes de cierre sigue pendiente. | process_gap |
 | E4 | 13 | Tres invocaciones transitorias de validate_step --file en 13 (patron de artefacto no aplicable al archivo indicado) registraron 20 errores de telemetria (12+4+4) y 0 errores en la validacion final de 13; Agent Metrics los computa como validator_errors. | telemetry_noise |
+| E5 | 1 | PASO 1 sin correccion de alcance: el navegador confirmo los 3 siguientes UC pendientes del ranking (UC05 slice, UC13 full, UC16 full) y 2 UCs diferidos a E6+ (UC17, UC18). | scope_decision |
+| E5 | 9B/13/17 | Tailoring de E5: gates 13 y 17 registrados con --allow-any (approved.12/approved.16 no aplicables); 9B anadio el class diagram elvenforge.adapters con AdapterSurface y 7 DSD; PhaseDriver anadio 7 operaciones E5 y las aristas adapters -> method.contracts/method.flows. | process_gap |
+| E5 | 9B/10/13 | Exportacion de 55/55 SVG en .agents/out (0 fallos); UCR UC13/UC16 con 33 imagenes embebidas y 21/21 postcondiciones; design-consistency 0 errores/0 avisos (25 clasificadores, 38 DSD); validate_step --step 13 OK (10 checks). | evidence_ok |
+| E5 | 1/18 | Timebox E5 derivado de la estimacion calibrada (15.5 h -> 2 dias laborables: 2026-12-17..2026-12-18); cierre en 1 dia efectivo (-1 dia). | estimation_convention |
+| E5 | 17 | El commit de cycle close E5 (47791d4) incluye PASO 17 en el asunto y la regla de mensaje lo clasifica como paso 17 en el flow audit (mejora respecto a E3/E4). | process_improvement |
 
 ## Tooling y no clasificado
 
@@ -197,4 +222,4 @@ Repetir la auditoria tras la siguiente iteracion cerrada y comparar mediana de d
 
 <!-- END GENERATED:flow-audit -->
 
-_Actualizado: 2026-12-17T14:29:18+01:00._
+_Actualizado: 2026-12-17T14:59:33+01:00._
