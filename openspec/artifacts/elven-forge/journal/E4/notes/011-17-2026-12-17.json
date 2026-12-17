@@ -1,0 +1,13 @@
+{
+  "chars": 1749,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E4",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 17 aprobado con 'OK PASO 17' (iteracion E4, Cycle Close). Todos los artefactos aprobados en el ciclo estan persistidos bajo openspec/artifacts/elven-forge/; no hay persistencia pendiente y no se creo openspec/iterations/. Lista de ficheros actualizados en el ciclo (git diff b5e69c9..HEAD, 74 ficheros) agrupada por disciplina: 01 Business Modeling (3: Domain Model, Domain Semantics, Domain Invariants); 02 Requirements - Architectural Analysis (3: Architectural Analysis, Architectural Decisions, History/E4 Architectural Analysis); 02 Requirements - Technical memos (3: Declarative flow extension; Method parity content versus format; Revision-pinned installation and update); 02 Requirements - SSDs (3: UC12, UC14, UC15); 02 Requirements - Operation Contracts (3: UC12, UC14, UC15); 02 Requirements - other (1: supplementary-specification.md); 03 Design - Architecture (5: Design Decisions, Deltas/E4 Architecture Delta, Process Views Flow Extension, Method Parity, Installation and Update); 03 Design - Logical View (18: 04 E4 transition map, 7 DSD, 6 package diagrams, 4 class diagrams); 03 Design - SW Architecture Document (1); 03 Design - Use Case Realization (2: UCR UC12, UCR UC14); 08 Project Management (3: 04 E4 Plan, Elaboration Iterations Ledger, Requirements Ranking); journal/E4 (11: index y notas 001-010); state.yaml (1); out/openspec/artifacts/elven-forge (17 SVGs nuevos/actualizados). Snapshot de estado: phase elaboration, iteration E4, status in_progress, current_step 18, last_approved_step 17, approved_steps [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17], pending_steps [18, 19]; cobertura 13/18 UCs (5 diferidos a E5+). No se archivo ni fusiono ningun delta y la fase no se cierra. Se solicita OK 18 para el siguiente paso.",
+  "source": "gate.py + state.yaml + git diff b5e69c9..HEAD",
+  "step": "17",
+  "token": "OK 17",
+  "type": "step-note"
+}
