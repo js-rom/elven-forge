@@ -2,12 +2,13 @@
 skinparam packageStyle rectangle
 left to right direction
 
-title elvenforge - Package Diagram (E3 layers and allowed dependency direction)
+title elvenforge - Package Diagram (E4 layers and allowed dependency direction)
 
 ' Layers, outer to inner: adapters > orchestration > execution > method > storage.
 ' Rule: dependencies point inward only; no cycles; storage depends on nothing.
 ' Detailed subpackages live in each layer diagram (elvenforge.<layer>.packageDiagram).
 ' E3 revision: no new packages; recovery and active-step resolution stay in the existing layers.
+' E4 revision: no new packages; flow extension, parity and install/update stay in existing layers.
 
 package "elvenforge.adapters" {}
 package "elvenforge.orchestration" {}

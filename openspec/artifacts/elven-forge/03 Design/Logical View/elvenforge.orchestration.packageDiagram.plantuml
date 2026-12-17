@@ -2,11 +2,12 @@
 skinparam packageStyle rectangle
 left to right direction
 
-title elvenforge.orchestration - Package Diagram (E3)
+title elvenforge.orchestration - Package Diagram (E4)
 
 ' Layer: orchestration. Coordinates phases and steps; may depend on execution, method and storage.
 ' Subpackages: agent = agent.md global rules; phases = up-inception / up-elaboration skills and step router.
 ' E3 revision: phases -> execution.indexing for optional ArtifactIndex use during recovery; recovery and active-step resolution add no new packages.
+' E4 revision: phases -> execution.parity and phases -> storage.schema for flow extension/parity; no new packages.
 
 package "elvenforge.orchestration.agent" {}
 package "elvenforge.orchestration.phases" {}
@@ -15,20 +16,24 @@ package "elvenforge.execution.gates" {}
 package "elvenforge.execution.paths" {}
 package "elvenforge.execution.validation" {}
 package "elvenforge.execution.indexing" {}
+package "elvenforge.execution.parity" {}
 package "elvenforge.method.contracts" {}
 package "elvenforge.method.flows" {}
 package "elvenforge.method.rubrics" {}
 package "elvenforge.method.steps" {}
 package "elvenforge.storage.conventions" {}
+package "elvenforge.storage.schema" {}
 
 "elvenforge.orchestration.agent" ..> "elvenforge.storage.conventions"
 "elvenforge.orchestration.phases" ..> "elvenforge.execution.gates"
 "elvenforge.orchestration.phases" ..> "elvenforge.execution.paths"
 "elvenforge.orchestration.phases" ..> "elvenforge.execution.validation"
 "elvenforge.orchestration.phases" ..> "elvenforge.execution.indexing"
+"elvenforge.orchestration.phases" ..> "elvenforge.execution.parity"
 "elvenforge.orchestration.phases" ..> "elvenforge.method.contracts"
 "elvenforge.orchestration.phases" ..> "elvenforge.method.flows"
 "elvenforge.orchestration.phases" ..> "elvenforge.method.rubrics"
 "elvenforge.orchestration.phases" ..> "elvenforge.method.steps"
 "elvenforge.orchestration.phases" ..> "elvenforge.storage.conventions"
+"elvenforge.orchestration.phases" ..> "elvenforge.storage.schema"
 @enduml

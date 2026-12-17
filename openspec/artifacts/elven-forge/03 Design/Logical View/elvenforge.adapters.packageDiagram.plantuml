@@ -2,10 +2,11 @@
 skinparam packageStyle rectangle
 left to right direction
 
-title elvenforge.adapters - Package Diagram (E3)
+title elvenforge.adapters - Package Diagram (E4)
 
 ' Layer: adapters. Depends only on orchestration.
 ' E3 revision: no new adapter surface or packages; recovery uses the existing orchestration rules.
+' E4 revision: no new adapter surface or packages; extension, parity and install flows stay in orchestration/method/execution.
 ' Subpackage: elvenforge.adapters.opencode = adapters/opencode.md + .opencode commands and subagents.
 
 package "elvenforge.adapters.opencode" {}
