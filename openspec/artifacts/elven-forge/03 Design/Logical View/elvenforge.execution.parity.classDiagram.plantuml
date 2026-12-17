@@ -1,0 +1,22 @@
+@startuml elvenforge.execution.parity.classDiagram
+allow_mixing
+
+package "elvenforge.execution.parity" {
+
+  ' NEW in E4 class
+  class ParityChecker {
+    - paths: DomainPaths
+    - schema: SchemaCatalog
+    + checkParity(): String
+    + checkFlowParity(phase): String
+    + compareSchemaMirror(): String
+    + compareFlowParity(): String
+  }
+
+}
+
+ParityChecker ..> DomainPaths
+ParityChecker ..> FlowManifest
+ParityChecker ..> FlowMap
+ParityChecker ..> SchemaCatalog
+@enduml

@@ -1,0 +1,20 @@
+@startuml DSD_UC14_S1
+title DSD - UC14 Verificar la paridad del metodo - S1 PARIDAD VERDE
+
+participant "parity : ParityChecker\n(elvenforge.execution.parity)" as ParityChecker
+participant "paths : DomainPaths\n(elvenforge.execution.paths)" as DomainPaths
+
+[-> ParityChecker : checkParity()
+activate ParityChecker
+ParityChecker -> DomainPaths : seedMirrorPath(schema)
+activate DomainPaths
+DomainPaths --> ParityChecker : seedPath
+deactivate DomainPaths
+ParityChecker -> ParityChecker : compareSchemaMirror()
+ParityChecker -> ParityChecker : compareFlowParity()
+ParityChecker -->] : parityResult(ok=true, errors=[], warnings=[])
+deactivate ParityChecker
+note over ParityChecker
+Compara host/seed y FlowMap/FlowManifest/contratos; solo lectura (I21, I22, I36, I38, I39).
+end note
+@enduml

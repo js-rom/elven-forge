@@ -1,0 +1,25 @@
+@startuml DSD_UC12_S4
+title DSD - UC12 Extender el flujo - S4 CONTRATO DE PASO INCOMPLETO
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "manifest : FlowManifest\n(elvenforge.method.flows)" as FlowManifest
+participant "schema : SchemaCatalog\n(elvenforge.storage.schema)" as SchemaCatalog
+
+[-> PhaseDriver : extendFlow(phase, extension)
+activate PhaseDriver
+PhaseDriver -> FlowManifest : validateExtension(phase, extension)
+activate FlowManifest
+FlowManifest --> PhaseDriver : extensionValid
+deactivate FlowManifest
+PhaseDriver -> SchemaCatalog : templateFor(artifact)
+activate SchemaCatalog
+SchemaCatalog --> PhaseDriver : template
+deactivate SchemaCatalog
+PhaseDriver -> PhaseDriver : validateStepContract(step, contract)
+PhaseDriver -->] : invalidStepContract(step, findings)
+deactivate PhaseDriver
+note over PhaseDriver
+Falta una seccion obligatoria o un artifact id producido no existe en el Schema:
+el Step no se asocia y no se persiste la extension (I37).
+end note
+@enduml

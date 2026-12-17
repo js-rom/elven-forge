@@ -1,0 +1,13 @@
+{
+  "chars": 890,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E4",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 9B aprobado con 'OK PASO 9B' (iteracion E4). Persistidos 7 DSD (UC12 S1-S4, UC14 S1-S3), nuevo diagrama de clases execution.parity con ParityChecker (NEW in E4) y deltas de orchestration.phases (PhaseDriver extendFlow/validateStepContract/validateSkillOrRubric), method.flows (FlowMap NEW in E4; FlowManifest validateExtension/compareMapAndManifest), execution.paths (DomainPaths seedMirrorPath; Installation NEW in E4 con installFramework/updateFramework/verifyInstallation) y checklist de la seccion 7 del mapa E4. Validacion: design-consistency errors=0 warnings=0 dcds=24 dsds=31 source=no; PlantUML checkonly 11/11; cobertura postcondiciones: UC12+UC14 22 Assigned cubiertas por DSD; UC15 slice 10 asignadas en 9A sin DSD/UCR. Estado: current_step 10, last_approved_step 9B, approved_steps [1, 2, 3, 4, 7, 8, 9A, 9B], pending [10, 13, 17, 18, 19]. Cobertura 10/18, esperada 13/18.",
+  "source": "gate.py + state.yaml + design-consistency.ps1 + export-plantuml-svg.ps1",
+  "step": "9B",
+  "token": "OK 9B",
+  "type": "step-note"
+}

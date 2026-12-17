@@ -1,0 +1,19 @@
+@startuml DSD_UC12_S3
+title DSD - UC12 Extender el flujo - S3 MAPA Y MANIFIESTO DESALINEADOS
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "manifest : FlowManifest\n(elvenforge.method.flows)" as FlowManifest
+
+[-> PhaseDriver : extendFlow(phase, extension)
+activate PhaseDriver
+PhaseDriver -> FlowManifest : compareMapAndManifest(phase)
+activate FlowManifest
+FlowManifest --> PhaseDriver : findings
+deactivate FlowManifest
+PhaseDriver -->] : flowParityMismatch(findings)
+deactivate PhaseDriver
+note over PhaseDriver
+Los step ids o gates del FlowMap y FlowManifest no coinciden; extension rechazada
+sin cambios en flujo ni artefactos (I36).
+end note
+@enduml

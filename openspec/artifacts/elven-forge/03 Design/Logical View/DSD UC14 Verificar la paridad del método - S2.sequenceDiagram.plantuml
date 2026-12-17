@@ -1,0 +1,21 @@
+@startuml DSD_UC14_S2
+title DSD - UC14 Verificar la paridad del metodo - S2 PARIDAD FALLIDA POR AUSENCIA O CONTENIDO
+
+participant "parity : ParityChecker\n(elvenforge.execution.parity)" as ParityChecker
+participant "paths : DomainPaths\n(elvenforge.execution.paths)" as DomainPaths
+
+[-> ParityChecker : checkParity()
+activate ParityChecker
+ParityChecker -> DomainPaths : seedMirrorPath(schema)
+activate DomainPaths
+DomainPaths --> ParityChecker : seedPath
+deactivate DomainPaths
+ParityChecker -> ParityChecker : compareSchemaMirror()
+ParityChecker -> ParityChecker : compareFlowParity()
+ParityChecker -->] : parityFailed(errors)
+deactivate ParityChecker
+note over ParityChecker
+Hallazgos missing/content por ruta; la paridad no es verde y bloquea dar por
+terminado el cambio; solo lectura (I38, I39).
+end note
+@enduml

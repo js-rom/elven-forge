@@ -15,6 +15,7 @@ package "elvenforge.orchestration.phases" {
     - validation: CheckEngine
     - contracts: ContractDocument
     - flows: FlowManifest
+    - parity: ParityChecker
     + persistStep(step, artifacts): boolean
     + approveStep(token): boolean
     ' NEW in E2 operations
@@ -34,6 +35,10 @@ package "elvenforge.orchestration.phases" {
     + recoverContext(): String
     + recoverContext(sessionId): String
     + loadStepContract(step): String
+    ' NEW in E4 operations
+    + extendFlow(phase, extension): String
+    + validateStepContract(step, contract): String
+    + validateSkillOrRubric(extension): String
   }
 
 }
@@ -49,4 +54,5 @@ PhaseDriver ..> JournalIndex
 PhaseDriver ..> CheckEngine
 PhaseDriver ..> ContractDocument
 PhaseDriver ..> FlowManifest
+PhaseDriver ..> ParityChecker
 @enduml

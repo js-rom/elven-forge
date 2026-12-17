@@ -1,0 +1,25 @@
+@startuml DSD_UC12_S2
+title DSD - UC12 Extender el flujo - S2 ALTA DE SKILL O RUBRICA
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "manifest : FlowManifest\n(elvenforge.method.flows)" as FlowManifest
+participant "parity : ParityChecker\n(elvenforge.execution.parity)" as ParityChecker
+
+[-> PhaseDriver : extendFlow(phase, extension)
+activate PhaseDriver
+PhaseDriver -> FlowManifest : validateExtension(phase, extension)
+activate FlowManifest
+FlowManifest --> PhaseDriver : extensionValid
+deactivate FlowManifest
+PhaseDriver -> PhaseDriver : validateSkillOrRubric(extension)
+PhaseDriver -> ParityChecker : checkFlowParity(phase)
+activate ParityChecker
+ParityChecker --> PhaseDriver : parityStatus
+deactivate ParityChecker
+PhaseDriver -->] : flowExtended(phase, parityStatus)
+deactivate PhaseDriver
+note over PhaseDriver
+Skill o Rubric registrada con identidad declarada; FlowMap y FlowManifest siguen
+alineados y la paridad es verde (I20, I24, I36).
+end note
+@enduml

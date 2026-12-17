@@ -1,0 +1,20 @@
+@startuml DSD_UC14_S3
+title DSD - UC14 Verificar la paridad del metodo - S3 PARIDAD CON AVISOS DE FORMATO
+
+participant "parity : ParityChecker\n(elvenforge.execution.parity)" as ParityChecker
+participant "paths : DomainPaths\n(elvenforge.execution.paths)" as DomainPaths
+
+[-> ParityChecker : checkParity()
+activate ParityChecker
+ParityChecker -> DomainPaths : seedMirrorPath(schema)
+activate DomainPaths
+DomainPaths --> ParityChecker : seedPath
+deactivate DomainPaths
+ParityChecker -> ParityChecker : compareSchemaMirror()
+ParityChecker -> ParityChecker : compareFlowParity()
+ParityChecker -->] : parityPassedWithWarnings(warnings)
+deactivate ParityChecker
+note over ParityChecker
+Solo diferencias EOL/BOM: findings format no bloqueantes; sin cambios (I21, I38).
+end note
+@enduml

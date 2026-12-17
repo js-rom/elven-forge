@@ -1,0 +1,29 @@
+@startuml DSD_UC12_S1
+title DSD - UC12 Extender el flujo - S1 ALTA DE PASO CON CONTRATO
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "manifest : FlowManifest\n(elvenforge.method.flows)" as FlowManifest
+participant "schema : SchemaCatalog\n(elvenforge.storage.schema)" as SchemaCatalog
+participant "parity : ParityChecker\n(elvenforge.execution.parity)" as ParityChecker
+
+[-> PhaseDriver : extendFlow(phase, extension)
+activate PhaseDriver
+PhaseDriver -> FlowManifest : validateExtension(phase, extension)
+activate FlowManifest
+FlowManifest --> PhaseDriver : extensionValid
+deactivate FlowManifest
+PhaseDriver -> SchemaCatalog : templateFor(artifact)
+activate SchemaCatalog
+SchemaCatalog --> PhaseDriver : template
+deactivate SchemaCatalog
+PhaseDriver -> ParityChecker : checkFlowParity(phase)
+activate ParityChecker
+ParityChecker --> PhaseDriver : parityStatus
+deactivate ParityChecker
+PhaseDriver -->] : flowExtended(phase, parityStatus)
+deactivate PhaseDriver
+note over PhaseDriver
+El Step queda en FlowMap y FlowManifest con los mismos ids y gates; contrato
+completo y artifact ids en el Schema activo; paridad verde (I22, I36, I37).
+end note
+@enduml

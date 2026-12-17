@@ -24,6 +24,8 @@ package "elvenforge.execution.paths" {
     + checkDomainEntry(router, domain): boolean
     ' NEW in E3 operation
     + resolveActiveDomain(domain): String
+    ' NEW in E4 operations
+    + seedMirrorPath(schema): String
   }
 
   class SessionPin {
@@ -34,9 +36,22 @@ package "elvenforge.execution.paths" {
     + clear(): boolean
   }
 
+  ' NEW in E4 class
+  class Installation {
+    - path: String
+    - installedRevision: String
+    - declaredRevision: String
+    - status: String
+    + installFramework(revision): String
+    + updateFramework(revision): String
+    + verifyInstallation(): String
+  }
+
 }
 
 DomainPaths "1" *-- "0..1" SessionPin
 DomainPaths ..> DomainConfig
 DomainPaths ..> SchemaCatalog
+Installation ..> DomainPaths
+Installation ..> SchemaCatalog
 @enduml
