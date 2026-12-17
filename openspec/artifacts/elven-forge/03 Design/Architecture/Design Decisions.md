@@ -5,6 +5,7 @@
 - [SW Architecture Document](../SW%20Architecture%20Document.md)
 - [E1 Architecture Delta](Deltas/E1%20Architecture%20Delta.md)
 - [E2 Architecture Delta](Deltas/E2%20Architecture%20Delta.md)
+- [E3 Architecture Delta](Deltas/E3%20Architecture%20Delta.md)
 - [Process Views](Process%20Views)
 - [Architectural Decisions](../../02%20Requirements/Architectural%20Analysis/Architectural%20Decisions.md)
 
@@ -14,6 +15,7 @@
 | :--- | :--- | :--- | :--- |
 | E1 draft | 2026-12-16 | Registro inicial: D01-D12 mapeados a AD-001..AD-010, recuperados de la implementacion y del diseno E1. | js-rom |
 | E2 draft | 2026-12-17 | E2 delta: D13-D15 mapeados a AD-011..AD-013; sin supersesiones. | js-rom |
+| E3 draft | 2026-12-17 | E3 delta: D16-D18 mapeados a AD-014..AD-016; sin supersesiones. | js-rom |
 
 ## Decisions
 
@@ -34,6 +36,9 @@
 | D13 | Explicit domain registry and session-scoped active-domain selection | `DomainPaths` holds one Router entry per `Domain` with its `configPath`, validates that the config declares an active `Schema` and resolves domain directory, state, journal and artifacts from it; `SessionPin` binds at most one active domain per session; ambiguous selection returns `activeDomainRequired` and unknown pin `unknownSessionBinding` without fallback. | Makes multi-domain resolution deterministic and traceable; supports several products and parallel sessions without silent cross-domain writes (Drv-08, Drv-10; I25-I27). | Requires explicit selection when several domains are active; adds one session binding file outside the repository and config/schema validation on registration; structural router validation remains EP-007. | Auto-select first or only active domain; implicit last-registered domain; shared active-domain file; fallback from unknown pin. | E2 | Active | - | AD-011 |
 | D14 | Inception closes only after a verified persisted batch | `closeInception` runs only after every approved artifact of the inception batch is persisted and `verifyBatch` returns `batchComplete=true`; an incomplete batch leaves the failed artifact in `approved`, records `incompleteBatch` in `JournalRecord` and retries only pending artifacts before handoff. | Prevents handing over to elaboration with a half-persisted inception batch; reuses idempotent per-artifact persistence and journal evidence (Drv-11; I12, I28). | A partial batch delays handoff until retry; strict all-or-nothing remains EP-006; verification adds an explicit step before closure. | Close with warnings for missing artifacts; implicit close on last approval; retry whole batch blindly. | E2 | Active | - | AD-012 |
 | D15 | Deterministic project bootstrap before the first step | `startProject` registers one `Domain` entry in the `Router` with its config path, copies the method seed for the detected stack and initializes state (phase inception, iteration I1, in_progress) before returning the first step; duplicate domain or undetected stack rejects with no router or state changes. | Deterministic first-run behaviour and a valid initial state preserve single router entry and schema parity (Drv-12; I26, I27, I29). | Stack detection limits supported repositories; failed start leaves no partial state; stack profiles need evolution (EP-008). | Lazy initialization on first approved step; register domain before stack/config validation; allow duplicate domain entries. | E2 | Active | - | AD-013 |
+| D16 | Deterministic active-step resolution | `PhaseDriver.resolveCurrentStep(state)` chooses `current_step` while it remains in `pending_steps`, otherwise the first pending step, and returns `noPendingStep(phase)` when none remain; only the active step's contract is loaded and resolution never mutates state. | Gives every step one routing rule and bounds context to one contract (Drv-13; I6, I30). | Rule over state, not a stored pointer; callers handle `noPendingStep`; no contract preloading. | Separate active-step file; load all pending contracts; mutate `current_step` on read. | E3 | Active | - | AD-014 |
+| D17 | Read-only context recovery with derived-index fallback | `PhaseDriver.recoverContext` resolves the active domain via router and session binding, reads `StateDocument` and the last two journal entries, rebuilds or reads the journal directory when `JournalIndex` is absent and treats `ArtifactIndex` as optional; ambiguous or unknown domain fails without memory access and no state, artifact or journal is modified. | Correct recovery decides whether work survives compaction and keeps derived indexes disposable (Drv-14; I32-I35; VP-006). | Recovery remains an orchestrator procedure (EP-009); extra memory read; explicit domain selection when multiple domains active. | Store recovery report in state; require `artifact-index.json`; fall back to another domain on unknown pin; auto-select a domain. | E3 | Active | - | AD-015 |
+| D18 | Explicit construction capability boundary | `PhaseDriver.startConstructionIteration` returns `constructionNotAvailable(phase)` when no construction manifest or step contracts exist; no Step, Approval, Artifact or JournalEntry is created and UC04 S1 contracts remain TBD until EP-005. | Avoids inventing unsupported steps or gates and keeps the phase map honest (Drv-15; I31; EP-005). | UC04 stays a slice with TBD postconditions; future manifest work revisits UC04 and construction steps/gates. | Invent placeholder construction steps and gates; reuse elaboration steps under construction names; omit UC04. | E3 | Active | - | AD-016 |
 
 ## Decision Lineage
 
@@ -54,6 +59,9 @@
 | D13 | Creada en E2; sin supersesion. |
 | D14 | Creada en E2; sin supersesion. |
 | D15 | Creada en E2; sin supersesion. |
+| D16 | Creada en E3; sin supersesion. |
+| D17 | Creada en E3; sin supersesion. |
+| D18 | Creada en E3; sin supersesion. |
 
 ## Architecture to Design Mapping
 
@@ -72,6 +80,9 @@
 | AD-011 | D13 |
 | AD-012 | D14 |
 | AD-013 | D15 |
+| AD-014 | D16 |
+| AD-015 | D17 |
+| AD-016 | D18 |
 
 ## Validation Checklist
 
@@ -79,4 +90,4 @@
 - [x] Every decision has an iteration, a status and a stable id
 - [x] No id is renumbered or reused
 - [x] Every `AD-##` referenced exists in the architecture registry
-- [x] Supersessions point to the replacing id (none in E1/E2)
+- [x] Supersessions point to the replacing id (none in E1/E2/E3)

@@ -1,0 +1,13 @@
+{
+  "chars": 1030,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E3",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 13 aprobado con 'OK PASO 13' (iteracion E3; gate registrado con --allow-any por tailoring del paso 12 omitido, pre approved.12 no aplicable). Persistidos SW Architecture Document E3 (estado actual 4+1, scope E3, Drv-13..15, D16-D18, 24 DSD, 39 SVG, 6 UCR 85/85, cobertura 10/18, 8 UCs diferidos a E4+), Design Decisions (D16 Deterministic active-step resolution -> AD-014; D17 Read-only context recovery with derived-index fallback -> AD-015; D18 Explicit construction capability boundary -> AD-016; sin supersesiones), 3 Process Views nuevos (Construction Iteration, Context Recovery, Active Step Resolution; 10 process views totales) y E3 Architecture Delta (sin PlantUML). Validacion: validate_step --step 13 ok; checks compartidos 0 errores/0 avisos; PlantUML checkonly 10/10 process views; design-consistency 0 errores/0 avisos dcds=21 dsds=24; export 39/39 SVG; UCR UC07/UC09 21/21 postcondiciones. Estado: current_step 17, last_approved_step 13, approved_steps [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13], pending [17, 18, 19].",
+  "source": "gate.py + state.yaml + validate_step.py + design-consistency.ps1 + export-plantuml-svg.ps1",
+  "step": "13",
+  "token": "OK 13",
+  "type": "step-note"
+}
