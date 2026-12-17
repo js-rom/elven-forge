@@ -1,0 +1,13 @@
+{
+  "chars": 1336,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E7",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 9A aprobado con 'OK PASO 9A' (iteracion E7). Persistido 07 E7 domain-to-design-transition.md: Scenario Queue de 7 escenarios de soporte (E7-S1 S1-S2, E7-S2 S1-S2, E7-S3 S1-S2, E7-S4 S1), Transformation Map de QualityFinding/QualityPolicy/QualityGate/QualityAllowlistEntry hacia una nueva clase QualityGateEngine en el paquete existente elvenforge.execution.validation reutilizando CheckEngine/ContractDocument/FlowManifest/StateDocument/DomainPaths/AdapterSurface/PhaseDriver, Responsibility Matrix, Postcondition Traceability Matrix 21/21 (0 TBD), 3 pattern candidates (Facade, Strategy/Policy, Null/Result Object), Transformation Rationale, Operation Name Registry de las 4 operaciones de soporte y 16 Design Operations NEW in E7 (runEarlyQualityCheck, collectChangedLines, readQualityPolicy, analyzeChangedFiles, classifyFindings, requestLocalAnalysis, resolveIdeBinding, analyzeFileList, evaluateQualityPolicy, loadAllowlist, classifyFindingTypes, matchExactLocation, verifyQualityIntegration, readHostBinding, probeEarlyBridge, probeServerGate). Sin paquetes nuevos. Validacion: 7 filas de cola, 21 filas de postcondiciones, 0 TBD, operaciones registradas en seccion 7, enlaces revisados. Estado: current_step 9B, last_approved_step 9A, approved_steps [1, 2, 3, 4, 7, 8, 9A], pending [9B, 10, 13, 17, 18, 19]. Cobertura 18/18.",
+  "source": "gate.py + state.yaml + gen_e7_step9a_map.py",
+  "step": "9A",
+  "token": "OK 9A",
+  "type": "step-note"
+}
