@@ -21,6 +21,7 @@
 - Invariant coverage matrix: every in-scope invariant recorded with a decision (acceptance scenario or unit-only + rationale).
 - Rules compliance matrix: `Cubierto`, `Pendiente` or `N-A`, with evidence. Organizational rules are traced, never faked as tests.
 - RED evidence when the slice modifies existing code; for brand-new functionality, document the RED and materialize it in 14B.
+- When the Iteration Plan enables `Code Quality`, run an optional early preflight on changed test definitions and glue files through the read-only local MCP/SonarQube for IDE bridge; it reports findings for the changed lines and never replaces the 14B/14D server gate.
 - The step definitions bind the features to the system; they do not change the approved scenarios.
 - After `OK 14A`, run `python .agents/scripts/test_guard.py --features --record` to freeze the feature files.
 
@@ -33,6 +34,7 @@
 - Every acceptance scenario traces to a UC step or extension and to a contract postcondition.
 - Every scenario has a `Scope ID` and a feature file that 14C can reconcile.
 - The promotion gate is applied; not every invariant becomes an acceptance test.
+- Any early quality preflight is scoped to changed lines of test glue; legacy untouched findings do not block and an unavailable local bridge is recorded as skipped, never as a pass.
 - Features are executable in principle, but not executed before the gate.
 
 ## Evidence required

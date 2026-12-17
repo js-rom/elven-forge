@@ -1,4 +1,4 @@
-# SW Architecture Document - Elaboration E6
+# SW Architecture Document - Elaboration E7
 
 > Documentacion 4+1 del estado actual de Elven-Forge. Las decisiones viven en `Design Decisions.md`, los flujos en `Process Views/` y la evidencia por iteracion en `Deltas/`. Este documento nunca acumula secciones por iteracion.
 
@@ -11,6 +11,7 @@
 - [E4 Architecture Delta](Architecture/Deltas/E4%20Architecture%20Delta.md)
 - [E5 Architecture Delta](Architecture/Deltas/E5%20Architecture%20Delta.md)
 - [E6 Architecture Delta](Architecture/Deltas/E6%20Architecture%20Delta.md)
+- [E7 Architecture Delta](Architecture/Deltas/E7%20Architecture%20Delta.md)
 - [Architectural Analysis](../02%20Requirements/Architectural%20Analysis/Architectural%20Analysis.md)
 - [Architectural Decisions](../02%20Requirements/Architectural%20Analysis/Architectural%20Decisions.md)
 
@@ -19,27 +20,27 @@
 | Source | What it provides | Iteration |
 | :--- | :--- | :--- |
 | [Vision and Business Case](../02%20Requirements/vision.md) | Alcance del producto, stakeholders y criterios de exito | I1 |
-| [Use Case Model](../02%20Requirements/Use%20Case%20Model.md) | 18 casos de uso y seleccion del ranking | I1, E1, E2, E3, E4, E5, E6 |
-| [Supplementary Specification](../02%20Requirements/supplementary-specification.md) | Factores FURPS+, escenarios de calidad y open issues | I1, refinado E1, E2, E3, E4, E5 y E6 |
-| [Architectural Analysis](../02%20Requirements/Architectural%20Analysis/Architectural%20Analysis.md) | Drivers Drv-01..Drv-24, prioridades, riesgos over/under-engineering | E1, E2, E3, E4, E5, E6 |
-| [Architectural Decisions](../02%20Requirements/Architectural%20Analysis/Architectural%20Decisions.md) | AD-001..AD-025, VP-001..VP-009, EP-001..EP-012 | E1, E2, E3, E4, E5, E6 |
-| [Architectural Analysis History](../02%20Requirements/Architectural%20Analysis/History) | Bloques FURPS+ por iteracion (E1, E2, E3, E4, E5, E6) | E1, E2, E3, E4, E5, E6 |
-| [Technical memos](../02%20Requirements/Technical%20memos) | 3 memos heredados + 3 E1 + 3 E2 + 3 E3 + 3 E4 + 3 E5 + 3 E6 (dominio, placeholders, binding, atomicidad, contencion, sesion, seleccion, cierre inception, bootstrap, active-step, recovery, construccion, extension declarativa, paridad, instalacion, transicion, portabilidad CLI, publicacion, consulta de estado, evidencia de aprobaciones, upgrade slice a full) | I1, E1, E2, E3, E4, E5, E6 |
-| [Domain Model](../01%20Business%20Modeling/Domain%20Model.md), [Domain Semantics](../01%20Business%20Modeling/Domain%20Semantics.md), [Domain Invariants](../01%20Business%20Modeling/Domain%20Invariants.md) | Lenguaje comun e invariantes I1-I48 | E1, E2, E3, E4, E5, E6 |
-| [SSDs](../02%20Requirements/SSDs) y [Operation Contracts](../02%20Requirements/Operation%20Contracts) | 18 SSD; 18 ficheros de contratos (206 postcondiciones: 46 E1 + 44 E2 + 33 E3 + 32 E4 + 33 E5 + 18 E6; 14 con texto TBD EP-005 en UC04/UC05) | E1, E2, E3, E4, E5, E6 |
-| [Logical View package diagram](Logical%20View/elvenforge.packageDiagram.plantuml), diagramas de capa, 11 class diagrams y 58 DSD; [E1 Transition Map](Logical%20View/01%20E1%20domain-to-design-transition.md), [E2 Transition Map](Logical%20View/02%20E2%20domain-to-design-transition.md), [E3 Transition Map](Logical%20View/03%20E3%20domain-to-design-transition.md), [E4 Transition Map](Logical%20View/04%20E4%20domain-to-design-transition.md), [E5 Transition Map](Logical%20View/05%20E5%20domain-to-design-transition.md) y [E6 Transition Map](Logical%20View/06%20E6%20domain-to-design-transition.md) | Paquetes, clases, escenarios y asignacion de postcondiciones | E1, E2, E3, E4, E5, E6 |
-| [Use Case Realizations](Use%20Case%20Realization) | 18 UCR (todos los UCs; 206/206 postcondiciones verificadas en diseno; E6 78/78 sobre slices/new) | E1, E2, E3, E4, E5, E6 |
-| [E1 Plan](../08%20Project%20Management/01%20E1%20Plan.md), [E2 Plan](../08%20Project%20Management/02%20E2%20Plan.md), [E3 Plan](../08%20Project%20Management/03%20E3%20Plan.md), [E4 Plan](../08%20Project%20Management/04%20E4%20Plan.md), [E5 Plan](../08%20Project%20Management/04%20E5%20Plan.md) y [E6 Plan](../08%20Project%20Management/05%20E6%20Plan.md) | Alcance, tailoring y criterios de salida | E1, E2, E3, E4, E5, E6 |
+| [Use Case Model](../02%20Requirements/Use%20Case%20Model.md) | 18 casos de uso y seleccion del ranking; E7 anade soporte S1-S4 sin UCs nuevos | I1, E1, E2, E3, E4, E5, E6, E7 |
+| [Supplementary Specification](../02%20Requirements/supplementary-specification.md) | Factores FURPS+, escenarios de calidad y open issues | I1, refinado E1, E2, E3, E4, E5, E6 y E7 |
+| [Architectural Analysis](../02%20Requirements/Architectural%20Analysis/Architectural%20Analysis.md) | Drivers Drv-01..Drv-27, prioridades, riesgos over/under-engineering | E1, E2, E3, E4, E5, E6, E7 |
+| [Architectural Decisions](../02%20Requirements/Architectural%20Analysis/Architectural%20Decisions.md) | AD-001..AD-028, VP-001..VP-010, EP-001..EP-013 | E1, E2, E3, E4, E5, E6, E7 |
+| [Architectural Analysis History](../02%20Requirements/Architectural%20Analysis/History) | Bloques FURPS+ por iteracion (E1, E2, E3, E4, E5, E6, E7) | E1, E2, E3, E4, E5, E6, E7 |
+| [Technical memos](../02%20Requirements/Technical%20memos) | 3 memos heredados + 3 E1 + 3 E2 + 3 E3 + 3 E4 + 3 E5 + 3 E6 + 3 E7 (early feedback loop, strict quality policy and allowlist, local Sonar MCP bridge and final gate) | I1, E1, E2, E3, E4, E5, E6, E7 |
+| [Domain Model](../01%20Business%20Modeling/Domain%20Model.md), [Domain Semantics](../01%20Business%20Modeling/Domain%20Semantics.md), [Domain Invariants](../01%20Business%20Modeling/Domain%20Invariants.md) | Lenguaje comun e invariantes I1-I51 | E1, E2, E3, E4, E5, E6, E7 |
+| [SSDs](../02%20Requirements/SSDs) y [Operation Contracts](../02%20Requirements/Operation%20Contracts) | 18 SSD UC + 4 SSD soporte E7; 18 contratos UC + 4 contratos soporte E7 (227 postcondiciones: 206 UCs + 21 E7; 14 con TBD EP-005 en UC04/UC05) | E1, E2, E3, E4, E5, E6, E7 |
+| [Logical View package diagram](Logical%20View/elvenforge.packageDiagram.plantuml), diagramas de capa, 11 class diagrams (26 clasificadores) y 65 DSD; mapas de transicion [E1](Logical%20View/01%20E1%20domain-to-design-transition.md), [E2](Logical%20View/02%20E2%20domain-to-design-transition.md), [E3](Logical%20View/03%20E3%20domain-to-design-transition.md), [E4](Logical%20View/04%20E4%20domain-to-design-transition.md), [E5](Logical%20View/05%20E5%20domain-to-design-transition.md), [E6](Logical%20View/06%20E6%20domain-to-design-transition.md) y [E7](Logical%20View/07%20E7%20domain-to-design-transition.md) | Paquetes, clases, escenarios y asignacion de postcondiciones | E1, E2, E3, E4, E5, E6, E7 |
+| [Use Case Realizations](Use%20Case%20Realization) | 18 UCR UC + 4 UCR soporte E7; 227/227 postcondiciones verificadas en diseno (206 UC + 21 E7) | E1, E2, E3, E4, E5, E6, E7 |
+| [E1 Plan](../08%20Project%20Management/01%20E1%20Plan.md), [E2 Plan](../08%20Project%20Management/02%20E2%20Plan.md), [E3 Plan](../08%20Project%20Management/03%20E3%20Plan.md), [E4 Plan](../08%20Project%20Management/04%20E4%20Plan.md), [E5 Plan](../08%20Project%20Management/04%20E5%20Plan.md), [E6 Plan](../08%20Project%20Management/05%20E6%20Plan.md) y [E7 Plan](../08%20Project%20Management/07%20E7%20Plan.md) | Alcance, tailoring y criterios de salida | E1, E2, E3, E4, E5, E6, E7 |
 
 ## 1. Scope and Architecture Drivers
 
-### Current scope (E6)
+### Current scope (E7)
 
-- S1 UC17 Consultar el estado del proceso: caso full con SSD, contratos, DSD y UCR.
-- S2 UC18 Consultar la evidencia de aprobaciones: caso full con SSD, contratos, DSD y UCR.
-- S3-S8 Upgrades slice -> full: UC10 Validar un artefacto, UC03 Ejecutar una iteración de elaboración, UC01 Iniciar un proyecto UP, UC04 Ejecutar una iteración de construcción, UC15 Instalar y actualizar el framework y UC05 Ejecutar la transición; DSD y UCR sobre SSD/contratos existentes (UC04/UC05 conservan TBD EP-005).
-- Baseline E1-E5 vigente: E1 S1-S4 (UC11, UC06, UC10, UC03), E2 S1-S3 (UC08, UC02, UC01), E3 S1-S3 (UC04, UC07, UC09), E4 S1-S3 (UC12, UC14, UC15) y E5 S1-S3 (UC05, UC13, UC16). Cobertura actual 18/18 UCs, todos en nivel full; no quedan UCs diferidos.
-- Tailoring: pasos 5-6, 11, 12, 14A-14D y 15-16 fuera del alcance; sin codigo de produccion nuevo.
+- S1 Flujo de feedback temprano de calidad en 14A-14D: contrato, loop local read-only y politica estricta.
+- S2 Puente SonarQube MCP Server oficial + SonarQube for IDE Connected Mode: `analyze_file_list` en stdio con toolsets `ide,rules`, token local y sin secretos en git.
+- S3 Politica estricta de calidad: `quality_report.py` y `test_gates.py` bloquean todo hallazgo nuevo no allowlistado de `BUG`, `VULNERABILITY`, `SECURITY_HOTSPOT` y `CODE_SMELL` con independencia de severidad; allowlist exacta.
+- S4 Configuracion local del host (`.vscode`, `opencode.json`, `.env.sonar` ignorados) y `registro-horario/pom.xml` (SonarScanner/JaCoCo); gate final de servidor en 14B/14D.
+- Baseline E1-E6 vigente: 18/18 UCs full, sin UCs diferidos; E7 es soporte/tooling y no modifica cobertura. Tailoring ejecutado: pasos 5-6, 11, 12, 14A-14D, 15-16 fuera del alcance de ejecucion del dominio.
 
 ### Key drivers
 
@@ -68,16 +69,20 @@
 - **Drv-23 evidencia de aprobaciones consultable sin reconstruccion de memoria (R-07):** `getApprovalEvidence()` devuelve un registro con pasos aprobados (fase, paso, token canonico, fecha) y decisiones del journal desde `ApprovalRecord`/`JournalIndex`; si falta el indice derivado se reconstruye o lee del directorio; no muta estado, aprobaciones ni journal.
 - **Drv-24 upgrade slice -> full preservando contratos y TBD (S-06):** elevar un slice existente a full anade DSD/UCR y trazabilidad de diseno preservando su SSD, identificadores y postcondiciones del Operation Contract y manteniendo TBD de EP-005; los 18 UCs alcanzan nivel full.
 
+- **Drv-25 feedback temprano de calidad sobre lineas cambiadas de test y produccion (F-11):** `runEarlyQualityCheck(changedPaths)` devuelve hallazgos para lineas cambiadas mediante el puente MCP/IDE read-only; un hallazgo bloqueante repite el microciclo hasta corregirlo o allowlistarlo exactamente; un puente no disponible devuelve `bridgeUnavailable`/skip y nunca PASS (AD-026, I49, I51).
+- **Drv-26 politica estricta de new code con allowlist exacta (R-08):** bajo blocking, todo `QualityFinding` nuevo no allowlistado de BUG, VULNERABILITY, SECURITY_HOTSPOT o CODE_SMELL bloquea con independencia de severidad; el legacy en lineas no tocadas es deuda; la allowlist exige rule#component:line, razon, aprobador y fecha (AD-027, I50).
+- **Drv-27 puente local oficial que preserva el gate de servidor y la configuracion segura (S-07):** SonarQube MCP Server en stdio con `ide,rules`, read-only y user token analiza ficheros mediante SonarQube for IDE Connected Mode; el gate de servidor con scanner + `quality_report.py` se ejecuta en 14B/14D; `.env.sonar`, `.vscode` y `opencode.json` quedan fuera de git (AD-028, I51, VP-010, EP-013).
+
 ## 2. Significant Decisions and Rationale
 
 Las decisiones `D##` viven en [Design Decisions](Architecture/Design%20Decisions.md) con iteracion, estado, supersesion y mapeo a `AD-##`. Este documento no las repite.
 
 | View | Decisions vigentes |
 | :--- | :--- |
-| Use Case / Process | D02, D04, D05, D07, D13, D14, D15, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26, D27 |
-| Logical / Development | D01, D03, D06, D08, D10, D11, D12, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26, D27 |
+| Use Case / Process | D02, D04, D05, D07, D13, D14, D15, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26, D27, D29, D30, D31 |
+| Logical / Development | D01, D03, D06, D08, D10, D11, D12, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26, D27, D29, D30, D31 |
 | Presentation | D06, D10 |
-| Physical / Data | D07, D08, D09, D17, D21, D24, D25, D26, D27 |
+| Physical / Data | D07, D08, D09, D17, D21, D24, D25, D26, D27, D29, D30, D31 |
 
 ## 3. Architecture Overview
 
@@ -88,6 +93,7 @@ Las decisiones `D##` viven en [Design Decisions](Architecture/Design%20Decisions
 - `elvenforge.method`: manifiestos `FlowManifest` (pasos, gates, checks, presupuestos) con `validateExtension` y `compareMapAndManifest` (E4); `FlowMap` (E4) mantiene el mapa legible alineado con el manifiesto; contratos de paso (`StepContractDocument`), rubricDocs, contratos, skills; en E5/E6 `FlowManifest` y `FlowMap` aportan rutas/contratos de referencia para portabilidad y diseno full de slices; construccion y transicion no tienen manifiesto ni contratos en v1 (EP-005).
 - `elvenforge.storage`: `SchemaCatalog` con esquema activo y semilla espejo, consultado para `templateFor`/artifact ids y seed de instalacion; registros de convenciones (`StateDocument`, `ApprovalRecord`, `ArtifactRecord`, `JournalRecord`, `JournalIndex`, `ArtifactIndex` derivado en execution, `LedgerDocument`); `StateDocument` amplia en E3 la memoria de trabajo y sus lecturas, y en E6 alimenta las consultas read-only `ProcessStatus` y `ApprovalEvidence` junto con `ApprovalRecord`/`JournalIndex`/`ArtifactIndex`; `LedgerDocument` aporta cierre de iteracion/publicacion (I8, I45, I47, I48).
 - `elvenforge.adapters`: `AdapterSurface` del adaptador (referencia OpenCode); en E5 `AdapterSurface` (NEW in E5 class) aporta `portFlow`, `describeCliSurface`, `mapSurfaceToAdapter` y `verifyAdapterContracts` y depende hacia dentro de `method.contracts`/`method.flows`; en E6 las consultas de estado/evidencia no anaden clases ni dependencias al adaptador; el pin de dominio por sesion se apoya en `SessionPin` (`execution.paths`).
+- **E7 quality tooling:** `QualityGateEngine` en `execution.validation` anade 16 operaciones NEW in E7 para early check, bridge local MCP/IDE, politica estricta y verificacion del host; reutiliza `CheckEngine`, `ContractDocument`, `FlowManifest`, `StateDocument` y `DomainPaths`; `PhaseDriver` orquesta 14B/14C/14D; no anade paquetes ni clases fuera de `QualityGateEngine`.
 
 ### Data elements
 
@@ -101,6 +107,7 @@ Las decisiones `D##` viven en [Design Decisions](Architecture/Design%20Decisions
 - `ApprovalEvidence` es un registro consultable derivado en lectura de `ApprovalRecord`/`StateDocument.approvals` y `JournalIndex.entries`; expone fase, paso, token canonico, fecha y decisiones del journal y tolera indice ausente reconstruyendolo/leyendolo del directorio (I35, I48, AD-024).
 - `Transition`/`DeliveryRecord` (E5) y `Publication`/tag (E5) conservan su modelo; en E6 UC04/UC05 mantienen TBD EP-005 en contratos/DSD/UCR y los upgrades no alteran SSD/contratos de slices cerrados.
 - Artefactos persistidos master-only bajo `{artifacts_root}/{path}`, un unico path por iteracion (I16); `ArtifactIndex` derivado y opcional (VP-006, I35).
+- `QualityFinding` (rule, kind, severity, component, line, source), `QualityPolicy` (scope, blockingTypes, mode), `QualityGate` (gate, verdict, scope) y `QualityAllowlistEntry` (rule, component, line, reason, approvedBy, date) son conceptos de calidad E7; baseline/allowlist siguen en convenciones del dominio y no se anaden claves a `state.yaml` (I49-I51).
 
 ### Connectors
 
@@ -109,35 +116,36 @@ Las decisiones `D##` viven en [Design Decisions](Architecture/Design%20Decisions
 - E4 anade adaptador -> `PhaseDriver.extendFlow` (sobre `FlowManifest`, `SchemaCatalog` y `ParityChecker`), `ParityChecker.checkParity` (read-only sobre `DomainPaths`, `FlowManifest`, `FlowMap` y `SchemaCatalog`) e `Installation.installFramework`/`updateFramework`/`verifyInstallation` (sobre `DomainPaths` y `SchemaCatalog`).
 - E5 anade `AdapterSurface.portFlow` (sobre `ContractDocument`, `FlowManifest` y `FlowMap`), `PhaseDriver.startTransition`/`verifyDeliveryStep`/`closeTransition` (frontera `transitionNotAvailable` en v1; TBD EP-005) y `PhaseDriver.publishVersion` (sobre `ParityChecker`, `LedgerDocument` e `Installation`; tag inmutable).
 - E6 anade CLI/adaptador -> `PhaseDriver.inspectProcessStatus`/`getApprovalEvidence` (read-only sobre `DomainPaths`, `StateDocument`, `ArtifactIndex`, `ApprovalRegistry` y `JournalIndex`) y reutiliza los conectores existentes (`CheckEngine`, `ApprovalRegistry`, `Installation`, `LedgerDocument`) para los DSD de upgrades slice->full.
+- E7 anade `QualityGateEngine` como fachada read-only de calidad: `runEarlyQualityCheck`/`requestLocalAnalysis` consultan el SonarQube MCP Server oficial en stdio y SonarQube for IDE Connected Mode (`analyze_file_list`), `evaluateQualityPolicy` aplica la politica estricta y allowlist exacta, `verifyQualityIntegration` comprueba binding/MCP/scanner sin mutar el host; el gate final de servidor con scanner Maven + `quality_report.py` sigue siendo autoritativo en 14B/14D.
 - Diagramas autoritativos: [package diagram raiz](Logical%20View/elvenforge.packageDiagram.plantuml) y sus diagramas de capa; los flujos viven en Process Views. Este documento no incrusta diagramas.
 
 ## 4. 4+1 Views
 
 ### 4.1 Use Case View
 
-**Intent:** describir los escenarios que ejercitan la arquitectura y su trazabilidad a diseno. **Scope:** E1 S1-S4 (UC11, UC06, UC10, UC03) + E2 S1-S3 (UC08, UC02, UC01) + E3 S1-S3 (UC04, UC07, UC09) + E4 S1-S3 (UC12, UC14, UC15) + E5 S1-S3 (UC05, UC13, UC16) + E6 S1-S8 (UC17, UC18 full y upgrades UC10, UC03, UC01, UC04, UC15, UC05).
+**Intent:** describir los escenarios que ejercitan la arquitectura y su trazabilidad a diseno. **Scope:** E1 S1-S4 (UC11, UC06, UC10, UC03) + E2 S1-S3 (UC08, UC02, UC01) + E3 S1-S3 (UC04, UC07, UC09) + E4 S1-S3 (UC12, UC14, UC15) + E5 S1-S3 (UC05, UC13, UC16) + E6 S1-S8 (UC17, UC18 full y upgrades) + E7 S1-S4 (soporte de feedback temprano de calidad, puente MCP/IDE, politica estricta y verificacion del host).
 
-**Main diagram(s):** SSDs UC11, UC06, UC10, UC03, UC08, UC02, UC01, UC04, UC07, UC09, UC12, UC14, UC15, UC05, UC13, UC16, UC17 y UC18 en `02 Requirements/SSDs/`; las 18 UCR estan en [Use Case Realization](Use%20Case%20Realization) (E1-E5: UC11, UC06, UC08, UC02, UC07, UC09, UC12, UC14, UC13, UC16; E6: UC10, UC03, UC01, UC04, UC15, UC05, UC17, UC18); mapas de transicion: [E1 Transition Map](Logical%20View/01%20E1%20domain-to-design-transition.md), [E2](Logical%20View/02%20E2%20domain-to-design-transition.md), [E3](Logical%20View/03%20E3%20domain-to-design-transition.md), [E4](Logical%20View/04%20E4%20domain-to-design-transition.md), [E5](Logical%20View/05%20E5%20domain-to-design-transition.md) y [E6](Logical%20View/06%20E6%20domain-to-design-transition.md).
+**Main diagram(s):** SSDs de los 18 UCs + 4 SSDs de soporte E7 en `02 Requirements/SSDs/`; 18 UCR de UC + 4 UCR de soporte E7 en [Use Case Realization](Use%20Case%20Realization); mapas de transicion [E1](Logical%20View/01%20E1%20domain-to-design-transition.md) a [E7](Logical%20View/07%20E7%20domain-to-design-transition.md).
 
-**Key constraints:** invariantes I1-I48; 206 postcondiciones de contrato (E1 46 + E2 44 + E3 33 + E4 32 + E5 33 + E6 18; 14 con texto TBD EP-005 conservado en UC04/UC05); el mapa E6 asigna 78/78 postcondiciones (0 TBD) y completa la asignacion de los 6 slices y de UC17/UC18; 206/206 postcondiciones verificadas en las 18 UCR (E1-E5 128/128 + E6 78/78); todos los UCs tienen UCR; cobertura 18/18 UCs full; la validacion no muta estado, aprobar no persiste y persistir solo escribe artefactos aprobados.
+**Key constraints:** invariantes I1-I51; 206 postcondiciones de contrato UC + 21 postcondiciones de soporte E7 (227 totales; 14 TBD EP-005 en UC04/UC05); mapa E7 21/21 asignadas (0 TBD); 18/18 UCR UC y 4/4 UCR soporte E7 con postcondiciones verificadas; cobertura 18/18 UCs full; la validacion no muta estado, el feedback local es read-only y el gate de servidor 14B/14D es autoritativo.
 
-**Decisions and rationale:** D02, D04, D05, D07, D13, D14, D15, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26, D27.
+**Decisions and rationale:** D02, D04, D05, D07, D13, D14, D15, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26, D27, D29, D30, D31.
 
 ### 4.2 Logical View
 
-**Main diagram(s):** [elvenforge.packageDiagram](Logical%20View/elvenforge.packageDiagram.plantuml); capas [adapters](Logical%20View/elvenforge.adapters.packageDiagram.plantuml), [orchestration](Logical%20View/elvenforge.orchestration.packageDiagram.plantuml), [execution](Logical%20View/elvenforge.execution.packageDiagram.plantuml), [method](Logical%20View/elvenforge.method.packageDiagram.plantuml), [storage](Logical%20View/elvenforge.storage.packageDiagram.plantuml). Clases (11): [adapters](Logical%20View/elvenforge.adapters.classDiagram.plantuml), [orchestration.phases](Logical%20View/elvenforge.orchestration.phases.classDiagram.plantuml), [execution.paths](Logical%20View/elvenforge.execution.paths.classDiagram.plantuml), [execution.gates](Logical%20View/elvenforge.execution.gates.classDiagram.plantuml), [execution.indexing](Logical%20View/elvenforge.execution.indexing.classDiagram.plantuml), [execution.validation](Logical%20View/elvenforge.execution.validation.classDiagram.plantuml), [execution.parity](Logical%20View/elvenforge.execution.parity.classDiagram.plantuml), [storage.conventions](Logical%20View/elvenforge.storage.conventions.classDiagram.plantuml), [storage.schema](Logical%20View/elvenforge.storage.schema.classDiagram.plantuml), [method.flows](Logical%20View/elvenforge.method.flows.classDiagram.plantuml), [method.contracts](Logical%20View/elvenforge.method.contracts.classDiagram.plantuml). DSD (58: 8 E1 + 9 E2 + 7 E3 + 7 E4 + 7 E5 + 20 E6) y transiciones en `03 Design/Logical View/`; mapas de transicion: [E1](Logical%20View/01%20E1%20domain-to-design-transition.md), [E2](Logical%20View/02%20E2%20domain-to-design-transition.md), [E3](Logical%20View/03%20E3%20domain-to-design-transition.md), [E4](Logical%20View/04%20E4%20domain-to-design-transition.md), [E5](Logical%20View/05%20E5%20domain-to-design-transition.md) y [E6](Logical%20View/06%20E6%20domain-to-design-transition.md).
+**Main diagram(s):** [elvenforge.packageDiagram](Logical%20View/elvenforge.packageDiagram.plantuml); capas [adapters](Logical%20View/elvenforge.adapters.packageDiagram.plantuml), [orchestration](Logical%20View/elvenforge.orchestration.packageDiagram.plantuml), [execution](Logical%20View/elvenforge.execution.packageDiagram.plantuml), [method](Logical%20View/elvenforge.method.packageDiagram.plantuml), [storage](Logical%20View/elvenforge.storage.packageDiagram.plantuml). Clases (11 diagramas, 26 clasificadores): [adapters](Logical%20View/elvenforge.adapters.classDiagram.plantuml), [orchestration.phases](Logical%20View/elvenforge.orchestration.phases.classDiagram.plantuml), [execution.paths](Logical%20View/elvenforge.execution.paths.classDiagram.plantuml), [execution.gates](Logical%20View/elvenforge.execution.gates.classDiagram.plantuml), [execution.indexing](Logical%20View/elvenforge.execution.indexing.classDiagram.plantuml), [execution.validation](Logical%20View/elvenforge.execution.validation.classDiagram.plantuml), [execution.parity](Logical%20View/elvenforge.execution.parity.classDiagram.plantuml), [storage.conventions](Logical%20View/elvenforge.storage.conventions.classDiagram.plantuml), [storage.schema](Logical%20View/elvenforge.storage.schema.classDiagram.plantuml), [method.flows](Logical%20View/elvenforge.method.flows.classDiagram.plantuml), [method.contracts](Logical%20View/elvenforge.method.contracts.classDiagram.plantuml). DSD (65: 58 E1-E6 + 7 E7) y mapas de transicion [E1](Logical%20View/01%20E1%20domain-to-design-transition.md) a [E7](Logical%20View/07%20E7%20domain-to-design-transition.md).
 
-**Key constraints:** dependencias solo hacia dentro y sin ciclos; registro de convenciones unico en `storage.conventions`; E6 mantiene 21 paquetes (6 package diagrams revisados a E6, 48 aristas), 25 clasificadores en 11 class diagrams y 58 DSD; sin paquetes, aristas ni clases nuevas en E6; las 10 operaciones nuevas sobre `PhaseDriver` estan marcadas `NEW in E6` y registradas en la seccion 7 del mapa E6; DSD E6: UC10 S1-S2, UC03 S1, UC01 S1-S3, UC04 S1-S2, UC15 S1-S4, UC05 S1-S2, UC17 S1-S3 y UC18 S1-S3; `design-consistency.ps1` errors=0 warnings=0 dcds=25 dsds=58.
+**Key constraints:** dependencias solo hacia dentro y sin ciclos; 21 paquetes y 48 aristas (6 package diagrams revisados a E7, sin paquetes/aristas nuevas); `QualityGateEngine` es la unica clase nueva en `execution.validation` con 16 operaciones NEW in E7; 26 clasificadores en 11 class diagrams y 65 DSD; DSD E7: E7-S1 S1-S2, E7-S2 S1-S2, E7-S3 S1-S2, E7-S4 S1; `design-consistency.ps1` errors=0 warnings=0 dcds=26 dsds=65; SVGs exportados 82/82.
 
-**Decisions and rationale:** D01, D03, D06, D08, D10, D11, D12, D13, D15, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26, D27.
+**Decisions and rationale:** D01, D03, D06, D08, D10, D11, D12, D13, D15, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26, D27, D29, D30, D31.
 
 ### 4.3 Development View
 
 **Main diagram(s):** diagramas de capa de la seccion 4.2; sin diagrama de build. Scripts en `scripts/` y skills en `.agents/skills/`.
 
-**Key constraints:** runtime solo stdlib (D10); manifiestos y checks declarativos (D06, D11); paridad seed-host y de flujo con `check_parity.py` (D12, D20); sin codigo nuevo en E6; documentacion de validacion con `design-consistency.ps1` (0 errores, 0 avisos, 25 clasificadores, 58 DSD), PlantUML `-checkonly`, export 75/75 SVG y `validate_step`; las consultas read-only de estado/evidencia y la automatizacion de su tooling quedan documentadas y difieren a EP-012; los upgrades slice->full no cambian contratos ni codigo.
+**Key constraints:** runtime solo stdlib (D10); manifiestos y checks declarativos (D06, D11); paridad seed-host y de flujo con `check_parity.py` (D12, D20); E7 actualiza `contracts/quality.md`, pasos 14A-14D/01, rubrica de calidad, `quality_report.py` y `test_gates.py`, y configura el host local (`registro-horario/pom.xml` + ficheros ignorados); el gate final usa `quality_report.py --policy blocking` con bloqueo estricto de los cuatro tipos; `bridgeUnavailable` es skip/warning, nunca PASS; verificacion con `test_gates.py`, `check_parity.py`, `validate_step`, PlantUML export 82/82 y design consistency.
 
-**Decisions and rationale:** D06, D10, D11, D12, D19, D20, D22, D23, D25, D26, D27.
+**Decisions and rationale:** D06, D10, D11, D12, D19, D20, D22, D23, D25, D26, D27, D29, D30, D31.
 
 ### 4.4 Process View
 
@@ -156,25 +164,26 @@ Las decisiones `D##` viven en [Design Decisions](Architecture/Design%20Decisions
 | UC07 Recuperar el contexto de trabajo | [Context Recovery Process View](Architecture/Process%20Views/Context%20Recovery.md) | E3 |
 | UC09 Resolver el paso actual | [Active Step Resolution Process View](Architecture/Process%20Views/Active%20Step%20Resolution.md) | E3 |
 | UC12 Extender el flujo | [Flow Extension Process View](Architecture/Process%20Views/Flow%20Extension.md) | E4 |
-| UC14 Verificar la paridad del método | [Method Parity Process View](Architecture/Process%20Views/Method%20Parity.md) | E4 |
+| UC14 Verificar la paridad del metodo | [Method Parity Process View](Architecture/Process%20Views/Method%20Parity.md) | E4 |
 | UC15 Instalar y actualizar el framework | [Installation and Update Process View](Architecture/Process%20Views/Installation%20and%20Update.md) | E4 |
-| UC05 Ejecutar la transición (slice) | [Transition Execution Process View](Architecture/Process%20Views/Transition%20Execution.md) | E5 |
+| UC05 Ejecutar la transicion (slice) | [Transition Execution Process View](Architecture/Process%20Views/Transition%20Execution.md) | E5 |
 | UC13 Portar el flujo a otro CLI | [CLI Porting Process View](Architecture/Process%20Views/CLI%20Porting.md) | E5 |
-| UC16 Publicar una versión del framework | [Version Publication Process View](Architecture/Process%20Views/Version%20Publication.md) | E5 |
+| UC16 Publicar una version del framework | [Version Publication Process View](Architecture/Process%20Views/Version%20Publication.md) | E5 |
 | UC17 Consultar el estado del proceso | [Process Status Query Process View](Architecture/Process%20Views/Process%20Status%20Query.md) | E6 |
 | UC18 Consultar la evidencia de aprobaciones | [Approval Evidence Query Process View](Architecture/Process%20Views/Approval%20Evidence%20Query.md) | E6 |
+| E7-S1..S4 Early quality feedback, strict policy and host verification | [Early Quality Feedback Process View](Architecture/Process%20Views/Early%20Quality%20Feedback.md) | E7 |
 
-**Key constraints / rules:** un gate invalido o fuera de orden no escribe y la aprobacion repetida es idempotente (I1-I5); validar separa errores de avisos y no muta estado (I18-I20); persistir exige ruta resoluble, deja el fallido en `approved` y reporta lote incompleto (I11, I12); un dominio no registrado o sin schema activo no se resuelve (I26, I27); seleccion ambigua o pin de sesion desconocido fallan sin fallback (I25); inception cierra solo con lote persistido y verificado (I28); bootstrap registra dominio, seed y estado inicial antes del primer paso (I29); resolucion del paso activo solo carga el contrato activo y es read-only (I6, I30); recovery es read-only, tolera indices derivados ausentes y falla sin leer memoria ajena si el dominio es ambiguo o el pin desconocido (I13, I14, I32-I35); construccion sin manifiesto/contratos responde `constructionNotAvailable` sin efectos (I31, EP-005). En E4, una extension de flujo incompleta o desalineada se rechaza sin estado parcial (I36, I37); la paridad es read-only y separa errores de contenido/ausencia de avisos de formato (I38, I39, VP-007); install/update fijan una MethodRevision sin reescribir artefactos de dominio y `verifyInstallation` reporta mismatch sin resolverlo (I40, I41, EP-010). En E5, transicion sin manifiesto/contratos responde `transitionNotAvailable` sin efectos y cada DeliveryStep exige aprobacion y evidencia (I42, I43, EP-005); `portFlow` mapea comandos, skills y subagentes y PortabilityCheck exige el mismo Contract que el adaptador de referencia sin cambiar contratos por CLI (I23, I24, I44, EP-011); `publishVersion` exige paridad verde, iteracion cerrada en el ledger con historial y tag inmutable, y los rechazos no crean ni reescriben tag o artefactos (I8, I39, I45, I46, VP-008, AD-022). En E6, `inspectProcessStatus` deriva el estado read-only y distingue el dominio activo (o devuelve `activeDomainRequired` si es ambiguo) sin mutar estado, artefactos ni seleccion (I25, I32, I47, AD-023); `getApprovalEvidence` devuelve un registro consultable de aprobaciones y decisiones del journal, reconstruyendo/leyendo el indice ausente y sin mutar estado/journal (I35, I48, AD-024); los upgrades slice->full preservan SSD, contratos y TBD EP-005 sin reabrir iteraciones cerradas (I8, I42, I43, AD-025, EP-012).
+**Key constraints / rules:** un gate invalido o fuera de orden no escribe y la aprobacion repetida es idempotente (I1-I5); validar separa errores de avisos y no muta estado (I18-I20); persistir exige ruta resoluble, deja el fallido en `approved` y reporta lote incompleto (I11, I12); un dominio no registrado o sin schema activo no se resuelve (I26, I27); seleccion ambigua o pin de sesion desconocido fallan sin fallback (I25); inception cierra solo con lote persistido y verificado (I28); bootstrap registra dominio, seed y estado inicial antes del primer paso (I29); resolucion del paso activo solo carga el contrato activo y es read-only (I6, I30); recovery es read-only, tolera indices derivados ausentes y falla sin leer memoria ajena si el dominio es ambiguo o el pin desconocido (I13, I14, I32-I35); construccion sin manifiesto/contratos responde `constructionNotAvailable` sin efectos (I31, EP-005). En E4-E6 se mantienen las reglas de extension declarativa, paridad, instalacion, transicion, portabilidad CLI, publicacion, consultas read-only y upgrades slice->full. En E7, `runEarlyQualityCheck` y `requestLocalAnalysis` consultan el puente MCP/IDE read-only y nunca sustituyen el gate de servidor; bajo blocking todo hallazgo nuevo no allowlistado de BUG/VULNERABILITY/SECURITY_HOTSPOT/CODE_SMELL bloquea con independencia de severidad; allowlist exacta rule#component:line; `bridgeUnavailable` es skip/warning y nunca PASS (I49-I51, D29-D31, AD-026-AD-028).
 
-**Decisions and rationale:** D02, D04, D05, D07, D08, D11, D13, D14, D15, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26, D27.
+**Decisions and rationale:** D02, D04, D05, D07, D08, D11, D13, D14, D15, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26, D27, D29, D30, D31.
 
 ### 4.5 Physical View
 
-**Main diagram(s):** sin diagrama de despliegue en E6 (Deployment View `not_started`); vision fisica textual.
+**Main diagram(s):** sin diagrama de despliegue en E7 (Deployment View `not_started`); vision fisica textual.
 
-**Key constraints:** ejecucion local-first; `.agents` como submodulo git fijado por revision (`MethodRevision`); dominio activo en `.agents/openspec/artifacts/elven-forge/`; pins de sesion en `.atl/sessions/`; SVGs exportados y versionados en `.agents/out/openspec/artifacts/elven-forge/` (75 SVGs en E6); `out/` del host conserva solo exports del dominio host; soporta Windows y Linux con rutas con espacios y acentos; sin red ni base de datos; contencion de rutas aun no aplicada (EP-001); automatizacion de instalacion/actualizacion/publicacion pendiente (EP-010), descriptor CLI pendiente (EP-011) y tooling de consultas read-only pendiente (EP-012).
+**Key constraints:** ejecucion local-first; `.agents` como submodulo git fijado por revision (`MethodRevision`); dominio activo en `.agents/openspec/artifacts/elven-forge/`; pins de sesion en `.atl/sessions/`; SVGs exportados y versionados en `.agents/out/openspec/artifacts/elven-forge/` (82 SVGs en E7); `out/` del host conserva solo exports del dominio host; integracion externa local con SonarQube Community `http://localhost:9000`, SonarQube for IDE Connected Mode y SonarQube MCP Server oficial por stdio (JAR preferido en Windows; Docker alternativa), con `.env.sonar`, `.vscode` y `opencode.json` ignorados; soporta Windows y Linux con rutas con espacios y acentos; sin base de datos de producto; contencion de rutas aun no aplicada (EP-001); automatizacion de instalacion/actualizacion/publicacion pendiente (EP-010), descriptor CLI pendiente (EP-011), tooling de consultas read-only pendiente (EP-012) y hook post-edicion/descubrimiento de puerto IDE pendiente (EP-013).
 
-**Decisions and rationale:** D01, D02, D10, D12, D15, D17, D21, D22, D24, D25, D26, D27.
+**Decisions and rationale:** D01, D02, D10, D12, D15, D17, D21, D22, D24, D25, D26, D27, D29, D30, D31.
 
 ## 5. Style and Pattern Decisions
 
@@ -215,11 +224,17 @@ Las decisiones `D##` viven en [Design Decisions](Architecture/Design%20Decisions
 | Reconstruct approval history from memory | UC18 evidencia de aprobaciones | No consultable ni auditable | Rejected | `ApprovalEvidence` desde ApprovalRecord/JournalIndex (D26, I48) |
 | Reopen or rewrite closed slice contracts during upgrades | UC10/UC03/UC01/UC04/UC15/UC05 | Invalidaria historia cerrada | Rejected | Reuse SSD/contratos; anadir DSD/UCR y conservar TBD (D27, AD-025) |
 | Count upgraded slices twice in cumulative average | E6 ledger | Distorsion de calibracion | Rejected | `counts_for_average: false` para S3-S8 (D27) |
-| MVC web UI | Elven-Forge no tiene UI | No aplica en E6 | Rejected | Metodo headless; el limite de presentacion es el adaptador (D10) |
+| Facade (read-only early quality feedback) | `QualityGateEngine.runEarlyQualityCheck`/`requestLocalAnalysis` sobre `CheckEngine`, `ContractDocument`, `FlowManifest`, `StateDocument`, `DomainPaths` (E7-S1/S2) | Unifica feedback local y politica sin exponer detalles del MCP/IDE | Selected | AD-026, AD-027; D29, D30; I49-I51 |
+| Strategy / Policy (strict blocking policy) | `QualityGateEngine.evaluateQualityPolicy` con modos advisory/blocking y allowlist exacta (E7-S3) | Hace explicita la variacion de politica y el bloqueo uniforme de los cuatro tipos | Selected | D30; AD-027; I50 |
+| Null Object / Result Object (bridgeUnavailable) | `QualityGateEngine.requestLocalAnalysis` sin binding/puerto IDE (E7-S2 S2) | Evita falso PASS y hace explicita la indisponibilidad | Selected | D29, D31; AD-026, AD-028; I51 |
+| Parse VS Code Problems panel or custom diagnostics exporter | E7-S1/S2 feedback local | Duplica el puente oficial y depende de UI | Rejected | Official MCP analyze_file_list bridge (D29, AD-026) |
+| Replace server quality gate with local analysis | E7-S1/S3/S4 | Pierde cobertura, duplicacion y gate autoritativo | Rejected | Local feedback separate from server gate (D31, AD-028, I51) |
+| Rule-wide allowlist or block untouched legacy lines | E7-S3 policy | Oculta deuda nueva o bloquea deuda ajena | Rejected | Exact rule#component:line and changed-line scope (D30, AD-027, I49-I50) |
+| MVC web UI | Elven-Forge no tiene UI | No aplica en E7 | Rejected | Metodo headless; el limite de presentacion es el adaptador (D10) |
 
 ## 6. MVC and Presentation Architecture
 
-Elven-Forge es un metodo headless sin UI grafica: no hay capa View ni framework de presentacion. El limite de presentacion es `AdapterSurface` (adaptador de referencia OpenCode), que mapea comandos, skills y subagentes a la orquestacion y fija el pin de dominio de la sesion sin asumir reglas del dominio. En E2 la seleccion de dominio y el bootstrap de proyecto se exponen a traves del adaptador sin anadir UI ni mover reglas de dominio. En E3 la recuperacion de contexto y la resolucion del paso actual se exponen tambien a traves del adaptador sin anadir UI ni mover reglas de dominio. En E4 la extension de flujo, la paridad y la instalacion/actualizacion se exponen por el mismo adaptador sin anadir UI ni mover reglas de dominio. En E5 la portabilidad CLI se modela en `AdapterSurface` y la frontera de transicion y la publicacion se orquestan en `PhaseDriver` sin anadir UI ni mover reglas de dominio. En E6 las consultas read-only de estado y evidencia de aprobaciones se exponen via `PhaseDriver`/adaptador como proyecciones derivadas sin anadir UI ni mover reglas de dominio. El Modelo son los registros de estado, journal, esquema, indices derivados, ledger, instalacion, publicacion y proyecciones derivadas; el Controller es `PhaseDriver` y, para la superficie CLI, `AdapterSurface`. Los flujos concretos no se repiten aqui; ver Process Views en 4.4. Decisiones aplicables: D10, D13, D15, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26, D27 (AD-007, AD-011, AD-013, AD-014, AD-015, AD-016, AD-017, AD-018, AD-019, AD-020, AD-021, AD-022, AD-023, AD-024, AD-025).
+Elven-Forge es un metodo headless sin UI grafica: no hay capa View ni framework de presentacion. El limite de presentacion es `AdapterSurface` (adaptador de referencia OpenCode), que mapea comandos, skills y subagentes a la orquestacion y fija el pin de dominio de la sesion sin asumir reglas del dominio. En E2-E6 esa superficie expuso seleccion de dominio, bootstrap, recuperacion, extension/paridad/instalacion, portabilidad CLI, transicion/publicacion y consultas read-only sin anadir UI ni mover reglas de dominio. En E7 el feedback local de calidad se expone via `QualityGateEngine` y el puente MCP/IDE, y el gate final sigue en `quality_report.py`/servidor; no se anade UI. El Modelo son los registros de estado, journal, esquema, indices derivados, ledger, instalacion, publicacion, calidad y proyecciones derivadas; el Controller es `PhaseDriver`, `QualityGateEngine` y, para la superficie CLI, `AdapterSurface`. Los flujos concretos no se repiten aqui; ver Process Views en 4.4. Decisiones aplicables: D10, D13, D15, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26, D27, D29, D30, D31 (AD-007, AD-011, AD-013, AD-014, AD-015, AD-016, AD-017, AD-018, AD-019, AD-020, AD-021, AD-022, AD-023, AD-024, AD-025, AD-026, AD-027, AD-028).
 
 ## 7. Package Principles and Dependency Governance
 
@@ -229,13 +244,13 @@ Elven-Forge es un metodo headless sin UI grafica: no hay capa View ni framework 
 
 | From | Allowed to | Evidence |
 | :--- | :--- | :--- |
-| `elvenforge.adapters` | `elvenforge.orchestration` y `elvenforge.method` (`method.contracts` y `method.flows` en E5) | `elvenforge.adapters.packageDiagram` (revision E6) y diagrama raiz |
-| `elvenforge.orchestration` | `execution` (incluido `execution.indexing` en E3 y `execution.parity` en E4), `method`, `storage` (incluido `storage.schema` en E4) | `elvenforge.orchestration.packageDiagram` (revision E6) y diagrama raiz |
-| `elvenforge.execution` | `method`, `storage` (`storage.schema` y `storage.conventions`) | `elvenforge.execution.packageDiagram` (revision E6) |
+| `elvenforge.adapters` | `elvenforge.orchestration` y `elvenforge.method` (`method.contracts` y `method.flows` en E5) | `elvenforge.adapters.packageDiagram` (revision E7) y diagrama raiz |
+| `elvenforge.orchestration` | `execution` (incluido `execution.indexing` en E3 y `execution.parity` en E4), `method`, `storage` (incluido `storage.schema` en E4) | `elvenforge.orchestration.packageDiagram` (revision E7) y diagrama raiz |
+| `elvenforge.execution` | `method`, `storage` (`storage.schema` y `storage.conventions`) | `elvenforge.execution.packageDiagram` (revision E7) |
 | `elvenforge.method` | `storage` | `elvenforge.method.packageDiagram` |
 | `elvenforge.storage` | ninguna capa externa (`conventions -> schema` interno) | `elvenforge.storage.packageDiagram` |
 
-**Dependency gaps resolved through E6:** E2 declared `execution.gates`, `execution.validation` and `execution.indexing` dependencies on `storage.conventions`; E3 added `orchestration.phases -> execution.indexing`; E4 added `orchestration.phases -> execution.parity` and `orchestration.phases -> storage.schema`; E5 added `adapters -> method` and `adapters -> method.contracts/method.flows`; E6 adds no package or edge (status/evidence queries and slice upgrades reuse the 21 packages and 48 edges). All edges point inward and preserve acyclicity.
+**Dependency gaps resolved through E7:** E2 declared `execution.gates`, `execution.validation` and `execution.indexing` dependencies on `storage.conventions`; E3 added `orchestration.phases -> execution.indexing`; E4 added `orchestration.phases -> execution.parity` and `orchestration.phases -> storage.schema`; E5 added `adapters -> method` and `adapters -> method.contracts/method.flows`; E6/E7 add no package or edge (21 packages, 48 edges); `QualityGateEngine` lives in existing `execution.validation` and reuses existing inward dependencies. All edges point inward and preserve acyclicity.
 
 **Forbidden dependencies:** cualquier arista contra la direccion hacia dentro o que forme ciclo: `storage ->` otra capa, `method -> execution/orchestration/adapters`, `execution -> orchestration/adapters`, `orchestration -> adapters`, `adapters -> execution/storage` (solo orchestration y method estan permitidos), y cualquier import entre subsistemas hermanos no listado arriba.
 
@@ -270,34 +285,40 @@ Elven-Forge es un metodo headless sin UI grafica: no hay capa View ni framework 
 | Reliability (consultable approval evidence) | Drv-23, R-07, I5, I14, I35, I48, AD-024, D26 | `getApprovalEvidence` con aprobaciones, sin aprobaciones o con JournalIndex ausente | Consulta de evidencia de aprobaciones | PhaseDriver; StateDocument; ApprovalRegistry; JournalIndex; Approval Evidence Query | Devuelve `approvalEvidence(approvals, journalEntries)` desde registros; indice ausente se reconstruye/lee; sin aprobaciones devuelve lista vacia | 100% aprobaciones con phase/step/token/fecha; 0 reconstrucciones de memoria o mutaciones |
 | Supportability (slice-to-full upgrade) | Drv-24, S-06, I8, I42, I43, AD-025, D27 | Elevar 6 slices existentes a full sobre SSD/contratos E1-E5 | Documentacion full de UC10/UC03/UC01/UC04/UC15/UC05 | PhaseDriver; CheckEngine; ApprovalRegistry; Installation; LedgerDocument | Anade DSD/UCR y trazabilidad preservando SSD, contratos y TBD EP-005; 18/18 UCs full | 0 ids/postcondiciones de contrato cambiados o TBD eliminados; 18/18 UCs con UCR |
 
+| Functionality (early quality feedback loop) | Drv-25, F-11, I49, I51, AD-026, D29 | `runEarlyQualityCheck(changedPaths)` sobre ficheros cambiados con MCP/IDE read-only; hallazgo bloqueante repite; `bridgeUnavailable` es skip/warning | Flujo 14B/14C | QualityGateEngine; AdapterSurface; Early Quality Feedback | Devuelve `earlyQualityFindings(findings)` o block loop; nunca PASS si el puente no esta disponible | 0 hallazgos nuevos bloqueantes avanzan; 0 puentes caidos registrados como PASS |
+| Reliability (strict new-code blocking policy) | Drv-26, R-08, I49, I50, AD-027, D30 | Hallazgo nuevo de BUG/VULNERABILITY/SECURITY_HOTSPOT/CODE_SMELL en cualquier severidad | Gate temprano y final | QualityGateEngine; quality_report.py; test_gates.py | Devuelve `qualityVerdict(blockedFindings, verdict=BLOCK)` salvo allowlist exacta; legacy en lineas no tocadas no bloquea | 0 hallazgos nuevos no allowlistados pasan; 0 lineas legacy no tocadas bloquean |
+| Supportability (local MCP bridge + authoritative server gate) | Drv-27, S-07, I51, AD-028, D31 | Puente MCP/IDE local, config del host y gate de servidor | Iteracion local y host | QualityGateEngine; SonarQube MCP Server; SonarQube for IDE; host config | Analisis local read-only separado del gate de servidor; config/token fuera de git; verificacion del host explicita | 0 tokens versionados; 0 analisis locales sustituyendo el gate final |
+
 
 ## 9. Risks, Trade-offs, and Technical Debt
 
-- **EP-001 path containment no aplicada (riesgo abierto):** la ruta resuelta no se verifica bajo `artifacts_root` antes de escribir; mitigacion: AD-002 prohibe inventar rutas; diferido a E7+.
-- **EP-002 placeholders por instancia (deuda):** `--file` explicito hasta ampliar la gramatica de placeholders desde el estado; diferido a E7+.
-- **EP-003 estado sin validacion estructural (riesgo):** claves duplicadas se leen last-one-wins; el parser lee solo campos conocidos; diferido a E7+.
-- **EP-004 hashes agregados de lote (trade-off/deuda):** la aprobacion batch mantiene `draft_hash: null`; la evidencia es el journal y los hashes cuando existen (AD-010, D09); diferido a E7+.
-- **EP-005 manifiestos de construccion/transicion (deuda):** ausentes; UC04 y UC05 ahora tienen UCR full con TBD explicitos y las fronteras `constructionNotAvailable`/`transitionNotAvailable`; no se inventan manifiestos.
-- **EP-006 atomicidad estricta de lote (trade-off):** sin rollback; persistencia idempotente con reporte de lote incompleto y reintento dirigido (D07, D14); rechazos de extension/publicacion no dejan estado parcial.
-- **EP-007 validacion estructural del router (riesgo abierto):** entradas duplicadas o config malformada no se validan estructuralmente; mitigacion parcial: entrada unica y schema activo obligatorios en el alta (D13, I26, I27); diferido a E7+.
-- **EP-008 perfiles de deteccion de stack (deuda):** la deteccion cubre perfiles conocidos; un stack no detectado rechaza sin escrituras parciales (D15); ampliar perfiles en E7+.
-- **EP-009 helper ejecutable de recuperacion/resolucion (deuda):** recovery y resolucion del paso activo son procedimiento del orquestador; diferido a E7+ step 7 (AD-015).
-- **EP-010 scaffolding de extension, instalacion/actualizacion y release/tag (deuda):** sin comando de install/update/release ni gobernanza de versiones; mitigacion: procedimiento documentado, `check_parity.py`, `Installation` y tag inmutable (D19, D20, D21, D24); diferido a E7+ step 7.
-- **EP-011 descriptor de puertos CLI y checker de conformidad (deuda):** mapeo de comandos/skills/subagentes y comparacion de contratos manuales en `AdapterSurface`; mitigacion: modelo y proceso documentados (D23, I23, I44); diferido a E7+ step 7.
-- **EP-012 tooling ejecutable de consulta/reporte de estado y evidencia (deuda):** `inspectProcessStatus` y `getApprovalEvidence` son procedimiento del orquestador; no hay script/CLI de consulta o reporte; mitigacion: proyecciones read-only documentadas (D25, D26, I47, I48); diferido a E7+ step 7.
-- **Cobertura completa 18/18 UCs full (sin UCs diferidos):** todos los UCs tienen UCR; UC04/UC05 conservan 14 textos TBD EP-005 en contratos/DSD/UCR; el cierre de fase (paso 19) queda sujeto a decision explicita del navegador.
-- **Glossary ausente (deuda):** los UCR apoyan los terminos en Domain Model/Semantics; crear Glossary on demand (paso 0).
+- **EP-001 path containment no aplicada (riesgo abierto):** la ruta resuelta no se verifica bajo `artifacts_root` antes de escribir; mitigacion: AD-002 prohibe inventar rutas; diferido a E8+.
+- **EP-002 placeholders por instancia (deuda):** `--file` explicito hasta ampliar la gramatica de placeholders; diferido a E8+.
+- **EP-003 estado sin validacion estructural (riesgo):** claves duplicadas se leen last-one-wins; el parser lee solo campos conocidos; diferido a E8+.
+- **EP-004 hashes agregados de lote (trade-off/deuda):** la aprobacion batch mantiene `draft_hash: null`; evidencia journal y hashes cuando existen (AD-010, D09); diferido a E8+.
+- **EP-005 manifiestos de construccion/transicion (deuda):** ausentes; UC04/UC05 conservan TBD EP-005 y las fronteras `constructionNotAvailable`/`transitionNotAvailable`.
+- **EP-006 atomicidad estricta de lote (trade-off):** sin rollback; persistencia idempotente con reporte de lote incompleto y reintento dirigido (D07, D14).
+- **EP-007 validacion estructural del router (riesgo abierto):** entradas duplicadas o config malformada no se validan estructuralmente; mitigacion parcial: entrada unica y schema activo obligatorios en el alta (D13, I26, I27); diferido a E8+.
+- **EP-008 perfiles de deteccion de stack (deuda):** la deteccion cubre perfiles conocidos; un stack no detectado rechaza sin escrituras parciales (D15); ampliar perfiles en E8+.
+- **EP-009 helper ejecutable de recuperacion/resolucion (deuda):** recovery y resolucion del paso activo son procedimiento del orquestador; diferido a E8+ step 7 (AD-015).
+- **EP-010 scaffolding de extension, instalacion/actualizacion y release/tag (deuda):** sin comando de install/update/release ni gobernanza de versiones; mitigacion: procedimiento documentado, `check_parity.py`, `Installation` y tag inmutable; diferido a E8+ step 7.
+- **EP-011 descriptor de puertos CLI y checker de conformidad (deuda):** mapeo manual en `AdapterSurface`; mitigacion: modelo y proceso documentados (D23, I23, I44); diferido a E8+ step 7.
+- **EP-012 tooling ejecutable de consulta/reporte de estado y evidencia (deuda):** `inspectProcessStatus` y `getApprovalEvidence` son procedimiento del orquestador; sin script/CLI; diferido a E8+ step 7.
+- **EP-013 hook post-edicion y descubrimiento automatico del puerto IDE (deuda):** el contrato exige invocar `analyze_file_list` en cada microciclo y el puerto se refresca manualmente; un puente caido es skip/warning, nunca PASS; diferido a E8+ step 7.
+- **Cobertura completa 18/18 UCs full (sin UCs diferidos):** todos los UCs tienen UCR; UC04/UC05 conservan 14 textos TBD EP-005; E7 es soporte/tooling y no modifica cobertura ni media; el cierre de fase (paso 19) queda sujeto a decision explicita del navegador.
+- **Glossary ausente (deuda):** los UCR apoyan terminos en Domain Model/Semantics; crear Glossary on demand (paso 0).
 - **Pasos 8, 9A y 9B sin checks declarados (deuda de proceso):** validacion manual y `design-consistency.ps1`; declarar checks en una revision posterior.
-- **Metrics baseline ausente (open issue):** la auditoria de flujo del paso 18 debe fijar la linea base (E7+ step 18).
-- **Deployment View no iniciada (alcance):** la vista fisica es solo textual en E6.
-- **Aristas E3-E5 (`orchestration.phases ..> execution.indexing`, `..> execution.parity`, `..> storage.schema`, `adapters ..> method`, `..> method.contracts/method.flows`):** los diagramas de capa E6 las mantienen; E6 no anade aristas; todas apuntan hacia dentro y no forman ciclo.
+- **Metrics baseline ausente (open issue):** la auditoria de flujo del paso 18 debe fijar la linea base (E8+ step 18).
+- **Deployment View no iniciada (alcance):** la vista fisica es solo textual en E7.
+- **Primer baseline de calidad no es PASS y politica estricta incrementa triage:** se mantiene el baseline como deuda registrada y la allowlist exacta con evidencia; no se debilita la politica para pasar el gate.
+- **Conectividad Docker/localhost y puerto IDE cambiante:** JAR oficial con Java 21 como opcion preferida en Windows; `bridgeUnavailable` registrado y gate de servidor obligatorio.
 
 ## 10. Validation and Evolution Plan
 
-- Validacion del paso 13 con `validate_step --phase elaboration --step 13`: headings y patrones del SW Architecture Document, headings/columnas/registro/enlaces de Design Decisions (D01-D27), perfiles de carpeta de Process Views (18 ficheros: 4 E1 + 3 E2 + 3 E3 + 3 E4 + 3 E5 + 2 E6, 1 PlantUML por flujo) y Architecture Delta (E1, E2, E3, E4, E5 y E6, titulo, secciones, sin PlantUML).
-- Los bloques PlantUML de los process views E6 se comprueban con `plantuml.jar -checkonly` (2/2 E6; 18/18 total); la vista logica se valida con `design-consistency.ps1` (0 errores, 0 avisos, 25 clasificadores, 58 DSD); `export-plantuml-svg.ps1` exporto 75/75 SVG con 0 fallos en `.agents/out/openspec/artifacts/elven-forge/`; los 8 UCR E6 resuelven 103/103 imagenes SVG y 78/78 postcondiciones; `validate_step --step 10` ok en los 8 UCR.
-- Evolucion: cobertura completa 18/18 UCs en nivel full; el paso 19 (cierre de fase) queda sujeto a decision explicita del navegador; abordar EP-001..EP-012; crear Glossary bajo demanda; declarar checks para pasos 8/9A/9B; producir Deployment View y baseline de metricas en fases posteriores.
-- La evidencia por iteracion vive solo en `Deltas/E1 Architecture Delta.md`, `Deltas/E2 Architecture Delta.md`, `Deltas/E3 Architecture Delta.md`, `Deltas/E4 Architecture Delta.md`, `Deltas/E5 Architecture Delta.md` y `Deltas/E6 Architecture Delta.md`; este documento es estado actual y nunca anade secciones `E##`.
+- Validacion del paso 13 con `validate_step --phase elaboration --step 13`: headings/patrones/links del SW Architecture Document; headings/columnas/registro/enlaces de Design Decisions (D01-D31); perfiles de carpeta de Process Views (19 ficheros, 1 PlantUML por flujo) y Architecture Delta (E1-E7, titulo, secciones, sin PlantUML).
+- Vista logica validada con `design-consistency.ps1` (0 errores, 0 avisos, dcds=26, dsds=65, source=no); `export-plantuml-svg.ps1` exporto 82/82 SVG con 0 fallos en `.agents/out/openspec/artifacts/elven-forge/`; los 4 UCR E7 resuelven 21/21 postcondiciones con SVG embebidos y `validate_step --step 10` OK; `test_gates.py` y `check_parity.py` verifican la implementacion de framework/host.
+- Evolucion: cobertura 18/18 UCs full; el paso 19 (cierre de fase) queda sujeto a decision explicita del navegador; abordar EP-001..EP-013; activar Code Quality `on` en la siguiente iteracion de implementacion del host; crear Glossary bajo demanda; declarar checks para pasos 8/9A/9B; producir Deployment View y baseline de metricas en fases posteriores.
+- La evidencia por iteracion vive solo en `Deltas/E1 Architecture Delta.md` a `Deltas/E7 Architecture Delta.md`; este documento es estado actual y nunca anade secciones `E##`.
 
 ## 11. Traceability Matrix (Use Cases / Quality Attributes -> Views -> Decisions)
 
@@ -351,13 +372,20 @@ Elven-Forge es un metodo headless sin UI grafica: no hay capa View ni framework 
 | Drv-24 slice-to-full upgrade preserving contracts | Use Case, Logical | D27 | 6 upgraded UCRs, 14 DSDs, I8, I42, I43, AD-025, EP-005 |
 | E6 postconditions | Logical, Use Case | D25, D26, D27 | [E6 Transition Map](Logical%20View/06%20E6%20domain-to-design-transition.md) (78/78 Assigned), E6 UCRs (78/78) |
 
+| E7-S1 Early quality feedback loop | Use Case, Logical, Process | D29, D30 | [SSD E7-S1](../02%20Requirements/SSDs/SSD%20E7-S1%20Flujo%20de%20feedback%20temprano%20de%20calidad.md), [UCR E7-S1](Use%20Case%20Realization/UCR%20E7-S1%20Flujo%20de%20feedback%20temprano%20de%20calidad.md), [Early Quality Feedback](Architecture/Process%20Views/Early%20Quality%20Feedback.md) |
+| E7-S2 MCP + IDE bridge | Use Case, Logical, Process | D29, D31 | [SSD E7-S2](../02%20Requirements/SSDs/SSD%20E7-S2%20Puente%20MCP%20Connected%20Mode.md), [UCR E7-S2](Use%20Case%20Realization/UCR%20E7-S2%20Puente%20MCP%20Connected%20Mode.md), [Early Quality Feedback](Architecture/Process%20Views/Early%20Quality%20Feedback.md) |
+| E7-S3 Strict quality policy | Use Case, Logical, Process | D30 | [SSD E7-S3](../02%20Requirements/SSDs/SSD%20E7-S3%20Politica%20estricta%20de%20calidad.md), [UCR E7-S3](Use%20Case%20Realization/UCR%20E7-S3%20Politica%20estricta%20de%20calidad.md), quality_report/test_gates |
+| E7-S4 Host verification | Use Case, Logical, Process | D31 | [SSD E7-S4](../02%20Requirements/SSDs/SSD%20E7-S4%20Verificacion%20del%20host.md), [UCR E7-S4](Use%20Case%20Realization/UCR%20E7-S4%20Verificacion%20del%20host.md), host smoke evidence |
+| Drv-25..Drv-27 early feedback, strict policy and local bridge | Process, Logical | D29, D30, D31 | [Early Quality Feedback](Architecture/Process%20Views/Early%20Quality%20Feedback.md), I49-I51, VP-010, EP-013 |
+| E7 postconditions | Logical, Use Case | D29, D30, D31 | [E7 Transition Map](Logical%20View/07%20E7%20domain-to-design-transition.md) (21/21 Assigned), E7 UCRs (21/21) |
+
 
 ## Validation Checklist
 
-- [x] The 4+1 views describe the current state of E6
+- [x] The 4+1 views describe the current state of E7
 - [x] Decisions live only in `Design Decisions.md`
 - [x] Process flows live only in `Process Views/`
-- [x] Per-iteration evidence lives only in `Deltas/E1 Architecture Delta.md`, `Deltas/E2 Architecture Delta.md`, `Deltas/E3 Architecture Delta.md`, `Deltas/E4 Architecture Delta.md`, `Deltas/E5 Architecture Delta.md` and `Deltas/E6 Architecture Delta.md`
+- [x] Per-iteration evidence lives only in `Deltas/E1 Architecture Delta.md`, `Deltas/E2 Architecture Delta.md`, `Deltas/E3 Architecture Delta.md`, `Deltas/E4 Architecture Delta.md`, `Deltas/E5 Architecture Delta.md`, `Deltas/E6 Architecture Delta.md` and `Deltas/E7 Architecture Delta.md`
 - [x] Sources are a compact table, not a per-iteration link dump
 - [x] No section is appended per iteration
 - [x] Every open decision or gap is recorded as risk/technical debt

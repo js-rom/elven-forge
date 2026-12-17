@@ -63,6 +63,7 @@ Source manifest: [`flows/elaboration.checks.json`](../../flows/elaboration.check
 
 - Master `Iteration Plan` for the iteration: scope, selected use cases or scenarios, tasks, estimates, risks and buffer.
 - Every scope item has a stable `Scope ID` (`S1`, `S2`, ...). The Test Plan, the Acceptance Test Plan and the Iteration Verification use it as the traceability key.
+- When `Code Quality` is `on`, the plan declares the local Community host, project key, binding, early-feedback mode (`SonarQube for IDE Connected Mode` + official MCP `analyze_file_list`), changed-line scope, strict blocking policy for all four finding types, exact allowlist policy and outage/bridge fallback.
 - Deferred or out-of-scope items are listed with a `Scope ID` and a reason.
 - `Historical Calibration` section with sample size, confidence and the three references; or `no historical baseline`.
 - A task-based estimate outside 30% of the historical range must be justified, or the estimate adjusted before the gate.
@@ -394,6 +395,7 @@ Source manifest: [`flows/elaboration.checks.json`](../../flows/elaboration.check
 - Invariant coverage matrix: every in-scope invariant recorded with a decision (acceptance scenario or unit-only + rationale).
 - Rules compliance matrix: `Cubierto`, `Pendiente` or `N-A`, with evidence. Organizational rules are traced, never faked as tests.
 - RED evidence when the slice modifies existing code; for brand-new functionality, document the RED and materialize it in 14B.
+- When the Iteration Plan enables `Code Quality`, run an optional early preflight on changed test definitions and glue files through the read-only local MCP/SonarQube for IDE bridge; it reports findings for the changed lines and never replaces the 14B/14D server gate.
 - The step definitions bind the features to the system; they do not change the approved scenarios.
 - After `OK 14A`, run `python .agents/scripts/test_guard.py --features --record` to freeze the feature files.
 
@@ -434,10 +436,15 @@ Source manifest: [`flows/elaboration.checks.json`](../../flows/elaboration.check
   - `test-author` strengthens weak tests under a recorded re-open; `implementer` removes dead code; `orchestrator` owns equivalents and design gaps.
   - Re-run the affected tests and the affected mutation classes; a measure closes only when the survivor dies.
   - The re-open **strengthens, never widens scope**: a new scenario returns to 14A.
-- If the Iteration Plan enables `Code Quality`, the quality loop runs after GREEN and before mutation:
-  - `runner` runs the Sonar analysis over the new code, plus ArchUnit and Trivy, and `quality_report.py` emits the scorecard and the triage.
-  - `implementer` fixes critical bugs and vulnerabilities; `test-author` closes coverage gaps; `orchestrator` owns allowlists, architecture routing and debt IDs.
-  - Re-run the analysis; a finding closes only when it disappears or is allowlisted with evidence. The baseline is not a pass.
+- If the Iteration Plan enables `Code Quality`, the early feedback loop runs inside each 14B microcycle after each edit batch before advancing the microcycle:
+  - The agent calls the official SonarQube MCP Server `analyze_file_list` over the changed test and production file paths through SonarQube for IDE Connected Mode (read-only; `SONARQUBE_READ_ONLY=true`, toolsets `ide,rules`); do not parse the VS Code Problems panel or use deprecated `analyze_code_snippet` as the primary path.
+  - Filter findings to the files and lines changed by the microcycle; legacy findings on untouched lines are debt only. Classify each rule type with `get_rule_details` or the Sonar rules API when needed.
+  - Under blocking policy, any new non-allowlisted `BUG`, `VULNERABILITY`, `SECURITY_HOTSPOT` or `CODE_SMELL` blocks progression regardless of severity, including `MINOR` and `INFO`. A hotspot is fixed or reviewed with evidence by the orchestrator; the agent never marks it safe automatically.
+  - Fix the finding, re-run the affected tests and repeat the early check until no blocking finding remains or an exact `rule#component:line` allowlist entry with rationale, approver and date is recorded. `bridgeUnavailable`/missing IDE port is recorded as skipped/warning and never as a pass.
+- If the Iteration Plan enables `Code Quality`, the final server quality loop runs after GREEN and before mutation:
+  - `runner` runs the Sonar analysis over the new code, plus ArchUnit and Trivy, and `quality_report.py --policy blocking` emits the scorecard and the triage; all four new finding types block regardless of severity under blocking policy.
+  - `implementer` fixes bugs, vulnerabilities, hotspots and smells; `test-author` closes coverage gaps; `orchestrator` owns exact allowlists, architecture routing and debt IDs.
+  - Re-run the server analysis; a finding closes only when it disappears or is allowlisted with evidence for its exact location. The baseline is not a pass and early local results never replace the server gate.
 
 ### Evidence required
 
@@ -450,7 +457,7 @@ Source manifest: [`flows/elaboration.checks.json`](../../flows/elaboration.check
 - `test_guard.py --features --verify` and `test_guard.py --tests --verify` OK; the orchestrator runs `gate.py --guard` for `OK 14B.IMPL` and the final `OK 14B`.
 - Re-persisted `Test Plan` with status and evidence for every item; no `planned` item remains.
 - If mutation is enabled: the PIT report path, `mutation_report.py` summary, the triage table and the effect evidence per measure.
-- If quality is enabled: the Sonar gate, the `quality_report.py` scorecard, the triage and the effect evidence per measure.
+- If quality is enabled: evidence of the early local loop for changed files (commands/tool calls, blocking findings fixed or exact allowlist rationale, bridge status including `bridgeUnavailable` skips) and the final Sonar gate, `quality_report.py` scorecard, triage and effect evidence per measure.
 - Test changes after the 14B baseline only through `test_guard.py --tests --record --reopen --reason`; the reason stays in the baseline.
 - Final `OK 14B` when the implementation is complete, before 14C.
 
@@ -477,6 +484,7 @@ Source manifest: [`flows/elaboration.checks.json`](../../flows/elaboration.check
   - `Verdict` is `MATCH` or `DIVERGENT`; `Reviewer` and `Date` (`YYYY-MM-DD`) are mandatory.
   - `MATCH` requires the capture to match the approved shell, composition, regions, tokens and state behaviour. Seed-data differences or frozen-contract deviations are recorded in `Notes` and do not by themselves make the state `DIVERGENT`. A layout, missing-region, token, action or responsive difference is `DIVERGENT`, routes to 14B, and blocks `OK 14C` until the implementation is corrected, re-captured and re-reviewed.
 - RED scenarios are defects: route each one through the 14B TDD loop (failing test -> fix -> green), then re-run the suite.
+- When the Iteration Plan enables `Code Quality` and 14C changes production or test glue files, repeat the read-only early changed-file check (`analyze_file_list`) for the touched files, filter to changed lines and block any new non-allowlisted `BUG`, `VULNERABILITY`, `SECURITY_HOTSPOT` or `CODE_SMELL` regardless of severity before `OK 14C`; if no code changed, record that the early check was not required. The final server gate remains mandatory at 14B/14D.
 - Update `Acceptance Test Plan` with defects found (RED evidence + resolution) and final execution evidence: acceptance command and full unit suite.
 - Verify the feature baseline with `test_guard.py --features --verify`; any change blocks.
 - Do not change an approved scenario to make it pass.
@@ -489,6 +497,7 @@ Source manifest: [`flows/elaboration.checks.json`](../../flows/elaboration.check
 - Full test suite output.
 - When the iteration has UI scope: the `ui-evidence` command output, one PNG per approved state, `manifest.json` and the `UI Visual Review (14C)` table.
 - Defect list with resolution.
+- When Code Quality is enabled: early changed-file check evidence for files changed in 14C (or explicit not-required note when no code changed), including any blocking finding fixed or exact allowlist; `bridgeUnavailable` is recorded as skip/warning, never PASS.
 - `OK 14C` request.
 
 ## Step 14D — Iteration Verification
@@ -527,7 +536,7 @@ Source manifest: [`flows/elaboration.checks.json`](../../flows/elaboration.check
 - Test and feature guard OK; the orchestrator runs `gate.py --guard` for `OK 14D`.
 - `up-reviewer` verdict using `rubrics/conformance.md`; a `NO` blocks the gate.
 - If mutation is enabled: the report path, the triage table and the effect evidence per measure; `up-reviewer` verdict using `rubrics/mutation-quality.md`.
-- If quality is enabled: the gate, the scorecard, the triage and the effect evidence per measure; `up-reviewer` verdict using `rubrics/code-quality.md`.
+- If quality is enabled: the gate, the scorecard, the triage, the early-feedback closure evidence (changed files, findings fixed or exact allowlisted, bridge skips) and the effect evidence per measure; `up-reviewer` verdict using `rubrics/code-quality.md`.
 - Non-`MATCH` rows with route: 14B TDD item, 9B, 9A or 8.
 - `OK 14D` request.
 

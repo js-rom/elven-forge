@@ -46,6 +46,8 @@ MEASURES = {
     "UNCLASSIFIED": ("orchestrator", "Classify it before closing 14B"),
 }
 
+BLOCKING_TYPES = {"BUG", "VULNERABILITY", "SECURITY_HOTSPOT", "CODE_SMELL"}
+
 
 def read_field(lines: list[str], name: str) -> str:
     for line in lines:
@@ -226,7 +228,12 @@ def normalize_issue(issue: dict, project: str) -> dict:
 
 def verdict_for(signals: dict, target_coverage: float, max_duplication: float, policy: str) -> tuple[str, list[str]]:
     flags = []
-    if signals["critical"] or signals["architecture"] or signals["dependencies"]:
+    if (
+        signals["critical"]
+        or signals["architecture"]
+        or signals["dependencies"]
+        or (policy == "blocking" and signals.get("strict_findings", 0) > 0)
+    ):
         flags.append("BLOCK")
     if signals["regression"]:
         flags.append("REGRESSION")
@@ -332,6 +339,7 @@ def main(argv: list[str] | None = None) -> int:
     critical = 0
     critical_smells = 0
     allowlisted = 0
+    strict_findings = 0
     for issue in issues:
         key = f"{issue['rule']}#{issue['component']}:{issue['line']}"
         entry = allowlist.get(key)
@@ -342,6 +350,8 @@ def main(argv: list[str] | None = None) -> int:
             triaged = "UNCLASSIFIED"
         if triaged == "FALSE_POSITIVE":
             allowlisted += 1
+        elif triaged in BLOCKING_TYPES or triaged == "UNCLASSIFIED":
+            strict_findings += 1
         if triaged in ("BUG", "VULNERABILITY") and is_critical(issue):
             critical += 1
         if triaged == "CODE_SMELL" and issue["severity"] in ("BLOCKER", "CRITICAL"):
@@ -387,6 +397,7 @@ def main(argv: list[str] | None = None) -> int:
         "regression": regression,
         "issues": len(survivors),
         "all_allowlisted": bool(survivors) and allowlisted == len(survivors),
+        "strict_findings": strict_findings,
     }
     verdict, flags = verdict_for(signals, args.target_coverage, args.max_duplication, args.policy)
     flags = list(dict.fromkeys(flags))
@@ -421,6 +432,7 @@ def main(argv: list[str] | None = None) -> int:
         "critical": critical,
         "critical_smells": critical_smells,
         "allowlisted": allowlisted,
+        "strict_findings": strict_findings,
         "architecture_violations": args.architecture_violations,
         "critical_cves": args.critical_cves,
         "regression": regression,

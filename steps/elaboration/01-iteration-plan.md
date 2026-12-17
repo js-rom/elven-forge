@@ -9,6 +9,7 @@
 ## Output contract
 - Master `Iteration Plan` for the iteration: scope, selected use cases or scenarios, tasks, estimates, risks and buffer.
 - Every scope item has a stable `Scope ID` (`S1`, `S2`, ...). The Test Plan, the Acceptance Test Plan and the Iteration Verification use it as the traceability key.
+- When `Code Quality` is `on`, the plan declares the local Community host, project key, binding, early-feedback mode (`SonarQube for IDE Connected Mode` + official MCP `analyze_file_list`), changed-line scope, strict blocking policy for all four finding types, exact allowlist policy and outage/bridge fallback.
 - Deferred or out-of-scope items are listed with a `Scope ID` and a reason.
 - `Historical Calibration` section with sample size, confidence and the three references; or `no historical baseline`.
 - A task-based estimate outside 30% of the historical range must be justified, or the estimate adjusted before the gate.
@@ -23,6 +24,7 @@
 - Scope selects the riskiest, most valuable and least covered items (the 10% rule).
 - Every scope item traces to a use case or scenario and to a ranking row.
 - Every scope item has a unique `Scope ID`; deferred items have a reason.
+- When Code Quality is enabled, the early local feedback bridge and the final server gate are both declared; neither is omitted or treated as a substitute for the other.
 - Estimates follow the calibration contract, not intuition.
 
 ## Evidence required

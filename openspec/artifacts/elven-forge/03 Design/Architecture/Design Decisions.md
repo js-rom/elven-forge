@@ -9,6 +9,7 @@
 - [E4 Architecture Delta](Deltas/E4%20Architecture%20Delta.md)
 - [E5 Architecture Delta](Deltas/E5%20Architecture%20Delta.md)
 - [E6 Architecture Delta](Deltas/E6%20Architecture%20Delta.md)
+- [E7 Architecture Delta](Deltas/E7%20Architecture%20Delta.md)
 - [Process Views](Process%20Views)
 - [Architectural Decisions](../../02%20Requirements/Architectural%20Analysis/Architectural%20Decisions.md)
 
@@ -22,6 +23,7 @@
 | E4 draft | 2026-12-17 | E4 delta: D19-D21 mapeados a AD-017..AD-019; sin supersesiones. | js-rom |
 | E5 draft | 2026-12-17 | E5 delta: D22-D24 mapeados a AD-020..AD-022; sin supersesiones. | js-rom |
 | E6 draft | 2026-12-17 | E6 delta: D25-D27 mapeados a AD-023..AD-025; sin supersesiones. | js-rom |
+| E7 draft | 2026-12-17 | E7 delta: D29-D31 mapeados a AD-026..AD-028; sin supersesiones. | js-rom |
 
 ## Decisions
 
@@ -55,6 +57,9 @@
 | D25 | Read-only process status query with active-domain distinction | `PhaseDriver.inspectProcessStatus()` returns `processStatus(activeDomain, phase, iteration, activeStep, pendingSteps, pendingArtifacts)` derived from `StateDocument`, `ArtifactIndex` and `DomainPaths`; with several domains it distinguishes the active one from others via `listOtherDomains` and returns `activeDomainRequired(registeredDomains)` when the active domain is ambiguous; no state, journal, artifact or selection is mutated. | Gives the technical lead a trustworthy status answer without interrupting or duplicating state and preserves domain isolation (Drv-22; I25, I30, I47). | Derived read-only view with no persisted key; executable query/report tooling remains EP-012; when no active domain resolves the caller must select one. | Storing duplicate status in state; auto-selecting a domain on ambiguity; reading other domains' memory to enrich status. | E6 | Active | - | AD-023 |
 | D26 | Consultable approval evidence without memory reconstruction | `PhaseDriver.getApprovalEvidence()` returns `approvalEvidence(approvals, journalEntries)` from `StateDocument.approvals`/`ApprovalRecord` and `JournalIndex.entries`, exposing phase, step, canonical token, date and related journal decisions; a missing JournalIndex is rebuilt or read from the directory; without approvals it returns empty approvals; querying never mutates approvals, journal or state. | Makes audit answers derive from persisted evidence rather than memory reconstruction and tolerates derived-index absence (Drv-23; I5, I13, I14, I35, I48). | Derived read-only record with no persisted audit cache; query/report tooling remains EP-012; presentation formats are adapter concerns. | Reconstructing approvals from memory/conversation; blocking on missing journal index; writing an audit cache into the domain. | E6 | Active | - | AD-024 |
 | D27 | Slice-to-full upgrade preserving contracts and TBDs | Existing slice UCs (UC10, UC03, UC01, UC04, UC15, UC05) are elevated to full by adding DSDs, transition traceability and UCRs mapped to their existing SSD scenarios and Operation Contracts without changing contract identifiers, postconditions or dropping EP-005 TBDs; closed iterations are not reopened and the six upgrades are marked `counts_for_average: false` in the E6 ledger. | Completes 18/18 full coverage without invalidating closed history or changing audited contracts (Drv-24; I8, I42, I43). | Upgrades add DSD/UCR/architecture evidence and keep UC04/UC05 TBDs; no automatic slice-to-full tooling is introduced; only UC17/UC18 count in E6 cumulative average. | Reopening closed iterations to edit contracts; dropping TBD markers in UC04/UC05; counting upgraded UCs again in the cumulative average. | E6 | Active | - | AD-025 |
+| D29 | Official MCP stdio bridge with SonarQube for IDE Connected Mode | `QualityGateEngine.requestLocalAnalysis(filePaths)` resuelve el binding de IDE y ejecuta `analyze_file_list` sobre ficheros cambiados usando el SonarQube MCP Server oficial en stdio con toolsets `ide,rules`, `SONARQUBE_READ_ONLY=true` y user token desde entorno local; devuelve `localQualityFindings(findings)` o `bridgeUnavailable(reason)` y nunca usa el panel Problems ni `analyze_code_snippet` como via principal. | Da feedback local con el mismo perfil/reglas que el servidor y sin acoplar el agente a la UI de VS Code (Drv-25; I51; AD-026). | Requiere extension/IDE y puerto activo; Docker en Windows puede tener problemas de localhost (JAR preferido); sin hook automatico post-edicion aun (EP-013). | Parsear Problems o extension propia de diagnosticos; MCP HTTP remoto; `analyze_code_snippet` como via principal; registrar puente caido como PASS. | E7 | Active | - | AD-026 |
+| D30 | Strict new-code blocking policy with exact allowlist | Bajo politica `blocking`, `QualityGateEngine.evaluateQualityPolicy(scope, findings)` y `quality_report.py` bloquean todo `QualityFinding` nuevo no allowlistado de tipo `BUG`, `VULNERABILITY`, `SECURITY_HOTSPOT` o `CODE_SMELL` con independencia de severidad; el alcance son lineas cambiadas/nuevas; el legacy en lineas no tocadas es deuda; una `QualityAllowlistEntry` solo aplica a `rule#component:line` exacta con razon, aprobador y fecha y `test_gates.py` cubre los cuatro tipos y severidades bajas. | Evita deuda nueva en las cuatro clases y hace auditable la excepcion sin bloquear legacy fuera del slice (Drv-26; I49, I50; AD-027). | La politica estricta aumenta el triage y exige mantener allowlist exacta; el veredicto es derivado read-only y no muta estado. | Bloquear solo bugs/vulns criticos; smells advisory; allowlist por regla o componente; bloquear lineas legacy no tocadas. | E7 | Active | - | AD-027 |
+| D31 | Separate local early feedback from authoritative server gate and keep host config local | `runEarlyQualityCheck` y `requestLocalAnalysis` alimentan microciclos 14B/14C en read-only; el analisis de servidor con Maven scanner + JaCoCo + `quality_report.py` sigue siendo el gate obligatorio en 14B y la confirmacion read-only en 14D; `verifyQualityIntegration(host)` comprueba binding, MCP y scanner sin mutar el host; `.env.sonar`, `.vscode` y `opencode.json` quedan fuera de git y ningun secreto entra en estado, journal o evidencia. | Mantiene el feedback local rapido sin debilitar el cierre y evita fuga de credenciales o configuracion no reproducible (Drv-27; I51; AD-028). | Dos capas a mantener y setup local documentado; el puerto IDE se refresca manualmente (EP-013); Docker documentado como alternativa. | Reemplazar el gate de servidor por analisis local; commitear config/token; crear proyecto Sonar nuevo en E7; ignorar el gate final. | E7 | Active | - | AD-028 |
 
 ## Decision Lineage
 
@@ -87,6 +92,9 @@
 | D25 | Creada en E6; sin supersesion. |
 | D26 | Creada en E6; sin supersesion. |
 | D27 | Creada en E6; sin supersesion. |
+| D29 | Creada en E7; sin supersesion. |
+| D30 | Creada en E7; sin supersesion. |
+| D31 | Creada en E7; sin supersesion. |
 
 ## Architecture to Design Mapping
 
@@ -117,6 +125,9 @@
 | AD-023 | D25 |
 | AD-024 | D26 |
 | AD-025 | D27 |
+| AD-026 | D29 |
+| AD-027 | D30 |
+| AD-028 | D31 |
 
 ## Validation Checklist
 
@@ -124,4 +135,4 @@
 - [x] Every decision has an iteration, a status and a stable id
 - [x] No id is renumbered or reused
 - [x] Every `AD-##` referenced exists in the architecture registry
-- [x] Supersessions point to the replacing id (none in E1/E2/E3/E4/E5/E6)
+- [x] Supersessions point to the replacing id (none in E1/E2/E3/E4/E5/E6/E7)

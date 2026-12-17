@@ -25,6 +25,7 @@
   - `Verdict` is `MATCH` or `DIVERGENT`; `Reviewer` and `Date` (`YYYY-MM-DD`) are mandatory.
   - `MATCH` requires the capture to match the approved shell, composition, regions, tokens and state behaviour. Seed-data differences or frozen-contract deviations are recorded in `Notes` and do not by themselves make the state `DIVERGENT`. A layout, missing-region, token, action or responsive difference is `DIVERGENT`, routes to 14B, and blocks `OK 14C` until the implementation is corrected, re-captured and re-reviewed.
 - RED scenarios are defects: route each one through the 14B TDD loop (failing test -> fix -> green), then re-run the suite.
+- When the Iteration Plan enables `Code Quality` and 14C changes production or test glue files, repeat the read-only early changed-file check (`analyze_file_list`) for the touched files, filter to changed lines and block any new non-allowlisted `BUG`, `VULNERABILITY`, `SECURITY_HOTSPOT` or `CODE_SMELL` regardless of severity before `OK 14C`; if no code changed, record that the early check was not required. The final server gate remains mandatory at 14B/14D.
 - Update `Acceptance Test Plan` with defects found (RED evidence + resolution) and final execution evidence: acceptance command and full unit suite.
 - Verify the feature baseline with `test_guard.py --features --verify`; any change blocks.
 - Do not change an approved scenario to make it pass.
@@ -47,6 +48,7 @@
 - Full test suite output.
 - When the iteration has UI scope: the `ui-evidence` command output, one PNG per approved state, `manifest.json` and the `UI Visual Review (14C)` table.
 - Defect list with resolution.
+- When Code Quality is enabled: early changed-file check evidence for files changed in 14C (or explicit not-required note when no code changed), including any blocking finding fixed or exact allowlist; `bridgeUnavailable` is recorded as skip/warning, never PASS.
 - `OK 14C` request.
 
 ## Anti-patterns

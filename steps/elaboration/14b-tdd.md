@@ -32,10 +32,15 @@
   - `test-author` strengthens weak tests under a recorded re-open; `implementer` removes dead code; `orchestrator` owns equivalents and design gaps.
   - Re-run the affected tests and the affected mutation classes; a measure closes only when the survivor dies.
   - The re-open **strengthens, never widens scope**: a new scenario returns to 14A.
-- If the Iteration Plan enables `Code Quality`, the quality loop runs after GREEN and before mutation:
-  - `runner` runs the Sonar analysis over the new code, plus ArchUnit and Trivy, and `quality_report.py` emits the scorecard and the triage.
-  - `implementer` fixes critical bugs and vulnerabilities; `test-author` closes coverage gaps; `orchestrator` owns allowlists, architecture routing and debt IDs.
-  - Re-run the analysis; a finding closes only when it disappears or is allowlisted with evidence. The baseline is not a pass.
+- If the Iteration Plan enables `Code Quality`, the early feedback loop runs inside each 14B microcycle after each edit batch before advancing the microcycle:
+  - The agent calls the official SonarQube MCP Server `analyze_file_list` over the changed test and production file paths through SonarQube for IDE Connected Mode (read-only; `SONARQUBE_READ_ONLY=true`, toolsets `ide,rules`); do not parse the VS Code Problems panel or use deprecated `analyze_code_snippet` as the primary path.
+  - Filter findings to the files and lines changed by the microcycle; legacy findings on untouched lines are debt only. Classify each rule type with `get_rule_details` or the Sonar rules API when needed.
+  - Under blocking policy, any new non-allowlisted `BUG`, `VULNERABILITY`, `SECURITY_HOTSPOT` or `CODE_SMELL` blocks progression regardless of severity, including `MINOR` and `INFO`. A hotspot is fixed or reviewed with evidence by the orchestrator; the agent never marks it safe automatically.
+  - Fix the finding, re-run the affected tests and repeat the early check until no blocking finding remains or an exact `rule#component:line` allowlist entry with rationale, approver and date is recorded. `bridgeUnavailable`/missing IDE port is recorded as skipped/warning and never as a pass.
+- If the Iteration Plan enables `Code Quality`, the final server quality loop runs after GREEN and before mutation:
+  - `runner` runs the Sonar analysis over the new code, plus ArchUnit and Trivy, and `quality_report.py --policy blocking` emits the scorecard and the triage; all four new finding types block regardless of severity under blocking policy.
+  - `implementer` fixes bugs, vulnerabilities, hotspots and smells; `test-author` closes coverage gaps; `orchestrator` owns exact allowlists, architecture routing and debt IDs.
+  - Re-run the server analysis; a finding closes only when it disappears or is allowlisted with evidence for its exact location. The baseline is not a pass and early local results never replace the server gate.
 
 ## Preconditions
 - `OK 14A` approved.
@@ -61,7 +66,7 @@
 - `test_guard.py --features --verify` and `test_guard.py --tests --verify` OK; the orchestrator runs `gate.py --guard` for `OK 14B.IMPL` and the final `OK 14B`.
 - Re-persisted `Test Plan` with status and evidence for every item; no `planned` item remains.
 - If mutation is enabled: the PIT report path, `mutation_report.py` summary, the triage table and the effect evidence per measure.
-- If quality is enabled: the Sonar gate, the `quality_report.py` scorecard, the triage and the effect evidence per measure.
+- If quality is enabled: evidence of the early local loop for changed files (commands/tool calls, blocking findings fixed or exact allowlist rationale, bridge status including `bridgeUnavailable` skips) and the final Sonar gate, `quality_report.py` scorecard, triage and effect evidence per measure.
 - Test changes after the 14B baseline only through `test_guard.py --tests --record --reopen --reason`; the reason stays in the baseline.
 - Final `OK 14B` when the implementation is complete, before 14C.
 
@@ -76,6 +81,8 @@
 - Silently re-baselining tests to hide a mutation finding.
 - Chasing 100% mutation score or allowlisting without evidence.
 - Treating the first quality baseline as a pass or blocking on legacy debt.
+- Replacing the final server quality gate with local IDE/MCP findings, parsing the VS Code Problems panel, or recording an unavailable bridge as a pass.
+- Letting a new `MINOR`/`INFO` finding of the four strict types pass under blocking policy, or allowlisting a different line/rule than the finding.
 - Closing a UI slice with structural tests (`role`, class, component exists) that never assert the mapped `DOM marker` or the mock regions.
 - Deferring a `component_states.id` without a `DEBT-E##-UI-##` and an owner.
 - Aligning the view in 14D: a visual deviation is a 14B defect and routes back to the TDD loop.

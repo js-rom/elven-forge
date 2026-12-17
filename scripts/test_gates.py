@@ -847,6 +847,29 @@ UC27.
         quality_dir / "triage.json",
         json.dumps({"entries": [{"key": "java:S123#src/main/java/A.java:10", "class": "BUG"}]}),
     )
+    quality_smell_minor = quality_snapshot("smell_minor.json", [quality_issue("java:S1", "CODE_SMELL", "MINOR")])
+    quality_vuln_minor = quality_snapshot("vuln_minor.json", [quality_issue("java:S2", "VULNERABILITY", "MINOR")])
+    quality_hotspot_info = quality_snapshot("hotspot_info.json", [quality_issue("java:S3", "SECURITY_HOTSPOT", "INFO")])
+    quality_bug_info = quality_snapshot("bug_info.json", [quality_issue("java:S4", "BUG", "INFO")])
+    quality_allowlist_miss = write(
+        quality_dir / "allowlist-miss.json",
+        json.dumps(
+            {
+                "version": 1,
+                "entries": [
+                    {
+                        "id": "Q2",
+                        "rule": "java:S1",
+                        "component": "src/main/java/A.java",
+                        "line": 99,
+                        "reason": "different line",
+                        "approved_by": "test",
+                        "date": "2026-11-28",
+                    }
+                ],
+            }
+        ),
+    )
 
     record(
         "quality pass",
@@ -906,6 +929,61 @@ UC27.
         "quality missing snapshot",
         2,
         run("quality_report.py", "--snapshot", str(quality_dir / "nope.json"), "--iteration", "E0"),
+    )
+    record(
+        "quality strict code smell minor blocks",
+        1,
+        run("quality_report.py", "--snapshot", str(quality_smell_minor), "--iteration", "E0", "--policy", "blocking"),
+    )
+    record(
+        "quality strict vulnerability minor blocks",
+        1,
+        run("quality_report.py", "--snapshot", str(quality_vuln_minor), "--iteration", "E0", "--policy", "blocking"),
+    )
+    record(
+        "quality strict security hotspot info blocks",
+        1,
+        run("quality_report.py", "--snapshot", str(quality_hotspot_info), "--iteration", "E0", "--policy", "blocking"),
+    )
+    record(
+        "quality strict bug info blocks",
+        1,
+        run("quality_report.py", "--snapshot", str(quality_bug_info), "--iteration", "E0", "--policy", "blocking"),
+    )
+    record(
+        "quality strict allowlist exact accepts",
+        0,
+        run(
+            "quality_report.py",
+            "--snapshot",
+            str(quality_critical),
+            "--iteration",
+            "E0",
+            "--policy",
+            "blocking",
+            "--allowlist",
+            str(quality_allowlist),
+        ),
+    )
+    record(
+        "quality strict allowlist miss blocks",
+        1,
+        run(
+            "quality_report.py",
+            "--snapshot",
+            str(quality_smell_minor),
+            "--iteration",
+            "E0",
+            "--policy",
+            "blocking",
+            "--allowlist",
+            str(quality_allowlist_miss),
+        ),
+    )
+    record(
+        "quality advisory code smell stays advisory",
+        0,
+        run("quality_report.py", "--snapshot", str(quality_smell_minor), "--iteration", "E0"),
     )
 
     # Artifacts may live under an artifacts_root separate from the domain dir.

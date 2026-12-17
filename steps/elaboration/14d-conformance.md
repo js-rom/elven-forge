@@ -29,7 +29,7 @@
 - The build tree compiles before reviewing: run the project's compile command.
 - Scope IDs and exit criteria are present in the Iteration Plan.
 - If mutation is enabled: `mutation_report.py` produced a triage with no `UNCLASSIFIED` survivor and the protected invariants are clean.
-- If quality is enabled: `quality_report.py` produced a triage with no `UNCLASSIFIED` finding, the gate is green and there are no new critical findings.
+- If quality is enabled: `quality_report.py` produced a triage with no `UNCLASSIFIED` finding, the gate is green and there are no new non-allowlisted findings of `BUG`, `VULNERABILITY`, `SECURITY_HOTSPOT` or `CODE_SMELL` under blocking policy; early feedback findings are closed or exact-allowlisted and no `bridgeUnavailable` was recorded as a pass.
 
 ## Rubric
 - Design Conformance: every row `MATCH`; no `MISSING`, `EXTRA` or `DIVERGENT`.
@@ -41,7 +41,7 @@
 - A design element that contradicts an approved postcondition is a stale diagram: route it to 9B, not to code.
 - Test Quality: the `rubrics/mutation-quality.md` verdict is `YES`, or `CONDITIONAL` with recorded debt under advisory. Under blocking, `CRITICAL` or `REGRESSION` blocks `READY`.
 - A high score with high `no_coverage` is `BLIND_SPOTS`, not `PASS`.
-- Code Quality: the `rubrics/code-quality.md` verdict is `YES`, or `CONDITIONAL` with recorded debt under advisory. Under blocking, a new critical finding, an ArchUnit violation or coverage below the floor blocks `READY`.
+- Code Quality: the `rubrics/code-quality.md` verdict is `YES`, or `CONDITIONAL` with recorded debt under advisory. Under blocking, any new non-allowlisted `BUG`, `VULNERABILITY`, `SECURITY_HOTSPOT` or `CODE_SMELL` regardless of severity, an ArchUnit violation, coverage below the floor or an unresolved early-feedback finding blocks `READY`. The final server gate is authoritative; a `bridgeUnavailable` skip is not a pass.
 - The first quality baseline is a debt record, not a pass.
 
 ## Evidence required
@@ -53,7 +53,7 @@
 - Test and feature guard OK; the orchestrator runs `gate.py --guard` for `OK 14D`.
 - `up-reviewer` verdict using `rubrics/conformance.md`; a `NO` blocks the gate.
 - If mutation is enabled: the report path, the triage table and the effect evidence per measure; `up-reviewer` verdict using `rubrics/mutation-quality.md`.
-- If quality is enabled: the gate, the scorecard, the triage and the effect evidence per measure; `up-reviewer` verdict using `rubrics/code-quality.md`.
+- If quality is enabled: the gate, the scorecard, the triage, the early-feedback closure evidence (changed files, findings fixed or exact allowlisted, bridge skips) and the effect evidence per measure; `up-reviewer` verdict using `rubrics/code-quality.md`.
 - Non-`MATCH` rows with route: 14B TDD item, 9B, 9A or 8.
 - `OK 14D` request.
 

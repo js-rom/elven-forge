@@ -1,40 +1,45 @@
-# Rubric — Code Quality (steps 14B/14D)
+# Rubric - Code Quality (steps 14A/14B/14C/14D)
 
 Use with `.opencode/agents/up-reviewer.md` when the Iteration Plan enables
-`Code Quality`. The reviewer judges the **triage and the evidence**, not the
-absolute score. A baseline with legacy debt is not a failure; a hidden critical
-finding is.
+`Code Quality`. The reviewer judges the **triage, the early feedback closure and
+the evidence**, not the absolute score. A baseline with legacy debt is not a
+failure; a hidden blocking finding is.
 
 ## Criteria
 
 | Criterion | Weight | Evidence required |
 |---|---|---|
-| Reproducibility | 15 | Command, project key, Sonar version and runtime are recorded and reproduce the gate |
-| Scope | 15 | The gate runs on the iteration's new code or slice; legacy debt is not used to block |
-| Gate | 20 | Gate status and conditions are copied from the API, not inferred |
-| Critical findings | 20 | 0 new critical bugs/vulnerabilities; every finding has a class, owner and measure |
-| Coverage | 15 | New-code coverage >= 80% or an explicit, approved floor |
-| Allowlist | 10 | Each entry states why it is a false positive and references evidence |
+| Reproducibility | 15 | Command, project key, Sonar version, binding and runtime are recorded and reproduce the gate |
+| Scope | 15 | Analysis covers the iteration's changed/new lines of test and production code; untouched legacy debt is reported only |
+| Gate | 20 | Server gate status and conditions are copied from the API; final gate is authoritative |
+| Strict findings | 20 | Under blocking, zero new non-allowlisted BUG, VULNERABILITY, SECURITY_HOTSPOT or CODE_SMELL at any severity; every finding has rule type, owner and measure |
+| Early feedback loop | 10 | Per-microcycle local `analyze_file_list` evidence on changed files; changed lines filtered; blocking findings fixed or exact-allowlisted before advancing; bridge unavailable is skipped/warning, never PASS |
+| Coverage | 10 | New-code coverage >= 80% or an explicit approved floor |
+| Allowlist | 5 | Each entry states rationale, approver and date for exact `rule#component:line`; no rule-wide or moved-line waiver |
 | Trend | 5 | Coverage, duplication and debt are compared against the baseline |
 
 ## Verdict
 
-- `YES`: gate OK, zero new critical findings, coverage at or above the floor,
-  complete triage, and every measure has an owner.
+- `YES`: server gate OK, zero new non-allowlisted findings of the four strict
+  types under blocking, complete early loop evidence, coverage at/above floor,
+  complete triage and every measure has an owner.
 - `CONDITIONAL`: complete triage with recorded debt (Scope ID or debt ID) and
-  no new critical findings. Allowed only under `advisory`.
-- `NO`: a new critical finding, an unclassified issue, a missing gate or
-  command, a baseline treated as a pass, or an allowlist entry without evidence.
+  no new blocking finding. Allowed only under `advisory`.
+- `NO`: any new non-allowlisted BUG/VULNERABILITY/SECURITY_HOTSPOT/CODE_SMELL
+  under blocking, unclassified issue, missing gate or command, baseline treated
+  as a pass, `bridgeUnavailable` recorded as PASS, or allowlist without evidence
+  or outside exact `rule#component:line`.
 
 ## Routing
 
-- `BUG` / `VULNERABILITY` -> 14B implementer.
-- `CODE_SMELL` -> 14B implementer, or debt with a debt ID.
-- `COVERAGE_GAP` -> 14B test-author.
+- `BUG` / `VULNERABILITY` / `SECURITY_HOTSPOT` / `CODE_SMELL` -> 14B implementer
+  (hotspot may need orchestrator evidence review; the agent never marks safe by itself).
+- `CODE_SMELL` -> 14B implementer/refactor.
+- `COVERAGE_GAP` -> 14B/14C test-author.
 - `ARCHITECTURE` -> 8 or 11.
 - `DEPENDENCY_RISK` -> 14B implementer (upgrade).
-- `FALSE_POSITIVE` -> allowlist, orchestrator.
-- Out-of-scope debt -> Iteration Plan with a Scope ID or debt ID.
+- `FALSE_POSITIVE` -> exact allowlist, orchestrator.
+- Out-of-scope legacy debt -> Iteration Plan with a Scope ID or debt ID.
 
 ## Output
 
