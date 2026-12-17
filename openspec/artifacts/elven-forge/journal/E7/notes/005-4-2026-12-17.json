@@ -1,0 +1,13 @@
+{
+  "chars": 1120,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E7",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 4 aprobado con 'OK PASO 4' (iteracion E7). Persistidos 4 Operation Contracts de soporte para E7-S1..E7-S4 con 7 escenarios y 21 postcondiciones: E7-S1 Flujo de feedback temprano de calidad (2 escenarios, runEarlyQualityCheck, 6 postcondiciones), E7-S2 Puente MCP Connected Mode (2 escenarios, requestLocalAnalysis, 6 postcondiciones), E7-S3 Politica estricta de calidad (2 escenarios, evaluateQualityPolicy, 6 postcondiciones) y E7-S4 Verificacion del host (1 escenario, verifyQualityIntegration, 3 postcondiciones). Las postcondiciones usan terminos del Domain Model (QualityFinding, QualityPolicy, QualityGate, QualityAllowlistEntry, I49-I51) y dejan explicito que las operaciones son read-only, que un bridge no disponible no es PASS y que la allowlist solo aplica a rule#component:line exacto. Validacion: validate_step --step 4 OK en los 4 ficheros (Validation Checklist, patrones Scenario y Operation Contract, 0 errores/0 avisos); operaciones alineadas con SSDs de paso 3. Estado: current_step 7, last_approved_step 4, approved_steps [1, 2, 3, 4], pending [7, 8, 9A, 9B, 10, 13, 17, 18, 19]. Cobertura 18/18.",
+  "source": "gate.py + state.yaml + validate_step.py",
+  "step": "4",
+  "token": "OK 4",
+  "type": "step-note"
+}
