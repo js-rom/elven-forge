@@ -1,0 +1,13 @@
+{
+  "chars": 1531,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E5",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 1 aprobado con 'OK PASO 1' (iteracion E5). Persistidos Requirements Ranking (revision E5, prioridades sin cambios; alcance UC05 slice, UC13 full, UC16 full; 2 UCs diferidos a E6+: UC17, UC18), Iteration Plan 04 E5 Plan.md (S1 UC05 Ejecutar la transicion slice: SSD y contratos con TBD EP-005; S2 UC13 Portar el flujo a otro CLI full; S3 UC16 Publicar una version del framework full; 15.5 h estimadas, buffer 10 h, capacidad restante 14.5 h; timebox 2 dias laborables 2026-12-17..2026-12-18 derivado de las 15.5 h de tareas calibradas; calibracion E1+E2+E3+E4: 4 iteraciones, 13 UCs, 6 dias efectivos, mediana 0.4167, ponderada 0.4615, rango 0.33-0.67, confianza medium; estimacion calibrada 1.25 dias mediana / 1.38 ponderada; reconciliacion 15.5 h = 1.94 dias, +55 % sobre la mediana justificado porque 1.94 cae dentro del rango historico de 3 UCs (1.00-2.00) y por el coste fijo de los pasos 7/13/17-18) y Elaboration Iterations Ledger (registro E5 in_progress abierto con start_ref 5e436a5f435ee53bd962eb2018b6ade141588b56, planned_end 2026-12-18, scope 3 UCs, calibracion E1-E4). Validacion: get-calibration-baseline OK (4 iteraciones, 13 UCs, mediana 0.4167, ponderada 0.4615, confianza medium); validate-iteration-history y validate-flow-audit siguen OK; headings y enlaces del plan verificados. Estado: current_step 2, last_approved_step 1, approved_steps [1], pending [2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]. E1-E4 permanecen cerradas; fase elaboration in_progress; cobertura 13/18, esperada 16/18 al cierre de E5.",
+  "source": "gate.py + state.yaml + get-calibration-baseline.ps1",
+  "step": "1",
+  "token": "OK 1",
+  "type": "step-note"
+}
