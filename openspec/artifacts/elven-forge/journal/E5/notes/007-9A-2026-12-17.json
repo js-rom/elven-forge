@@ -1,0 +1,13 @@
+{
+  "chars": 1159,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E5",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 9A aprobado con 'OK PASO 9A' (iteracion E5). Persistido 05 E5 domain-to-design-transition.md: Scenario Queue de 9 escenarios (UC05 2, UC13 3, UC16 4), Transformation Map (Transition/DeliveryStep/DeliveryRecord -> PhaseDriver + StateDocument + JournalRecord/LedgerDocument; Adapter -> AdapterSurface nuevo en elvenforge.adapters; Command/Subagent/PortabilityCheck embebidos en AdapterSurface; Publication -> PhaseDriver publishVersion/verifyIterationClosed/tagRevision + LedgerDocument; reutilizados ParityChecker, ContractDocument, FlowManifest, FlowMap e Installation), Responsibility Matrix de 15 clases, Postcondition Traceability Matrix 33/33 (0 TBD), 3 pattern candidates (Adapter, Chain of Responsibility, Special Case), Transformation Rationale, Operation Name Registry de 5 operaciones E5 (approveStep reutilizado de UC06) y 11 Design Operations NEW in E5. Validacion: enlaces 0 rotos, 9 filas de cola, 33 filas de postcondiciones, 5 operaciones registry que cubren las operaciones nuevas E5. Estado: current_step 9B, last_approved_step 9A, approved_steps [1, 2, 3, 4, 7, 8, 9A], pending [9B, 10, 13, 17, 18, 19]. Cobertura 13/18, esperada 16/18.",
+  "source": "gate.py + state.yaml + validate_e5_step9a.py",
+  "step": "9A",
+  "token": "OK 9A",
+  "type": "step-note"
+}

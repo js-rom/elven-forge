@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-17
 
-current_step: 9A
-last_approved_step: 8
-approved_steps: [1, 2, 3, 4, 7, 8]
-pending_steps: [9A, 9B, 10, 13, 17, 18, 19]
+current_step: 9B
+last_approved_step: 9A
+approved_steps: [1, 2, 3, 4, 7, 8, 9A]
+pending_steps: [9B, 10, 13, 17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -185,7 +185,7 @@ approvals:
 
 # --- Iteration Scope ---
 scope: "E5: cover the next three pending use cases (UC05 slice; UC13, UC16 full) to advance coverage from 13/18 to 16/18"
-summary: "Elaboration E5 step 9A in progress: Domain-to-Design Transition Map E5 for UC05, UC13 and UC16. Step 8 persisted: 6 E5 package diagrams (no new packages; adapters -> method edges)."
+summary: "Elaboration E5 step 9B in progress: Scenario Design for UC13 S1-S3 and UC16 S1-S4, plus class diagram deltas. Step 9A persisted: E5 transition map (33/33 postconditions assigned)."
 journal: "journal/E5"
 
 # --- Artifact Lifecycle Tracking ---
