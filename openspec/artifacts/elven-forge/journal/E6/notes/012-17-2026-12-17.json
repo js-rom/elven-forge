@@ -1,0 +1,13 @@
+{
+  "chars": 1948,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E6",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 17 aprobado con 'OK PASO 17' (iteracion E6, Cycle Close). Todos los artefactos aprobados en el ciclo estan persistidos bajo openspec/artifacts/elven-forge/; no hay persistencia pendiente y no se creo openspec/iterations/. Lista de ficheros actualizados en el ciclo (git diff cdb1806..HEAD, 98 ficheros) agrupada por disciplina: 01 Business Modeling (3: Domain Model, Domain Semantics, Domain Invariants); 02 Requirements - Architectural Analysis (3: Architectural Analysis, Architectural Decisions, History/E6 Architectural Analysis); 02 Requirements - Technical memos (3: Read-only process status query; Consultable approval evidence; Slice-to-full upgrade preserving contracts); 02 Requirements - SSDs (2: UC17, UC18); 02 Requirements - Operation Contracts (2: UC17, UC18); 02 Requirements - other (1: supplementary-specification.md); 03 Design - Architecture (4: Design Decisions, Deltas/E6 Architecture Delta, Process Views Process Status Query, Approval Evidence Query); 03 Design - Logical View (28: 06 E6 transition map, 20 DSD, 6 package diagrams E6, delta elvenforge.orchestration.phases.classDiagram); 03 Design - SW Architecture Document (1); 03 Design - Use Case Realization (8: UCR UC10, UC03, UC01, UC04, UC15, UC05, UC17, UC18); 08 Project Management (3: 05 E6 Plan, Elaboration Iterations Ledger, Requirements Ranking); journal/E6 (12: index y notas 001-011); state.yaml (1); out/openspec/artifacts/elven-forge (27 SVGs nuevos/actualizados: 20 DSD, 1 PhaseDriver class diagram, 6 package diagrams). Snapshot de estado: phase elaboration, iteration E6, status in_progress, current_step 18, last_approved_step 17, approved_steps [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17], pending_steps [18, 19]; cobertura en ledger 16/18 hasta cerrar E6 en PASO 18 (E6 aporta UC17/UC18 y upgrades UC10/UC03/UC01/UC04/UC15/UC05; objetivo 18/18). No se archivo ni fusiono ningun delta y la fase no se cierra. Se solicita OK 18 para el siguiente paso.",
+  "source": "gate.py + state.yaml + git diff cdb1806..HEAD",
+  "step": "17",
+  "token": "OK 17",
+  "type": "step-note"
+}
