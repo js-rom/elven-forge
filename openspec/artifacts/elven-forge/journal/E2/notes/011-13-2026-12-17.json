@@ -1,0 +1,13 @@
+{
+  "chars": 798,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E2",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 13 aprobado con 'OK PASO 13' (iteracion E2, alcance S1-S3; gate con --allow-any por tailoring de pasos 11-12). Persistidos SW Architecture Document E2 (estado actual 4+1, Drv-10..Drv-12, D13-D15, cobertura 7/18 y 11 UCs diferidos), Design Decisions (D13-D15 mapeados a AD-011..AD-013, sin supersesiones), 3 Process Views nuevos (Domain Management, Inception Execution, Project Bootstrap; 7/7 PlantUML checkonly OK) y E2 Architecture Delta (sin PlantUML). Validacion: validate_step --step 13 ok; enlaces 0 rotos; 260 lineas SW doc, 15 decisiones D01-D15; design-consistency 0 errores/0 avisos/21 clasificadores/17 DSD; export 32/32 SVG; UCR UC08/UC02 33/33 postcondiciones. Estado: current_step 17, last_approved_step 13, approved_steps [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13], pending [17, 18, 19].",
+  "source": "gate.py + state.yaml + validate_step.py + design-consistency.ps1",
+  "step": "13",
+  "token": "OK 13",
+  "type": "step-note"
+}

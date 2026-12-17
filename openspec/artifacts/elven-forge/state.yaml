@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-17
 
-current_step: 13
-last_approved_step: 10
-approved_steps: [1, 2, 3, 4, 7, 8, 9A, 9B, 10]
-pending_steps: [13, 17, 18, 19]
+current_step: 17
+last_approved_step: 13
+approved_steps: [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13]
+pending_steps: [17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -185,7 +185,7 @@ approvals:
 
 # --- Iteration Scope ---
 scope: "E2: cover the top three pending use cases (S1 UC08, S2 UC02, S3 UC01) to advance coverage from 4/18 to 7/18"
-summary: "Elaboration E2 step 13 in progress: SW Architecture Document, Design Decisions, Process Views and E2 Architecture Delta. Step 10 persisted: UCR UC08 and UC02 (33/33 postconditions, 44 embedded SVGs)."
+summary: "Elaboration E2 step 17 in progress: Cycle close. Step 13 persisted: SW Architecture Document E2, Design Decisions D13-D15, 3 E2 Process Views and E2 Architecture Delta."
 journal: "journal/E2"
 
 # --- Artifact Lifecycle Tracking ---
@@ -347,28 +347,28 @@ artifacts:
       path: 03 Design/SW Architecture Document.md
       status: persisted
       created_at_step: 13
-      refined_at_steps: []
+      refined_at_steps: [13]
       depends_on: [Vision and Business Case, Supplementary Specification, Use Case Model]
 
     - id: Design Decisions
       path: 03 Design/Architecture/Design Decisions.md
       status: persisted
       created_at_step: 13
-      refined_at_steps: []
+      refined_at_steps: [13]
       depends_on: [Architectural Decisions, SW Architecture Document]
 
     - id: Process Views
       path: 03 Design/Architecture/Process Views/
       status: persisted
       created_at_step: 13
-      refined_at_steps: []
+      refined_at_steps: [13]
       depends_on: [SW Architecture Document, Use Case Realization]
 
     - id: Architecture Delta
       path: 03 Design/Architecture/Deltas/{Iteration} Architecture Delta.md
       status: persisted
       created_at_step: 13
-      refined_at_steps: []
+      refined_at_steps: [13]
       depends_on: [SW Architecture Document, Design Decisions]
   04 Implementation: []
 

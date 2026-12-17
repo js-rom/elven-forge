@@ -4,6 +4,7 @@
 
 - [SW Architecture Document](../SW%20Architecture%20Document.md)
 - [E1 Architecture Delta](Deltas/E1%20Architecture%20Delta.md)
+- [E2 Architecture Delta](Deltas/E2%20Architecture%20Delta.md)
 - [Process Views](Process%20Views)
 - [Architectural Decisions](../../02%20Requirements/Architectural%20Analysis/Architectural%20Decisions.md)
 
@@ -12,6 +13,7 @@
 | Version | Date | Description | Author |
 | :--- | :--- | :--- | :--- |
 | E1 draft | 2026-12-16 | Registro inicial: D01-D12 mapeados a AD-001..AD-010, recuperados de la implementacion y del diseno E1. | js-rom |
+| E2 draft | 2026-12-17 | E2 delta: D13-D15 mapeados a AD-011..AD-013; sin supersesiones. | js-rom |
 
 ## Decisions
 
@@ -29,6 +31,9 @@
 | D10 | Standard-library-only runtime with adapter-owned CLI portability | Implementar los scripts de ejecucion solo con la libreria estandar de Python 3 y concentrar las diferencias de CLI en la capa `elvenforge.adapters` (adaptador de referencia `opencode` mapea comandos, skills y subagentes) sin cambiar los contratos de paso (I23). | Cero instalacion, funciona en Windows y Linux y mantiene el metodo independiente de un proveedor (AD-007, VP-002). | Menos palancas de librerias; cada adaptador es codigo a mantener; el pin de sesion depende del id de sesion del CLI. | Framework de agente de terceros; incrustar comandos del CLI en los contratos de paso; un unico CLI obligatorio. | E1 | Active | - | AD-007 |
 | D11 | Declarative validation contract with explicit errors, warnings and advisory rubrics | Declarar los checks por paso/artefacto en `step-checks.json`, `shared.checks.json` y `elaboration.checks.json`; evaluarlos con `CheckEngine`; un check declarado incumplido es error, los avisos son advisory y las rubricas son advisory salvo que el paso o el navegador las haga bloqueantes (I18-I20). | Las reglas de calidad evolucionan como datos y el coste de validacion queda acotado; errores y avisos no se mezclan (Drv-07, Drv-09). | Mantener checks y plantillas alineados; los pasos sin checks declarados en E1 (8, 9A, 9B) aceptan validacion manual; `design-consistency.ps1` cubre el cruce clases/DSD fuera de los checks de paso. | Validadores hardcodeados por artefacto; hacer bloqueantes las rubricas por defecto; saltar checks no declarados en silencio. | E1 | Active | - | AD-008 |
 | D12 | Seed/host schema parity enforced on every change | Mantener las copias seed y host del esquema identicas salvo fin de linea o BOM; `check_parity.py check_schema_mirror` corre en cada cambio y falla ante diferencias de contenido (I21). | Garantiza que el metodo distribuido es el que se ejecuta; detecto deriva en E1. | Todo cambio de plantilla o manifiesto debe replicarse en el mismo commit; las diferencias solo de BOM/EOL avisan. | Confiar en revision manual; comparar solo `schema.yaml`; copia unica fuera del submodulo. | E1 | Active | - | AD-006 |
+| D13 | Explicit domain registry and session-scoped active-domain selection | `DomainPaths` holds one Router entry per `Domain` with its `configPath`, validates that the config declares an active `Schema` and resolves domain directory, state, journal and artifacts from it; `SessionPin` binds at most one active domain per session; ambiguous selection returns `activeDomainRequired` and unknown pin `unknownSessionBinding` without fallback. | Makes multi-domain resolution deterministic and traceable; supports several products and parallel sessions without silent cross-domain writes (Drv-08, Drv-10; I25-I27). | Requires explicit selection when several domains are active; adds one session binding file outside the repository and config/schema validation on registration; structural router validation remains EP-007. | Auto-select first or only active domain; implicit last-registered domain; shared active-domain file; fallback from unknown pin. | E2 | Active | - | AD-011 |
+| D14 | Inception closes only after a verified persisted batch | `closeInception` runs only after every approved artifact of the inception batch is persisted and `verifyBatch` returns `batchComplete=true`; an incomplete batch leaves the failed artifact in `approved`, records `incompleteBatch` in `JournalRecord` and retries only pending artifacts before handoff. | Prevents handing over to elaboration with a half-persisted inception batch; reuses idempotent per-artifact persistence and journal evidence (Drv-11; I12, I28). | A partial batch delays handoff until retry; strict all-or-nothing remains EP-006; verification adds an explicit step before closure. | Close with warnings for missing artifacts; implicit close on last approval; retry whole batch blindly. | E2 | Active | - | AD-012 |
+| D15 | Deterministic project bootstrap before the first step | `startProject` registers one `Domain` entry in the `Router` with its config path, copies the method seed for the detected stack and initializes state (phase inception, iteration I1, in_progress) before returning the first step; duplicate domain or undetected stack rejects with no router or state changes. | Deterministic first-run behaviour and a valid initial state preserve single router entry and schema parity (Drv-12; I26, I27, I29). | Stack detection limits supported repositories; failed start leaves no partial state; stack profiles need evolution (EP-008). | Lazy initialization on first approved step; register domain before stack/config validation; allow duplicate domain entries. | E2 | Active | - | AD-013 |
 
 ## Decision Lineage
 
@@ -46,6 +51,9 @@
 | D10 | Creada en E1; sin supersesion. |
 | D11 | Creada en E1; sin supersesion. |
 | D12 | Creada en E1; sin supersesion. |
+| D13 | Creada en E2; sin supersesion. |
+| D14 | Creada en E2; sin supersesion. |
+| D15 | Creada en E2; sin supersesion. |
 
 ## Architecture to Design Mapping
 
@@ -61,6 +69,9 @@
 | AD-008 | D06, D11 |
 | AD-009 | D02 |
 | AD-010 | D09 |
+| AD-011 | D13 |
+| AD-012 | D14 |
+| AD-013 | D15 |
 
 ## Validation Checklist
 
@@ -68,4 +79,4 @@
 - [x] Every decision has an iteration, a status and a stable id
 - [x] No id is renumbered or reused
 - [x] Every `AD-##` referenced exists in the architecture registry
-- [x] Supersessions point to the replacing id (none in E1)
+- [x] Supersessions point to the replacing id (none in E1/E2)
