@@ -1,0 +1,28 @@
+@startuml DSD_UC09_S2
+title DSD - UC09 Resolver el paso actual - S2 PRIMER PASO PENDIENTE
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "state : StateDocument\n(elvenforge.storage.conventions)" as StateDocument
+participant "manifest : FlowManifest\n(elvenforge.method.flows)" as FlowManifest
+
+[-> PhaseDriver : resolveCurrentStep(state)
+activate PhaseDriver
+PhaseDriver -> StateDocument : currentStep()
+activate StateDocument
+StateDocument --> PhaseDriver : currentStep
+deactivate StateDocument
+PhaseDriver -> StateDocument : pendingSteps()
+activate StateDocument
+StateDocument --> PhaseDriver : pendingSteps
+deactivate StateDocument
+PhaseDriver -> FlowManifest : stepRoute(step)
+activate FlowManifest
+FlowManifest --> PhaseDriver : contractPath
+deactivate FlowManifest
+PhaseDriver -> PhaseDriver : loadStepContract(step)
+PhaseDriver -->] : currentStep(step, contract)
+deactivate PhaseDriver
+note over PhaseDriver
+current_step ya no esta en pending_steps: se toma el primero de la lista y solo se carga su contrato; current_step y approved_steps no cambian (I30).
+end note
+@enduml

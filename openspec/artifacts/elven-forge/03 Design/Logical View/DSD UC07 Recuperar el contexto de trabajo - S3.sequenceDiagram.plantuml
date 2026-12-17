@@ -1,0 +1,23 @@
+@startuml DSD_UC07_S3
+title DSD - UC07 Recuperar el contexto de trabajo - S3 RECUPERACION CON PIN DESCONOCIDO
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "paths : DomainPaths\n(elvenforge.execution.paths)" as DomainPaths
+participant "pin : SessionPin\n(elvenforge.execution.paths)" as SessionPin
+
+[-> PhaseDriver : recoverContext(sessionId)
+activate PhaseDriver
+PhaseDriver -> DomainPaths : resolveActiveDomain(sessionId)
+activate DomainPaths
+DomainPaths -> SessionPin : current()
+activate SessionPin
+SessionPin --> DomainPaths : binding
+deactivate SessionPin
+DomainPaths --> PhaseDriver : unknownSessionBinding(sessionId)
+deactivate DomainPaths
+PhaseDriver -->] : unknownSessionBinding(sessionId)
+deactivate PhaseDriver
+note over PhaseDriver
+Pin desconocido: falla sin fallback y sin leer memoria de otro dominio (I25, I32).
+end note
+@enduml

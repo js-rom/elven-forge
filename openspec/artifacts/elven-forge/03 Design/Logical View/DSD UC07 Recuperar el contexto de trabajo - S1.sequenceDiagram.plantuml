@@ -1,0 +1,44 @@
+@startuml DSD_UC07_S1
+title DSD - UC07 Recuperar el contexto de trabajo - S1 RECUPERACION DEL CONTEXTO
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "paths : DomainPaths\n(elvenforge.execution.paths)" as DomainPaths
+participant "state : StateDocument\n(elvenforge.storage.conventions)" as StateDocument
+participant "jindex : JournalIndex\n(elvenforge.storage.conventions)" as JournalIndex
+participant "index : ArtifactIndex\n(elvenforge.execution.indexing)" as ArtifactIndex
+
+[-> PhaseDriver : recoverContext(domain)
+activate PhaseDriver
+PhaseDriver -> DomainPaths : resolveActiveDomain(domain)
+activate DomainPaths
+DomainPaths --> PhaseDriver : domainDir
+deactivate DomainPaths
+PhaseDriver -> StateDocument : currentStep()
+activate StateDocument
+StateDocument --> PhaseDriver : currentStep
+deactivate StateDocument
+PhaseDriver -> StateDocument : pendingSteps()
+activate StateDocument
+StateDocument --> PhaseDriver : pendingSteps
+deactivate StateDocument
+PhaseDriver -> StateDocument : approvedSteps()
+activate StateDocument
+StateDocument --> PhaseDriver : approvedSteps
+deactivate StateDocument
+PhaseDriver -> StateDocument : approvals()
+activate StateDocument
+StateDocument --> PhaseDriver : lastApprovals
+deactivate StateDocument
+PhaseDriver -> JournalIndex : entries()
+activate JournalIndex
+JournalIndex --> PhaseDriver : lastEntries
+deactivate JournalIndex
+PhaseDriver -->] : workContext(domain, phase, iteration, activeStep, pendingSteps, approvedSteps, lastApprovals, lastEntries)
+deactivate PhaseDriver
+note over PhaseDriver
+Recuperacion read-only: no se modifica StateDocument, JournalIndex ni ArtifactIndex (I33, I35).
+end note
+note over ArtifactIndex
+Opcional: no se usa ni se modifica en S1 (I35).
+end note
+@enduml

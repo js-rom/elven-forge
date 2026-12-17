@@ -1,0 +1,18 @@
+@startuml DSD_UC07_S2
+title DSD - UC07 Recuperar el contexto de trabajo - S2 RECUPERACION CON DOMINIO AMBIGUO
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "paths : DomainPaths\n(elvenforge.execution.paths)" as DomainPaths
+
+[-> PhaseDriver : recoverContext()
+activate PhaseDriver
+PhaseDriver -> DomainPaths : resolveActiveDomain()
+activate DomainPaths
+DomainPaths --> PhaseDriver : activeDomainRequired(registeredDomains)
+deactivate DomainPaths
+PhaseDriver -->] : activeDomainRequired(registeredDomains)
+deactivate PhaseDriver
+note over PhaseDriver
+Sin dominio activo unico no se lee StateDocument, JournalIndex ni ArtifactIndex (I25, I32).
+end note
+@enduml

@@ -22,6 +22,8 @@ package "elvenforge.execution.paths" {
     + resolveDomainFromRouter(domain): String
     + registerRouterEntry(domain, configPath): boolean
     + checkDomainEntry(router, domain): boolean
+    ' NEW in E3 operation
+    + resolveActiveDomain(domain): String
   }
 
   class SessionPin {

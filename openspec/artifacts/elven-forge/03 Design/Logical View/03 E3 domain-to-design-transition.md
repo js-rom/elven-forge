@@ -160,6 +160,7 @@
 | `recoverContext(domain)` | `PhaseDriver` | `elvenforge.orchestration.phases` | UC07 S1/S4 |
 | `recoverContext()` | `PhaseDriver` | `elvenforge.orchestration.phases` | UC07 S2 |
 | `recoverContext(sessionId)` | `PhaseDriver` | `elvenforge.orchestration.phases` | UC07 S3 |
+| `loadStepContract(step)` | `PhaseDriver` | `elvenforge.orchestration.phases` | UC09 S1/S2 self (discovered in 9B) |
 | `resolveActiveDomain(domain)` | `DomainPaths` | `elvenforge.execution.paths` | UC07 S1/S4 (NEW overload) |
 | `pendingSteps()` | `StateDocument` | `elvenforge.storage.conventions` | UC07 S1/S4, UC09 S1-S3 |
 | `approvedSteps()` | `StateDocument` | `elvenforge.storage.conventions` | UC07 S1/S4 |
@@ -177,4 +178,4 @@
 - [x] Transformation consistent with package boundaries from step 8
 - [x] Traceability preserved from design elements back to domain concepts
 - [x] Method signatures, algorithms, and implementation details are absent
-- [x] New design operations in E3 are recorded in section 7 for marking in 9B class diagrams
+- [x] New design operations in E3 are marked `NEW in E3` in class diagrams and recorded in section 7

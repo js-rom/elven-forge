@@ -20,6 +20,10 @@ package "elvenforge.storage.conventions" {
     - approvals: List<ApprovalRecord>
     - artifacts: List<ArtifactRecord>
     - journal: String
+    ' NEW in E3 working-memory attributes
+    - lastApprovedStep: String
+    - pendingSteps: List<String>
+    - summary: String
     + currentStep(): String
     + advanceStep(step): void
     + appendApproval(approval): void
@@ -29,6 +33,10 @@ package "elvenforge.storage.conventions" {
     ' NEW in E2 operations
     + startIteration(phase): String
     + completeIteration(): void
+    ' NEW in E3 operations
+    + pendingSteps(): List<String>
+    + approvedSteps(): List<String>
+    + approvals(): List<ApprovalRecord>
   }
 
   class ApprovalRecord {

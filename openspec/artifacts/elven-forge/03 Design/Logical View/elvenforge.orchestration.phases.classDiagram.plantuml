@@ -14,6 +14,7 @@ package "elvenforge.orchestration.phases" {
     - journalIndex: JournalIndex
     - validation: CheckEngine
     - contracts: ContractDocument
+    - flows: FlowManifest
     + persistStep(step, artifacts): boolean
     + approveStep(token): boolean
     ' NEW in E2 operations
@@ -22,6 +23,17 @@ package "elvenforge.orchestration.phases" {
     + persistBatch(artifacts): String
     + closeInception(domain): String
     + resolveCurrentStep(state): String
+    ' NEW in E3 operations (UC04 TBD EP-005; UC07 recovery; UC09 contract load)
+    + startConstructionIteration(domain): String
+    + verifyConstructionStep(step, evidence): String
+    + closeConstructionIteration(domain): String
+    + proposeConstructionStep(iteration): String
+    + checkConstructionManifest(phase): boolean
+    + verifyIteration(iteration): String
+    + recoverContext(domain): String
+    + recoverContext(): String
+    + recoverContext(sessionId): String
+    + loadStepContract(step): String
   }
 
 }
@@ -36,4 +48,5 @@ PhaseDriver ..> JournalRecord
 PhaseDriver ..> JournalIndex
 PhaseDriver ..> CheckEngine
 PhaseDriver ..> ContractDocument
+PhaseDriver ..> FlowManifest
 @enduml

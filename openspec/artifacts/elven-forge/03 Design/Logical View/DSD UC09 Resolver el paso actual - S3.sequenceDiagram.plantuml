@@ -1,0 +1,18 @@
+@startuml DSD_UC09_S3
+title DSD - UC09 Resolver el paso actual - S3 SIN PASOS PENDIENTES
+
+participant "driver : PhaseDriver\n(elvenforge.orchestration.phases)" as PhaseDriver
+participant "state : StateDocument\n(elvenforge.storage.conventions)" as StateDocument
+
+[-> PhaseDriver : resolveCurrentStep(state)
+activate PhaseDriver
+PhaseDriver -> StateDocument : pendingSteps()
+activate StateDocument
+StateDocument --> PhaseDriver : pendingSteps
+deactivate StateDocument
+PhaseDriver -->] : noPendingStep(phase)
+deactivate PhaseDriver
+note over PhaseDriver
+pending_steps vacio: no hay paso activo ni contrato que cargar; no se modifica el estado (I30).
+end note
+@enduml
