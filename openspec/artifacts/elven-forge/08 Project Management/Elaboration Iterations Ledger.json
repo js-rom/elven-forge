@@ -13,7 +13,8 @@
     "E5 cerrada el 2026-12-17: 11 commits y 1 dia efectivo (5e436a5..47791d4); cobertura 16/18 (E1 4 + E2 3 + E3 3 + E4 3 + E5 3); 2 UCs diferidos a E6+ (UC17, UC18).",
     "E6 se abre tras la decision de no cerrar la fase (cobertura E1-E5 16/18 = 88.9%); alcance confirmado por el navegador: UCs pendientes UC17 y UC18 (full) y upgrade a full de los slices existentes UC10, UC03, UC01, UC04, UC15 y UC05 (8 UCs en total; cobertura objetivo 18/18). Calibracion E1+E2+E3+E4+E5 (5 iteraciones, 16 UCs, 7 dias efectivos, mediana 0.3333, ponderada 0.4375, confianza high). Timebox E6 derivado de la estimacion de horas de tareas calibradas (21.0 h = 3 dias laborables). Los upgrades S3-S8 no computan en la media acumulada (counts_for_average false).",
     "E6 cerrada el 2026-12-17: 12 commits y 1 dia efectivo (cdb1806..4a3ad1a); cobertura 18/18 UCs full (E1 4 + E2 3 + E3 3 + E4 3 + E5 3 + E6 2 nuevos; 6 slices elevados a full sin doble conteo en la media); sin UCs diferidos.",
-    "E7 se abre tras la decision de no cerrar la fase (cobertura E1-E6 18/18 UCs full): iteracion de soporte/tooling para integrar feedback temprano de calidad con SonarQube Community local, SonarQube for IDE Connected Mode, SonarQube MCP Server oficial con analyze_file_list y politica estricta que bloquea todos los hallazgos nuevos de BUG, VULNERABILITY, SECURITY_HOTSPOT y CODE_SMELL; se conserva el gate final de 14B/14D. Alcance framework .agents + configuracion local del host; sin UCs nuevos; E7 no computa en la media (include_in_average false). Calibracion historica E1-E6 (6 iteraciones, 18 UCs, 8 dias efectivos, mediana 0.4167, ponderada 0.4444, confianza high) usada solo como referencia; estimacion por tareas 20.0 h = 3 dias laborables."
+    "E7 se abre tras la decision de no cerrar la fase (cobertura E1-E6 18/18 UCs full): iteracion de soporte/tooling para integrar feedback temprano de calidad con SonarQube Community local, SonarQube for IDE Connected Mode, SonarQube MCP Server oficial con analyze_file_list y politica estricta que bloquea todos los hallazgos nuevos de BUG, VULNERABILITY, SECURITY_HOTSPOT y CODE_SMELL; se conserva el gate final de 14B/14D. Alcance framework .agents + configuracion local del host; sin UCs nuevos; E7 no computa en la media (include_in_average false). Calibracion historica E1-E6 (6 iteraciones, 18 UCs, 8 dias efectivos, mediana 0.4167, ponderada 0.4444, confianza high) usada solo como referencia; estimacion por tareas 20.0 h = 3 dias laborables.",
+    "E7 cerrada el 2026-12-17: 11 commits y 1 dia efectivo (5f82655..50cd7e3); iteracion de soporte/tooling (SonarQube MCP/IDE, politica estricta, host config) sin UCs nuevos; cobertura 18/18 full se mantiene y E7 no computa en la media (include_in_average false). Arbol con cambios ajenos preexistentes en README/docs documentado como dirty al cierre."
   ],
   "iterations": [
     {
@@ -982,7 +983,7 @@
       "working_tree_clean_at_close": true
     },
     {
-      "actual_end": null,
+      "actual_end": "2026-12-17",
       "actual_start": "2026-12-17",
       "branch": "main",
       "calibration": {
@@ -1006,20 +1007,100 @@
         "source_cutoff": "2026-12-17",
         "weighted_average_days_per_uc": 0.4444
       },
-      "commit_count": 0,
-      "commit_days": [],
-      "commits": [],
-      "effective_days": 0,
-      "end_ref": null,
-      "excluded_reason": "Iteracion en curso",
+      "commit_count": 11,
+      "commit_days": [
+        "2026-12-17"
+      ],
+      "commits": [
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T17:16:33.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T17:16:33.0000000+01:00",
+          "hash": "50cd7e3320da0e2b56e9bd4a4595a5b16f9c4e0f"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T17:11:03.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T17:11:03.0000000+01:00",
+          "hash": "3fc403348f4b542e83127dd6bf80e3050c896433"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T17:00:58.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T17:00:58.0000000+01:00",
+          "hash": "d8bda61be27a12752b7b47bcec90cde2d2abc45c"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T17:00:09.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T17:00:09.0000000+01:00",
+          "hash": "939eb154d5075605c0efe355b7fd81da7d6567da"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T16:58:38.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T16:58:38.0000000+01:00",
+          "hash": "1588b54f4de0c764384dcaf31b5b1013228138f6"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T16:57:24.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T16:57:24.0000000+01:00",
+          "hash": "2b02a5614ae504ffc9cc251ecedcda91652d4d1e"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T16:56:40.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T16:56:40.0000000+01:00",
+          "hash": "bbaeb441d514cb15703251df21e5b16845c2ee55"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T16:54:33.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T16:54:33.0000000+01:00",
+          "hash": "c637847304ef67b6e4a4e9c9c60112de6fa5cc60"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T16:53:25.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T16:53:25.0000000+01:00",
+          "hash": "ff3ad6b2573e8ef2a36aaffc2ac2ea945f045c8e"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T16:52:09.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T16:52:09.0000000+01:00",
+          "hash": "cfbf117c981cda0499dd128eb4d5e010e4c3aabd"
+        },
+        {
+          "author_date": "2026-12-17",
+          "author_timestamp": "2026-12-17T16:50:03.0000000+01:00",
+          "committer_date": "2026-12-17",
+          "committer_timestamp": "2026-12-17T16:50:03.0000000+01:00",
+          "hash": "abc2ad97238f531c0ad9ad406076ff71dd33f4a2"
+        }
+      ],
+      "effective_days": 1,
+      "end_ref": "50cd7e3320da0e2b56e9bd4a4595a5b16f9c4e0f",
+      "excluded_reason": "Iteracion de soporte/tooling sin UCs computables (support, counts_for_average false)",
       "include_in_average": false,
       "iteration": "E7",
       "method": "commit_range_author_date_v1",
-      "notes": "E7 abierta en PASO 1 (2026-12-17) tras evaluacion del PASO 19 de E6 (cobertura 18/18 full; la fase no se cierra y se abre una iteracion de soporte/tooling). Alcance confirmado por el navegador: S1 flujo de feedback temprano de calidad en 14A-14D; S2 puente SonarQube MCP Server oficial + SonarQube for IDE Connected Mode con analyze_file_list; S3 politica estricta que bloquea todos los hallazgos nuevos de BUG, VULNERABILITY, SECURITY_HOTSPOT y CODE_SMELL con independencia de severidad; S4 configuracion local del host y verificacion end-to-end. Se conserva el gate final de 14B/14D. Ningun Scope ID computa en la media (support, counts_for_average false). Timebox E7 = 3 dias laborables (2026-12-17..2026-12-21; 20.0 h de tareas ~ 2.5 dias). start_ref = commit de transicion a E7 (5f82655).",
+      "notes": "E7 cerrada en PASO 17 (2026-12-17): iteracion de soporte/tooling (S1-S4) para feedback temprano de calidad con SonarQube Community local, SonarQube for IDE Connected Mode + SonarQube MCP Server oficial, politica estricta de bloqueo de los cuatro tipos y configuracion local del host; gate final 14B/14D preservado. 11 commits y 1 dia efectivo (5f82655..50cd7e3). Sin UCs nuevos; cobertura global 18/18 UCs full sin cambios; ningun Scope ID computa en la media (include_in_average false). Arbol .agents con cambios ajenos preexistentes en README.md y docs/ (no tocados por E7): working_tree_clean_at_close false documentado. Smoke local: MCP conectado pero analyze_file_list devolvio HTTP 500; registrado como bridge skip, nunca PASS; gate de servidor obligatorio.",
       "phase": "elaboration",
       "planned_end": "2026-12-21",
       "planned_start": "2026-12-17",
-      "reliability": "open",
+      "reliability": "high",
       "scope": [
         {
           "counts_for_average": false,
@@ -1048,8 +1129,8 @@
       ],
       "shared_boundary_days": [],
       "start_ref": "5f82655bd14dc0c8632dde93bfca03bdbf54e35d",
-      "status": "in_progress",
-      "working_tree_clean_at_close": null
+      "status": "closed",
+      "working_tree_clean_at_close": false
     }
   ],
   "last_updated": "2026-12-17",

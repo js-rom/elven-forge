@@ -9,7 +9,7 @@
 - **Clasificacion:** mensaje del commit, rutas cambiadas y evidencia de `state.yaml`.
 - **Exclusiones:** frontend generado, `out/`, `todo/`, schemas y submodulo `.agents` se registran como tooling.
 - **Limite retrospectivo:** no hay timestamps de aprobacion; no se calculan esperas ni latencia de revision.
-- **Corte:** 2026-12-17T16:03:50+01:00.
+- **Corte:** 2026-12-17T17:22:01+01:00.
 
 ## Cobertura
 
@@ -21,6 +21,7 @@
 | E4 | Cerrada | 1 | 11 | 1 |
 | E5 | Cerrada | 1 | 11 | 1 |
 | E6 | Cerrada | 1 | 11 | 1 |
+| E7 | Cerrada | 1 | 11 | 1 |
 
 ## Resumen por iteracion
 
@@ -29,55 +30,62 @@
 - Dias con commits: **2**.
 - Pasos detectados: **11**.
 - Dias con solape entre pasos: **2**.
-- Pasos con mas actividad: 10 Use Case Realization (1d/2c); 13 SW Architecture (1d/1c); 7 Architectural Analysis (1d/1c)
+- Pasos con mas actividad: 10 Use Case Realization (1d/2c); 8 Logical View packages (1d/1c); 7 Architectural Analysis (1d/1c)
 
 ### E2
 
 - Dias con commits: **2**.
 - Pasos detectados: **10**.
 - Dias con solape entre pasos: **2**.
-- Pasos con mas actividad: 1 Iteration Plan (1d/2c); 2 Domain Model (1d/1c); 3 SSDs (1d/1c)
+- Pasos con mas actividad: 1 Iteration Plan (1d/2c); 7 Architectural Analysis (1d/1c); 9B Scenario design (1d/1c)
 
 ### E3
 
 - Dias con commits: **1**.
 - Pasos detectados: **10**.
 - Dias con solape entre pasos: **1**.
-- Pasos con mas actividad: 9B Scenario design (1d/1c); 13 SW Architecture (1d/1c); 4 Operation Contracts (1d/1c)
+- Pasos con mas actividad: 8 Logical View packages (1d/1c); 3 SSDs (1d/1c); 9A Domain-to-Design (1d/1c)
 
 ### E4
 
 - Dias con commits: **1**.
 - Pasos detectados: **11**.
 - Dias con solape entre pasos: **1**.
-- Pasos con mas actividad: 3 SSDs (1d/1c); 10 Use Case Realization (1d/1c); 7 Architectural Analysis (1d/1c)
+- Pasos con mas actividad: 10 Use Case Realization (1d/1c); 4 Operation Contracts (1d/1c); 9B Scenario design (1d/1c)
 
 ### E5
 
 - Dias con commits: **1**.
 - Pasos detectados: **11**.
 - Dias con solape entre pasos: **1**.
-- Pasos con mas actividad: 17 Cycle close (1d/1c); 13 SW Architecture (1d/1c); 8 Logical View packages (1d/1c)
+- Pasos con mas actividad: 1 Iteration Plan (1d/1c); 3 SSDs (1d/1c); 2 Domain Model (1d/1c)
 
 ### E6
 
 - Dias con commits: **1**.
 - Pasos detectados: **11**.
 - Dias con solape entre pasos: **1**.
-- Pasos con mas actividad: 10 Use Case Realization (1d/1c); 2 Domain Model (1d/1c); 8 Logical View packages (1d/1c)
+- Pasos con mas actividad: 17 Cycle close (1d/1c); 10 Use Case Realization (1d/1c); 2 Domain Model (1d/1c)
+
+### E7
+
+- Dias con commits: **1**.
+- Pasos detectados: **11**.
+- Dias con solape entre pasos: **1**.
+- Pasos con mas actividad: 17 Cycle close (1d/1c); 13 SW Architecture (1d/1c); 9A Domain-to-Design (1d/1c)
 
 ## Top pasos por actividad
 
 | Iteracion | Paso | Nombre | Dias con commits | Commits | Span | Confianza |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- |
-| E1 | 10 | Use Case Realization | 1 | 2 | 1 | Alta |
 | E2 | 1 | Iteration Plan | 1 | 2 | 1 | Alta |
-| E4 | 7 | Architectural Analysis | 1 | 1 | 1 | Media |
-| E1 | 4 | Operation Contracts | 1 | 1 | 1 | Alta |
-| E6 | 8 | Logical View packages | 1 | 1 | 1 | Media |
-| E1 | 2 | Domain Model | 1 | 1 | 1 | Alta |
-| E5 | 13 | SW Architecture | 1 | 1 | 1 | Media |
-| E2 | 9B | Scenario design | 1 | 1 | 1 | Alta |
+| E1 | 10 | Use Case Realization | 1 | 2 | 1 | Alta |
+| E7 | 9A | Domain-to-Design | 1 | 1 | 1 | Alta |
+| E6 | 10 | Use Case Realization | 1 | 1 | 1 | Alta |
+| E6 | 13 | SW Architecture | 1 | 1 | 1 | Media |
+| E6 | 9B | Scenario design | 1 | 1 | 1 | Alta |
+| E3 | 9A | Domain-to-Design | 1 | 1 | 1 | Alta |
+| E5 | 2 | Domain Model | 1 | 1 | 1 | Alta |
 
 ## Mapa de calor por fecha
 
@@ -147,11 +155,22 @@
 | E6 | 8 |  |  | X |
 | E6 | 9A |  |  | X |
 | E6 | 9B |  |  | X |
+| E7 | 1 |  |  | X |
+| E7 | 10 |  |  | X |
+| E7 | 13 |  |  | X |
+| E7 | 17 |  |  | X |
+| E7 | 2 |  |  | X |
+| E7 | 3 |  |  | X |
+| E7 | 4 |  |  | X |
+| E7 | 7 |  |  | X |
+| E7 | 8 |  |  | X |
+| E7 | 9A |  |  | X |
+| E7 | 9B |  |  | X |
 
 ## Metricas de agente
 
 - Gate rechazados: **0**.
-- Errores de validador: **107**.
+- Errores de validador: **0**.
 - Rutas atras: **0**.
 - Cambios de test tras aprobacion: **0**.
 - Cambios de feature tras aprobacion: **0**.
@@ -164,8 +183,8 @@
 - Hallazgos criticos: **0**.
 - Cobertura: **-**.
 - Duplicacion: **-**.
-- Bytes de state: **15388**.
-- Eventos registrados: **48**.
+- Bytes de state: **15499**.
+- Eventos registrados: **42**.
 
 | Paso | Gate rechazados | Errores de validador | Rutas atras | Cambios test | Cambios feature | Reopens | Mut score | Quality | Crit |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- | ---: |
@@ -177,9 +196,8 @@
 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 | 9A | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 | 9B | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
-| 10 | 0 | 107 | 0 | 0 | 0 | 0 | - | - | 0 |
+| 10 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 | 13 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
-| 15 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 
@@ -217,6 +235,11 @@
 | E6 | 17 | El commit de cycle close E6 (4a3ad1a) incluye PASO 17 en el asunto y se clasifica como paso 17; el commit de ampliacion de alcance (a9b32fb) queda unclassified en el flow audit. | process_improvement |
 | E6 | 18 | Cobertura cerrada 18/18 UCs full con 18 UCR y 206/206 postcondiciones verificadas; 6 slices elevados a full sin reabrir iteraciones cerradas y sin doble conteo en la media (counts_for_average false). | scope_completion |
 | E6 | 10 | La primera generacion de 8 UCR escribio enlaces de class diagram/SVG con prefijo duplicado (elvenforge.elvenforge...); validate_step registro 107 errores de telemetria antes de corregir el generador. Validacion final de los 8 UCR: 0 errores/0 avisos; las UCR persistidas resuelven 103/103 SVG y 78/78 postcondiciones. | telemetry_noise |
+| E7 | 1 | Iteracion de soporte/tooling S1-S4 sin UCs nuevos: feedback temprano SonarQube (Community local + SonarQube for IDE Connected Mode + SonarQube MCP Server oficial), politica estricta de bloqueo de los cuatro tipos y configuracion local del host; cobertura global 18/18 full sin cambios y E7 no computa en la media (include_in_average false). | scope_decision |
+| E7 | 9B/13/17 | Tailoring E7: gates 13 y 17 con --allow-any por pasos 11-12, 14A-14D y 15-16 fuera de ejecucion; se anadieron 4 SSDs, 4 Operation Contracts, 7 DSDs y 4 UCRs de soporte E7-S1..S4 (21 postcondiciones) y QualityGateEngine en execution.validation (26 clasificadores, 65 DSDs, 19 process views). | process_gap |
+| E7 | 13 | Validacion E7: validate_step --step 13 OK; design-consistency 0 errores/0 avisos dcds=26 dsds=65; PlantUML 19/19 process views; export 82/82 SVG; test_gates.py, test_paths.py, check_parity.py y build_docs --check OK; validate_step --step 10 OK en 4 UCR. | evidence_ok |
+| E7 | 13/17 | Smoke local Sonar: opencode mcp list muestra sonarqube connected; MCP oficial expone analyze_file_list via SonarQube for IDE Connected Mode (puerto 64120, status disponible), pero la llamada real devolvio HTTP 500 en /sonarlint/api/analysis/files; registrado como bridge skip/warning, nunca PASS, con gate de servidor obligatorio. | tooling_observation |
+| E7 | 17 | Cierre E7 con 11 commits y 1 dia efectivo (5f82655..50cd7e3); el arbol .agents tiene cambios ajenos preexistentes en README.md y docs/ no tocados por E7, por lo que working_tree_clean_at_close=false queda documentado en ledger. Config host local ignorada (.vscode/opencode/.env) y pom.xml del host modificado fuera del submodulo. | process_observation |
 
 ## Tooling y no clasificado
 
@@ -248,4 +271,4 @@ Repetir la auditoria tras la siguiente iteracion cerrada y comparar mediana de d
 
 <!-- END GENERATED:flow-audit -->
 
-_Actualizado: 2026-12-17T16:03:50+01:00._
+_Actualizado: 2026-12-17T17:22:01+01:00._

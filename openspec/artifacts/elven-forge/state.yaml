@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-17
 
-current_step: 18
-last_approved_step: 17
-approved_steps: [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17]
-pending_steps: [18, 19]
+current_step: 19
+last_approved_step: 18
+approved_steps: [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18]
+pending_steps: [19]
 
 # --- Approvals (gate binding) ---
 
@@ -185,7 +185,7 @@ approvals:
 
 # --- Iteration Scope ---
 scope: "E7: integrate early SonarQube code-quality feedback (Community local, SonarQube for IDE Connected Mode, official MCP analyze_file_list, strict blocking policy) while preserving the 14B/14D quality gate; support/tooling iteration with coverage fixed at 18/18"
-summary: "Elaboration E7 step 18 in progress: iteration ledger closure, history, flow audit and metrics. Step 17 cycle close reported 81 .agents files (67 non-SVG + 14 SVG) plus host config changes; smoke bridge HTTP 500 recorded as skip."
+summary: "Elaboration E7 step 19 in progress: Phase Close evaluation. Step 18 persisted: E7 ledger, history, flow audit and metrics closed; coverage 18/18 full, phase remains in_progress."
 journal: "journal/E7"
 
 # --- Artifact Lifecycle Tracking ---
