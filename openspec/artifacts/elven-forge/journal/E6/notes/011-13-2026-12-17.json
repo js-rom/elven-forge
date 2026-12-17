@@ -1,0 +1,13 @@
+{
+  "chars": 1578,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E6",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 13 aprobado con 'OK PASO 13' (iteracion E6). Actualizado el SW Architecture Document al estado actual E6. Mapa de secciones: Sources; 1 Scope and Architecture Drivers; 2 Significant Decisions and Rationale; 3 Architecture Overview; 4 4+1 Views (4.1 Use Case, 4.2 Logical, 4.3 Development, 4.4 Process, 4.5 Physical); 5 Style and Pattern Decisions; 6 MVC and Presentation Architecture; 7 Package Principles and Dependency Governance; 8 Quality Attributes and Scenarios; 9 Risks, Trade-offs and Technical Debt; 10 Validation and Evolution Plan; 11 Traceability Matrix; Validation Checklist. Decisiones anadidas en Design Decisions: D25 Read-only process status query with active-domain distinction (AD-023), D26 Consultable approval evidence without memory reconstruction (AD-024), D27 Slice-to-full upgrade preserving contracts and TBDs (AD-025); sin supersesiones. Nuevas Process Views: Process Status Query (UC17) y Approval Evidence Query (UC18), cada una con un unico diagrama PlantUML; 18 process views en total. Creado E6 Architecture Delta (scope S1-S8, D25-D27, 4+1 delta, estilo/patrones, MVC, paquetes, calidad, riesgos, validacion y trazabilidad). Validacion: validate_step --phase elaboration --step 13 ok (10 checks 0 errores/0 avisos); PlantUML checkonly 18/18 (2/2 E6 nuevos); design-consistency errors=0 warnings=0 dcds=25 dsds=58; export 75/75 SVG. Estado: current_step 17, last_approved_step 13, approved_steps [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13], pending [17, 18, 19]. Pasos 11, 12, 14A-14D, 15 y 16 omitidos por tailoring. Cobertura 16/18, esperada 18/18.",
+  "source": "gate.py + state.yaml + validate_step.py + validate_e6_step13_extra.py",
+  "step": "13",
+  "token": "OK 13",
+  "type": "step-note"
+}

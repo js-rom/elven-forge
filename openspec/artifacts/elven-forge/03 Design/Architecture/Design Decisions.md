@@ -8,6 +8,7 @@
 - [E3 Architecture Delta](Deltas/E3%20Architecture%20Delta.md)
 - [E4 Architecture Delta](Deltas/E4%20Architecture%20Delta.md)
 - [E5 Architecture Delta](Deltas/E5%20Architecture%20Delta.md)
+- [E6 Architecture Delta](Deltas/E6%20Architecture%20Delta.md)
 - [Process Views](Process%20Views)
 - [Architectural Decisions](../../02%20Requirements/Architectural%20Analysis/Architectural%20Decisions.md)
 
@@ -20,6 +21,7 @@
 | E3 draft | 2026-12-17 | E3 delta: D16-D18 mapeados a AD-014..AD-016; sin supersesiones. | js-rom |
 | E4 draft | 2026-12-17 | E4 delta: D19-D21 mapeados a AD-017..AD-019; sin supersesiones. | js-rom |
 | E5 draft | 2026-12-17 | E5 delta: D22-D24 mapeados a AD-020..AD-022; sin supersesiones. | js-rom |
+| E6 draft | 2026-12-17 | E6 delta: D25-D27 mapeados a AD-023..AD-025; sin supersesiones. | js-rom |
 
 ## Decisions
 
@@ -50,6 +52,9 @@
 | D22 | Declarative transition capability boundary with per-step approval and evidence | `PhaseDriver.startTransition` returns `transitionNotAvailable(phase)` when no transition manifest or step contracts exist, without offering a DeliveryStep or creating Approval, DeliveryRecord or JournalEntry; once manifest and contracts exist, `verifyDeliveryStep` records evidence per delivery step and `closeTransition` closes only after each DeliveryStep has its Approval and Evidence, recording what was delivered; UC05 contracts keep TBD until EP-005. | Keeps the transition map honest and avoids placeholder delivery steps; prepares per-step approval and evidence for EP-005 (Drv-19; I42, I43). | UC05 stays a slice with TBD; future manifest work revisits UC05; no delivery automation yet (EP-005). | Inventing placeholder transition steps and gates; treating transition as elaboration with renamed steps; recording deliveries without per-step approval and evidence. | E5 | Active | - | AD-020 |
 | D23 | CLI porting through AdapterSurface with contract conformance | `AdapterSurface.portFlow(cli, surface)` describes CLI commands, skills and subagents, maps them to an adapter and `verifyAdapterContracts` checks that every Step executes the same Contract as the reference adapter; incomplete surface returns `adapterSurfaceIncomplete(cli, findings)` and divergence returns `contractDivergence(adapter, findings)` without registering the adapter or changing step Contracts; adapters may depend inward on method.contracts and method.flows; descriptor and tooling stay in EP-011. | Keeps the method independent of a particular CLI and detects contract drift when adopting another agent tool (Drv-20; I23, I24, I44). | CLI surface must be described to port; verification is declarative over Contract comparison; no descriptor compiler or tooling yet (EP-011); adds three inward package edges. | Changing step contracts per CLI; accepting incomplete CLI surfaces; coupling step execution to a CLI. | E5 | Active | - | AD-021 |
 | D24 | Publication gated by green parity, closed iteration and immutable tag | `PhaseDriver.publishVersion(tag)` registers a Publication on the current MethodRevision only when `ParityChecker.checkParity` is green and the iteration is closed in `LedgerDocument` with its history evidence; `tagRevision` leaves an immutable tag; parity errors return `publicationBlockedByParity(errors)`, open or history-less iterations return `publicationBlockedByIteration(iteration, findings)` and existing tags return `publicationTagExists(tag)`; rejections rewrite no tag or domain artifacts. | Makes releases coherent and reproducible for consumer projects and protects published identifiers (Drv-21; I8, I39, I45, I46; VP-008). | Publication is a declaration, not a file copy; tag/release automation and governance remain EP-010; no new class is added for UC16. | Publishing with non-green parity or an open iteration; copying files instead of tagging a revision; rewriting or moving an existing tag. | E5 | Active | - | AD-022 |
+| D25 | Read-only process status query with active-domain distinction | `PhaseDriver.inspectProcessStatus()` returns `processStatus(activeDomain, phase, iteration, activeStep, pendingSteps, pendingArtifacts)` derived from `StateDocument`, `ArtifactIndex` and `DomainPaths`; with several domains it distinguishes the active one from others via `listOtherDomains` and returns `activeDomainRequired(registeredDomains)` when the active domain is ambiguous; no state, journal, artifact or selection is mutated. | Gives the technical lead a trustworthy status answer without interrupting or duplicating state and preserves domain isolation (Drv-22; I25, I30, I47). | Derived read-only view with no persisted key; executable query/report tooling remains EP-012; when no active domain resolves the caller must select one. | Storing duplicate status in state; auto-selecting a domain on ambiguity; reading other domains' memory to enrich status. | E6 | Active | - | AD-023 |
+| D26 | Consultable approval evidence without memory reconstruction | `PhaseDriver.getApprovalEvidence()` returns `approvalEvidence(approvals, journalEntries)` from `StateDocument.approvals`/`ApprovalRecord` and `JournalIndex.entries`, exposing phase, step, canonical token, date and related journal decisions; a missing JournalIndex is rebuilt or read from the directory; without approvals it returns empty approvals; querying never mutates approvals, journal or state. | Makes audit answers derive from persisted evidence rather than memory reconstruction and tolerates derived-index absence (Drv-23; I5, I13, I14, I35, I48). | Derived read-only record with no persisted audit cache; query/report tooling remains EP-012; presentation formats are adapter concerns. | Reconstructing approvals from memory/conversation; blocking on missing journal index; writing an audit cache into the domain. | E6 | Active | - | AD-024 |
+| D27 | Slice-to-full upgrade preserving contracts and TBDs | Existing slice UCs (UC10, UC03, UC01, UC04, UC15, UC05) are elevated to full by adding DSDs, transition traceability and UCRs mapped to their existing SSD scenarios and Operation Contracts without changing contract identifiers, postconditions or dropping EP-005 TBDs; closed iterations are not reopened and the six upgrades are marked `counts_for_average: false` in the E6 ledger. | Completes 18/18 full coverage without invalidating closed history or changing audited contracts (Drv-24; I8, I42, I43). | Upgrades add DSD/UCR/architecture evidence and keep UC04/UC05 TBDs; no automatic slice-to-full tooling is introduced; only UC17/UC18 count in E6 cumulative average. | Reopening closed iterations to edit contracts; dropping TBD markers in UC04/UC05; counting upgraded UCs again in the cumulative average. | E6 | Active | - | AD-025 |
 
 ## Decision Lineage
 
@@ -79,6 +84,9 @@
 | D22 | Creada en E5; sin supersesion. |
 | D23 | Creada en E5; sin supersesion. |
 | D24 | Creada en E5; sin supersesion. |
+| D25 | Creada en E6; sin supersesion. |
+| D26 | Creada en E6; sin supersesion. |
+| D27 | Creada en E6; sin supersesion. |
 
 ## Architecture to Design Mapping
 
@@ -106,6 +114,9 @@
 | AD-020 | D22 |
 | AD-021 | D23 |
 | AD-022 | D24 |
+| AD-023 | D25 |
+| AD-024 | D26 |
+| AD-025 | D27 |
 
 ## Validation Checklist
 
@@ -113,4 +124,4 @@
 - [x] Every decision has an iteration, a status and a stable id
 - [x] No id is renumbered or reused
 - [x] Every `AD-##` referenced exists in the architecture registry
-- [x] Supersessions point to the replacing id (none in E1/E2/E3/E4/E5)
+- [x] Supersessions point to the replacing id (none in E1/E2/E3/E4/E5/E6)
