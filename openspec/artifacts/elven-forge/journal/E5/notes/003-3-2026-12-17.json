@@ -1,0 +1,13 @@
+{
+  "chars": 1033,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E5",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 3 aprobado con 'OK PASO 3' (iteracion E5). Persistidos 3 SSDs en 02 Requirements/SSDs: SSD UC05 Ejecutar la transicion (2 escenarios: S1 transicion no disponible en v1 con transitionNotAvailable(phase); S2 flujo planificado TBD con startTransition, verifyDeliveryStep y closeTransition, approveStep reutilizado de UC06); SSD UC13 Portar el flujo a otro CLI (3 escenarios: portFlow con adaptador completo, superficie CLI incompleta y contrato divergente respecto al adaptador de referencia); SSD UC16 Publicar una version del framework (4 escenarios: publicacion de revision con paridad verde e iteracion cerrada, paridad no verde, iteracion abierta/sin historial y etiqueta ya existente). Total 9 escenarios. Validacion: validate_step --step 3 OK en los 3 SSDs (headings Traceability, plantuml min 1, 0 errores/0 avisos); enlaces a use-cases resueltos; PlantUML checkonly 9/9. Estado: current_step 4, last_approved_step 3, approved_steps [1, 2, 3], pending [4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]. Cobertura 13/18, esperada 16/18.",
+  "source": "gate.py + state.yaml + validate_step.py + plantuml checkonly",
+  "step": "3",
+  "token": "OK 3",
+  "type": "step-note"
+}
