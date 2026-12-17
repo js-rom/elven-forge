@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-17
 
-current_step: 9A
-last_approved_step: 8
-approved_steps: [1, 2, 3, 4, 7, 8]
-pending_steps: [9A, 9B, 10, 13, 17, 18, 19]
+current_step: 9B
+last_approved_step: 9A
+approved_steps: [1, 2, 3, 4, 7, 8, 9A]
+pending_steps: [9B, 10, 13, 17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -185,7 +185,7 @@ approvals:
 
 # --- Iteration Scope ---
 scope: "E4: cover the next three pending use cases (UC12, UC14, UC15) to advance coverage from 10/18 to 13/18"
-summary: "Elaboration E4 step 9A in progress: Domain-to-Design Transition Map E4 for UC12, UC14 and UC15. Step 8 persisted: 6 E4 package diagrams (no new packages; adds phases -> execution.parity and phases -> storage.schema edges)."
+summary: "Elaboration E4 step 9B in progress: Scenario Design for UC12 S1-S4 and UC14 S1-S3, plus class diagram deltas. Step 9A persisted: E4 transition map (32/32 postconditions assigned)."
 journal: "journal/E4"
 
 # --- Artifact Lifecycle Tracking ---

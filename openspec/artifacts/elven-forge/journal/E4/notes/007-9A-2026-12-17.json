@@ -1,0 +1,13 @@
+{
+  "chars": 947,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E4",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 9A aprobado con 'OK PASO 9A' (iteracion E4). Persistido 04 E4 domain-to-design-transition.md: Scenario Queue de 11 escenarios, Transformation Map (FlowMap nuevo en method.flows; SeedMirror -> DomainPaths.seedMirrorPath + ParityChecker; ParityCheck -> ParityChecker nuevo en execution.parity; ParityFinding embebido; MethodRevision/Installation -> Installation nuevo en execution.paths), Responsibility Matrix de 15 clases, Postcondition Traceability Matrix 32/32 (0 TBD), 3 pattern candidates (Strategy, Memento, Chain of Responsibility), Transformation Rationale, Operation Name Registry de 5 operaciones y 13 Design Operations NEW in E4. Validacion: enlaces 0 rotos, 11 filas de cola, 32 filas de postcondiciones, 5 operaciones registry que cubren 100% de operaciones actor->sistema E4. Estado: current_step 9B, last_approved_step 9A, approved_steps [1, 2, 3, 4, 7, 8, 9A], pending [9B, 10, 13, 17, 18, 19]. Cobertura 10/18, esperada 13/18.",
+  "source": "gate.py + state.yaml + validate-e4-step9a.py",
+  "step": "9A",
+  "token": "OK 9A",
+  "type": "step-note"
+}
