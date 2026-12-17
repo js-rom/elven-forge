@@ -1,0 +1,13 @@
+{
+  "chars": 827,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E7",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "Transicion E6 -> E7 en fase elaboration tras evaluacion de PASO 19: cobertura E1-E6 18/18 UCs full, pero no se cierra la fase por decision explicita del navegador de abrir una iteracion de soporte E7 para el plan de calidad temprana con SonarQube. E7 cubre como propuesta: contrato y pasos 14A-14D con feedback temprano via SonarQube MCP Server + SonarQube for IDE, configuracion local Community, politica estricta de bloqueo y gate de cierre 14B/14D preservado. Alcance y estimacion se detallan en PASO 1. Estado: phase elaboration, iteration E7, status in_progress, current_step 1, last_approved_step 0, approved_steps [], pending_steps [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19], journal journal/E7. Se conservan los artefactos heredados en persisted. E6 permanece cerrada en ledger/history (12 commits, 1 dia efectivo).",
+  "source": "state.yaml + user decision",
+  "step": "0",
+  "token": "",
+  "type": "step-note"
+}

@@ -1,0 +1,13 @@
+{
+  "chars": 988,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E7",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "Decision de alcance E7 (previa a PASO 1), confirmada por el navegador: 1) SonarQube Community local en http://localhost:9000. 2) Puente para el agente: SonarQube MCP Server oficial en modo stdio con SonarQube for IDE Connected Mode y la herramienta analyze_file_list, usando user token, SONARQUBE_READ_ONLY=true y toolsets ide,rules. 3) Politica temprana: bloquean todos los hallazgos nuevos de BUG, VULNERABILITY, SECURITY_HOTSPOT y CODE_SMELL con independencia de severidad; los hallazgos legacy en lineas no tocadas no bloquean; allowlist solo con evidencia y responsable. 4) Se conserva el analisis final de servidor con quality_report.py como gate de confirmacion en 14B y 14D. 5) Alcance de implementacion: framework .agents y configuracion local del host. Estado sin cambios de aprobacion: phase elaboration, iteration E7, status in_progress, current_step 1, last_approved_step 0, approved_steps [], pending_steps [1, 2, 3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19], journal journal/E7.",
+  "source": "state.yaml + user decision",
+  "step": "0",
+  "token": "",
+  "type": "step-note"
+}
