@@ -19,13 +19,14 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
 | :--- | :--- | :--- | :--- |
 | E1 draft | 2026-12-15 | First semantics of the Elven-Forge domain: Process, Memory, Validation and Extension. | js-rom |
 | E2 draft | 2026-12-16 | E2 delta scoped to S1-S3: Router, SessionBinding, domain resolution lifecycle, project start and inception closure. | js-rom |
+| E3 draft | 2026-12-17 | E3 delta scoped to S1-S3: active step lifecycle, construction phase gap, working memory, derived indexes and recovery meaning. | js-rom |
 
 ## Related Invariants
 
 | Section | Related invariants |
 | :--- | :--- |
-| Proceso Semantics | I1, I2, I3, I4, I5, I6, I7, I8, I28 |
-| Memoria Semantics | I9, I10, I11, I12, I13, I14, I15, I16, I17, I25, I26, I27, I29 |
+| Proceso Semantics | I1, I2, I3, I4, I5, I6, I7, I8, I28, I30, I31 |
+| Memoria Semantics | I9, I10, I11, I12, I13, I14, I15, I16, I17, I25, I26, I27, I29, I32, I33, I34, I35 |
 | Validación Semantics | I18, I19, I20, I21, I22 |
 | Extensión Semantics | I23, I24 |
 
@@ -34,9 +35,13 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
 - **Phase** is one of the four Unified Process stages; it owns an ordered set of steps and the iterations
   that run through them.
 - **Iteration** is a timeboxed run of a phase. It starts when the phase opens or the previous iteration
-  closes, and records its status until it is closed; a closed iteration is not reopened (I7, I8).
+  closes, and records its status until it is closed; a closed iteration is not reopened (I7, I8). Its
+  steps are those declared by the phase manifest and step contracts; a phase without them has no
+  executable steps, as happens with construction in v1 (I31, EP-005).
 - **Step** is one unit of work inside a phase: it has a stable id, a title and its own step contract, and
-  it is the unit that the navigator approves or rejects.
+  it is the unit that the navigator approves or rejects. Within an iteration one step is active at a
+  time: the current step stays active while pending; once it leaves pending, the first pending step
+  becomes active (I30).
 - **Gate** is the approval checkpoint declared by a step. It speaks the canonical token language; the user
   may write a legacy alias and the system normalizes it without renaming what the user wrote (I1, I2).
 - **Approval** is the fact that a human accepted a step at a moment. It belongs to one phase and one step,
@@ -52,7 +57,8 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
 
 - **Domain** is a product line registered in the router. Its namesake directory holds the domain config,
   the state and the journal; it lives where the router entry says, not necessarily under `openspec/`
-  (I9, I10).
+  (I9, I10). Its working memory is the live position of work (phase, iteration, active and pending steps,
+  latest approvals and summary); recovery reads it first (I13, I34).
 - **Schema** is the authority for artifact layout: which artifact ids exist, under which discipline and
   path, and with which template and instruction (I15).
 - **Discipline** groups artifact definitions for a phase or concern; it is a schema concept, not a folder
@@ -65,6 +71,14 @@ Domain Invariants and are only cited here by id. Ownership rule: one statement, 
   I16, I17).
 - **JournalEntry** is the episodic memory of an iteration: a step note or an artifact note with its
   evidence. It is append-only and belongs to exactly one iteration; the journal index is derived (I13, I14).
+- **JournalIndex** is the derived list of journal entries for an iteration; it can be rebuilt from the
+  journal directory and its absence does not lose history (I14, I35).
+- **ArtifactIndex** is the derived inventory of artifacts with resolved paths, content hashes and journal
+  links; it is optional and regenerated only when a step needs it (I33, I35).
+- **Recovery** is the read-only reconstruction of the working context: it resolves the active domain,
+  reads working memory and the last two journal entries, and optionally refreshes the artifact index. It
+  reports the active step and where work stopped without altering state, approvals, artifacts or journal
+  (I32, I33, I34).
 - **Ledger** is the cross-iteration record: planned and actual dates, scope, effective days, reliability
   and whether the iteration counts for the average.
 - **Evidence** is what supports a claim: a path with line, a commit, or an executed command. It lives in

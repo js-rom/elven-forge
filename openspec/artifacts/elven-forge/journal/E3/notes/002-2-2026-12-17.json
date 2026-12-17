@@ -1,0 +1,13 @@
+{
+  "chars": 799,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E3",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 2 aprobado con 'OK PASO 2' (iteracion E3). Persistidos Domain Model, Domain Semantics y Domain Invariants (delta E3 scoped UC04/UC07/UC09): Domain amplia la memoria de trabajo (currentStep, lastApprovedStep, approvedSteps, pendingSteps, summary); nuevos JournalIndex y ArtifactIndex; decisiones E3-1..E3-3; invariantes I30-I35 (resolucion del paso actual, construccion sin manifiestos EP-005, limites de recuperacion y derivados); trazas UC04/UC07/UC09 actualizadas; glosario propuesto sin persistir porque Glossary sigue not_started. Validacion: checks compartidos 0 errores/0 avisos; PlantUML checkonly 5/5; ids I1-I35 ascendentes. Estado: current_step 3, last_approved_step 2, approved_steps [1, 2], pending [3, 4, 7, 8, 9A, 9B, 10, 13, 17, 18, 19]. Cobertura 7/18, esperada 10/18 al cierre.",
+  "source": "gate.py + state.yaml + validate-e3-step2.py",
+  "step": "2",
+  "token": "OK 2",
+  "type": "step-note"
+}

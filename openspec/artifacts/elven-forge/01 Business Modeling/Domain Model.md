@@ -15,6 +15,7 @@
 | :--- | :--- | :--- | :--- |
 | E1 draft | 2026-12-15 | First model of the Elven-Forge domain recovered from the implementation: Process, Memory, Validation and Extension. | js-rom |
 | E2 draft | 2026-12-16 | E2 delta scoped to S1-S3: Router and SessionBinding added; Domain gains configPath; trace rows for UC08, UC02 and UC01 updated. | js-rom |
+| E3 draft | 2026-12-17 | E3 delta scoped to S1-S3: Domain gains working-memory fields; JournalIndex and ArtifactIndex added; trace rows for UC04, UC07 and UC09 updated. | js-rom |
 
 ## Modeling Goal
 
@@ -43,6 +44,9 @@ are listed with their evidence.
 | E2-1 | Domain management is explicit: Router entries register each Domain with its config path, and a SessionBinding may pin one active domain per session. | `scripts/paths.py`; `scripts/session_domain.py`; `.atl/sessions/` |
 | E2-2 | Inception closes only after every approved artifact of its batch is verified persisted; an incomplete batch blocks the handover. | `skills/up-inception/SKILL.md`; `contracts/handoff-inception-elaboration.md`; `scripts/validate_step.py` |
 | E2-3 | Starting a project registers the domain in the router and initializes its state before the first step is offered. | `scripts/paths.py`; `scripts/session_domain.py`; `templates/state.template.yaml` |
+| E3-1 | Current step resolution: `current_step` while still pending, otherwise the first pending step; only the active step's contract is loaded. | `skills/up-elaboration/SKILL.md`; `skills/up-inception/SKILL.md`; `scripts/gate.py` |
+| E3-2 | Recovery resolves the active domain, reads its working memory and latest journal entries, treats indexes as derived and stays read-only over state, approvals, artifacts and journal. | `docs/03-how-it-runs.md`; `skills/storage/SKILL.md`; `skills/storage/openspec-convention.md`; `scripts/build_index.py` |
+| E3-3 | Construction is declared as a phase but v1 defines no construction manifest or step contracts; its flow stays TBD (EP-005). | `docs/flow/construction.md`; `flows/*.json`; `02 Requirements/Architectural Analysis/Architectural Analysis.md` |
 
 ## General Model
 
@@ -93,6 +97,11 @@ package "Memoria" {
     + iteration
     + status
     + artifactsRoot
+    + currentStep
+    + lastApprovedStep
+    + approvedSteps
+    + pendingSteps
+    + summary
   }
   class Router {
     + path
@@ -134,6 +143,13 @@ package "Memoria" {
   }
   class Evidence {
     + reference
+  }
+  class JournalIndex {
+    + iteration
+    + entries
+  }
+  class ArtifactIndex {
+    + entries
   }
 }
 
@@ -192,6 +208,11 @@ Discipline "1" o-- "0..*" ArtifactDefinition : agrupa
 Artifact "*" --> "1" ArtifactDefinition : instancia
 JournalEntry "*" o-- "0..*" Evidence : contiene
 JournalEntry "*" --> "0..1" Iteration : pertenece a
+Iteration "1" *-- "0..1" JournalIndex : resume
+JournalIndex "1" o-- "0..*" JournalEntry : indiza
+Domain "1" *-- "0..1" ArtifactIndex : deriva
+ArtifactIndex "1" o-- "0..*" Artifact : inventaria
+ArtifactIndex "1" o-- "0..*" JournalEntry : enlaza
 Ledger "1" o-- "0..*" Iteration : registra
 @enduml
 ```
@@ -268,6 +289,11 @@ package "Memoria" {
     + iteration
     + status
     + artifactsRoot
+    + currentStep
+    + lastApprovedStep
+    + approvedSteps
+    + pendingSteps
+    + summary
   }
   class Router {
     + path
@@ -310,11 +336,19 @@ package "Memoria" {
   class Evidence {
     + reference
   }
+  class JournalIndex {
+    + iteration
+    + entries
+  }
+  class ArtifactIndex {
+    + entries
+  }
 }
 Domain "1" --> "1" Schema : usa
 Domain "1" *-- "0..*" Artifact : registra
 Domain "1" *-- "0..*" JournalEntry : registra
 Domain "1" *-- "0..1" Ledger
+Domain "1" *-- "0..1" ArtifactIndex : deriva
 Router "1" o-- "0..*" Domain : enruta
 SessionBinding "*" --> "1" Domain : fija
 Schema "1" *-- "1..*" Discipline
@@ -322,6 +356,9 @@ Schema "1" *-- "1..*" ArtifactDefinition
 Discipline "1" o-- "0..*" ArtifactDefinition : agrupa
 Artifact "*" --> "1" ArtifactDefinition : instancia
 JournalEntry "*" o-- "0..*" Evidence : contiene
+JournalIndex "1" o-- "0..*" JournalEntry : indiza
+ArtifactIndex "1" o-- "0..*" Artifact : inventaria
+ArtifactIndex "1" o-- "0..*" JournalEntry : enlaza
 @enduml
 ```
 
@@ -374,10 +411,12 @@ Adapter "1" -- "0..*" Skill : expone
 | UC06 | Step, Gate, Approval, Phase, Iteration | I1, I2, I3, I4, I5, I13 | Proceso Semantics |
 | UC10 | Check, Rubric, Artifact, ArtifactDefinition, Evidence | I10, I11, I18, I19, I20 | Validación Semantics |
 | UC03 | Phase, Iteration, Step, Budget, Contract, JournalEntry, Ledger | I3, I6, I7, I8, I12, I13, I14, I16, I17, I19, I22 | Proceso Semantics, Memoria Semantics |
+| UC04 | Phase, Iteration, Step, Gate, Approval, Budget, Contract | I3, I6, I7, I8, I31 | Proceso Semantics |
 | UC01 | Domain, Router, Schema, Artifact | I9, I15, I26, I27, I29 | Memoria Semantics |
 | UC02 | Phase, Iteration, Step, Gate, Approval, JournalEntry, Ledger, Domain | I1, I2, I3, I4, I5, I7, I8, I12, I13, I14, I28 | Proceso Semantics, Memoria Semantics |
-| UC07 | Domain, JournalEntry, Evidence | I9, I13, I14 | Memoria Semantics |
+| UC07 | Router, SessionBinding, Domain, Step, JournalEntry, JournalIndex, ArtifactIndex, Artifact, Evidence | I9, I13, I14, I25, I26, I30, I32, I33, I34, I35 | Memoria Semantics, Proceso Semantics |
 | UC08 | Domain, Router, SessionBinding, Schema, Discipline | I9, I15, I25, I26, I27 | Memoria Semantics |
+| UC09 | Domain, Phase, Step, Contract | I3, I6, I7, I30 | Proceso Semantics, Memoria Semantics |
 | UC12 | Step, Check, Contract, Skill | I6, I19, I20, I24 | Validación Semantics, Extensión Semantics |
 | UC13 | Adapter, Skill | I23, I24 | Extensión Semantics |
 | UC16 | Contract, Skill, Adapter, Ledger | I8, I21, I24 | Extensión Semantics |

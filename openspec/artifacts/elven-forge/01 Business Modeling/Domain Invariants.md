@@ -30,6 +30,7 @@ instead of restating the constraint.
 | :--- | :--- | :--- | :--- |
 | E1 draft | 2026-12-15 | Initial invariant registry I1-I24 recovered from the implementation. | js-rom |
 | E2 draft | 2026-12-16 | Added I25-I29 for domain management, schema resolution, inception closure and project start; no ids renumbered or retired. | js-rom |
+| E3 draft | 2026-12-17 | Added I30-I35 for current step resolution, undeclared construction steps and recovery boundaries; no ids renumbered or retired. | js-rom |
 
 ## Invariants
 
@@ -64,18 +65,24 @@ instead of restating the constraint.
 | I27 | A registered domain declares an active schema; if that schema does not exist, domain resolution fails. | UC08, UC01 | Decision E2-1 | integration | Active |
 | I28 | An inception iteration closes only after every approved artifact of its batch is verified persisted; an incomplete batch blocks the handover. | UC02 | Decision E2-2 | integration | Active |
 | I29 | Starting a project registers the domain in the router and initializes its state before the first step is offered. | UC01, UC02 | Decision E2-3 | integration | Active |
+| I30 | An active step is `current_step` while it remains in `pending_steps`; otherwise it is the first step in `pending_steps`; when `pending_steps` is empty, no step is active. | UC09, UC03, UC02 | Decision E3-1 | integration | Active |
+| I31 | Construction has no declared manifest or step contracts in v1, so it offers no executable steps and cannot approve gates. | UC04 | Decision E3-3 | static | Active |
+| I32 | Recovery resolves the active domain through the router and session binding before reading memory; an ambiguous or unknown binding fails and no other domain's state, journal or artifacts are read. | UC07, UC08 | Decision E3-2 | integration | Active |
+| I33 | Recovery does not modify domain state, approvals, artifacts or journal; only the derived artifact index may be regenerated. | UC07 | Decision E3-2 | integration | Active |
+| I34 | Recovery reports the active step, pending and approved steps, the latest approvals and the last two journal entries, or all entries when fewer exist. | UC07 | Decision E3-2 | integration | Active |
+| I35 | A missing journal index or artifact index does not block recovery: the journal index is rebuilt or the journal directory is read directly, and the artifact index is regenerated only when a step needs it. | UC07 | Decision E3-2 | integration | Active |
 
 ## Retired or Unassigned Identifiers
 
 | # | Status | Note |
 | :--- | :--- | :--- |
-| - | Unassigned | No identifier has been retired and there are no gaps in E1 or E2. |
+| - | Unassigned | No identifier has been retired and there are no gaps in E1, E2 or E3. |
 
 ## Validation Checklist
 
 - [x] Every row has a stable id, a scope, a source and a verification level
 - [x] Ids are unique and in ascending order; none is renumbered or reused
-- [x] Every `RULE##` cited exists in `domain-rules.md` (no RULE## cited in E1/E2; sources are Decision E1-## and Decision E2-##)
+- [x] Every `RULE##` cited exists in `domain-rules.md` (no RULE## cited in E1/E2/E3; sources are Decision E1-##, Decision E2-## and Decision E3-##)
 - [x] Every `Decision E##` cited exists in the Domain Model decisions table
 - [x] No row restates a use case flow or an implementation choice
 - [x] Retired and unassigned ids are documented in the last section
