@@ -1,0 +1,13 @@
+{
+  "chars": 1077,
+  "date": "2026-12-17",
+  "domain": "elven-forge",
+  "iteration": "E5",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 4 aprobado con 'OK PASO 4' (iteracion E5). Persistidos 3 Operation Contracts con 33 postcondiciones: UC05 Ejecutar la transicion (2 escenarios, 4 contratos: startTransition en v1 rechazado y flujo TBD con startTransition/verifyDeliveryStep/closeTransition; 12 postcondiciones, 9 TBD EP-005 y approveStep reutilizado de UC06), UC13 Portar el flujo a otro CLI (3 escenarios, 3 contratos de portFlow; 9 postcondiciones: adaptador completo, superficie CLI incompleta y contrato divergente) y UC16 Publicar una version del framework (4 escenarios, 4 contratos de publishVersion; 12 postcondiciones: publicacion de revision, paridad no verde, iteracion abierta/sin historial y etiqueta existente). Validacion: validate_step --step 4 OK en los 3 ficheros (headings Validation Checklist, patrones Scenario/Operation Contract, 0 errores/0 avisos); 9/9 escenarios y 33 postcondiciones contadas. Estado: current_step 7, last_approved_step 4, approved_steps [1, 2, 3, 4], pending [7, 8, 9A, 9B, 10, 13, 17, 18, 19]. Pasos 5 y 6 omitidos por tailoring. Cobertura 13/18, esperada 16/18.",
+  "source": "gate.py + state.yaml + validate_step.py + validate_e5_step4.py",
+  "step": "4",
+  "token": "OK 4",
+  "type": "step-note"
+}
