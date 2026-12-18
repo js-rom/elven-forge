@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-18
 
-current_step: 16
-last_approved_step: 1
-approved_steps: [1]
-pending_steps: [16, 17, 18, 19]
+current_step: 17
+last_approved_step: 16
+approved_steps: [1, 16]
+pending_steps: [17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -189,10 +189,17 @@ approvals:
     draft_hash: null
     persisted_hash: null
     at: 2026-12-17T18:04:57
+  - phase: elaboration
+    step: "16"
+    canonical: "OK 16"
+    token: "OK 16"
+    draft_hash: null
+    persisted_hash: null
+    at: 2026-12-18T21:49:07
 
 # --- Iteration Scope ---
 scope: "E9: refactor/support documentation iteration: convert the 16 brief use cases to fully dressed, update Use Case Model and state, and audit the artifacts related to each use case across every step; coverage remains 18/18"
-summary: "Elaboration E9 step 16 in progress: Use Case fully dressed conversion for 16 briefs, Use Case Model/state alignment and per-step UC artifact sweep. Step 1 persisted: 09 E9 Plan (S1-S3, 35.0 h); coverage remains 18/18."
+summary: "Elaboration E9 step 17 in progress: Cycle Close. Step 16 persisted: 16 brief use cases converted to fully dressed (13 sections + state diagram under Goal), Use Case Model linked to 18 SSD/OC, and 09 E9 UC Artifact Sweep with matrix 18 UCs x steps 2-18 and DEBT-E9-01..06; coverage remains 18/18."
 journal: "journal/E9"
 
 # --- Artifact Lifecycle Tracking ---
