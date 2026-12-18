@@ -22,6 +22,7 @@
 | E5 | 2026-12-17 | 2026-12-17 | 1 | 1 | UC05 Ejecutar la transición (slice); UC13 Portar el flujo a otro CLI (full); UC16 Publicar una versión del framework (full) | Cerrada | Alta | Si |
 | E6 | 2026-12-17 | 2026-12-17 | 1 | 1 | UC17 Consultar el estado del proceso (full); UC18 Consultar la evidencia de aprobaciones (full); UC10 Validar un artefacto (full); UC03 Ejecutar una iteración de elaboración (full); UC01 Iniciar un proyecto UP (full); UC04 Ejecutar una iteración de construcción (full); UC15 Instalar y actualizar el framework (full); UC05 Ejecutar la transición (full) | Cerrada | Alta | Si |
 | E7 | 2026-12-17 | 2026-12-17 | 1 | 1 | Flujo de feedback temprano de calidad (support); Puente SonarQube MCP + IDE Connected Mode (support); Politica estricta de calidad y pruebas (support); Configuracion del host y verificacion end-to-end (support) | Cerrada | Alta | No |
+| E8 | 2026-12-17 | 2026-12-18 | 2 | 2 | General Model centrado en Proceso con cross-references (refactor); Cross-references en cada subdominio (refactor); Nuevo subdominio Trazabilidad (support); Metamodelo de datos documental y artefactos .md (support) | Cerrada | Alta | No |
 
 ## Planificado frente a real
 
@@ -34,6 +35,7 @@
 | E5 | 2026-12-18 | 2026-12-17 | -1 dias |
 | E6 | 2026-12-21 | 2026-12-17 | -4 dias |
 | E7 | 2026-12-21 | 2026-12-17 | -4 dias |
+| E8 | 2026-12-21 | 2026-12-18 | -3 dias |
 
 ## Evidencia git
 
@@ -46,6 +48,7 @@
 | E5 | 5e436a5f435ee53bd962eb2018b6ade141588b56 | 47791d4cb16728b4ef7433475e91ea2860417a47 | 11 | 1 | 2026-12-17 |
 | E6 | cdb1806ec534f3d924cbd9e3c81c649cd5208efb | 4a3ad1ac3895393911335d23eac39d6226f4c071 | 12 | 1 | 2026-12-17 |
 | E7 | 5f82655bd14dc0c8632dde93bfca03bdbf54e35d | 50cd7e3320da0e2b56e9bd4a4595a5b16f9c4e0f | 11 | 1 | 2026-12-17 |
+| E8 | 3fcc248ed1e4ae2f1df0ba070f0975b65aa69e45 | 6ef240d279033d6e1deef137a377fad28c9d2e04 | 10 | 2 | 2026-12-17, 2026-12-18 |
 
 ## Media de dias efectivos por caso de uso
 
@@ -68,6 +71,7 @@ Solo se incluyen iteraciones cerradas, con alcance de casos de uso identificable
 | Iteracion | Confianza | Motivo |
 | :--- | :--- | :--- |
 | E7 | Alta | Iteracion de soporte/tooling sin UCs computables (support, counts_for_average false) |
+| E8 | Alta | Iteracion de refactor/soporte sin UCs computables (refactor/support, counts_for_average false) |
 
 ## Notas
 
@@ -86,7 +90,9 @@ Solo se incluyen iteraciones cerradas, con alcance de casos de uso identificable
 - E6 cerrada el 2026-12-17: 12 commits y 1 dia efectivo (cdb1806..4a3ad1a); cobertura 18/18 UCs full (E1 4 + E2 3 + E3 3 + E4 3 + E5 3 + E6 2 nuevos; 6 slices elevados a full sin doble conteo en la media); sin UCs diferidos.
 - E7 se abre tras la decision de no cerrar la fase (cobertura E1-E6 18/18 UCs full): iteracion de soporte/tooling para integrar feedback temprano de calidad con SonarQube Community local, SonarQube for IDE Connected Mode, SonarQube MCP Server oficial con analyze_file_list y politica estricta que bloquea todos los hallazgos nuevos de BUG, VULNERABILITY, SECURITY_HOTSPOT y CODE_SMELL; se conserva el gate final de 14B/14D. Alcance framework .agents + configuracion local del host; sin UCs nuevos; E7 no computa en la media (include_in_average false). Calibracion historica E1-E6 (6 iteraciones, 18 UCs, 8 dias efectivos, mediana 0.4167, ponderada 0.4444, confianza high) usada solo como referencia; estimacion por tareas 20.0 h = 3 dias laborables.
 - E7 cerrada el 2026-12-17: 11 commits y 1 dia efectivo (5f82655..50cd7e3); iteracion de soporte/tooling (SonarQube MCP/IDE, politica estricta, host config) sin UCs nuevos; cobertura 18/18 full se mantiene y E7 no computa en la media (include_in_average false). Arbol con cambios ajenos preexistentes en README/docs documentado como dirty al cierre.
+- E8 se abre tras la decision de no cerrar la fase (cobertura E1-E7 18/18 UCs full): iteracion de refactor/soporte documental con S1 General Model centrado en Proceso y cross-references via alias paquete.nombre, S2 cross-references entrantes/salientes en cada subdominio, S3 nuevo subdominio Trazabilidad (idea/requisitos/diseno/pruebas/codigo) y S4 metamodelo de datos de la documentacion (03 Design/Data Model autorreferente) con artefactos .md como instancias. Sin UCs nuevos; E8 no computa en la media (include_in_average false). Calibracion historica E1-E6 (6 iteraciones, 18 UCs, 8 dias efectivos, mediana 0.4167, ponderada 0.4444, confianza high) usada solo como referencia; estimacion por tareas 23.0 h = 3 dias laborables. Tailoring: pasos 3,4,7,8,9A,9B,10,11,12,13,14A-14D,15,16 fuera de ejecucion.
+- E8 cerrada el 2026-12-18: 10 commits y 2 dias efectivos (3fcc248..6ef240d); iteracion de refactor/soporte sin UCs nuevos, cobertura 18/18 full se mantiene y E8 no computa en la media (include_in_average false).
 
 <!-- END GENERATED:iteration-history -->
 
-_Actualizado: 2026-12-17._
+_Actualizado: 2026-12-18._

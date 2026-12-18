@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-18
 
-current_step: 18
-last_approved_step: 17
-approved_steps: [1, 2, 12, 17]
-pending_steps: [18, 19]
+current_step: 19
+last_approved_step: 18
+approved_steps: [1, 2, 12, 17, 18]
+pending_steps: [19]
 
 # --- Approvals (gate binding) ---
 
@@ -192,7 +192,7 @@ approvals:
 
 # --- Iteration Scope ---
 scope: "E8: refactor/support Domain Model iteration: General Model as Proceso module with package.name cross-references, per-subdomain incoming/outgoing cross-references, and new Trazabilidad subdomain from problem idea through requirements, design, tests and code; coverage remains 18/18"
-summary: "Elaboration E8 step 18 in progress: iteration ledger closure, history, flow audit and metrics. Step 17 cycle close reported E8 artifacts persisted (Domain Model/Semantics/Invariants, 41 Logical View diagrams, 10 Data Model files and SW Architecture links); coverage remains 18/18."
+summary: "Elaboration E8 step 19 in progress: Phase Close evaluation. Step 18 persisted: E8 ledger, history, flow audit and metrics closed; coverage 18/18 full, phase remains in_progress."
 journal: "journal/E8"
 
 # --- Artifact Lifecycle Tracking ---

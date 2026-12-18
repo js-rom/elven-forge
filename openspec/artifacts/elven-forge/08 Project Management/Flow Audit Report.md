@@ -9,7 +9,7 @@
 - **Clasificacion:** mensaje del commit, rutas cambiadas y evidencia de `state.yaml`.
 - **Exclusiones:** frontend generado, `out/`, `todo/`, schemas y submodulo `.agents` se registran como tooling.
 - **Limite retrospectivo:** no hay timestamps de aprobacion; no se calculan esperas ni latencia de revision.
-- **Corte:** 2026-12-17T17:22:01+01:00.
+- **Corte:** 2026-12-18T14:14:20+01:00.
 
 ## Cobertura
 
@@ -22,6 +22,7 @@
 | E5 | Cerrada | 1 | 11 | 1 |
 | E6 | Cerrada | 1 | 11 | 1 |
 | E7 | Cerrada | 1 | 11 | 1 |
+| E8 | Cerrada | 2 | 9 | 2 |
 
 ## Resumen por iteracion
 
@@ -74,103 +75,119 @@
 - Dias con solape entre pasos: **1**.
 - Pasos con mas actividad: 17 Cycle close (1d/1c); 13 SW Architecture (1d/1c); 9A Domain-to-Design (1d/1c)
 
+### E8
+
+- Dias con commits: **2**.
+- Pasos detectados: **9**.
+- Dias con solape entre pasos: **2**.
+- Pasos con mas actividad: 12 Data Model (1d/2c); 2 Domain Model (1d/1c); 1 Iteration Plan (1d/1c)
+
 ## Top pasos por actividad
 
 | Iteracion | Paso | Nombre | Dias con commits | Commits | Span | Confianza |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- |
+| E8 | 12 | Data Model | 1 | 2 | 1 | Alta |
 | E2 | 1 | Iteration Plan | 1 | 2 | 1 | Alta |
 | E1 | 10 | Use Case Realization | 1 | 2 | 1 | Alta |
-| E7 | 9A | Domain-to-Design | 1 | 1 | 1 | Alta |
-| E6 | 10 | Use Case Realization | 1 | 1 | 1 | Alta |
-| E6 | 13 | SW Architecture | 1 | 1 | 1 | Media |
-| E6 | 9B | Scenario design | 1 | 1 | 1 | Alta |
 | E3 | 9A | Domain-to-Design | 1 | 1 | 1 | Alta |
-| E5 | 2 | Domain Model | 1 | 1 | 1 | Alta |
+| E7 | 9A | Domain-to-Design | 1 | 1 | 1 | Alta |
+| E6 | 9B | Scenario design | 1 | 1 | 1 | Alta |
+| E6 | 10 | Use Case Realization | 1 | 1 | 1 | Alta |
+| E6 | 17 | Cycle close | 1 | 1 | 1 | Alta |
 
 ## Mapa de calor por fecha
 
-| Iteracion | Paso | 12-15 | 12-16 | 12-17 |
-| :--- | :--- | --- | --- | --- |
-| E1 | 1 | X |  |  |
-| E1 | 10 |  | X |  |
-| E1 | 13 |  | X |  |
-| E1 | 15 | X |  |  |
-| E1 | 2 | X |  |  |
-| E1 | 3 | X |  |  |
-| E1 | 4 | X |  |  |
-| E1 | 7 | X |  |  |
-| E1 | 8 |  | X |  |
-| E1 | 9A |  | X |  |
-| E1 | 9B |  | X |  |
-| E2 | 1 |  | X |  |
-| E2 | 10 |  |  | X |
-| E2 | 13 |  |  | X |
-| E2 | 2 |  | X |  |
-| E2 | 3 |  |  | X |
-| E2 | 4 |  |  | X |
-| E2 | 7 |  |  | X |
-| E2 | 8 |  |  | X |
-| E2 | 9A |  |  | X |
-| E2 | 9B |  |  | X |
-| E3 | 1 |  |  | X |
-| E3 | 10 |  |  | X |
-| E3 | 13 |  |  | X |
-| E3 | 2 |  |  | X |
-| E3 | 3 |  |  | X |
-| E3 | 4 |  |  | X |
-| E3 | 7 |  |  | X |
-| E3 | 8 |  |  | X |
-| E3 | 9A |  |  | X |
-| E3 | 9B |  |  | X |
-| E4 | 1 |  |  | X |
-| E4 | 10 |  |  | X |
-| E4 | 13 |  |  | X |
-| E4 | 18 |  |  | X |
-| E4 | 2 |  |  | X |
-| E4 | 3 |  |  | X |
-| E4 | 4 |  |  | X |
-| E4 | 7 |  |  | X |
-| E4 | 8 |  |  | X |
-| E4 | 9A |  |  | X |
-| E4 | 9B |  |  | X |
-| E5 | 1 |  |  | X |
-| E5 | 10 |  |  | X |
-| E5 | 13 |  |  | X |
-| E5 | 17 |  |  | X |
-| E5 | 2 |  |  | X |
-| E5 | 3 |  |  | X |
-| E5 | 4 |  |  | X |
-| E5 | 7 |  |  | X |
-| E5 | 8 |  |  | X |
-| E5 | 9A |  |  | X |
-| E5 | 9B |  |  | X |
-| E6 | 1 |  |  | X |
-| E6 | 10 |  |  | X |
-| E6 | 13 |  |  | X |
-| E6 | 17 |  |  | X |
-| E6 | 2 |  |  | X |
-| E6 | 3 |  |  | X |
-| E6 | 4 |  |  | X |
-| E6 | 7 |  |  | X |
-| E6 | 8 |  |  | X |
-| E6 | 9A |  |  | X |
-| E6 | 9B |  |  | X |
-| E7 | 1 |  |  | X |
-| E7 | 10 |  |  | X |
-| E7 | 13 |  |  | X |
-| E7 | 17 |  |  | X |
-| E7 | 2 |  |  | X |
-| E7 | 3 |  |  | X |
-| E7 | 4 |  |  | X |
-| E7 | 7 |  |  | X |
-| E7 | 8 |  |  | X |
-| E7 | 9A |  |  | X |
-| E7 | 9B |  |  | X |
+| Iteracion | Paso | 12-15 | 12-16 | 12-17 | 12-18 |
+| :--- | :--- | --- | --- | --- | --- |
+| E1 | 1 | X |  |  |  |
+| E1 | 10 |  | X |  |  |
+| E1 | 13 |  | X |  |  |
+| E1 | 15 | X |  |  |  |
+| E1 | 2 | X |  |  |  |
+| E1 | 3 | X |  |  |  |
+| E1 | 4 | X |  |  |  |
+| E1 | 7 | X |  |  |  |
+| E1 | 8 |  | X |  |  |
+| E1 | 9A |  | X |  |  |
+| E1 | 9B |  | X |  |  |
+| E2 | 1 |  | X |  |  |
+| E2 | 10 |  |  | X |  |
+| E2 | 13 |  |  | X |  |
+| E2 | 2 |  | X |  |  |
+| E2 | 3 |  |  | X |  |
+| E2 | 4 |  |  | X |  |
+| E2 | 7 |  |  | X |  |
+| E2 | 8 |  |  | X |  |
+| E2 | 9A |  |  | X |  |
+| E2 | 9B |  |  | X |  |
+| E3 | 1 |  |  | X |  |
+| E3 | 10 |  |  | X |  |
+| E3 | 13 |  |  | X |  |
+| E3 | 2 |  |  | X |  |
+| E3 | 3 |  |  | X |  |
+| E3 | 4 |  |  | X |  |
+| E3 | 7 |  |  | X |  |
+| E3 | 8 |  |  | X |  |
+| E3 | 9A |  |  | X |  |
+| E3 | 9B |  |  | X |  |
+| E4 | 1 |  |  | X |  |
+| E4 | 10 |  |  | X |  |
+| E4 | 13 |  |  | X |  |
+| E4 | 18 |  |  | X |  |
+| E4 | 2 |  |  | X |  |
+| E4 | 3 |  |  | X |  |
+| E4 | 4 |  |  | X |  |
+| E4 | 7 |  |  | X |  |
+| E4 | 8 |  |  | X |  |
+| E4 | 9A |  |  | X |  |
+| E4 | 9B |  |  | X |  |
+| E5 | 1 |  |  | X |  |
+| E5 | 10 |  |  | X |  |
+| E5 | 13 |  |  | X |  |
+| E5 | 17 |  |  | X |  |
+| E5 | 2 |  |  | X |  |
+| E5 | 3 |  |  | X |  |
+| E5 | 4 |  |  | X |  |
+| E5 | 7 |  |  | X |  |
+| E5 | 8 |  |  | X |  |
+| E5 | 9A |  |  | X |  |
+| E5 | 9B |  |  | X |  |
+| E6 | 1 |  |  | X |  |
+| E6 | 10 |  |  | X |  |
+| E6 | 13 |  |  | X |  |
+| E6 | 17 |  |  | X |  |
+| E6 | 2 |  |  | X |  |
+| E6 | 3 |  |  | X |  |
+| E6 | 4 |  |  | X |  |
+| E6 | 7 |  |  | X |  |
+| E6 | 8 |  |  | X |  |
+| E6 | 9A |  |  | X |  |
+| E6 | 9B |  |  | X |  |
+| E7 | 1 |  |  | X |  |
+| E7 | 10 |  |  | X |  |
+| E7 | 13 |  |  | X |  |
+| E7 | 17 |  |  | X |  |
+| E7 | 2 |  |  | X |  |
+| E7 | 3 |  |  | X |  |
+| E7 | 4 |  |  | X |  |
+| E7 | 7 |  |  | X |  |
+| E7 | 8 |  |  | X |  |
+| E7 | 9A |  |  | X |  |
+| E7 | 9B |  |  | X |  |
+| E8 | 1 |  |  | X |  |
+| E8 | 12 |  |  | X |  |
+| E8 | 14B |  |  |  | X |
+| E8 | 14D |  |  |  | X |
+| E8 | 15 |  |  | X |  |
+| E8 | 16 |  |  |  | X |
+| E8 | 17 |  |  |  | X |
+| E8 | 18 |  |  |  | X |
+| E8 | 2 |  |  | X |  |
 
 ## Metricas de agente
 
-- Gate rechazados: **0**.
-- Errores de validador: **0**.
+- Gate rechazados: **4**.
+- Errores de validador: **17**.
 - Rutas atras: **0**.
 - Cambios de test tras aprobacion: **0**.
 - Cambios de feature tras aprobacion: **0**.
@@ -183,23 +200,19 @@
 - Hallazgos criticos: **0**.
 - Cobertura: **-**.
 - Duplicacion: **-**.
-- Bytes de state: **15499**.
-- Eventos registrados: **42**.
+- Bytes de state: **15760**.
+- Eventos registrados: **24**.
 
 | Paso | Gate rechazados | Errores de validador | Rutas atras | Cambios test | Cambios feature | Reopens | Mut score | Quality | Crit |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- | ---: |
 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
-| 3 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
-| 4 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
-| 7 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
-| 8 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
-| 9A | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
-| 9B | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
-| 10 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
+| 7 | 0 | 6 | 0 | 0 | 0 | 0 | - | - | 0 |
+| 12 | 2 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 | 13 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
-| 17 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
-| 18 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
+| 14D | 0 | 11 | 0 | 0 | 0 | 0 | - | - | 0 |
+| 17 | 1 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
+| 18 | 1 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 
 ## Hallazgos manuales
 
@@ -240,6 +253,11 @@
 | E7 | 13 | Validacion E7: validate_step --step 13 OK; design-consistency 0 errores/0 avisos dcds=26 dsds=65; PlantUML 19/19 process views; export 82/82 SVG; test_gates.py, test_paths.py, check_parity.py y build_docs --check OK; validate_step --step 10 OK en 4 UCR. | evidence_ok |
 | E7 | 13/17 | Smoke local Sonar: opencode mcp list muestra sonarqube connected; MCP oficial expone analyze_file_list via SonarQube for IDE Connected Mode (puerto 64120, status disponible), pero la llamada real devolvio HTTP 500 en /sonarlint/api/analysis/files; registrado como bridge skip/warning, nunca PASS, con gate de servidor obligatorio. | tooling_observation |
 | E7 | 17 | Cierre E7 con 11 commits y 1 dia efectivo (5f82655..50cd7e3); el arbol .agents tiene cambios ajenos preexistentes en README.md y docs/ no tocados por E7, por lo que working_tree_clean_at_close=false queda documentado en ledger. Config host local ignorada (.vscode/opencode/.env) y pom.xml del host modificado fuera del submodulo. | process_observation |
+| E8 | 1 | E8 es una iteracion de refactor/soporte sin UCs nuevos; el alcance se amplio con Trazabilidad generica y TrazabilidadArtefactos (40 tipos de artefacto, 269 dependencias), 41 diagramas de clases Logical View por artefacto y Data Model de artefactos (202 tablas de detalle + 9 comunes). Cobertura global 18/18 full sin cambios; ningun Scope ID computa en la media (include_in_average false). | scope_decision |
+| E8 | 2/12 | Refinamiento Domain Model: Trazabilidad generica separada de TrazabilidadArtefactos (ArtifactType, ArtifactDependency, DependencyEvidence, ProblemIdea, PlanTask), invariantes I57-I62, 40 subpaquetes/archivos por artefacto y 269 relaciones de dependencia con cross-references package.name; Data Model de artefactos generado desde Logical View con 202 tablas de detalle y tablas comunes de revision/checklist/referencias/dependencias. | evidence_ok |
+| E8 | 17/18 | Validacion de cierre E8: validate_step --phase elaboration --step 2 --domain elven-forge OK; PlantUML checkonly 41/41 Logical View y 9/9 Data Model; design-consistency errors=0 warnings=0 dcds=608; jpa-mapping links 0 roteros; git diff --check OK; historial y flow audit validados. | evidence_ok |
+| E8 | 17/18 | El rango git 3fcc248..6ef240d incluye commits concurrentes no-E8 (efcfd5f docs README y 52343c1 construction phase flow E24) y los commits ddfd696, bb1e1bf y dfb5e7b usan prefijo E25 heredado del estado activo del host aunque corresponden a refinamientos E8; se documenta como caveat de clasificacion retrospectiva. | process_observation |
+| E8 | 17/18 | E8 cerrada con 10 commits y 2 dias efectivos (3fcc248..6ef240d), arbol .agents limpio; la fase elaboration permanece in_progress en paso 19 a la espera de decision explicita de cierre de fase. | process_observation |
 
 ## Tooling y no clasificado
 
@@ -271,4 +289,4 @@ Repetir la auditoria tras la siguiente iteracion cerrada y comparar mediana de d
 
 <!-- END GENERATED:flow-audit -->
 
-_Actualizado: 2026-12-17T17:22:01+01:00._
+_Actualizado: 2026-12-18T14:14:20+01:00._

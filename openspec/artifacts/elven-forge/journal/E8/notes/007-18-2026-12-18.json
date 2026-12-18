@@ -1,0 +1,13 @@
+{
+  "chars": 1495,
+  "date": "2026-12-18",
+  "domain": "elven-forge",
+  "iteration": "E8",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 18 cerrado por instruccion explicita del navegador 'Cierra la iteracion' (iteracion E8). Cierre de iteracion E8 persistido. Evidencia git: start_ref 3fcc248ed1e4ae2f1df0ba070f0975b65aa69e45, end_ref 6ef240d279033d6e1deef137a377fad28c9d2e04 (commit de cierre de ciclo PASO 17), 10 commits, 2 dias efectivos (2026-12-17 y 2026-12-18), ancestro valido, working_tree_clean_at_close=true. Ledger: E8 cerrada con status closed, reliability high, include_in_average false, excluded_reason de refactor/soporte sin UCs computables; actual_end 2026-12-18 frente a planned_end 2026-12-21 (-3 dias); scope S1-S4 refactor/support con counts_for_average false. Historial renderizado: 8 iteraciones, 8 dias efectivos acumulados, 18 UCs computados, media 0.44 dias/UC; E8 mostrada como refactor/soporte sin computar media; validate-iteration-history OK (iterations=8 average_days=0.44 total_days=8 total_ucs=18). Cobertura global 18/18 UCs full sin cambios. Flow audit actualizado: sources=8, steps=84, unclassified=8, tooling=1; E8 con 9 pasos detectados en 2 dias y sin unclassified propios; 5 hallazgos manuales E8 anadidos (40 en total); validate-flow-audit OK. Agent Metrics E8: gate_rejections=4, validator_errors=17, routes_back=0, state_read_bytes=15760, OK. Snapshot de estado: phase elaboration, iteration E8, status in_progress, current_step 19, last_approved_step 18, approved_steps [1, 2, 12, 17, 18], pending_steps [19]; la fase no se cierra. Se solicita OK 19 para evaluar el cierre de fase.",
+  "source": "git range 3fcc248..6ef240d + render/validate-iteration-history + build/render/validate-flow-audit + agent_metrics.py",
+  "step": "18",
+  "token": "OK 18",
+  "type": "step-note"
+}

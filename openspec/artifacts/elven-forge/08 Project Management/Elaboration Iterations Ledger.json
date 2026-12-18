@@ -15,7 +15,8 @@
     "E6 cerrada el 2026-12-17: 12 commits y 1 dia efectivo (cdb1806..4a3ad1a); cobertura 18/18 UCs full (E1 4 + E2 3 + E3 3 + E4 3 + E5 3 + E6 2 nuevos; 6 slices elevados a full sin doble conteo en la media); sin UCs diferidos.",
     "E7 se abre tras la decision de no cerrar la fase (cobertura E1-E6 18/18 UCs full): iteracion de soporte/tooling para integrar feedback temprano de calidad con SonarQube Community local, SonarQube for IDE Connected Mode, SonarQube MCP Server oficial con analyze_file_list y politica estricta que bloquea todos los hallazgos nuevos de BUG, VULNERABILITY, SECURITY_HOTSPOT y CODE_SMELL; se conserva el gate final de 14B/14D. Alcance framework .agents + configuracion local del host; sin UCs nuevos; E7 no computa en la media (include_in_average false). Calibracion historica E1-E6 (6 iteraciones, 18 UCs, 8 dias efectivos, mediana 0.4167, ponderada 0.4444, confianza high) usada solo como referencia; estimacion por tareas 20.0 h = 3 dias laborables.",
     "E7 cerrada el 2026-12-17: 11 commits y 1 dia efectivo (5f82655..50cd7e3); iteracion de soporte/tooling (SonarQube MCP/IDE, politica estricta, host config) sin UCs nuevos; cobertura 18/18 full se mantiene y E7 no computa en la media (include_in_average false). Arbol con cambios ajenos preexistentes en README/docs documentado como dirty al cierre.",
-    "E8 se abre tras la decision de no cerrar la fase (cobertura E1-E7 18/18 UCs full): iteracion de refactor/soporte documental con S1 General Model centrado en Proceso y cross-references via alias paquete.nombre, S2 cross-references entrantes/salientes en cada subdominio, S3 nuevo subdominio Trazabilidad (idea/requisitos/diseno/pruebas/codigo) y S4 metamodelo de datos de la documentacion (03 Design/Data Model autorreferente) con artefactos .md como instancias. Sin UCs nuevos; E8 no computa en la media (include_in_average false). Calibracion historica E1-E6 (6 iteraciones, 18 UCs, 8 dias efectivos, mediana 0.4167, ponderada 0.4444, confianza high) usada solo como referencia; estimacion por tareas 23.0 h = 3 dias laborables. Tailoring: pasos 3,4,7,8,9A,9B,10,11,12,13,14A-14D,15,16 fuera de ejecucion."
+    "E8 se abre tras la decision de no cerrar la fase (cobertura E1-E7 18/18 UCs full): iteracion de refactor/soporte documental con S1 General Model centrado en Proceso y cross-references via alias paquete.nombre, S2 cross-references entrantes/salientes en cada subdominio, S3 nuevo subdominio Trazabilidad (idea/requisitos/diseno/pruebas/codigo) y S4 metamodelo de datos de la documentacion (03 Design/Data Model autorreferente) con artefactos .md como instancias. Sin UCs nuevos; E8 no computa en la media (include_in_average false). Calibracion historica E1-E6 (6 iteraciones, 18 UCs, 8 dias efectivos, mediana 0.4167, ponderada 0.4444, confianza high) usada solo como referencia; estimacion por tareas 23.0 h = 3 dias laborables. Tailoring: pasos 3,4,7,8,9A,9B,10,11,12,13,14A-14D,15,16 fuera de ejecucion.",
+    "E8 cerrada el 2026-12-18: 10 commits y 2 dias efectivos (3fcc248..6ef240d); iteracion de refactor/soporte sin UCs nuevos, cobertura 18/18 full se mantiene y E8 no computa en la media (include_in_average false)."
   ],
   "iterations": [
     {
@@ -1134,7 +1135,7 @@
       "working_tree_clean_at_close": false
     },
     {
-      "actual_end": null,
+      "actual_end": "2026-12-18",
       "actual_start": "2026-12-17",
       "branch": "main",
       "calibration": {
@@ -1158,20 +1159,94 @@
         "source_cutoff": "2026-12-17",
         "weighted_average_days_per_uc": 0.4444
       },
-      "commit_count": 0,
-      "commit_days": [],
-      "commits": [],
-      "effective_days": 0,
-      "end_ref": null,
-      "excluded_reason": "Iteracion en curso",
+      "commit_count": 10,
+      "commit_days": [
+        "2026-12-17",
+        "2026-12-18"
+      ],
+      "commits": [
+        {
+          "hash": "6ef240d279033d6e1deef137a377fad28c9d2e04",
+          "author_timestamp": "2026-12-18T14:13:06+01:00",
+          "committer_timestamp": "2026-12-18T14:13:06+01:00",
+          "author_date": "2026-12-18",
+          "committer_date": "2026-12-18"
+        },
+        {
+          "hash": "dfb5e7b7d456def21cbecbfa4008faf20f9fd65a",
+          "author_timestamp": "2026-12-18T13:59:05+01:00",
+          "committer_timestamp": "2026-12-18T13:59:05+01:00",
+          "author_date": "2026-12-18",
+          "committer_date": "2026-12-18"
+        },
+        {
+          "hash": "bb1e1bfca69f3b35d49d0d33be5cf1a918a03a3b",
+          "author_timestamp": "2026-12-18T13:40:01+01:00",
+          "committer_timestamp": "2026-12-18T13:40:01+01:00",
+          "author_date": "2026-12-18",
+          "committer_date": "2026-12-18"
+        },
+        {
+          "hash": "ddfd69657339348c86db56154dbfe5a0a8a4e950",
+          "author_timestamp": "2026-12-18T12:57:53+01:00",
+          "committer_timestamp": "2026-12-18T12:57:53+01:00",
+          "author_date": "2026-12-18",
+          "committer_date": "2026-12-18"
+        },
+        {
+          "hash": "52343c17666d6b961af3e9b54a8a7fe832f74651",
+          "author_timestamp": "2026-12-18T10:44:06+01:00",
+          "committer_timestamp": "2026-12-18T10:44:06+01:00",
+          "author_date": "2026-12-18",
+          "committer_date": "2026-12-18"
+        },
+        {
+          "hash": "069e391cd123b8d12aad7e49ebd7c07a687b4004",
+          "author_timestamp": "2026-12-17T18:07:03+01:00",
+          "committer_timestamp": "2026-12-17T18:07:03+01:00",
+          "author_date": "2026-12-17",
+          "committer_date": "2026-12-17"
+        },
+        {
+          "hash": "efbba12c5b62cfb85f1e3b6a2278121734ebcebc",
+          "author_timestamp": "2026-12-17T18:00:15+01:00",
+          "committer_timestamp": "2026-12-17T18:00:15+01:00",
+          "author_date": "2026-12-17",
+          "committer_date": "2026-12-17"
+        },
+        {
+          "hash": "19723126387f9044829b8bd852e2c53b18e49087",
+          "author_timestamp": "2026-12-17T17:49:57+01:00",
+          "committer_timestamp": "2026-12-17T17:49:57+01:00",
+          "author_date": "2026-12-17",
+          "committer_date": "2026-12-17"
+        },
+        {
+          "hash": "efcfd5f04f36614f13dcb4eb2700c18f3d39d41e",
+          "author_timestamp": "2026-12-17T17:45:40+01:00",
+          "committer_timestamp": "2026-12-17T17:45:40+01:00",
+          "author_date": "2026-12-17",
+          "committer_date": "2026-12-17"
+        },
+        {
+          "hash": "67423d5ae3e1558445a0126cf3453983d3fd2452",
+          "author_timestamp": "2026-12-17T17:43:00+01:00",
+          "committer_timestamp": "2026-12-17T17:43:00+01:00",
+          "author_date": "2026-12-17",
+          "committer_date": "2026-12-17"
+        }
+      ],
+      "effective_days": 2,
+      "end_ref": "6ef240d279033d6e1deef137a377fad28c9d2e04",
+      "excluded_reason": "Iteracion de refactor/soporte sin UCs computables (refactor/support, counts_for_average false)",
       "include_in_average": false,
       "iteration": "E8",
       "method": "commit_range_author_date_v1",
-      "notes": "E8 abierta en PASO 1 (2026-12-17) tras evaluacion del PASO 19 de E7 (cobertura 18/18 full; la fase no se cierra y se abre una iteracion de refactor/soporte). Alcance confirmado por el navegador: S1 General Model centrado en Proceso con cross-references entrantes/salientes mediante alias paquete.nombre; S2 cross-references entrantes/salientes en cada subdominio; S3 nuevo subdominio Trazabilidad de todos los artefactos desde idea/requisitos/diseno/pruebas/codigo; S4 03 Design/Data Model como metamodelo de la capa de datos de la documentacion (incluye al propio Data Model) y artefactos .md como instancias. Sin UCs nuevos; cobertura 18/18 sin cambios. S1/S2 refactor y S3/S4 support, counts_for_average false. Timebox E8 = 3 dias laborables (2026-12-17..2026-12-21; 23.0 h de tareas ~ 2.875 dias). start_ref = commit de transicion a E8 (3fcc248). Tailoring: pasos 3,4,7,8,9A,9B,10,11,12,13,14A-14D,15,16 fuera de ejecucion; pending [2,17,18,19].",
+      "notes": "E8 cerrada el 2026-12-18: iteracion de refactor/soporte del Domain Model/Logical View/Data Model de Elven-Forge. 10 commits y 2 dias efectivos (3fcc248..6ef240d). Incluye Domain Model/Semantics/Invariants con Trazabilidad generica y TrazabilidadArtefactos (I57-I62, 40 tipos de artefacto y 269 dependencias), 40 diagramas de clases Logical View por artefacto mas common, y Data Model de artefactos con 202 tablas de detalle mas 9 tablas comunes (revision/checklist/source/trace/artifact dependency) y rationale JPA. Sin UCs nuevos; cobertura global 18/18 UCs full sin cambios; ningun Scope ID computa en la media (refactor/support, include_in_average false). El rango git contiene commits concurrentes no-E8 (efcfd5f docs README y 52343c1 construction flow E24); los commits ddfd696, bb1e1bf y dfb5e7b usan prefijo E25 por el estado activo del host pero corresponden a refinamientos E8. Arbol .agents limpio al cierre; fase elaboration sigue in_progress a la espera de decision explicita en paso 19.",
       "phase": "elaboration",
       "planned_end": "2026-12-21",
       "planned_start": "2026-12-17",
-      "reliability": "open",
+      "reliability": "high",
       "scope": [
         {
           "counts_for_average": false,
@@ -1200,11 +1275,11 @@
       ],
       "shared_boundary_days": [],
       "start_ref": "3fcc248ed1e4ae2f1df0ba070f0975b65aa69e45",
-      "status": "in_progress",
-      "working_tree_clean_at_close": null
+      "status": "closed",
+      "working_tree_clean_at_close": true
     }
   ],
-  "last_updated": "2026-12-17",
+  "last_updated": "2026-12-18",
   "method": "commit_range_author_date_v1",
   "project_timezone": "Europe/Madrid",
   "schema_version": 1

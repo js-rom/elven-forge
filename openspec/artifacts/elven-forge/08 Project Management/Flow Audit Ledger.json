@@ -209,6 +209,36 @@
                                 "impact":  "process_observation",
                                 "iteration":  "E7",
                                 "step":  "17"
+                            },
+                            {
+                                "iteration":  "E8",
+                                "step":  "1",
+                                "impact":  "scope_decision",
+                                "finding":  "E8 es una iteracion de refactor/soporte sin UCs nuevos; el alcance se amplio con Trazabilidad generica y TrazabilidadArtefactos (40 tipos de artefacto, 269 dependencias), 41 diagramas de clases Logical View por artefacto y Data Model de artefactos (202 tablas de detalle + 9 comunes). Cobertura global 18/18 full sin cambios; ningun Scope ID computa en la media (include_in_average false)."
+                            },
+                            {
+                                "iteration":  "E8",
+                                "step":  "2/12",
+                                "impact":  "evidence_ok",
+                                "finding":  "Refinamiento Domain Model: Trazabilidad generica separada de TrazabilidadArtefactos (ArtifactType, ArtifactDependency, DependencyEvidence, ProblemIdea, PlanTask), invariantes I57-I62, 40 subpaquetes/archivos por artefacto y 269 relaciones de dependencia con cross-references package.name; Data Model de artefactos generado desde Logical View con 202 tablas de detalle y tablas comunes de revision/checklist/referencias/dependencias."
+                            },
+                            {
+                                "iteration":  "E8",
+                                "step":  "17/18",
+                                "impact":  "evidence_ok",
+                                "finding":  "Validacion de cierre E8: validate_step --phase elaboration --step 2 --domain elven-forge OK; PlantUML checkonly 41/41 Logical View y 9/9 Data Model; design-consistency errors=0 warnings=0 dcds=608; jpa-mapping links 0 roteros; git diff --check OK; historial y flow audit validados."
+                            },
+                            {
+                                "iteration":  "E8",
+                                "step":  "17/18",
+                                "impact":  "process_observation",
+                                "finding":  "El rango git 3fcc248..6ef240d incluye commits concurrentes no-E8 (efcfd5f docs README y 52343c1 construction phase flow E24) y los commits ddfd696, bb1e1bf y dfb5e7b usan prefijo E25 heredado del estado activo del host aunque corresponden a refinamientos E8; se documenta como caveat de clasificacion retrospectiva."
+                            },
+                            {
+                                "iteration":  "E8",
+                                "step":  "17/18",
+                                "impact":  "process_observation",
+                                "finding":  "E8 cerrada con 10 commits y 2 dias efectivos (3fcc248..6ef240d), arbol .agents limpio; la fase elaboration permanece in_progress en paso 19 a la espera de decision explicita de cierre de fase."
                             }
                         ],
     "project_timezone":  "Europe/Madrid",
@@ -262,6 +292,13 @@
                         "partial":  false,
                         "start_ref":  "5f82655bd14dc0c8632dde93bfca03bdbf54e35d",
                         "status":  "closed"
+                    },
+                    {
+                        "iteration":  "E8",
+                        "start_ref":  "3fcc248ed1e4ae2f1df0ba070f0975b65aa69e45",
+                        "end_ref":  "6ef240d279033d6e1deef137a377fad28c9d2e04",
+                        "status":  "closed",
+                        "partial":  false
                     }
                 ],
     "iterations":  [
@@ -402,6 +439,28 @@
                            "step_count":  11,
                            "overlap_days":  [
                                                 "2026-12-17"
+                                            ]
+                       },
+                       {
+                           "iteration":  "E8",
+                           "status":  "closed",
+                           "partial":  false,
+                           "start_ref":  "3fcc248ed1e4ae2f1df0ba070f0975b65aa69e45",
+                           "end_ref":  "6ef240d279033d6e1deef137a377fad28c9d2e04",
+                           "all_commit_days":  [
+                                                   "2026-12-17",
+                                                   "2026-12-18"
+                                               ],
+                           "dev_commit_days":  [
+                                                   "2026-12-17",
+                                                   "2026-12-18"
+                                               ],
+                           "all_commit_day_count":  2,
+                           "dev_commit_day_count":  2,
+                           "step_count":  9,
+                           "overlap_days":  [
+                                                "2026-12-17",
+                                                "2026-12-18"
                                             ]
                        }
                    ],
@@ -652,6 +711,36 @@
                                    ]
                   },
                   {
+                      "iteration":  "E8",
+                      "step":  "16",
+                      "step_name":  "Fully dressed UC",
+                      "commit_days":  [
+                                          "2026-12-18"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-18",
+                      "last_commit_date":  "2026-12-18",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/03 Design/Data Model/artifacts-common-data-model.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Data Model/artifacts-diseno-data-model.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Data Model/artifacts-negocio-data-model.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Data Model/artifacts-pruebas-data-model.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Data Model/artifacts-ui-data-model.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Data Model/data-model.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Data Model/documentation-data-model.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Data Model/jpa-mapping.md"
+                                        ],
+                      "secondary_steps":  [
+                                              "12"
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Elaboration][E25][Step 16] Add artifact structure data model"
+                                   ]
+                  },
+                  {
                       "iteration":  "E5",
                       "step":  "17",
                       "step_name":  "Cycle close",
@@ -705,6 +794,130 @@
                       "confidence":  "medium",
                       "evidence":  [
                                        "[Docs] Persist E7 logical view package diagrams (8)"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E8",
+                      "step":  "15",
+                      "step_name":  "Requirements Ranking",
+                      "commit_days":  [
+                                          "2026-12-17"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "docs/01-what-is-elven-forge.md",
+                                            "docs/flow/construction.md",
+                                            "docs/flow/transition.md",
+                                            "docs/README.md",
+                                            "README.md"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Elaboration][E23][Step 15] Move the overview from root README to docs/README"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E8",
+                      "step":  "18",
+                      "step_name":  "Elaboration history",
+                      "commit_days":  [
+                                          "2026-12-18"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-18",
+                      "last_commit_date":  "2026-12-18",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "agent.md",
+                                            "contracts/handoff-construction-transition.md",
+                                            "contracts/handoff-elaboration-construction.md",
+                                            "docs/01-what-is-elven-forge.md",
+                                            "docs/02-concepts.md",
+                                            "docs/03-how-it-runs.md",
+                                            "docs/flow/artifacts.md",
+                                            "docs/flow/construction.md",
+                                            "docs/flow/gates.md",
+                                            "docs/flow/steps-construction.md",
+                                            "docs/flow/steps-elaboration.md",
+                                            "docs/flow/steps-inception.md",
+                                            "docs/flow/transition.md",
+                                            "docs/README.md",
+                                            "docs/reference/contracts.md",
+                                            "docs/reference/skills.md",
+                                            "flows/budgets.json",
+                                            "flows/construction.checks.json",
+                                            "flows/construction.flow.yaml",
+                                            "flows/elaboration.checks.json",
+                                            "flows/elaboration.flow.yaml",
+                                            "flows/gates.json",
+                                            "flows/shared.checks.json",
+                                            "flows/step-checks.json",
+                                            "openspec/artifacts/elven-forge/01 Business Modeling/Domain Invariants.md",
+                                            "openspec/artifacts/elven-forge/01 Business Modeling/Domain Model.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/Architectural Analysis/Architectural Decisions.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/supplementary-specification.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/Technical memos/Issue - Functionality - Construction phase capability boundary.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/Use Case Model.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/use-cases/UC04 Ejecutar una iteraci\\303\\263n de construcci\\303\\263n.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/vision.md",
+                                            "openspec/artifacts/elven-forge/03 Design/Architecture/Process Views/Construction Iteration.md",
+                                            "openspec/artifacts/elven-forge/03 Design/SW Architecture Document.md",
+                                            "rubrics/deployment-readiness.md",
+                                            "scripts/build_docs.py",
+                                            "scripts/check_parity.py",
+                                            "scripts/gate.py",
+                                            "scripts/test_build_docs.py",
+                                            "scripts/test_gates.py",
+                                            "scripts/validate_step.py",
+                                            "skills/deployment-readiness/SKILL.md",
+                                            "skills/elaboration-history/scripts/render-iteration-history.ps1",
+                                            "skills/elaboration-history/SKILL.md",
+                                            "skills/flow-audit/scripts/build-flow-audit.ps1",
+                                            "skills/flow-audit/scripts/render-flow-audit.ps1",
+                                            "skills/flow-audit/SKILL.md",
+                                            "skills/up-construction/SKILL.md",
+                                            "steps/construction/01-iteration-plan.md",
+                                            "steps/construction/02-domain-model.md",
+                                            "steps/construction/03-ssd.md",
+                                            "steps/construction/04-operation-contracts.md",
+                                            "steps/construction/05-ui-design.md",
+                                            "steps/construction/07-architectural-analysis.md",
+                                            "steps/construction/08-logical-view-packages.md",
+                                            "steps/construction/09a-domain-to-design.md",
+                                            "steps/construction/09b-scenario-design.md",
+                                            "steps/construction/10-use-case-realization.md",
+                                            "steps/construction/11-reviewer-pass.md",
+                                            "steps/construction/12-data-model-jpa.md",
+                                            "steps/construction/13-sw-architecture-document.md",
+                                            "steps/construction/14d-deployment-increment.md",
+                                            "steps/construction/15-iteration-verification.md",
+                                            "steps/construction/16-requirements-ranking.md",
+                                            "steps/construction/17-cycle-close.md",
+                                            "steps/construction/18-history-flow-audit.md",
+                                            "steps/construction/19-phase-close.md",
+                                            "steps/shared/00-glossary.md",
+                                            "steps/shared/06-reports-design.md",
+                                            "steps/shared/14a-acceptance-atdd.md",
+                                            "steps/shared/14b-tdd.md",
+                                            "steps/shared/14c-acceptance-green.md"
+                                        ],
+                      "secondary_steps":  [
+                                              "13",
+                                              "16",
+                                              "2",
+                                              "7"
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Elaboration][E24][Step 18] Add construction phase flow to framework"
                                    ]
                   },
                   {
@@ -1064,6 +1277,38 @@
                       "confidence":  "high",
                       "evidence":  [
                                        "[Docs] Persist E4 domain-to-design transition map (9A)"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E8",
+                      "step":  "12",
+                      "step_name":  "Data Model",
+                      "commit_days":  [
+                                          "2026-12-17"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  2,
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/03 Design/Data Model/data-model.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Data Model/documentation-data-model.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Data Model/jpa-mapping.md",
+                                            "openspec/artifacts/elven-forge/03 Design/Data Model/process-data-model.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Data Model/traceability-data-model.plantuml",
+                                            "openspec/artifacts/elven-forge/journal/E8/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E8/notes/004-reopen-12-2026-12-17.json",
+                                            "openspec/artifacts/elven-forge/journal/E8/notes/005-12-2026-12-17.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Docs] Persist E8 UP artifact documentation data model (12)",
+                                       "[Docs] Reopen E8 step 12 for UP artifact documentation data model"
                                    ]
                   },
                   {
@@ -1533,6 +1778,71 @@
                       "confidence":  "medium",
                       "evidence":  [
                                        "[Docs] Persist E4 architectural analysis, decisions and memos (7)"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E8",
+                      "step":  "14D",
+                      "step_name":  "Iteration Verification",
+                      "commit_days":  [
+                                          "2026-12-18"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-18",
+                      "last_commit_date":  "2026-12-18",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.common.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.diseno.architectureDelta.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.diseno.classDiagram.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.diseno.dataModel.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.diseno.designDecisions.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.diseno.designSequenceDiagram.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.diseno.domainToDesignTransition.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.diseno.jpaMapping.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.diseno.logicalPackages.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.diseno.packageDiagram.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.diseno.processView.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.diseno.swArchitectureDocument.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.diseno.useCaseRealization.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.negocio.architecturalAnalysis.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.negocio.architecturalDecisions.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.negocio.domainInvariants.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.negocio.domainModel.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.negocio.domainRules.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.negocio.domainSemantics.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.negocio.glossary.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.negocio.iterationPlan.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.negocio.operationContract.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.negocio.requirementsRanking.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.negocio.ssd.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.negocio.supplementarySpecification.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.negocio.technicalMemo.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.negocio.useCase.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.negocio.useCaseModel.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.negocio.vision.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.pruebas.acceptancePlan.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.pruebas.acceptanceTest.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.pruebas.implementationCode.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.pruebas.integrationTest.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.pruebas.iterationVerification.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.pruebas.testEvidence.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.pruebas.testPlan.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.pruebas.unitTest.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.ui.designSystem.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.ui.interactionSpec.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.ui.uiTechnologyMapping.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/Logical View/elvenforge.artefactos.ui.visualSpec.classDiagram.plantuml",
+                                            "openspec/artifacts/elven-forge/03 Design/SW Architecture Document.md"
+                                        ],
+                      "secondary_steps":  [
+                                              "13",
+                                              "9B"
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Elaboration][E25][Step 14D] Add artifact logical view class diagrams"
                                    ]
                   },
                   {
@@ -2085,6 +2395,34 @@
                                    ]
                   },
                   {
+                      "iteration":  "E8",
+                      "step":  "2",
+                      "step_name":  "Domain Model",
+                      "commit_days":  [
+                                          "2026-12-17"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/01 Business Modeling/Domain Invariants.md",
+                                            "openspec/artifacts/elven-forge/01 Business Modeling/Domain Model.md",
+                                            "openspec/artifacts/elven-forge/01 Business Modeling/Domain Semantics.md",
+                                            "openspec/artifacts/elven-forge/journal/E8/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E8/notes/003-2-2026-12-17.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Docs] Persist E8 domain model cross-references and traceability (2)"
+                                   ]
+                  },
+                  {
                       "iteration":  "E1",
                       "step":  "13",
                       "step_name":  "SW Architecture",
@@ -2366,6 +2704,35 @@
                                    ]
                   },
                   {
+                      "iteration":  "E8",
+                      "step":  "1",
+                      "step_name":  "Iteration Plan",
+                      "commit_days":  [
+                                          "2026-12-17"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-17",
+                      "last_commit_date":  "2026-12-17",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/08 Project Management/08 E8 Plan.md",
+                                            "openspec/artifacts/elven-forge/08 Project Management/Elaboration Iterations Ledger.json",
+                                            "openspec/artifacts/elven-forge/08 Project Management/Requirements Ranking.md",
+                                            "openspec/artifacts/elven-forge/journal/E8/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E8/notes/002-1-2026-12-17.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+                                              "15",
+                                              "18"
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Docs] Persist E8 iteration plan and open ledger record (1)"
+                                   ]
+                  },
+                  {
                       "iteration":  "E2",
                       "step":  "7",
                       "step_name":  "Architectural Analysis",
@@ -2594,6 +2961,31 @@
                                    ]
                   },
                   {
+                      "iteration":  "E8",
+                      "step":  "17",
+                      "step_name":  "Cycle close",
+                      "commit_days":  [
+                                          "2026-12-18"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-18",
+                      "last_commit_date":  "2026-12-18",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/journal/E8/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E8/notes/006-17-2026-12-18.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Docs] Record E8 cycle close snapshot (PASO 17)"
+                                   ]
+                  },
+                  {
                       "iteration":  "E2",
                       "step":  "2",
                       "step_name":  "Domain Model",
@@ -2619,6 +3011,31 @@
                       "confidence":  "high",
                       "evidence":  [
                                        "[Docs] Persist E2 domain model delta for S1-S3 (2)"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E8",
+                      "step":  "14B",
+                      "step_name":  "TDD",
+                      "commit_days":  [
+                                          "2026-12-18"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-18",
+                      "last_commit_date":  "2026-12-18",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/01 Business Modeling/Domain Invariants.md",
+                                            "openspec/artifacts/elven-forge/01 Business Modeling/Domain Model.md",
+                                            "openspec/artifacts/elven-forge/01 Business Modeling/Domain Semantics.md"
+                                        ],
+                      "secondary_steps":  [
+                                              "2"
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Elaboration][E25][Step 14B] Split artifact traceability subdomains"
                                    ]
                   },
                   {
@@ -2759,6 +3176,6 @@
                                   ]
                     }
                 ],
-    "generated_at":  "2026-12-17T17:22:01+01:00",
+    "generated_at":  "2026-12-18T14:14:20+01:00",
     "method":  "retrospective_commit_path_v1"
 }
