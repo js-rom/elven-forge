@@ -1,0 +1,107 @@
+@startuml elvenforge.artefactos.ui.uiTechnologyMapping.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.ui.uiTechnologyMapping" {
+    class UITechnologyMapping {
+      - title: String
+      - targetFramework: String
+      - viewId: String
+    }
+    class ViewComposition {
+      - route: String
+      - mainClass: String
+      - topLevelLayout: String
+      - layoutRules: String
+    }
+    class ComponentMapping {
+      - elementId: String
+      - vaadinComponent: String
+      - behavior: String
+      - rationale: String
+    }
+    class StateUiMapping {
+      - stateId: String
+      - components: String
+    }
+    class TransitionMapping {
+      - transitionId: String
+      - handler: String
+      - effect: String
+    }
+    class ValidationMapping {
+      - field: String
+      - rule: String
+      - component: String
+    }
+    class BackendInteractionMapping {
+      - operation: String
+      - boundary: String
+      - recommendation: String
+    }
+    class ViewStateManagement {
+      - state: String
+      - owner: String
+      - note: String
+    }
+    class ThemingMapping {
+      - token: String
+      - selector: String
+      - rule: String
+    }
+    class AccessibilityMapping {
+      - rule: String
+      - component: String
+      - implementation: String
+    }
+    class RecommendedClass {
+      - name: String
+      - responsibility: String
+    }
+    class ImplementationNonNegotiable {
+      - rule: String
+      - detail: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.SourceReference" as CommonSourceReference <<crossref>>
+class "elvenforge.artefactos.common.ValidationChecklist" as CommonValidationChecklist <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.negocio.operationContract.OperationContract" as Ref_Negocio_operationContract_OperationContract <<crossref>>
+class "elvenforge.artefactos.negocio.ssd.SSD" as Ref_Negocio_ssd_SSD <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+class "elvenforge.artefactos.ui.designSystem.DesignSystem" as Ref_UI_designSystem_DesignSystem <<crossref>>
+class "elvenforge.artefactos.ui.interactionSpec.InteractionSpec" as Ref_UI_interactionSpec_InteractionSpec <<crossref>>
+class "elvenforge.artefactos.ui.visualSpec.VisualSpec" as Ref_UI_visualSpec_VisualSpec <<crossref>>
+
+' Composition and artifact dependency relationships
+UITechnologyMapping "1" *-- "1" CommonArtifactMetadata : metadata
+UITechnologyMapping "1" *-- "0..1" CommonValidationChecklist : validationChecklist
+UITechnologyMapping "1" *-- "0..*" CommonSourceReference : inputs
+UITechnologyMapping "1" *-- "1" ViewComposition : viewComposition
+UITechnologyMapping "1" *-- "0..*" ComponentMapping : componentMappings
+UITechnologyMapping "1" *-- "0..*" StateUiMapping : stateMappings
+UITechnologyMapping "1" *-- "0..*" TransitionMapping : transitionMappings
+UITechnologyMapping "1" *-- "0..*" ValidationMapping : validationMappings
+UITechnologyMapping "1" *-- "0..*" BackendInteractionMapping : backendMappings
+UITechnologyMapping "1" *-- "0..*" ViewStateManagement : viewStateManagement
+UITechnologyMapping "1" *-- "0..*" ThemingMapping : themingMappings
+UITechnologyMapping "1" *-- "0..*" AccessibilityMapping : accessibilityMappings
+UITechnologyMapping "1" *-- "0..*" RecommendedClass : recommendedClasses
+UITechnologyMapping "1" *-- "0..*" ImplementationNonNegotiable : implementationNonNegotiables
+UITechnologyMapping ..> Ref_UI_designSystem_DesignSystem
+UITechnologyMapping ..> Ref_UI_visualSpec_VisualSpec
+UITechnologyMapping ..> Ref_UI_interactionSpec_InteractionSpec
+UITechnologyMapping ..> Ref_Negocio_useCase_UseCase
+UITechnologyMapping ..> Ref_Negocio_ssd_SSD
+UITechnologyMapping ..> Ref_Negocio_operationContract_OperationContract
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

@@ -1,0 +1,56 @@
+@startuml elvenforge.artefactos.pruebas.integrationTest.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.pruebas.integrationTest" {
+    class IntegrationTest {
+      - testClass: String
+      - framework: String
+      - targetBoundary: String
+    }
+    class IntegrationResource {
+      - name: String
+      - kind: String
+      - contract: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.TraceReference" as CommonTraceReference <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.diseno.dataModel.DataModel" as Ref_Diseno_dataModel_DataModel <<crossref>>
+class "elvenforge.artefactos.diseno.jpaMapping.JPAMapping" as Ref_Diseno_jpaMapping_JPAMapping <<crossref>>
+class "elvenforge.artefactos.negocio.domainInvariants.DomainInvariants" as Ref_Negocio_domainInvariants_DomainInvariants <<crossref>>
+class "elvenforge.artefactos.pruebas.acceptancePlan.AcceptancePlan" as Ref_Pruebas_acceptancePlan_AcceptancePlan <<crossref>>
+class "elvenforge.artefactos.pruebas.implementationCode.ImplementationCode" as Ref_Pruebas_implementationCode_ImplementationCode <<crossref>>
+class "elvenforge.artefactos.pruebas.testPlan.TestPlan" as Ref_Pruebas_testPlan_TestPlan <<crossref>>
+class "elvenforge.artefactos.pruebas.unitTest.Assertion" as Ref_Pruebas_unitTest_Assertion <<crossref>>
+class "elvenforge.artefactos.pruebas.unitTest.CodeReference" as Ref_Pruebas_unitTest_CodeReference <<crossref>>
+class "elvenforge.artefactos.pruebas.unitTest.TestCase" as Ref_Pruebas_unitTest_TestCase <<crossref>>
+class "elvenforge.artefactos.pruebas.unitTest.TestDouble" as Ref_Pruebas_unitTest_TestDouble <<crossref>>
+class "elvenforge.artefactos.pruebas.unitTest.TestFixture" as Ref_Pruebas_unitTest_TestFixture <<crossref>>
+
+' Composition and artifact dependency relationships
+IntegrationTest "1" *-- "1" CommonArtifactMetadata : metadata
+IntegrationTest "1" *-- "0..*" Ref_Pruebas_unitTest_TestCase : testCases
+IntegrationTest "1" *-- "0..*" Ref_Pruebas_unitTest_TestFixture : fixtures
+IntegrationTest "1" *-- "0..*" Ref_Pruebas_unitTest_TestDouble : doubles
+IntegrationTest "1" *-- "0..*" Ref_Pruebas_unitTest_Assertion : assertions
+IntegrationTest "1" *-- "0..*" Ref_Pruebas_unitTest_CodeReference : targetCode
+IntegrationTest "1" *-- "0..*" IntegrationResource : resources
+IntegrationTest "1" *-- "0..*" CommonTraceReference : invariantAndPlanRefs
+IntegrationTest ..> Ref_Pruebas_testPlan_TestPlan
+IntegrationTest ..> Ref_Pruebas_acceptancePlan_AcceptancePlan
+IntegrationTest ..> Ref_Pruebas_implementationCode_ImplementationCode
+IntegrationTest ..> Ref_Negocio_domainInvariants_DomainInvariants
+IntegrationTest ..> Ref_Diseno_dataModel_DataModel
+IntegrationTest ..> Ref_Diseno_jpaMapping_JPAMapping
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

@@ -1,0 +1,78 @@
+@startuml elvenforge.artefactos.diseno.architectureDelta.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.diseno.architectureDelta" {
+    class ArchitectureDelta {
+      - iteration: String
+      - scope: String
+    }
+    class DeltaScope {
+      - scope: String
+      - architectureDrivers: String
+    }
+    class DeltaDecision {
+      - id: String
+      - decision: String
+      - rationale: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.RevisionHistory" as CommonRevisionHistory <<crossref>>
+class "elvenforge.artefactos.common.ValidationChecklist" as CommonValidationChecklist <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.diseno.designDecisions.DesignDecisions" as Ref_Diseno_designDecisions_DesignDecisions <<crossref>>
+class "elvenforge.artefactos.diseno.logicalPackages.LogicalPackages" as Ref_Diseno_logicalPackages_LogicalPackages <<crossref>>
+class "elvenforge.artefactos.diseno.processView.ProcessView" as Ref_Diseno_processView_ProcessView <<crossref>>
+class "elvenforge.artefactos.diseno.swArchitectureDocument.ArchitectureOverview" as Ref_Diseno_swArchitectureDocument_ArchitectureOverview <<crossref>>
+class "elvenforge.artefactos.diseno.swArchitectureDocument.MvcPresentationArchitecture" as Ref_Diseno_swArchitectureDocument_MvcPresentationArchitecture <<crossref>>
+class "elvenforge.artefactos.diseno.swArchitectureDocument.PackagePrinciple" as Ref_Diseno_swArchitectureDocument_PackagePrinciple <<crossref>>
+class "elvenforge.artefactos.diseno.swArchitectureDocument.QualityScenario" as Ref_Diseno_swArchitectureDocument_QualityScenario <<crossref>>
+class "elvenforge.artefactos.diseno.swArchitectureDocument.RiskTradeoff" as Ref_Diseno_swArchitectureDocument_RiskTradeoff <<crossref>>
+class "elvenforge.artefactos.diseno.swArchitectureDocument.SWArchitectureDocument" as Ref_Diseno_swArchitectureDocument_SWArchitectureDocument <<crossref>>
+class "elvenforge.artefactos.diseno.swArchitectureDocument.StylePatternDecision" as Ref_Diseno_swArchitectureDocument_StylePatternDecision <<crossref>>
+class "elvenforge.artefactos.diseno.swArchitectureDocument.TraceabilityMatrixRow" as Ref_Diseno_swArchitectureDocument_TraceabilityMatrixRow <<crossref>>
+class "elvenforge.artefactos.diseno.swArchitectureDocument.ValidationEvolutionPlan" as Ref_Diseno_swArchitectureDocument_ValidationEvolutionPlan <<crossref>>
+class "elvenforge.artefactos.diseno.swArchitectureDocument.ViewSection" as Ref_Diseno_swArchitectureDocument_ViewSection <<crossref>>
+class "elvenforge.artefactos.negocio.architecturalAnalysis.ArchitecturalAnalysis" as Ref_Negocio_architecturalAnalysis_ArchitecturalAnalysis <<crossref>>
+class "elvenforge.artefactos.negocio.architecturalDecisions.ArchitecturalDecisions" as Ref_Negocio_architecturalDecisions_ArchitecturalDecisions <<crossref>>
+class "elvenforge.artefactos.negocio.domainInvariants.DomainInvariants" as Ref_Negocio_domainInvariants_DomainInvariants <<crossref>>
+class "elvenforge.artefactos.negocio.domainModel.DomainModel" as Ref_Negocio_domainModel_DomainModel <<crossref>>
+class "elvenforge.artefactos.negocio.ssd.SSD" as Ref_Negocio_ssd_SSD <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+
+' Composition and artifact dependency relationships
+ArchitectureDelta "1" *-- "1" CommonArtifactMetadata : metadata
+ArchitectureDelta "1" *-- "0..1" CommonRevisionHistory : revisionHistory
+ArchitectureDelta "1" *-- "0..1" CommonValidationChecklist : validationChecklist
+ArchitectureDelta "1" *-- "1" DeltaScope : scopeAndDrivers
+ArchitectureDelta "1" *-- "0..*" DeltaDecision : decisions
+ArchitectureDelta "1" *-- "1" Ref_Diseno_swArchitectureDocument_ArchitectureOverview : architectureOverview
+ArchitectureDelta "1" *-- "0..*" Ref_Diseno_swArchitectureDocument_ViewSection : deltaViews
+ArchitectureDelta "1" *-- "0..*" Ref_Diseno_swArchitectureDocument_StylePatternDecision : styleAndPatterns
+ArchitectureDelta "1" *-- "0..1" Ref_Diseno_swArchitectureDocument_MvcPresentationArchitecture : mvcAndPresentation
+ArchitectureDelta "1" *-- "0..*" Ref_Diseno_swArchitectureDocument_PackagePrinciple : packagePrinciples
+ArchitectureDelta "1" *-- "0..*" Ref_Diseno_swArchitectureDocument_QualityScenario : qualityScenarios
+ArchitectureDelta "1" *-- "0..*" Ref_Diseno_swArchitectureDocument_RiskTradeoff : risksAndTradeoffs
+ArchitectureDelta "1" *-- "0..1" Ref_Diseno_swArchitectureDocument_ValidationEvolutionPlan : validationAndEvolution
+ArchitectureDelta "1" *-- "0..*" Ref_Diseno_swArchitectureDocument_TraceabilityMatrixRow : traceability
+ArchitectureDelta ..> Ref_Diseno_swArchitectureDocument_SWArchitectureDocument
+ArchitectureDelta ..> Ref_Diseno_designDecisions_DesignDecisions
+ArchitectureDelta ..> Ref_Diseno_processView_ProcessView
+ArchitectureDelta ..> Ref_Diseno_logicalPackages_LogicalPackages
+ArchitectureDelta ..> Ref_Negocio_architecturalAnalysis_ArchitecturalAnalysis
+ArchitectureDelta ..> Ref_Negocio_architecturalDecisions_ArchitecturalDecisions
+ArchitectureDelta ..> Ref_Negocio_domainModel_DomainModel
+ArchitectureDelta ..> Ref_Negocio_domainInvariants_DomainInvariants
+ArchitectureDelta ..> Ref_Negocio_useCase_UseCase
+ArchitectureDelta ..> Ref_Negocio_ssd_SSD
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

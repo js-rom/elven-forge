@@ -1,0 +1,147 @@
+@startuml elvenforge.artefactos.pruebas.testPlan.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.pruebas.testPlan" {
+    class TestPlan {
+      - iteration: String
+      - executionMode: String
+    }
+    class PlanningContext {
+      - iteration: String
+      - phase: String
+      - scopeIds: String
+      - executionMode: String
+    }
+    class ScopeIntent {
+      - objective: String
+      - inScope: String
+      - outOfScope: String
+      - assumptions: String
+    }
+    class Factor {
+      - factorId: String
+      - name: String
+      - values: String
+      - risk: String
+    }
+    class EquivalenceClass {
+      - classId: String
+      - factorId: String
+      - kind: String
+      - representative: String
+      - rationale: String
+    }
+    class BoundaryValue {
+      - variable: String
+      - boundary: String
+      - below: String
+      - atBoundary: String
+      - above: String
+      - rationale: String
+    }
+    class TestCombination {
+      - combinationId: String
+      - inputs: String
+      - risk: String
+      - included: boolean
+      - rationale: String
+    }
+    class AgreedTest {
+      - testId: String
+      - scopeIds: String
+      - scenarioSlice: String
+      - preconditions: String
+      - trigger: String
+      - expectedResult: String
+      - rationale: String
+      - priority: String
+      - status: String
+      - testFile: String
+      - evidence: String
+    }
+    class DeferredItem {
+      - testId: String
+      - reason: String
+      - plannedStep: String
+    }
+    class ExecutionPolicy {
+      - policy: String
+    }
+    class TestTraceability {
+      - architectureReferences: String
+      - persistenceReferences: String
+      - uiReferences: String
+    }
+    class FollowUp {
+      - description: String
+      - risk: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.RevisionHistory" as CommonRevisionHistory <<crossref>>
+class "elvenforge.artefactos.common.SourceReference" as CommonSourceReference <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.diseno.dataModel.DataModel" as Ref_Diseno_dataModel_DataModel <<crossref>>
+class "elvenforge.artefactos.diseno.designDecisions.DesignDecisions" as Ref_Diseno_designDecisions_DesignDecisions <<crossref>>
+class "elvenforge.artefactos.diseno.jpaMapping.JPAMapping" as Ref_Diseno_jpaMapping_JPAMapping <<crossref>>
+class "elvenforge.artefactos.diseno.swArchitectureDocument.SWArchitectureDocument" as Ref_Diseno_swArchitectureDocument_SWArchitectureDocument <<crossref>>
+class "elvenforge.artefactos.diseno.useCaseRealization.UseCaseRealization" as Ref_Diseno_useCaseRealization_UseCaseRealization <<crossref>>
+class "elvenforge.artefactos.negocio.architecturalDecisions.ArchitecturalDecisions" as Ref_Negocio_architecturalDecisions_ArchitecturalDecisions <<crossref>>
+class "elvenforge.artefactos.negocio.domainInvariants.DomainInvariants" as Ref_Negocio_domainInvariants_DomainInvariants <<crossref>>
+class "elvenforge.artefactos.negocio.domainModel.DomainModel" as Ref_Negocio_domainModel_DomainModel <<crossref>>
+class "elvenforge.artefactos.negocio.domainRules.DomainRules" as Ref_Negocio_domainRules_DomainRules <<crossref>>
+class "elvenforge.artefactos.negocio.domainSemantics.DomainSemantics" as Ref_Negocio_domainSemantics_DomainSemantics <<crossref>>
+class "elvenforge.artefactos.negocio.iterationPlan.IterationPlan" as Ref_Negocio_iterationPlan_IterationPlan <<crossref>>
+class "elvenforge.artefactos.negocio.operationContract.OperationContract" as Ref_Negocio_operationContract_OperationContract <<crossref>>
+class "elvenforge.artefactos.negocio.ssd.SSD" as Ref_Negocio_ssd_SSD <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+class "elvenforge.artefactos.pruebas.acceptancePlan.AcceptancePlan" as Ref_Pruebas_acceptancePlan_AcceptancePlan <<crossref>>
+class "elvenforge.artefactos.ui.designSystem.DesignSystem" as Ref_UI_designSystem_DesignSystem <<crossref>>
+class "elvenforge.artefactos.ui.interactionSpec.InteractionSpec" as Ref_UI_interactionSpec_InteractionSpec <<crossref>>
+class "elvenforge.artefactos.ui.uiTechnologyMapping.UITechnologyMapping" as Ref_UI_uiTechnologyMapping_UITechnologyMapping <<crossref>>
+
+' Composition and artifact dependency relationships
+TestPlan "1" *-- "1" CommonArtifactMetadata : metadata
+TestPlan "1" *-- "0..1" CommonRevisionHistory : revisionHistory
+TestPlan "1" *-- "1" PlanningContext : planningContext
+TestPlan "1" *-- "0..*" CommonSourceReference : inputBaseline
+TestPlan "1" *-- "1" ScopeIntent : scopeAndIntent
+TestPlan "1" *-- "0..*" Factor : factors
+TestPlan "1" *-- "0..*" EquivalenceClass : equivalenceClasses
+TestPlan "1" *-- "0..*" BoundaryValue : boundaryValues
+TestPlan "1" *-- "0..*" TestCombination : combinatorialReduction
+TestPlan "1" *-- "0..*" AgreedTest : agreedTests
+TestPlan "1" *-- "0..*" DeferredItem : deferredItems
+TestPlan "1" *-- "0..1" ExecutionPolicy : executionPolicy
+TestPlan "1" *-- "0..1" TestTraceability : traceability
+TestPlan "1" *-- "0..*" FollowUp : risksAndFollowUps
+TestPlan ..> Ref_Pruebas_acceptancePlan_AcceptancePlan
+TestPlan ..> TestPlan
+TestPlan ..> Ref_Negocio_iterationPlan_IterationPlan
+TestPlan ..> Ref_Diseno_useCaseRealization_UseCaseRealization
+TestPlan ..> Ref_Negocio_domainModel_DomainModel
+TestPlan ..> Ref_Negocio_domainSemantics_DomainSemantics
+TestPlan ..> Ref_Negocio_domainInvariants_DomainInvariants
+TestPlan ..> Ref_Negocio_domainRules_DomainRules
+TestPlan ..> Ref_Negocio_useCase_UseCase
+TestPlan ..> Ref_Negocio_ssd_SSD
+TestPlan ..> Ref_Negocio_operationContract_OperationContract
+TestPlan ..> Ref_Negocio_architecturalDecisions_ArchitecturalDecisions
+TestPlan ..> Ref_Diseno_designDecisions_DesignDecisions
+TestPlan ..> Ref_Diseno_dataModel_DataModel
+TestPlan ..> Ref_Diseno_jpaMapping_JPAMapping
+TestPlan ..> Ref_Diseno_swArchitectureDocument_SWArchitectureDocument
+TestPlan ..> Ref_UI_designSystem_DesignSystem
+TestPlan ..> Ref_UI_interactionSpec_InteractionSpec
+TestPlan ..> Ref_UI_uiTechnologyMapping_UITechnologyMapping
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

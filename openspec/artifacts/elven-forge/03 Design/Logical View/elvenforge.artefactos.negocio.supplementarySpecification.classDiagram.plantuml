@@ -1,0 +1,45 @@
+@startuml elvenforge.artefactos.negocio.supplementarySpecification.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.negocio.supplementarySpecification" {
+    class SupplementarySpecification {
+      - introduction: String
+      - tableConventions: String
+    }
+    class SpecificationSection {
+      - code: String
+      - title: String
+      - requirements: String
+    }
+    class OpenIssue {
+      - id: String
+      - description: String
+      - followUp: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.RevisionHistory" as CommonRevisionHistory <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.negocio.domainInvariants.DomainInvariants" as Ref_Negocio_domainInvariants_DomainInvariants <<crossref>>
+class "elvenforge.artefactos.negocio.domainRules.DomainRules" as Ref_Negocio_domainRules_DomainRules <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+
+' Composition and artifact dependency relationships
+SupplementarySpecification "1" *-- "1" CommonArtifactMetadata : metadata
+SupplementarySpecification "1" *-- "0..1" CommonRevisionHistory : revisionHistory
+SupplementarySpecification "1" *-- "0..6" SpecificationSection : sections
+SupplementarySpecification "1" *-- "0..*" OpenIssue : openIssues
+SupplementarySpecification ..> Ref_Negocio_useCase_UseCase
+SupplementarySpecification ..> Ref_Negocio_domainInvariants_DomainInvariants
+SupplementarySpecification ..> Ref_Negocio_domainRules_DomainRules
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

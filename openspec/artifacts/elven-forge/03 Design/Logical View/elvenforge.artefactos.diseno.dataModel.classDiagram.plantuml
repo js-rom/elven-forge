@@ -1,0 +1,74 @@
+@startuml elvenforge.artefactos.diseno.dataModel.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.diseno.dataModel" {
+    class DataModel {
+      - title: String
+      - databaseTarget: String
+      - diagramSource: String
+    }
+    class Table {
+      - name: String
+      - aggregate: String
+      - note: String
+    }
+    class Column {
+      - name: String
+      - dataType: String
+      - primaryKey: boolean
+      - foreignKey: boolean
+      - nullable: boolean
+      - unique: boolean
+    }
+    class TableConstraint {
+      - kind: String
+      - expression: String
+      - columns: String
+    }
+    class TableRelationship {
+      - sourceTable: String
+      - targetTable: String
+      - cardinality: String
+      - foreignKey: String
+    }
+    class IndexDefinition {
+      - name: String
+      - columns: String
+      - unique: boolean
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.diseno.designDecisions.DesignDecisions" as Ref_Diseno_designDecisions_DesignDecisions <<crossref>>
+class "elvenforge.artefactos.diseno.useCaseRealization.UseCaseRealization" as Ref_Diseno_useCaseRealization_UseCaseRealization <<crossref>>
+class "elvenforge.artefactos.negocio.domainInvariants.DomainInvariants" as Ref_Negocio_domainInvariants_DomainInvariants <<crossref>>
+class "elvenforge.artefactos.negocio.domainModel.DomainModel" as Ref_Negocio_domainModel_DomainModel <<crossref>>
+class "elvenforge.artefactos.negocio.domainRules.DomainRules" as Ref_Negocio_domainRules_DomainRules <<crossref>>
+class "elvenforge.artefactos.negocio.operationContract.OperationContract" as Ref_Negocio_operationContract_OperationContract <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+
+' Composition and artifact dependency relationships
+DataModel "1" *-- "1" CommonArtifactMetadata : metadata
+DataModel "1" *-- "0..*" Table : tables
+Table "1" *-- "0..*" Column : columns
+Table "1" *-- "0..*" TableConstraint : constraints
+Table "1" *-- "0..*" IndexDefinition : indexes
+DataModel "1" *-- "0..*" TableRelationship : relationships
+DataModel ..> Ref_Diseno_useCaseRealization_UseCaseRealization
+DataModel ..> Ref_Diseno_designDecisions_DesignDecisions
+DataModel ..> Ref_Negocio_domainModel_DomainModel
+DataModel ..> Ref_Negocio_useCase_UseCase
+DataModel ..> Ref_Negocio_operationContract_OperationContract
+DataModel ..> Ref_Negocio_domainInvariants_DomainInvariants
+DataModel ..> Ref_Negocio_domainRules_DomainRules
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

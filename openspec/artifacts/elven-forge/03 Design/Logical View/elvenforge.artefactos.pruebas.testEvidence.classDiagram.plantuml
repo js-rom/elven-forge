@@ -1,0 +1,49 @@
+@startuml elvenforge.artefactos.pruebas.testEvidence.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.pruebas.testEvidence" {
+    class TestEvidence {
+      - evidenceId: String
+    }
+    class ExecutionSummary {
+      - total: int
+      - passed: int
+      - failed: int
+      - skipped: int
+    }
+    class EvidenceRecord {
+      - testId: String
+      - result: String
+      - logPath: String
+      - environment: String
+      - timestamp: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.TraceReference" as CommonTraceReference <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.negocio.architecturalDecisions.ArchitecturalDecisions" as Ref_Negocio_architecturalDecisions_ArchitecturalDecisions <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+class "elvenforge.artefactos.pruebas.acceptancePlan.AcceptancePlan" as Ref_Pruebas_acceptancePlan_AcceptancePlan <<crossref>>
+class "elvenforge.artefactos.pruebas.testPlan.TestPlan" as Ref_Pruebas_testPlan_TestPlan <<crossref>>
+
+' Composition and artifact dependency relationships
+TestEvidence "1" *-- "1" CommonArtifactMetadata : metadata
+TestEvidence "1" *-- "0..1" ExecutionSummary : summary
+TestEvidence "1" *-- "0..*" EvidenceRecord : records
+TestEvidence "1" *-- "0..*" CommonTraceReference : references
+TestEvidence ..> Ref_Pruebas_testPlan_TestPlan
+TestEvidence ..> Ref_Pruebas_acceptancePlan_AcceptancePlan
+TestEvidence ..> Ref_Negocio_useCase_UseCase
+TestEvidence ..> Ref_Negocio_architecturalDecisions_ArchitecturalDecisions
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

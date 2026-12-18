@@ -1,0 +1,59 @@
+@startuml elvenforge.artefactos.pruebas.acceptanceTest.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.pruebas.acceptanceTest" {
+    class AcceptanceTest {
+      - glueClass: String
+      - featurePath: String
+    }
+    class GherkinFeature {
+      - path: String
+      - tags: String
+    }
+    class GherkinScenario {
+      - scenarioId: String
+      - title: String
+      - tags: String
+      - steps: String
+    }
+    class StepDefinition {
+      - pattern: String
+      - glueClass: String
+      - action: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.TraceReference" as CommonTraceReference <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.negocio.domainInvariants.DomainInvariants" as Ref_Negocio_domainInvariants_DomainInvariants <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+class "elvenforge.artefactos.pruebas.acceptancePlan.AcceptancePlan" as Ref_Pruebas_acceptancePlan_AcceptancePlan <<crossref>>
+class "elvenforge.artefactos.pruebas.implementationCode.ImplementationCode" as Ref_Pruebas_implementationCode_ImplementationCode <<crossref>>
+class "elvenforge.artefactos.pruebas.unitTest.Assertion" as Ref_Pruebas_unitTest_Assertion <<crossref>>
+class "elvenforge.artefactos.pruebas.unitTest.CodeReference" as Ref_Pruebas_unitTest_CodeReference <<crossref>>
+class "elvenforge.artefactos.pruebas.unitTest.TestFixture" as Ref_Pruebas_unitTest_TestFixture <<crossref>>
+
+' Composition and artifact dependency relationships
+AcceptanceTest "1" *-- "1" CommonArtifactMetadata : metadata
+AcceptanceTest "1" *-- "0..*" GherkinFeature : features
+GherkinFeature "1" *-- "0..*" GherkinScenario : scenarios
+AcceptanceTest "1" *-- "0..*" StepDefinition : stepDefinitions
+AcceptanceTest "1" *-- "0..*" Ref_Pruebas_unitTest_TestFixture : glueFixtures
+AcceptanceTest "1" *-- "0..*" Ref_Pruebas_unitTest_Assertion : assertions
+AcceptanceTest "1" *-- "0..*" Ref_Pruebas_unitTest_CodeReference : targetCode
+AcceptanceTest "1" *-- "0..*" CommonTraceReference : scenarioRefs
+AcceptanceTest ..> Ref_Pruebas_acceptancePlan_AcceptancePlan
+AcceptanceTest ..> Ref_Pruebas_implementationCode_ImplementationCode
+AcceptanceTest ..> Ref_Negocio_domainInvariants_DomainInvariants
+AcceptanceTest ..> Ref_Negocio_useCase_UseCase
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

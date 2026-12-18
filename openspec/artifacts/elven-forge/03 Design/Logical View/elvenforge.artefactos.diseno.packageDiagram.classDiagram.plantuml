@@ -1,0 +1,44 @@
+@startuml elvenforge.artefactos.diseno.packageDiagram.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.diseno.packageDiagram" {
+    class PackageDiagram {
+      - title: String
+      - diagramSource: String
+    }
+    class PackageNode {
+      - name: String
+      - layer: String
+      - responsibility: String
+    }
+    class PackageDependency {
+      - source: String
+      - target: String
+      - allowed: boolean
+      - rationale: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.diseno.architectureDelta.ArchitectureDelta" as Ref_Diseno_architectureDelta_ArchitectureDelta <<crossref>>
+class "elvenforge.artefactos.diseno.designDecisions.DesignDecisions" as Ref_Diseno_designDecisions_DesignDecisions <<crossref>>
+class "elvenforge.artefactos.diseno.logicalPackages.LogicalPackages" as Ref_Diseno_logicalPackages_LogicalPackages <<crossref>>
+
+' Composition and artifact dependency relationships
+PackageDiagram "1" *-- "1" CommonArtifactMetadata : metadata
+PackageDiagram "1" *-- "0..*" PackageNode : packages
+PackageDiagram "1" *-- "0..*" PackageDependency : dependencies
+PackageDiagram ..> Ref_Diseno_logicalPackages_LogicalPackages
+PackageDiagram ..> Ref_Diseno_designDecisions_DesignDecisions
+PackageDiagram ..> Ref_Diseno_architectureDelta_ArchitectureDelta
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

@@ -1,0 +1,63 @@
+@startuml elvenforge.artefactos.pruebas.unitTest.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.pruebas.unitTest" {
+    class UnitTest {
+      - testClass: String
+      - framework: String
+      - targetType: String
+    }
+    class TestCase {
+      - testId: String
+      - name: String
+      - target: String
+    }
+    class TestFixture {
+      - name: String
+      - setup: String
+      - teardown: String
+    }
+    class TestDouble {
+      - name: String
+      - kind: String
+      - collaborator: String
+    }
+    class Assertion {
+      - expected: String
+      - matcher: String
+      - message: String
+    }
+    class CodeReference {
+      - target: String
+      - kind: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.TraceReference" as CommonTraceReference <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.negocio.domainInvariants.DomainInvariants" as Ref_Negocio_domainInvariants_DomainInvariants <<crossref>>
+class "elvenforge.artefactos.pruebas.implementationCode.ImplementationCode" as Ref_Pruebas_implementationCode_ImplementationCode <<crossref>>
+class "elvenforge.artefactos.pruebas.testPlan.TestPlan" as Ref_Pruebas_testPlan_TestPlan <<crossref>>
+
+' Composition and artifact dependency relationships
+UnitTest "1" *-- "1" CommonArtifactMetadata : metadata
+UnitTest "1" *-- "0..*" TestCase : testCases
+UnitTest "1" *-- "0..*" TestFixture : fixtures
+UnitTest "1" *-- "0..*" TestDouble : doubles
+UnitTest "1" *-- "0..*" Assertion : assertions
+UnitTest "1" *-- "0..*" CodeReference : targetCode
+UnitTest "1" *-- "0..*" CommonTraceReference : invariantAndPlanRefs
+UnitTest ..> Ref_Pruebas_testPlan_TestPlan
+UnitTest ..> Ref_Pruebas_implementationCode_ImplementationCode
+UnitTest ..> Ref_Negocio_domainInvariants_DomainInvariants
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

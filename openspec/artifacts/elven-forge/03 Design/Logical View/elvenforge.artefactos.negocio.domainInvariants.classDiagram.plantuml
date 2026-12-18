@@ -1,0 +1,48 @@
+@startuml elvenforge.artefactos.negocio.domainInvariants.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.negocio.domainInvariants" {
+    class DomainInvariants {
+      - purpose: String
+      - tableGuide: String
+    }
+    class InvariantRow {
+      - id: String
+      - statement: String
+      - scope: String
+      - source: String
+      - verification: String
+      - status: String
+    }
+    class RetiredIdentifierRow {
+      - id: String
+      - status: String
+      - note: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.RevisionHistory" as CommonRevisionHistory <<crossref>>
+class "elvenforge.artefactos.common.ValidationChecklist" as CommonValidationChecklist <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.negocio.domainRules.DomainRules" as Ref_Negocio_domainRules_DomainRules <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+
+' Composition and artifact dependency relationships
+DomainInvariants "1" *-- "1" CommonArtifactMetadata : metadata
+DomainInvariants "1" *-- "0..1" CommonRevisionHistory : revisionHistory
+DomainInvariants "1" *-- "0..1" CommonValidationChecklist : validationChecklist
+DomainInvariants "1" *-- "0..*" InvariantRow : invariants
+DomainInvariants "1" *-- "0..*" RetiredIdentifierRow : retiredOrUnassigned
+DomainInvariants ..> Ref_Negocio_useCase_UseCase
+DomainInvariants ..> Ref_Negocio_domainRules_DomainRules
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

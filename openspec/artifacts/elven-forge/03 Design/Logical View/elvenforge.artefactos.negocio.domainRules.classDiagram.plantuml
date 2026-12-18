@@ -1,0 +1,29 @@
+@startuml elvenforge.artefactos.negocio.domainRules.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.negocio.domainRules" {
+    class DomainRules
+    class DomainRuleEntry {
+      - id: String
+      - statement: String
+      - changeability: String
+      - source: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.RevisionHistory" as CommonRevisionHistory <<crossref>>
+
+' Composition and artifact dependency relationships
+DomainRules "1" *-- "1" CommonArtifactMetadata : metadata
+DomainRules "1" *-- "0..1" CommonRevisionHistory : revisionHistory
+DomainRules "1" *-- "0..*" DomainRuleEntry : rules
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

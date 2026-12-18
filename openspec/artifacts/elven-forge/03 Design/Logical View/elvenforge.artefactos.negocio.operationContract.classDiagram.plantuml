@@ -1,0 +1,60 @@
+@startuml elvenforge.artefactos.negocio.operationContract.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.negocio.operationContract" {
+    class OperationContract {
+      - title: String
+      - useCaseId: String
+    }
+    class ContractEntry {
+      - scenario: String
+      - signature: String
+    }
+    class OperationSpecification {
+      - operation: String
+      - parameters: String
+    }
+    class Precondition {
+      - statement: String
+    }
+    class Postcondition {
+      - statement: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.TraceReference" as CommonTraceReference <<crossref>>
+class "elvenforge.artefactos.common.ValidationChecklist" as CommonValidationChecklist <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.negocio.domainInvariants.DomainInvariants" as Ref_Negocio_domainInvariants_DomainInvariants <<crossref>>
+class "elvenforge.artefactos.negocio.domainRules.DomainRules" as Ref_Negocio_domainRules_DomainRules <<crossref>>
+class "elvenforge.artefactos.negocio.iterationPlan.IterationPlan" as Ref_Negocio_iterationPlan_IterationPlan <<crossref>>
+class "elvenforge.artefactos.negocio.ssd.SSD" as Ref_Negocio_ssd_SSD <<crossref>>
+class "elvenforge.artefactos.negocio.supplementarySpecification.SupplementarySpecification" as Ref_Negocio_supplementarySpecification_SupplementarySpecification <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+
+' Composition and artifact dependency relationships
+OperationContract "1" *-- "1" CommonArtifactMetadata : metadata
+OperationContract "1" *-- "0..1" CommonValidationChecklist : validationChecklist
+OperationContract "1" *-- "0..*" ContractEntry : contracts
+ContractEntry "1" *-- "1" OperationSpecification : operation
+ContractEntry "1" *-- "0..*" Precondition : preconditions
+ContractEntry "1" *-- "1..*" Postcondition : postconditions
+ContractEntry "1" *-- "0..*" CommonTraceReference : crossReferences
+OperationContract ..> Ref_Negocio_useCase_UseCase
+OperationContract ..> Ref_Negocio_ssd_SSD
+OperationContract ..> Ref_Negocio_domainInvariants_DomainInvariants
+OperationContract ..> Ref_Negocio_domainRules_DomainRules
+OperationContract ..> Ref_Negocio_supplementarySpecification_SupplementarySpecification
+OperationContract ..> Ref_Negocio_iterationPlan_IterationPlan
+OperationContract ..> OperationContract
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

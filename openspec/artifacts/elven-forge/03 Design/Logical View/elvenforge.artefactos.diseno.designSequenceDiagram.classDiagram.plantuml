@@ -1,0 +1,51 @@
+@startuml elvenforge.artefactos.diseno.designSequenceDiagram.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.diseno.designSequenceDiagram" {
+    class DesignSequenceDiagram {
+      - title: String
+      - diagramSource: String
+    }
+    class SequenceParticipant {
+      - alias: String
+      - label: String
+      - packageName: String
+    }
+    class SequenceMessage {
+      - order: int
+      - source: String
+      - target: String
+      - name: String
+      - kind: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.diseno.classDiagram.ClassDiagram" as Ref_Diseno_classDiagram_ClassDiagram <<crossref>>
+class "elvenforge.artefactos.negocio.domainInvariants.DomainInvariants" as Ref_Negocio_domainInvariants_DomainInvariants <<crossref>>
+class "elvenforge.artefactos.negocio.domainModel.DomainModel" as Ref_Negocio_domainModel_DomainModel <<crossref>>
+class "elvenforge.artefactos.negocio.operationContract.OperationContract" as Ref_Negocio_operationContract_OperationContract <<crossref>>
+class "elvenforge.artefactos.negocio.ssd.SSD" as Ref_Negocio_ssd_SSD <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+
+' Composition and artifact dependency relationships
+DesignSequenceDiagram "1" *-- "1" CommonArtifactMetadata : metadata
+DesignSequenceDiagram "1" *-- "0..*" SequenceParticipant : participants
+DesignSequenceDiagram "1" *-- "0..*" SequenceMessage : messages
+DesignSequenceDiagram ..> Ref_Diseno_classDiagram_ClassDiagram
+DesignSequenceDiagram ..> Ref_Negocio_ssd_SSD
+DesignSequenceDiagram ..> Ref_Negocio_operationContract_OperationContract
+DesignSequenceDiagram ..> Ref_Negocio_useCase_UseCase
+DesignSequenceDiagram ..> Ref_Negocio_domainModel_DomainModel
+DesignSequenceDiagram ..> Ref_Negocio_domainInvariants_DomainInvariants
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

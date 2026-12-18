@@ -1,0 +1,61 @@
+@startuml elvenforge.artefactos.diseno.designDecisions.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.diseno.designDecisions" {
+    class DesignDecisions
+    class DesignDecisionEntry {
+      - id: String
+      - title: String
+      - decision: String
+      - rationale: String
+      - consequences: String
+      - rejectedAlternatives: String
+      - iteration: String
+      - status: String
+      - supersededBy: String
+      - architectureDecisionRefs: String
+    }
+    class DecisionLineage {
+      - note: String
+    }
+    class ArchitectureToDesignMapping {
+      - architectureDecision: String
+      - designDecision: String
+      - mapping: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.RevisionHistory" as CommonRevisionHistory <<crossref>>
+class "elvenforge.artefactos.common.ValidationChecklist" as CommonValidationChecklist <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.diseno.swArchitectureDocument.SWArchitectureDocument" as Ref_Diseno_swArchitectureDocument_SWArchitectureDocument <<crossref>>
+class "elvenforge.artefactos.negocio.architecturalAnalysis.ArchitecturalAnalysis" as Ref_Negocio_architecturalAnalysis_ArchitecturalAnalysis <<crossref>>
+class "elvenforge.artefactos.negocio.architecturalDecisions.ArchitecturalDecisions" as Ref_Negocio_architecturalDecisions_ArchitecturalDecisions <<crossref>>
+class "elvenforge.artefactos.negocio.domainInvariants.DomainInvariants" as Ref_Negocio_domainInvariants_DomainInvariants <<crossref>>
+class "elvenforge.artefactos.negocio.domainRules.DomainRules" as Ref_Negocio_domainRules_DomainRules <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+
+' Composition and artifact dependency relationships
+DesignDecisions "1" *-- "1" CommonArtifactMetadata : metadata
+DesignDecisions "1" *-- "0..1" CommonRevisionHistory : revisionHistory
+DesignDecisions "1" *-- "0..1" CommonValidationChecklist : validationChecklist
+DesignDecisions "1" *-- "0..*" DesignDecisionEntry : decisions
+DesignDecisions "1" *-- "0..1" DecisionLineage : lineage
+DesignDecisions "1" *-- "0..*" ArchitectureToDesignMapping : architectureToDesignMapping
+DesignDecisions ..> Ref_Diseno_swArchitectureDocument_SWArchitectureDocument
+DesignDecisions ..> Ref_Negocio_architecturalAnalysis_ArchitecturalAnalysis
+DesignDecisions ..> Ref_Negocio_architecturalDecisions_ArchitecturalDecisions
+DesignDecisions ..> Ref_Negocio_useCase_UseCase
+DesignDecisions ..> Ref_Negocio_domainInvariants_DomainInvariants
+DesignDecisions ..> Ref_Negocio_domainRules_DomainRules
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

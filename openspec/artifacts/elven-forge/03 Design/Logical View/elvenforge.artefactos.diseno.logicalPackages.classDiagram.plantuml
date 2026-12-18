@@ -1,0 +1,61 @@
+@startuml elvenforge.artefactos.diseno.logicalPackages.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.diseno.logicalPackages" {
+    class LogicalPackages {
+      - iteration: String
+      - scope: String
+    }
+    class PackageCatalogEntry {
+      - name: String
+      - layer: String
+      - responsibility: String
+      - change: String
+    }
+    class DependencyRule {
+      - source: String
+      - target: String
+      - allowed: boolean
+      - rationale: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.SourceReference" as CommonSourceReference <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.diseno.classDiagram.ClassDiagram" as Ref_Diseno_classDiagram_ClassDiagram <<crossref>>
+class "elvenforge.artefactos.diseno.designDecisions.DesignDecisions" as Ref_Diseno_designDecisions_DesignDecisions <<crossref>>
+class "elvenforge.artefactos.diseno.packageDiagram.PackageDiagram" as Ref_Diseno_packageDiagram_PackageDiagram <<crossref>>
+class "elvenforge.artefactos.diseno.useCaseRealization.UseCaseRealization" as Ref_Diseno_useCaseRealization_UseCaseRealization <<crossref>>
+class "elvenforge.artefactos.negocio.architecturalAnalysis.ArchitecturalAnalysis" as Ref_Negocio_architecturalAnalysis_ArchitecturalAnalysis <<crossref>>
+class "elvenforge.artefactos.negocio.architecturalDecisions.ArchitecturalDecisions" as Ref_Negocio_architecturalDecisions_ArchitecturalDecisions <<crossref>>
+class "elvenforge.artefactos.negocio.domainModel.DomainModel" as Ref_Negocio_domainModel_DomainModel <<crossref>>
+class "elvenforge.artefactos.negocio.operationContract.OperationContract" as Ref_Negocio_operationContract_OperationContract <<crossref>>
+class "elvenforge.artefactos.negocio.ssd.SSD" as Ref_Negocio_ssd_SSD <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+
+' Composition and artifact dependency relationships
+LogicalPackages "1" *-- "1" CommonArtifactMetadata : metadata
+LogicalPackages "1" *-- "0..*" CommonSourceReference : sources
+LogicalPackages "1" *-- "0..*" PackageCatalogEntry : packageCatalog
+LogicalPackages "1" *-- "0..*" DependencyRule : dependencyRules
+LogicalPackages ..> Ref_Diseno_designDecisions_DesignDecisions
+LogicalPackages ..> Ref_Diseno_useCaseRealization_UseCaseRealization
+LogicalPackages ..> Ref_Diseno_classDiagram_ClassDiagram
+LogicalPackages ..> Ref_Diseno_packageDiagram_PackageDiagram
+LogicalPackages ..> Ref_Negocio_domainModel_DomainModel
+LogicalPackages ..> Ref_Negocio_useCase_UseCase
+LogicalPackages ..> Ref_Negocio_ssd_SSD
+LogicalPackages ..> Ref_Negocio_operationContract_OperationContract
+LogicalPackages ..> Ref_Negocio_architecturalAnalysis_ArchitecturalAnalysis
+LogicalPackages ..> Ref_Negocio_architecturalDecisions_ArchitecturalDecisions
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

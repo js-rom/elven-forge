@@ -1,0 +1,63 @@
+@startuml elvenforge.artefactos.negocio.architecturalDecisions.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.negocio.architecturalDecisions" {
+    class ArchitecturalDecisions
+    class ArchitecturalDecisionEntry {
+      - id: String
+      - decision: String
+      - rationale: String
+      - tradeoffs: String
+      - rejectedAlternatives: String
+      - iteration: String
+      - status: String
+      - supersededBy: String
+      - references: String
+    }
+    class VariationPoint {
+      - id: String
+      - description: String
+      - status: String
+    }
+    class EvolutionPoint {
+      - id: String
+      - description: String
+      - status: String
+    }
+    class DecisionLineage {
+      - note: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.RevisionHistory" as CommonRevisionHistory <<crossref>>
+class "elvenforge.artefactos.common.ValidationChecklist" as CommonValidationChecklist <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.negocio.architecturalAnalysis.ArchitecturalAnalysis" as Ref_Negocio_architecturalAnalysis_ArchitecturalAnalysis <<crossref>>
+class "elvenforge.artefactos.negocio.domainInvariants.DomainInvariants" as Ref_Negocio_domainInvariants_DomainInvariants <<crossref>>
+class "elvenforge.artefactos.negocio.domainRules.DomainRules" as Ref_Negocio_domainRules_DomainRules <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+
+' Composition and artifact dependency relationships
+ArchitecturalDecisions "1" *-- "1" CommonArtifactMetadata : metadata
+ArchitecturalDecisions "1" *-- "0..1" CommonRevisionHistory : revisionHistory
+ArchitecturalDecisions "1" *-- "0..1" CommonValidationChecklist : validationChecklist
+ArchitecturalDecisions "1" *-- "0..*" ArchitecturalDecisionEntry : decisions
+ArchitecturalDecisions "1" *-- "0..1" DecisionLineage : lineage
+ArchitecturalDecisions "1" *-- "0..*" VariationPoint : variationPoints
+ArchitecturalDecisions "1" *-- "0..*" EvolutionPoint : evolutionPoints
+ArchitecturalDecisions ..> Ref_Negocio_architecturalAnalysis_ArchitecturalAnalysis
+ArchitecturalDecisions ..> Ref_Negocio_useCase_UseCase
+ArchitecturalDecisions ..> Ref_Negocio_domainInvariants_DomainInvariants
+ArchitecturalDecisions ..> Ref_Negocio_domainRules_DomainRules
+ArchitecturalDecisions ..> ArchitecturalDecisions
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

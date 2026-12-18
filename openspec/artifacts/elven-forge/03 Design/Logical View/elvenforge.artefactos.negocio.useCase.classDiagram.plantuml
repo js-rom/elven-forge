@@ -1,0 +1,62 @@
+@startuml elvenforge.artefactos.negocio.useCase.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.negocio.useCase" {
+    class UseCase {
+      - title: String
+      - goal: String
+      - scope: String
+      - level: String
+      - primaryActor: String
+      - preconditions: String
+      - successGuarantee: String
+      - frequency: String
+      - miscellaneous: String
+    }
+    class StakeholderInterest {
+      - stakeholder: String
+      - interest: String
+    }
+    class ScenarioStep {
+      - order: int
+      - actorAction: String
+      - systemResponse: String
+    }
+    class ExtensionFlow {
+      - condition: String
+      - steps: String
+    }
+    class SpecialRequirement {
+      - statement: String
+      - category: String
+    }
+    class TechnologyVariation {
+      - statement: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.negocio.domainInvariants.DomainInvariants" as Ref_Negocio_domainInvariants_DomainInvariants <<crossref>>
+class "elvenforge.artefactos.negocio.domainRules.DomainRules" as Ref_Negocio_domainRules_DomainRules <<crossref>>
+
+' Composition and artifact dependency relationships
+UseCase "1" *-- "1" CommonArtifactMetadata : metadata
+UseCase "1" *-- "0..*" StakeholderInterest : stakeholders
+UseCase "1" *-- "1..*" ScenarioStep : mainSuccessScenario
+UseCase "1" *-- "0..*" ExtensionFlow : extensions
+UseCase "1" *-- "0..*" SpecialRequirement : specialRequirements
+UseCase "1" *-- "0..*" TechnologyVariation : technologyAndDataVariations
+UseCase ..> UseCase
+UseCase ..> Ref_Negocio_domainInvariants_DomainInvariants
+UseCase ..> Ref_Negocio_domainRules_DomainRules
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

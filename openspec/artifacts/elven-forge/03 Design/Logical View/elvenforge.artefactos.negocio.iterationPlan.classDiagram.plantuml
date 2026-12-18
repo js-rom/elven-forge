@@ -1,0 +1,82 @@
+@startuml elvenforge.artefactos.negocio.iterationPlan.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.negocio.iterationPlan" {
+    class IterationPlan {
+      - timeBox: String
+      - capacityCheck: String
+      - historyTracking: String
+      - calibration: String
+    }
+    class IterationContext {
+      - iteration: String
+      - phase: String
+      - goal: String
+      - startDate: String
+      - endDate: String
+    }
+    class TeamAvailability {
+      - member: String
+      - role: String
+      - availableHours: int
+      - notes: String
+    }
+    class WorkItem {
+      - taskId: String
+      - area: String
+      - title: String
+      - scopeId: String
+      - estimateHours: Double
+      - owner: String
+      - status: String
+    }
+    class QualityTarget {
+      - qualityArea: String
+      - target: String
+      - policy: String
+    }
+    class RiskDependency {
+      - description: String
+      - kind: String
+      - level: String
+      - mitigation: String
+    }
+    class ExitCriterion {
+      - criterion: String
+      - status: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.RevisionHistory" as CommonRevisionHistory <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.negocio.domainInvariants.DomainInvariants" as Ref_Negocio_domainInvariants_DomainInvariants <<crossref>>
+class "elvenforge.artefactos.negocio.domainRules.DomainRules" as Ref_Negocio_domainRules_DomainRules <<crossref>>
+class "elvenforge.artefactos.negocio.requirementsRanking.RequirementsRanking" as Ref_Negocio_requirementsRanking_RequirementsRanking <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+class "elvenforge.artefactos.negocio.useCaseModel.UseCaseModel" as Ref_Negocio_useCaseModel_UseCaseModel <<crossref>>
+
+' Composition and artifact dependency relationships
+IterationPlan "1" *-- "1" CommonArtifactMetadata : metadata
+IterationPlan "1" *-- "0..1" CommonRevisionHistory : revisionHistory
+IterationPlan "1" *-- "1" IterationContext : context
+IterationPlan "1" *-- "0..*" TeamAvailability : team
+IterationPlan "1" *-- "0..*" WorkItem : selectedWork
+IterationPlan "1" *-- "0..*" QualityTarget : qualityTargets
+IterationPlan "1" *-- "0..*" RiskDependency : risks
+IterationPlan "1" *-- "0..*" ExitCriterion : exitCriteria
+IterationPlan ..> Ref_Negocio_requirementsRanking_RequirementsRanking
+IterationPlan ..> Ref_Negocio_useCaseModel_UseCaseModel
+IterationPlan ..> Ref_Negocio_useCase_UseCase
+IterationPlan ..> Ref_Negocio_domainInvariants_DomainInvariants
+IterationPlan ..> Ref_Negocio_domainRules_DomainRules
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

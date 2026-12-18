@@ -1,0 +1,47 @@
+@startuml elvenforge.artefactos.negocio.domainSemantics.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.negocio.domainSemantics" {
+    class DomainSemantics {
+      - purpose: String
+    }
+    class SemanticSection {
+      - title: String
+      - statements: String
+    }
+    class RelatedInvariantGroup {
+      - section: String
+      - invariants: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.RevisionHistory" as CommonRevisionHistory <<crossref>>
+class "elvenforge.artefactos.common.ValidationChecklist" as CommonValidationChecklist <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.negocio.domainInvariants.DomainInvariants" as Ref_Negocio_domainInvariants_DomainInvariants <<crossref>>
+class "elvenforge.artefactos.negocio.domainModel.DomainModel" as Ref_Negocio_domainModel_DomainModel <<crossref>>
+class "elvenforge.artefactos.negocio.glossary.Glossary" as Ref_Negocio_glossary_Glossary <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+
+' Composition and artifact dependency relationships
+DomainSemantics "1" *-- "1" CommonArtifactMetadata : metadata
+DomainSemantics "1" *-- "0..1" CommonRevisionHistory : revisionHistory
+DomainSemantics "1" *-- "0..1" CommonValidationChecklist : validationChecklist
+DomainSemantics "1" *-- "0..*" SemanticSection : semantics
+DomainSemantics "1" *-- "0..*" RelatedInvariantGroup : relatedInvariants
+DomainSemantics ..> DomainSemantics
+DomainSemantics ..> Ref_Negocio_useCase_UseCase
+DomainSemantics ..> Ref_Negocio_domainInvariants_DomainInvariants
+DomainSemantics ..> Ref_Negocio_domainModel_DomainModel
+DomainSemantics ..> Ref_Negocio_glossary_Glossary
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

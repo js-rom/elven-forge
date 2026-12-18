@@ -1,0 +1,47 @@
+@startuml elvenforge.artefactos.negocio.ssd.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.negocio.ssd" {
+    class SSD {
+      - title: String
+      - useCaseId: String
+    }
+    class SsdScenario {
+      - scenarioNumber: String
+      - name: String
+      - diagramSource: String
+      - steps: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.TraceReference" as CommonTraceReference <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.negocio.domainInvariants.DomainInvariants" as Ref_Negocio_domainInvariants_DomainInvariants <<crossref>>
+class "elvenforge.artefactos.negocio.domainModel.DomainModel" as Ref_Negocio_domainModel_DomainModel <<crossref>>
+class "elvenforge.artefactos.negocio.domainRules.DomainRules" as Ref_Negocio_domainRules_DomainRules <<crossref>>
+class "elvenforge.artefactos.negocio.iterationPlan.IterationPlan" as Ref_Negocio_iterationPlan_IterationPlan <<crossref>>
+class "elvenforge.artefactos.negocio.supplementarySpecification.SupplementarySpecification" as Ref_Negocio_supplementarySpecification_SupplementarySpecification <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+
+' Composition and artifact dependency relationships
+SSD "1" *-- "1" CommonArtifactMetadata : metadata
+SSD "1" *-- "1..*" SsdScenario : scenarios
+SsdScenario "1" *-- "0..*" CommonTraceReference : traceability
+SSD ..> Ref_Negocio_useCase_UseCase
+SSD ..> Ref_Negocio_domainModel_DomainModel
+SSD ..> Ref_Negocio_domainInvariants_DomainInvariants
+SSD ..> Ref_Negocio_domainRules_DomainRules
+SSD ..> Ref_Negocio_supplementarySpecification_SupplementarySpecification
+SSD ..> Ref_Negocio_iterationPlan_IterationPlan
+SSD ..> SSD
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

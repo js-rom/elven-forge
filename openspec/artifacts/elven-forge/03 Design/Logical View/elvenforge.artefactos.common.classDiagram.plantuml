@@ -1,0 +1,52 @@
+@startuml elvenforge.artefactos.common.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.common" {
+
+  class ArtifactMetadata {
+    - artifactId: String
+    - title: String
+    - path: String
+    - format: String
+    - iteration: String
+    - discipline: String
+    - status: String
+  }
+
+  class RevisionHistory {
+    - entryCount: int
+  }
+
+  class RevisionEntry {
+    - version: String
+    - date: String
+    - description: String
+    - author: String
+  }
+
+  class ValidationChecklist {
+    - itemCount: int
+  }
+
+  class ChecklistItem {
+    - statement: String
+    - checked: boolean
+  }
+
+  class TraceReference {
+    - relation: String
+    - source: String
+    - target: String
+    - rationale: String
+  }
+
+  class SourceReference {
+    - label: String
+    - path: String
+    - status: String
+  }
+}
+
+RevisionHistory "1" *-- "0..*" RevisionEntry : entries
+ValidationChecklist "1" *-- "0..*" ChecklistItem : items
+@enduml

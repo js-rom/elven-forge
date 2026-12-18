@@ -1,0 +1,54 @@
+@startuml elvenforge.artefactos.negocio.vision.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.negocio.vision" {
+    class Vision {
+      - introduction: String
+      - summaryOfBenefits: String
+    }
+    class Positioning {
+      - businessOpportunity: String
+      - problemStatement: String
+      - productPositionStatement: String
+      - alternativesAndCompetition: String
+    }
+    class StakeholderDescription {
+      - name: String
+      - kind: String
+      - demographics: String
+      - goals: String
+      - environment: String
+    }
+    class ProductOverview {
+      - perspective: String
+      - benefits: String
+    }
+    class FeatureSummary {
+      - name: String
+      - description: String
+    }
+    class VisionConstraint {
+      - statement: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.RevisionHistory" as CommonRevisionHistory <<crossref>>
+
+' Composition and artifact dependency relationships
+Vision "1" *-- "1" CommonArtifactMetadata : metadata
+Vision "1" *-- "0..1" CommonRevisionHistory : revisionHistory
+Vision "1" *-- "1" Positioning : positioning
+Vision "1" *-- "0..*" StakeholderDescription : stakeholders
+Vision "1" *-- "1" ProductOverview : productOverview
+Vision "1" *-- "0..*" FeatureSummary : features
+Vision "1" *-- "0..*" VisionConstraint : constraints
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

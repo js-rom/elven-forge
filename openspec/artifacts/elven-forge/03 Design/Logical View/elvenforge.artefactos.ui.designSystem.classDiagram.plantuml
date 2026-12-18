@@ -1,0 +1,78 @@
+@startuml elvenforge.artefactos.ui.designSystem.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.ui.designSystem" {
+    class DesignSystem {
+      - name: String
+      - asset: String
+      - version: String
+      - revision: String
+      - displayName: String
+      - styleGuidelines: String
+    }
+    class ThemeDefinition {
+      - mode: String
+      - description: String
+    }
+    class DesignToken {
+      - name: String
+      - category: String
+      - value: String
+      - aliasOf: String
+    }
+    class LayoutPattern {
+      - name: String
+      - description: String
+      - regions: String
+    }
+    class ComponentRule {
+      - component: String
+      - variants: String
+      - states: String
+      - tokenRules: String
+      - accessibility: String
+    }
+    class ViewRule {
+      - view: String
+      - layout: String
+      - regions: String
+      - constraints: String
+    }
+    class ResponsiveRule {
+      - breakpoint: String
+      - behavior: String
+    }
+    class AccessibilityRule {
+      - rule: String
+      - requirement: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.RevisionHistory" as CommonRevisionHistory <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.negocio.supplementarySpecification.SupplementarySpecification" as Ref_Negocio_supplementarySpecification_SupplementarySpecification <<crossref>>
+class "elvenforge.artefactos.negocio.vision.Vision" as Ref_Negocio_vision_Vision <<crossref>>
+
+' Composition and artifact dependency relationships
+DesignSystem "1" *-- "1" CommonArtifactMetadata : metadata
+DesignSystem "1" *-- "0..1" CommonRevisionHistory : revisionHistory
+DesignSystem "1" *-- "0..1" ThemeDefinition : theme
+DesignSystem "1" *-- "0..*" DesignToken : tokens
+DesignSystem "1" *-- "0..*" LayoutPattern : layoutPatterns
+DesignSystem "1" *-- "0..*" ComponentRule : componentRules
+DesignSystem "1" *-- "0..*" ViewRule : viewRules
+DesignSystem "1" *-- "0..*" ResponsiveRule : responsiveRules
+DesignSystem "1" *-- "0..*" AccessibilityRule : accessibilityRules
+DesignSystem ..> Ref_Negocio_vision_Vision
+DesignSystem ..> Ref_Negocio_supplementarySpecification_SupplementarySpecification
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

@@ -1,0 +1,85 @@
+@startuml elvenforge.artefactos.diseno.domainToDesignTransition.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.diseno.domainToDesignTransition" {
+    class DomainToDesignTransition {
+      - iteration: String
+    }
+    class ScenarioQueueEntry {
+      - order: int
+      - useCaseId: String
+      - scenario: String
+      - ssdReference: String
+      - operationContractReference: String
+    }
+    class TransformationRow {
+      - domainElement: String
+      - softwareElement: String
+      - responsibility: String
+      - rationale: String
+    }
+    class ResponsibilityAssignment {
+      - responsibility: String
+      - designElement: String
+      - pattern: String
+    }
+    class PostconditionTraceabilityRow {
+      - scenario: String
+      - postcondition: String
+      - realization: String
+    }
+    class PatternCandidate {
+      - name: String
+      - purpose: String
+      - rationale: String
+    }
+    class TransformationRationale {
+      - topic: String
+      - decision: String
+      - rationale: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.ValidationChecklist" as CommonValidationChecklist <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.diseno.designDecisions.DesignDecisions" as Ref_Diseno_designDecisions_DesignDecisions <<crossref>>
+class "elvenforge.artefactos.diseno.logicalPackages.LogicalPackages" as Ref_Diseno_logicalPackages_LogicalPackages <<crossref>>
+class "elvenforge.artefactos.negocio.architecturalAnalysis.ArchitecturalAnalysis" as Ref_Negocio_architecturalAnalysis_ArchitecturalAnalysis <<crossref>>
+class "elvenforge.artefactos.negocio.architecturalDecisions.ArchitecturalDecisions" as Ref_Negocio_architecturalDecisions_ArchitecturalDecisions <<crossref>>
+class "elvenforge.artefactos.negocio.domainInvariants.DomainInvariants" as Ref_Negocio_domainInvariants_DomainInvariants <<crossref>>
+class "elvenforge.artefactos.negocio.domainModel.DomainModel" as Ref_Negocio_domainModel_DomainModel <<crossref>>
+class "elvenforge.artefactos.negocio.iterationPlan.IterationPlan" as Ref_Negocio_iterationPlan_IterationPlan <<crossref>>
+class "elvenforge.artefactos.negocio.operationContract.OperationContract" as Ref_Negocio_operationContract_OperationContract <<crossref>>
+class "elvenforge.artefactos.negocio.ssd.SSD" as Ref_Negocio_ssd_SSD <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+
+' Composition and artifact dependency relationships
+DomainToDesignTransition "1" *-- "1" CommonArtifactMetadata : metadata
+DomainToDesignTransition "1" *-- "0..1" CommonValidationChecklist : validationChecklist
+DomainToDesignTransition "1" *-- "1..*" ScenarioQueueEntry : scenarioQueue
+DomainToDesignTransition "1" *-- "0..*" TransformationRow : transformationMap
+DomainToDesignTransition "1" *-- "0..*" ResponsibilityAssignment : responsibilityMatrix
+DomainToDesignTransition "1" *-- "0..*" PostconditionTraceabilityRow : postconditionTraceability
+DomainToDesignTransition "1" *-- "0..*" PatternCandidate : patternCandidates
+DomainToDesignTransition "1" *-- "0..*" TransformationRationale : rationale
+DomainToDesignTransition ..> Ref_Diseno_designDecisions_DesignDecisions
+DomainToDesignTransition ..> Ref_Diseno_logicalPackages_LogicalPackages
+DomainToDesignTransition ..> Ref_Negocio_iterationPlan_IterationPlan
+DomainToDesignTransition ..> Ref_Negocio_domainModel_DomainModel
+DomainToDesignTransition ..> Ref_Negocio_domainInvariants_DomainInvariants
+DomainToDesignTransition ..> Ref_Negocio_useCase_UseCase
+DomainToDesignTransition ..> Ref_Negocio_ssd_SSD
+DomainToDesignTransition ..> Ref_Negocio_operationContract_OperationContract
+DomainToDesignTransition ..> Ref_Negocio_architecturalAnalysis_ArchitecturalAnalysis
+DomainToDesignTransition ..> Ref_Negocio_architecturalDecisions_ArchitecturalDecisions
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

@@ -1,0 +1,93 @@
+@startuml elvenforge.artefactos.diseno.useCaseRealization.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.diseno.useCaseRealization" {
+    class UseCaseRealization {
+      - useCaseId: String
+      - goal: String
+    }
+    class ScenarioMappingEntry {
+      - scenario: String
+      - useCaseSteps: String
+      - ssdReference: String
+      - operationContract: String
+      - keyPostconditions: String
+      - supplementaryNotes: String
+      - status: String
+    }
+    class ScenarioRealization {
+      - scenario: String
+      - requirementTraceability: String
+      - designSequenceDiagram: String
+      - designClassDiagramSlice: String
+      - postconditionSatisfaction: String
+      - supplementaryGlossaryAlignment: String
+    }
+    class ConsolidatedDesignClassView {
+      - classDiagramReference: String
+      - notes: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.RevisionHistory" as CommonRevisionHistory <<crossref>>
+class "elvenforge.artefactos.common.SourceReference" as CommonSourceReference <<crossref>>
+class "elvenforge.artefactos.common.TraceReference" as CommonTraceReference <<crossref>>
+class "elvenforge.artefactos.common.ValidationChecklist" as CommonValidationChecklist <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.diseno.classDiagram.ClassDiagram" as Ref_Diseno_classDiagram_ClassDiagram <<crossref>>
+class "elvenforge.artefactos.diseno.classDiagram.ClassNode" as Ref_Diseno_classDiagram_ClassNode <<crossref>>
+class "elvenforge.artefactos.diseno.designSequenceDiagram.DesignSequenceDiagram" as Ref_Diseno_designSequenceDiagram_DesignSequenceDiagram <<crossref>>
+class "elvenforge.artefactos.diseno.domainToDesignTransition.DomainToDesignTransition" as Ref_Diseno_domainToDesignTransition_DomainToDesignTransition <<crossref>>
+class "elvenforge.artefactos.diseno.domainToDesignTransition.PostconditionTraceabilityRow" as Ref_Diseno_domainToDesignTransition_PostconditionTraceabilityRow <<crossref>>
+class "elvenforge.artefactos.diseno.logicalPackages.LogicalPackages" as Ref_Diseno_logicalPackages_LogicalPackages <<crossref>>
+class "elvenforge.artefactos.diseno.packageDiagram.PackageDiagram" as Ref_Diseno_packageDiagram_PackageDiagram <<crossref>>
+class "elvenforge.artefactos.negocio.architecturalDecisions.ArchitecturalDecisions" as Ref_Negocio_architecturalDecisions_ArchitecturalDecisions <<crossref>>
+class "elvenforge.artefactos.negocio.domainInvariants.DomainInvariants" as Ref_Negocio_domainInvariants_DomainInvariants <<crossref>>
+class "elvenforge.artefactos.negocio.domainModel.DomainModel" as Ref_Negocio_domainModel_DomainModel <<crossref>>
+class "elvenforge.artefactos.negocio.glossary.Glossary" as Ref_Negocio_glossary_Glossary <<crossref>>
+class "elvenforge.artefactos.negocio.iterationPlan.IterationPlan" as Ref_Negocio_iterationPlan_IterationPlan <<crossref>>
+class "elvenforge.artefactos.negocio.operationContract.OperationContract" as Ref_Negocio_operationContract_OperationContract <<crossref>>
+class "elvenforge.artefactos.negocio.ssd.SSD" as Ref_Negocio_ssd_SSD <<crossref>>
+class "elvenforge.artefactos.negocio.supplementarySpecification.SupplementarySpecification" as Ref_Negocio_supplementarySpecification_SupplementarySpecification <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+class "elvenforge.artefactos.negocio.useCaseModel.UseCaseModel" as Ref_Negocio_useCaseModel_UseCaseModel <<crossref>>
+
+' Composition and artifact dependency relationships
+UseCaseRealization "1" *-- "1" CommonArtifactMetadata : metadata
+UseCaseRealization "1" *-- "0..1" CommonRevisionHistory : revisionHistory
+UseCaseRealization "1" *-- "0..1" CommonValidationChecklist : validationChecklist
+UseCaseRealization "1" *-- "0..*" CommonSourceReference : inputsAndReferences
+UseCaseRealization "1" *-- "0..*" ScenarioMappingEntry : scenarioMapping
+UseCaseRealization "1" *-- "0..*" ScenarioRealization : scenarioRealizations
+UseCaseRealization "1" *-- "0..1" ConsolidatedDesignClassView : consolidatedDesignClassView
+ScenarioRealization "1" *-- "0..*" CommonTraceReference : requirementTraceability
+ScenarioRealization "1" *-- "0..1" Ref_Diseno_designSequenceDiagram_DesignSequenceDiagram : designSequenceDiagram
+ScenarioRealization "1" *-- "0..*" Ref_Diseno_classDiagram_ClassNode : designClassDiagramSlice
+ScenarioRealization "1" *-- "0..*" Ref_Diseno_domainToDesignTransition_PostconditionTraceabilityRow : postconditionSatisfaction
+UseCaseRealization ..> Ref_Diseno_domainToDesignTransition_DomainToDesignTransition
+UseCaseRealization ..> Ref_Diseno_logicalPackages_LogicalPackages
+UseCaseRealization ..> Ref_Diseno_designSequenceDiagram_DesignSequenceDiagram
+UseCaseRealization ..> Ref_Diseno_classDiagram_ClassDiagram
+UseCaseRealization ..> Ref_Diseno_packageDiagram_PackageDiagram
+UseCaseRealization ..> UseCaseRealization
+UseCaseRealization ..> Ref_Negocio_useCase_UseCase
+UseCaseRealization ..> Ref_Negocio_useCaseModel_UseCaseModel
+UseCaseRealization ..> Ref_Negocio_domainModel_DomainModel
+UseCaseRealization ..> Ref_Negocio_domainInvariants_DomainInvariants
+UseCaseRealization ..> Ref_Negocio_glossary_Glossary
+UseCaseRealization ..> Ref_Negocio_ssd_SSD
+UseCaseRealization ..> Ref_Negocio_operationContract_OperationContract
+UseCaseRealization ..> Ref_Negocio_supplementarySpecification_SupplementarySpecification
+UseCaseRealization ..> Ref_Negocio_architecturalDecisions_ArchitecturalDecisions
+UseCaseRealization ..> Ref_Negocio_iterationPlan_IterationPlan
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

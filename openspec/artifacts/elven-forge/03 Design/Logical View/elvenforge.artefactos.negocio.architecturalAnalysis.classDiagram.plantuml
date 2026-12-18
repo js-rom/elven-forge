@@ -1,0 +1,78 @@
+@startuml elvenforge.artefactos.negocio.architecturalAnalysis.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.negocio.architecturalAnalysis" {
+    class ArchitecturalAnalysis {
+      - scopeAndObjectives: String
+    }
+    class ArchitectureDriver {
+      - id: String
+      - factor: String
+      - measure: String
+      - priority: String
+      - iteration: String
+      - status: String
+    }
+    class PrioritizedDriver {
+      - driverId: String
+      - priority: String
+    }
+    class AnalysisRisk {
+      - description: String
+      - kind: String
+      - impact: String
+    }
+    class UnresolvedIssue {
+      - id: String
+      - description: String
+      - status: String
+    }
+    class IterationIndexEntry {
+      - iteration: String
+      - artifactPath: String
+      - status: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.RevisionHistory" as CommonRevisionHistory <<crossref>>
+class "elvenforge.artefactos.common.SourceReference" as CommonSourceReference <<crossref>>
+class "elvenforge.artefactos.common.ValidationChecklist" as CommonValidationChecklist <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.negocio.architecturalDecisions.ArchitecturalDecisions" as Ref_Negocio_architecturalDecisions_ArchitecturalDecisions <<crossref>>
+class "elvenforge.artefactos.negocio.domainInvariants.DomainInvariants" as Ref_Negocio_domainInvariants_DomainInvariants <<crossref>>
+class "elvenforge.artefactos.negocio.domainModel.DomainModel" as Ref_Negocio_domainModel_DomainModel <<crossref>>
+class "elvenforge.artefactos.negocio.domainSemantics.DomainSemantics" as Ref_Negocio_domainSemantics_DomainSemantics <<crossref>>
+class "elvenforge.artefactos.negocio.supplementarySpecification.SupplementarySpecification" as Ref_Negocio_supplementarySpecification_SupplementarySpecification <<crossref>>
+class "elvenforge.artefactos.negocio.technicalMemo.TechnicalMemo" as Ref_Negocio_technicalMemo_TechnicalMemo <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+class "elvenforge.artefactos.negocio.vision.Vision" as Ref_Negocio_vision_Vision <<crossref>>
+
+' Composition and artifact dependency relationships
+ArchitecturalAnalysis "1" *-- "1" CommonArtifactMetadata : metadata
+ArchitecturalAnalysis "1" *-- "0..1" CommonRevisionHistory : revisionHistory
+ArchitecturalAnalysis "1" *-- "0..1" CommonValidationChecklist : validationChecklist
+ArchitecturalAnalysis "1" *-- "0..*" CommonSourceReference : references
+ArchitecturalAnalysis "1" *-- "0..*" ArchitectureDriver : drivers
+ArchitecturalAnalysis "1" *-- "0..*" PrioritizedDriver : prioritizedDrivers
+ArchitecturalAnalysis "1" *-- "0..*" AnalysisRisk : risks
+ArchitecturalAnalysis "1" *-- "0..*" UnresolvedIssue : unresolvedIssues
+ArchitecturalAnalysis "1" *-- "0..*" IterationIndexEntry : iterationIndex
+ArchitecturalAnalysis ..> Ref_Negocio_vision_Vision
+ArchitecturalAnalysis ..> Ref_Negocio_useCase_UseCase
+ArchitecturalAnalysis ..> Ref_Negocio_supplementarySpecification_SupplementarySpecification
+ArchitecturalAnalysis ..> Ref_Negocio_domainModel_DomainModel
+ArchitecturalAnalysis ..> Ref_Negocio_domainSemantics_DomainSemantics
+ArchitecturalAnalysis ..> Ref_Negocio_domainInvariants_DomainInvariants
+ArchitecturalAnalysis ..> Ref_Negocio_architecturalDecisions_ArchitecturalDecisions
+ArchitecturalAnalysis ..> Ref_Negocio_technicalMemo_TechnicalMemo
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

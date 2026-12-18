@@ -1,0 +1,60 @@
+@startuml elvenforge.artefactos.negocio.domainModel.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.negocio.domainModel" {
+    class DomainModel {
+      - modelingGoal: String
+    }
+    class GeneralModel {
+      - diagramSource: String
+      - summary: String
+    }
+    class WorkflowStep {
+      - order: int
+      - description: String
+    }
+    class SubdomainDiagram {
+      - subdomainName: String
+      - diagramSource: String
+    }
+    class TraceToUseCase {
+      - useCaseId: String
+      - conceptList: String
+      - invariants: String
+      - semantics: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.RevisionHistory" as CommonRevisionHistory <<crossref>>
+class "elvenforge.artefactos.common.SourceReference" as CommonSourceReference <<crossref>>
+class "elvenforge.artefactos.common.ValidationChecklist" as CommonValidationChecklist <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.negocio.domainInvariants.DomainInvariants" as Ref_Negocio_domainInvariants_DomainInvariants <<crossref>>
+class "elvenforge.artefactos.negocio.domainSemantics.DomainSemantics" as Ref_Negocio_domainSemantics_DomainSemantics <<crossref>>
+class "elvenforge.artefactos.negocio.iterationPlan.IterationPlan" as Ref_Negocio_iterationPlan_IterationPlan <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+
+' Composition and artifact dependency relationships
+DomainModel "1" *-- "1" CommonArtifactMetadata : metadata
+DomainModel "1" *-- "0..1" CommonRevisionHistory : revisionHistory
+DomainModel "1" *-- "0..1" CommonValidationChecklist : validationChecklist
+DomainModel "1" *-- "0..*" CommonSourceReference : relatedArtifacts
+DomainModel "1" *-- "1" GeneralModel : generalModel
+DomainModel "1" *-- "0..*" WorkflowStep : workflowTrace
+DomainModel "1" *-- "0..*" SubdomainDiagram : subdomainDiagrams
+DomainModel "1" *-- "0..*" TraceToUseCase : traceToUseCases
+DomainModel ..> Ref_Negocio_domainSemantics_DomainSemantics
+DomainModel ..> Ref_Negocio_domainInvariants_DomainInvariants
+DomainModel ..> Ref_Negocio_iterationPlan_IterationPlan
+DomainModel ..> Ref_Negocio_useCase_UseCase
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

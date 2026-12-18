@@ -1,0 +1,64 @@
+@startuml elvenforge.artefactos.negocio.technicalMemo.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.negocio.technicalMemo" {
+    class TechnicalMemo {
+      - issue: String
+      - solutionSummary: String
+      - solution: String
+      - motivation: String
+    }
+    class FurpsFactor {
+      - name: String
+      - value: String
+    }
+    class Alternative {
+      - description: String
+      - rejectedReason: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.RevisionHistory" as CommonRevisionHistory <<crossref>>
+class "elvenforge.artefactos.common.SourceReference" as CommonSourceReference <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.negocio.architecturalAnalysis.ArchitecturalAnalysis" as Ref_Negocio_architecturalAnalysis_ArchitecturalAnalysis <<crossref>>
+class "elvenforge.artefactos.negocio.architecturalAnalysis.UnresolvedIssue" as Ref_Negocio_architecturalAnalysis_UnresolvedIssue <<crossref>>
+class "elvenforge.artefactos.negocio.architecturalDecisions.ArchitecturalDecisions" as Ref_Negocio_architecturalDecisions_ArchitecturalDecisions <<crossref>>
+class "elvenforge.artefactos.negocio.domainInvariants.DomainInvariants" as Ref_Negocio_domainInvariants_DomainInvariants <<crossref>>
+class "elvenforge.artefactos.negocio.domainModel.DomainModel" as Ref_Negocio_domainModel_DomainModel <<crossref>>
+class "elvenforge.artefactos.negocio.domainRules.DomainRules" as Ref_Negocio_domainRules_DomainRules <<crossref>>
+class "elvenforge.artefactos.negocio.domainSemantics.DomainSemantics" as Ref_Negocio_domainSemantics_DomainSemantics <<crossref>>
+class "elvenforge.artefactos.negocio.operationContract.OperationContract" as Ref_Negocio_operationContract_OperationContract <<crossref>>
+class "elvenforge.artefactos.negocio.supplementarySpecification.SupplementarySpecification" as Ref_Negocio_supplementarySpecification_SupplementarySpecification <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+class "elvenforge.artefactos.ui.uiTechnologyMapping.UITechnologyMapping" as Ref_UI_uiTechnologyMapping_UITechnologyMapping <<crossref>>
+
+' Composition and artifact dependency relationships
+TechnicalMemo "1" *-- "1" CommonArtifactMetadata : metadata
+TechnicalMemo "1" *-- "0..1" CommonRevisionHistory : revisionHistory
+TechnicalMemo "1" *-- "0..*" CommonSourceReference : references
+TechnicalMemo "1" *-- "0..*" FurpsFactor : factors
+TechnicalMemo "1" *-- "0..*" Alternative : alternatives
+TechnicalMemo "1" *-- "0..*" Ref_Negocio_architecturalAnalysis_UnresolvedIssue : unresolvedIssues
+TechnicalMemo ..> Ref_Negocio_architecturalAnalysis_ArchitecturalAnalysis
+TechnicalMemo ..> Ref_Negocio_architecturalDecisions_ArchitecturalDecisions
+TechnicalMemo ..> Ref_Negocio_domainModel_DomainModel
+TechnicalMemo ..> Ref_Negocio_domainSemantics_DomainSemantics
+TechnicalMemo ..> Ref_Negocio_domainInvariants_DomainInvariants
+TechnicalMemo ..> Ref_Negocio_domainRules_DomainRules
+TechnicalMemo ..> Ref_Negocio_useCase_UseCase
+TechnicalMemo ..> Ref_Negocio_operationContract_OperationContract
+TechnicalMemo ..> Ref_Negocio_supplementarySpecification_SupplementarySpecification
+TechnicalMemo ..> TechnicalMemo
+TechnicalMemo ..> Ref_UI_uiTechnologyMapping_UITechnologyMapping
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

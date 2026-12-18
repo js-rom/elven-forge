@@ -1,0 +1,123 @@
+@startuml elvenforge.artefactos.diseno.swArchitectureDocument.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.diseno.swArchitectureDocument" {
+    class SWArchitectureDocument {
+      - iteration: String
+    }
+    class ScopeAndDrivers {
+      - scope: String
+      - keyDrivers: String
+    }
+    class SignificantDecision {
+      - id: String
+      - rationale: String
+    }
+    class ArchitectureOverview {
+      - processingElements: String
+      - dataElements: String
+      - connectors: String
+    }
+    class ViewSection {
+      - viewName: String
+      - content: String
+    }
+    class StylePatternDecision {
+      - style: String
+      - patterns: String
+      - rationale: String
+    }
+    class MvcPresentationArchitecture {
+      - model: String
+      - view: String
+      - controller: String
+    }
+    class PackagePrinciple {
+      - principle: String
+      - rule: String
+    }
+    class QualityScenario {
+      - id: String
+      - stimulus: String
+      - response: String
+      - measure: String
+    }
+    class RiskTradeoff {
+      - description: String
+      - tradeoff: String
+      - mitigation: String
+    }
+    class ValidationEvolutionPlan {
+      - validation: String
+      - evolution: String
+    }
+    class TraceabilityMatrixRow {
+      - driverOrScenario: String
+      - view: String
+      - decision: String
+      - artifact: String
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.RevisionHistory" as CommonRevisionHistory <<crossref>>
+class "elvenforge.artefactos.common.SourceReference" as CommonSourceReference <<crossref>>
+class "elvenforge.artefactos.common.ValidationChecklist" as CommonValidationChecklist <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.diseno.architectureDelta.ArchitectureDelta" as Ref_Diseno_architectureDelta_ArchitectureDelta <<crossref>>
+class "elvenforge.artefactos.diseno.dataModel.DataModel" as Ref_Diseno_dataModel_DataModel <<crossref>>
+class "elvenforge.artefactos.diseno.designDecisions.DesignDecisions" as Ref_Diseno_designDecisions_DesignDecisions <<crossref>>
+class "elvenforge.artefactos.diseno.jpaMapping.JPAMapping" as Ref_Diseno_jpaMapping_JPAMapping <<crossref>>
+class "elvenforge.artefactos.diseno.logicalPackages.LogicalPackages" as Ref_Diseno_logicalPackages_LogicalPackages <<crossref>>
+class "elvenforge.artefactos.diseno.packageDiagram.PackageDiagram" as Ref_Diseno_packageDiagram_PackageDiagram <<crossref>>
+class "elvenforge.artefactos.diseno.processView.ProcessView" as Ref_Diseno_processView_ProcessView <<crossref>>
+class "elvenforge.artefactos.diseno.useCaseRealization.UseCaseRealization" as Ref_Diseno_useCaseRealization_UseCaseRealization <<crossref>>
+class "elvenforge.artefactos.negocio.architecturalAnalysis.ArchitecturalAnalysis" as Ref_Negocio_architecturalAnalysis_ArchitecturalAnalysis <<crossref>>
+class "elvenforge.artefactos.negocio.architecturalDecisions.ArchitecturalDecisions" as Ref_Negocio_architecturalDecisions_ArchitecturalDecisions <<crossref>>
+class "elvenforge.artefactos.negocio.domainInvariants.DomainInvariants" as Ref_Negocio_domainInvariants_DomainInvariants <<crossref>>
+class "elvenforge.artefactos.negocio.domainModel.DomainModel" as Ref_Negocio_domainModel_DomainModel <<crossref>>
+class "elvenforge.artefactos.negocio.domainSemantics.DomainSemantics" as Ref_Negocio_domainSemantics_DomainSemantics <<crossref>>
+class "elvenforge.artefactos.negocio.technicalMemo.TechnicalMemo" as Ref_Negocio_technicalMemo_TechnicalMemo <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+
+' Composition and artifact dependency relationships
+SWArchitectureDocument "1" *-- "1" CommonArtifactMetadata : metadata
+SWArchitectureDocument "1" *-- "0..1" CommonRevisionHistory : revisionHistory
+SWArchitectureDocument "1" *-- "0..1" CommonValidationChecklist : validationChecklist
+SWArchitectureDocument "1" *-- "0..*" CommonSourceReference : sources
+SWArchitectureDocument "1" *-- "1" ScopeAndDrivers : scopeAndDrivers
+SWArchitectureDocument "1" *-- "0..*" SignificantDecision : decisions
+SWArchitectureDocument "1" *-- "1" ArchitectureOverview : architectureOverview
+SWArchitectureDocument "1" *-- "0..*" ViewSection : views
+SWArchitectureDocument "1" *-- "0..*" StylePatternDecision : styleAndPatterns
+SWArchitectureDocument "1" *-- "0..1" MvcPresentationArchitecture : mvcAndPresentation
+SWArchitectureDocument "1" *-- "0..*" PackagePrinciple : packagePrinciples
+SWArchitectureDocument "1" *-- "0..*" QualityScenario : qualityScenarios
+SWArchitectureDocument "1" *-- "0..*" RiskTradeoff : risksAndTradeoffs
+SWArchitectureDocument "1" *-- "0..1" ValidationEvolutionPlan : validationAndEvolution
+SWArchitectureDocument "1" *-- "0..*" TraceabilityMatrixRow : traceabilityMatrix
+SWArchitectureDocument ..> Ref_Diseno_useCaseRealization_UseCaseRealization
+SWArchitectureDocument ..> Ref_Diseno_dataModel_DataModel
+SWArchitectureDocument ..> Ref_Diseno_jpaMapping_JPAMapping
+SWArchitectureDocument ..> Ref_Diseno_designDecisions_DesignDecisions
+SWArchitectureDocument ..> Ref_Diseno_processView_ProcessView
+SWArchitectureDocument ..> Ref_Diseno_architectureDelta_ArchitectureDelta
+SWArchitectureDocument ..> Ref_Diseno_logicalPackages_LogicalPackages
+SWArchitectureDocument ..> Ref_Diseno_packageDiagram_PackageDiagram
+SWArchitectureDocument ..> Ref_Negocio_architecturalAnalysis_ArchitecturalAnalysis
+SWArchitectureDocument ..> Ref_Negocio_architecturalDecisions_ArchitecturalDecisions
+SWArchitectureDocument ..> Ref_Negocio_domainModel_DomainModel
+SWArchitectureDocument ..> Ref_Negocio_domainSemantics_DomainSemantics
+SWArchitectureDocument ..> Ref_Negocio_domainInvariants_DomainInvariants
+SWArchitectureDocument ..> Ref_Negocio_useCase_UseCase
+SWArchitectureDocument ..> Ref_Negocio_technicalMemo_TechnicalMemo
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

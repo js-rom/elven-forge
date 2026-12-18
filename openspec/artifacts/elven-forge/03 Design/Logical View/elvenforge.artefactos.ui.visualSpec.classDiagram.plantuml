@@ -1,0 +1,59 @@
+@startuml elvenforge.artefactos.ui.visualSpec.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.ui.visualSpec" {
+    class VisualSpec {
+      - viewId: String
+      - useCase: String
+      - stateId: String
+      - stateType: String
+      - intent: String
+      - layoutNotes: String
+      - tokenExpectations: String
+      - accessibilityNotes: String
+      - deltaFromBase: String
+    }
+    class SourceTransition {
+      - transitionId: String
+    }
+    class VisualAsset {
+      - screenshotPath: String
+      - htmlMockPath: String
+    }
+    class ComponentState {
+      - componentId: String
+      - role: String
+      - visible: boolean
+      - enabled: boolean
+      - status: String
+      - message: String
+      - focused: boolean
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+
+' Outgoing artifact and structural cross-references: package.name aliases
+class "elvenforge.artefactos.negocio.ssd.SSD" as Ref_Negocio_ssd_SSD <<crossref>>
+class "elvenforge.artefactos.negocio.useCase.UseCase" as Ref_Negocio_useCase_UseCase <<crossref>>
+class "elvenforge.artefactos.negocio.useCaseModel.UseCaseModel" as Ref_Negocio_useCaseModel_UseCaseModel <<crossref>>
+class "elvenforge.artefactos.ui.designSystem.DesignSystem" as Ref_UI_designSystem_DesignSystem <<crossref>>
+
+' Composition and artifact dependency relationships
+VisualSpec "1" *-- "1" CommonArtifactMetadata : metadata
+VisualSpec "1" *-- "0..*" SourceTransition : sourceTransitions
+VisualSpec "1" *-- "0..1" VisualAsset : assets
+VisualSpec "1" *-- "0..*" ComponentState : componentStates
+VisualSpec ..> Ref_UI_designSystem_DesignSystem
+VisualSpec ..> Ref_Negocio_useCaseModel_UseCaseModel
+VisualSpec ..> Ref_Negocio_useCase_UseCase
+VisualSpec ..> Ref_Negocio_ssd_SSD
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml

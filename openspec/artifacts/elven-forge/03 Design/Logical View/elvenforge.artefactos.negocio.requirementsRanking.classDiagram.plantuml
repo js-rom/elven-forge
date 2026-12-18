@@ -1,0 +1,36 @@
+@startuml elvenforge.artefactos.negocio.requirementsRanking.classDiagram
+allow_mixing
+
+package "elvenforge.artefactos.negocio.requirementsRanking" {
+    class RequirementsRanking
+    class RankingCriterion {
+      - name: String
+      - weight: String
+    }
+    class RankedCandidate {
+      - rank: int
+      - useCaseId: String
+      - risk: String
+      - coverage: String
+      - criticality: String
+      - selected: boolean
+    }
+}
+
+' Common structure cross-references: package.name aliases
+class "elvenforge.artefactos.common.ArtifactMetadata" as CommonArtifactMetadata <<crossref>>
+class "elvenforge.artefactos.common.RevisionHistory" as CommonRevisionHistory <<crossref>>
+
+' Composition and artifact dependency relationships
+RequirementsRanking "1" *-- "1" CommonArtifactMetadata : metadata
+RequirementsRanking "1" *-- "0..1" CommonRevisionHistory : revisionHistory
+RequirementsRanking "1" *-- "0..*" RankingCriterion : criteria
+RequirementsRanking "1" *-- "0..*" RankedCandidate : candidates
+
+legend bottom
+Package identifies one artifact and its structural parts
+Composition: artifact *-- part
+Artifact dependency from Domain Model: source ..> target (source depends on target)
+Common structure and outgoing artifact cross-references use package.name aliases.
+end legend
+@enduml
