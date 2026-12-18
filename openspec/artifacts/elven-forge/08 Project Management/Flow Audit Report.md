@@ -9,7 +9,7 @@
 - **Clasificacion:** mensaje del commit, rutas cambiadas y evidencia de `state.yaml`.
 - **Exclusiones:** frontend generado, `out/`, `todo/`, schemas y submodulo `.agents` se registran como tooling.
 - **Limite retrospectivo:** no hay timestamps de aprobacion; no se calculan esperas ni latencia de revision.
-- **Corte:** 2026-12-18T14:14:20+01:00.
+- **Corte:** 2026-12-18T21:57:08+01:00.
 
 ## Cobertura
 
@@ -23,6 +23,7 @@
 | E6 | Cerrada | 1 | 11 | 1 |
 | E7 | Cerrada | 1 | 11 | 1 |
 | E8 | Cerrada | 2 | 9 | 2 |
+| E9 | Cerrada | 1 | 3 | 1 |
 
 ## Resumen por iteracion
 
@@ -81,6 +82,13 @@
 - Pasos detectados: **9**.
 - Dias con solape entre pasos: **2**.
 - Pasos con mas actividad: 12 Data Model (1d/2c); 2 Domain Model (1d/1c); 1 Iteration Plan (1d/1c)
+
+### E9
+
+- Dias con commits: **1**.
+- Pasos detectados: **3**.
+- Dias con solape entre pasos: **1**.
+- Pasos con mas actividad: 17 Cycle close (1d/1c); 16 Fully dressed UC (1d/1c); 1 Iteration Plan (1d/1c)
 
 ## Top pasos por actividad
 
@@ -183,11 +191,14 @@
 | E8 | 17 |  |  |  | X |
 | E8 | 18 |  |  |  | X |
 | E8 | 2 |  |  | X |  |
+| E9 | 1 |  |  |  | X |
+| E9 | 16 |  |  |  | X |
+| E9 | 17 |  |  |  | X |
 
 ## Metricas de agente
 
-- Gate rechazados: **4**.
-- Errores de validador: **17**.
+- Gate rechazados: **1**.
+- Errores de validador: **0**.
 - Rutas atras: **0**.
 - Cambios de test tras aprobacion: **0**.
 - Cambios de feature tras aprobacion: **0**.
@@ -200,19 +211,15 @@
 - Hallazgos criticos: **0**.
 - Cobertura: **-**.
 - Duplicacion: **-**.
-- Bytes de state: **15760**.
-- Eventos registrados: **24**.
+- Bytes de state: **15928**.
+- Eventos registrados: **6**.
 
 | Paso | Gate rechazados | Errores de validador | Rutas atras | Cambios test | Cambios feature | Reopens | Mut score | Quality | Crit |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- | ---: |
 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
-| 2 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
-| 7 | 0 | 6 | 0 | 0 | 0 | 0 | - | - | 0 |
-| 12 | 2 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
-| 13 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
-| 14D | 0 | 11 | 0 | 0 | 0 | 0 | - | - | 0 |
-| 17 | 1 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
-| 18 | 1 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
+| 16 | 1 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
+| 17 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
+| 18 | 0 | 0 | 0 | 0 | 0 | 0 | - | - | 0 |
 
 ## Hallazgos manuales
 
@@ -258,6 +265,11 @@
 | E8 | 17/18 | Validacion de cierre E8: validate_step --phase elaboration --step 2 --domain elven-forge OK; PlantUML checkonly 41/41 Logical View y 9/9 Data Model; design-consistency errors=0 warnings=0 dcds=608; jpa-mapping links 0 roteros; git diff --check OK; historial y flow audit validados. | evidence_ok |
 | E8 | 17/18 | El rango git 3fcc248..6ef240d incluye commits concurrentes no-E8 (efcfd5f docs README y 52343c1 construction phase flow E24) y los commits ddfd696, bb1e1bf y dfb5e7b usan prefijo E25 heredado del estado activo del host aunque corresponden a refinamientos E8; se documenta como caveat de clasificacion retrospectiva. | process_observation |
 | E8 | 17/18 | E8 cerrada con 10 commits y 2 dias efectivos (3fcc248..6ef240d), arbol .agents limpio; la fase elaboration permanece in_progress en paso 19 a la espera de decision explicita de cierre de fase. | process_observation |
+| E9 | 1 | E9 es refactor/soporte documental sin UCs nuevos: convierte los 16 briefs (UC01-UC05, UC07-UC10, UC12-UC18) a fully dressed con 13 secciones y diagrama de estado PlantUML entre Goal y Scope, alinea UC04 al flujo de construccion implementado (AD-029, I56) y conserva la frontera v1 transitionNotAvailable y TBD EP-005 en UC05; actualiza Use Case Model (18/18 fully dressed, 56 enlaces a UC/SSD/OC) y anade la matriz 09 E9 UC Artifact Sweep (18 UCs x pasos 2-18) con deuda DEBT-E9-01..06. Cobertura global 18/18 full sin cambios; include_in_average false. | scope_decision |
+| E9 | 16/18 | Validacion E9: 18/18 casos con 13 secciones y diagrama de estado PlantUML checkonly 0 errores; Use Case Model 56 enlaces resueltos sin pending/Brief; design-consistency errors=0 warnings=0 dcds=608 dsds=65; validate-iteration-history OK iterations=9 average_days=0.44 total_days=8 total_ucs=18; git diff --check OK. | evidence_ok |
+| E9 | 16 | El barrido registra deuda diferida sin inventar evidencia: DEBT-E9-01 Reviewer Pass sin artefacto (mitigado por design-consistency verde), DEBT-E9-02 sin Acceptance Test Plan/Test Plan/14C/Iteration Verification (05 Test solo .gitkeep; E1-E7 tailoring-out 14A-14D), DEBT-E9-03 UI/Reports tailoring, DEBT-E9-04 Data Model compartido sin JPA runtime por UC, DEBT-E9-05 TBD EP-005 historicos UC04/UC05 y DEBT-E9-06 Deployment/CM/Environment ausentes. | process_gap |
+| E9 | 17/18 | E9 cerrada con 3 commits y 1 dia efectivo (6886971..2ca4308: plan 4da7ce5, step 16 e1f6c54, step 17 2ca4308); el rango no contiene commits concurrentes ajenos, el arbol .agents queda limpio al cierre y no se tocaron codigo, tests, configuracion del host ni cambios ajenos; sin openspec/iterations ni delta-merge. | process_observation |
+| E9 | 1/16/18 | La validacion de gate OK 16 con check-order fallo por precondition approved.15 no aplicable al tailoring E9 [1,16,17,18,19] y se autorizo con --allow-any documentado; validate_step no declara checks para el paso 16 y se aplico manualmente el check compartido Use Case fully dressed mas la plantilla (diagrama de estado). Mejora: declarar checks de paso 16 y precondiciones de tailoring en el manifiesto para evitar --allow-any en futuras iteraciones. | process_improvement |
 
 ## Tooling y no clasificado
 
@@ -289,4 +301,4 @@ Repetir la auditoria tras la siguiente iteracion cerrada y comparar mediana de d
 
 <!-- END GENERATED:flow-audit -->
 
-_Actualizado: 2026-12-18T14:14:20+01:00._
+_Actualizado: 2026-12-18T21:57:08+01:00._

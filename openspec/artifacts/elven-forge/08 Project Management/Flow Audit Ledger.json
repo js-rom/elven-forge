@@ -239,6 +239,36 @@
                                 "step":  "17/18",
                                 "impact":  "process_observation",
                                 "finding":  "E8 cerrada con 10 commits y 2 dias efectivos (3fcc248..6ef240d), arbol .agents limpio; la fase elaboration permanece in_progress en paso 19 a la espera de decision explicita de cierre de fase."
+                            },
+                            {
+                                "iteration":  "E9",
+                                "step":  "1",
+                                "impact":  "scope_decision",
+                                "finding":  "E9 es refactor/soporte documental sin UCs nuevos: convierte los 16 briefs (UC01-UC05, UC07-UC10, UC12-UC18) a fully dressed con 13 secciones y diagrama de estado PlantUML entre Goal y Scope, alinea UC04 al flujo de construccion implementado (AD-029, I56) y conserva la frontera v1 transitionNotAvailable y TBD EP-005 en UC05; actualiza Use Case Model (18/18 fully dressed, 56 enlaces a UC/SSD/OC) y anade la matriz 09 E9 UC Artifact Sweep (18 UCs x pasos 2-18) con deuda DEBT-E9-01..06. Cobertura global 18/18 full sin cambios; include_in_average false."
+                            },
+                            {
+                                "iteration":  "E9",
+                                "step":  "16/18",
+                                "impact":  "evidence_ok",
+                                "finding":  "Validacion E9: 18/18 casos con 13 secciones y diagrama de estado PlantUML checkonly 0 errores; Use Case Model 56 enlaces resueltos sin pending/Brief; design-consistency errors=0 warnings=0 dcds=608 dsds=65; validate-iteration-history OK iterations=9 average_days=0.44 total_days=8 total_ucs=18; git diff --check OK."
+                            },
+                            {
+                                "iteration":  "E9",
+                                "step":  "16",
+                                "impact":  "process_gap",
+                                "finding":  "El barrido registra deuda diferida sin inventar evidencia: DEBT-E9-01 Reviewer Pass sin artefacto (mitigado por design-consistency verde), DEBT-E9-02 sin Acceptance Test Plan/Test Plan/14C/Iteration Verification (05 Test solo .gitkeep; E1-E7 tailoring-out 14A-14D), DEBT-E9-03 UI/Reports tailoring, DEBT-E9-04 Data Model compartido sin JPA runtime por UC, DEBT-E9-05 TBD EP-005 historicos UC04/UC05 y DEBT-E9-06 Deployment/CM/Environment ausentes."
+                            },
+                            {
+                                "iteration":  "E9",
+                                "step":  "17/18",
+                                "impact":  "process_observation",
+                                "finding":  "E9 cerrada con 3 commits y 1 dia efectivo (6886971..2ca4308: plan 4da7ce5, step 16 e1f6c54, step 17 2ca4308); el rango no contiene commits concurrentes ajenos, el arbol .agents queda limpio al cierre y no se tocaron codigo, tests, configuracion del host ni cambios ajenos; sin openspec/iterations ni delta-merge."
+                            },
+                            {
+                                "iteration":  "E9",
+                                "step":  "1/16/18",
+                                "impact":  "process_improvement",
+                                "finding":  "La validacion de gate OK 16 con check-order fallo por precondition approved.15 no aplicable al tailoring E9 [1,16,17,18,19] y se autorizo con --allow-any documentado; validate_step no declara checks para el paso 16 y se aplico manualmente el check compartido Use Case fully dressed mas la plantilla (diagrama de estado). Mejora: declarar checks de paso 16 y precondiciones de tailoring en el manifiesto para evitar --allow-any en futuras iteraciones."
                             }
                         ],
     "project_timezone":  "Europe/Madrid",
@@ -297,6 +327,13 @@
                         "iteration":  "E8",
                         "start_ref":  "3fcc248ed1e4ae2f1df0ba070f0975b65aa69e45",
                         "end_ref":  "6ef240d279033d6e1deef137a377fad28c9d2e04",
+                        "status":  "closed",
+                        "partial":  false
+                    },
+                    {
+                        "iteration":  "E9",
+                        "start_ref":  "68869711881bcdd723a0465b9ea1653757580b8b",
+                        "end_ref":  "2ca43080c058edf3e727d466490d5e2f59dd027b",
                         "status":  "closed",
                         "partial":  false
                     }
@@ -460,6 +497,25 @@
                            "step_count":  9,
                            "overlap_days":  [
                                                 "2026-12-17",
+                                                "2026-12-18"
+                                            ]
+                       },
+                       {
+                           "iteration":  "E9",
+                           "status":  "closed",
+                           "partial":  false,
+                           "start_ref":  "68869711881bcdd723a0465b9ea1653757580b8b",
+                           "end_ref":  "2ca43080c058edf3e727d466490d5e2f59dd027b",
+                           "all_commit_days":  [
+                                                   "2026-12-18"
+                                               ],
+                           "dev_commit_days":  [
+                                                   "2026-12-18"
+                                               ],
+                           "all_commit_day_count":  1,
+                           "dev_commit_day_count":  1,
+                           "step_count":  3,
+                           "overlap_days":  [
                                                 "2026-12-18"
                                             ]
                        }
@@ -1395,6 +1451,35 @@
                                    ]
                   },
                   {
+                      "iteration":  "E9",
+                      "step":  "1",
+                      "step_name":  "Iteration Plan",
+                      "commit_days":  [
+                                          "2026-12-18"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-18",
+                      "last_commit_date":  "2026-12-18",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/08 Project Management/09 E9 Plan.md",
+                                            "openspec/artifacts/elven-forge/08 Project Management/Elaboration Iterations Ledger.json",
+                                            "openspec/artifacts/elven-forge/08 Project Management/Requirements Ranking.md",
+                                            "openspec/artifacts/elven-forge/journal/E9/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E9/notes/002-1-2026-12-18.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+                                              "15",
+                                              "18"
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Docs] Persist E9 iteration plan and open ledger record (1)"
+                                   ]
+                  },
+                  {
                       "iteration":  "E3",
                       "step":  "1",
                       "step_name":  "Iteration Plan",
@@ -1479,6 +1564,49 @@
                       "confidence":  "high",
                       "evidence":  [
                                        "[Docs] Persist E1 domain model, semantics and invariants (I1-I24)"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E9",
+                      "step":  "16",
+                      "step_name":  "Fully dressed UC",
+                      "commit_days":  [
+                                          "2026-12-18"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-18",
+                      "last_commit_date":  "2026-12-18",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/02 Requirements/Use Case Model.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/use-cases/UC01 Iniciar un proyecto UP.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/use-cases/UC02 Ejecutar la fase de inception.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/use-cases/UC03 Ejecutar una iteraci\\303\\263n de elaboraci\\303\\263n.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/use-cases/UC04 Ejecutar una iteraci\\303\\263n de construcci\\303\\263n.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/use-cases/UC05 Ejecutar la transici\\303\\263n.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/use-cases/UC07 Recuperar el contexto de trabajo.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/use-cases/UC08 Gestionar los dominios del repositorio.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/use-cases/UC09 Resolver el paso actual.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/use-cases/UC10 Validar un artefacto.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/use-cases/UC12 Extender el flujo.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/use-cases/UC13 Portar el flujo a otro CLI.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/use-cases/UC14 Verificar la paridad del m\\303\\251todo.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/use-cases/UC15 Instalar y actualizar el framework.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/use-cases/UC16 Publicar una versi\\303\\263n del framework.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/use-cases/UC17 Consultar el estado del proceso.md",
+                                            "openspec/artifacts/elven-forge/02 Requirements/use-cases/UC18 Consultar la evidencia de aprobaciones.md",
+                                            "openspec/artifacts/elven-forge/08 Project Management/09 E9 UC Artifact Sweep.md",
+                                            "openspec/artifacts/elven-forge/journal/E9/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E9/notes/003-16-2026-12-18.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Docs] Persist E9 fully dressed use cases, model links and artifact sweep (16)"
                                    ]
                   },
                   {
@@ -2059,6 +2187,31 @@
                       "confidence":  "medium",
                       "evidence":  [
                                        "[Docs] Persist E1 logical view package diagrams"
+                                   ]
+                  },
+                  {
+                      "iteration":  "E9",
+                      "step":  "17",
+                      "step_name":  "Cycle close",
+                      "commit_days":  [
+                                          "2026-12-18"
+                                      ],
+                      "commit_day_count":  1,
+                      "commit_count":  1,
+                      "first_commit_date":  "2026-12-18",
+                      "last_commit_date":  "2026-12-18",
+                      "span_days":  1,
+                      "primary_paths":  [
+                                            "openspec/artifacts/elven-forge/journal/E9/index.json",
+                                            "openspec/artifacts/elven-forge/journal/E9/notes/004-17-2026-12-18.json",
+                                            "openspec/artifacts/elven-forge/state.yaml"
+                                        ],
+                      "secondary_steps":  [
+
+                                          ],
+                      "confidence":  "high",
+                      "evidence":  [
+                                       "[Docs] Record E9 cycle close snapshot (PASO 17)"
                                    ]
                   },
                   {
@@ -3176,6 +3329,6 @@
                                   ]
                     }
                 ],
-    "generated_at":  "2026-12-18T14:14:20+01:00",
+    "generated_at":  "2026-12-18T21:57:08+01:00",
     "method":  "retrospective_commit_path_v1"
 }

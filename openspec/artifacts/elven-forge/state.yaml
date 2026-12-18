@@ -34,10 +34,10 @@ domain: elven-forge                            # project domain as defined in in
 status: in_progress
 date: 2026-12-18
 
-current_step: 18
-last_approved_step: 17
-approved_steps: [1, 16, 17]
-pending_steps: [18, 19]
+current_step: 19
+last_approved_step: 18
+approved_steps: [1, 16, 17, 18]
+pending_steps: [19]
 
 # --- Approvals (gate binding) ---
 
@@ -199,7 +199,7 @@ approvals:
 
 # --- Iteration Scope ---
 scope: "E9: refactor/support documentation iteration: convert the 16 brief use cases to fully dressed, update Use Case Model and state, and audit the artifacts related to each use case across every step; coverage remains 18/18"
-summary: "Elaboration E9 step 18 in progress: Elaboration history + flow audit. Step 17 cycle close verified: 29 artifacts persisted (0 approved), no openspec/iterations or delta-merge; 25 files updated in cycle (17 Requirements, 4 Project Management, 3 journal/E9, state); coverage remains 18/18."
+summary: "Elaboration E9 step 19 in progress: Phase Close evaluation. Step 18 persisted: E9 ledger closed (3 commits, 1 effective day, reliability high, include_in_average false), history rendered (9 iterations, 0.44 days/UC over 18 UCs), flow audit sources=9/steps=87 and Agent Metrics updated; coverage 18/18 full, phase remains in_progress pending explicit decision."
 journal: "journal/E9"
 
 # --- Artifact Lifecycle Tracking ---

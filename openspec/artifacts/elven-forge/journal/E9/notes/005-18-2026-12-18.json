@@ -1,0 +1,13 @@
+{
+  "chars": 1661,
+  "date": "2026-12-18",
+  "domain": "elven-forge",
+  "iteration": "E9",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 18 aprobado con 'OK 18' (iteracion E9). Cierre E9 persistido. Evidencia git: start_ref 68869711881bcdd723a0465b9ea1653757580b8b, end_ref 2ca43080c058edf3e727d466490d5e2f59dd027b (commit de cierre de ciclo PASO 17), 3 commits (4da7ce5, e1f6c54, 2ca4308), 1 dia efectivo (2026-12-18), ancestro valido, working_tree_clean_at_close=true. Ledger: E9 cerrada con status closed, reliability high, include_in_average false, excluded_reason de refactor/soporte sin UCs computables; actual_end 2026-12-18 frente a planned_end 2026-12-24 (-6 dias); scope S1 refactor, S2/S3 support con counts_for_average false. Historial renderizado: 9 iteraciones, 8 dias efectivos acumulados, 18 UCs computados, media 0.44 dias/UC; E9 mostrada como refactor/soporte sin computar media; validate-iteration-history OK (iterations=9 average_days=0.44 total_days=8 total_ucs=18). Cobertura global 18/18 UCs full sin cambios. Flow audit actualizado: sources=9, steps=87, unclassified=8, tooling=1; E9 con 3 pasos detectados en 1 dia (1 Iteration Plan, 16 Fully dressed UC, 17 Cycle close), 1 dia de solape y sin unclassified propios; 5 hallazgos manuales E9 anadidos (45 en total); validate-flow-audit OK. Agent Metrics E9: gate_rejections=1 (comprobacion inicial de OK 16 con precondition approved.15 no aplicable al tailoring, autorizada con --allow-any), validator_errors=0, routes_back=0, events=6, state_read_bytes=15928, OK. Snapshot de estado: phase elaboration, iteration E9, status in_progress, current_step 19, last_approved_step 18, approved_steps [1,16,17,18], pending_steps [19]; la fase no se cierra. Se solicita OK 19 para evaluar la decision explicita de cierre de fase.",
+  "source": "git range 6886971..2ca4308 + render/validate-iteration-history + build/render/validate-flow-audit + agent_metrics.py",
+  "step": "18",
+  "token": "OK 18",
+  "type": "step-note"
+}
