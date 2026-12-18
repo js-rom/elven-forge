@@ -1,0 +1,13 @@
+{
+  "chars": 1125,
+  "date": "2026-12-18",
+  "domain": "elven-forge",
+  "iteration": "E9",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 1 aprobado con 'OK PASO 1' (iteracion E9). Persistidos Requirements Ranking (revision E9, prioridades sin cambios; S1-S3 refactor/soporte documental; cobertura 18/18 sin cambios), Iteration Plan 09 E9 Plan.md (S1 convertir 16 briefs UC01-UC05, UC07-UC10, UC12-UC18 a fully dressed y corregir UC04; S2 actualizar Use Case Model y estado/cobertura; S3 barrido 18 UCs x pasos 2-18; 35.0 h estimadas, buffer 5 h, capacidad 40 h; timebox 5 dias laborables 2026-12-18..2026-12-24; calibracion E1-E6 usada como referencia, no aplicada a refactor/soporte; tailoring pasos 1,16,17,18,19 con barrido de pasos 2-15 como evidencia S3) y ledger E9 abierto (in_progress, start_ref 68869711881bcdd723a0465b9ea1653757580b8b, include_in_average false, scope S1-S3 refactor/support, counts_for_average false, planned_end 2026-12-24). Validacion: estructura del plan y enlaces revisados; validate-iteration-history OK (8 iteraciones, media 0.44, 18 UCs; E9 no computa). Estado: current_step 16, last_approved_step 1, approved_steps [1], pending_steps [16,17,18,19]. E1-E8 permanecen cerradas; fase elaboration in_progress; cobertura 18/18.",
+  "source": "gate.py + state.yaml + get-calibration-baseline.ps1 + validate-iteration-history.ps1",
+  "step": "1",
+  "token": "OK 1",
+  "type": "step-note"
+}
