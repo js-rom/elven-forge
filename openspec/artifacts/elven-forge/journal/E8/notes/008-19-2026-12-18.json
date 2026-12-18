@@ -1,0 +1,13 @@
+{
+  "chars": 653,
+  "date": "2026-12-18",
+  "domain": "elven-forge",
+  "iteration": "E8",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 19 (phase close) no ejecutado: cobertura E1-E8 = 18/18 UCs full (100%) y E8 cerrada como iteracion de refactor/soporte sin UCs computables (10 commits, 2 dias efectivos, include_in_average false); el navegador elige explicitamente la opcion 2 'Mantener la fase abierta'. No se cambia status a completed; phase elaboration sigue in_progress. No se abre E9 en este paso porque falta confirmar el alcance de la nueva iteracion; se solicitara alcance antes de ejecutar PASO 1. Estado: phase elaboration, iteration E8, status in_progress, current_step 19, last_approved_step 18, approved_steps [1, 2, 12, 17, 18], pending_steps [19], journal journal/E8.",
+  "source": "user decision option 2 + state.yaml + Elaboration Iterations Ledger/History",
+  "step": "19",
+  "token": "",
+  "type": "step-note"
+}

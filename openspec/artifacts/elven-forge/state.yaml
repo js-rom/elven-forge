@@ -29,15 +29,15 @@
 # --- Phase & Step Tracking ---
 
 phase: elaboration
-iteration: E8
+iteration: E9
 domain: elven-forge                            # project domain as defined in inception
 status: in_progress
 date: 2026-12-18
 
-current_step: 19
-last_approved_step: 18
-approved_steps: [1, 2, 12, 17, 18]
-pending_steps: [19]
+current_step: 1
+last_approved_step: 0
+approved_steps: []
+pending_steps: [1, 2, 3, 4, 5, 6, 7, 8, 9A, 9B, 10, 11, 12, 13, 14A, 14B, 14C, 14D, 15, 16, 17, 18, 19]
 
 # --- Approvals (gate binding) ---
 
@@ -191,9 +191,9 @@ approvals:
     at: 2026-12-17T18:04:57
 
 # --- Iteration Scope ---
-scope: "E8: refactor/support Domain Model iteration: General Model as Proceso module with package.name cross-references, per-subdomain incoming/outgoing cross-references, and new Trazabilidad subdomain from problem idea through requirements, design, tests and code; coverage remains 18/18"
-summary: "Elaboration E8 step 19 in progress: Phase Close evaluation. Step 18 persisted: E8 ledger, history, flow audit and metrics closed; coverage 18/18 full, phase remains in_progress."
-journal: "journal/E8"
+scope: "E9: refactor/support documentation iteration: convert the 16 brief use cases to fully dressed, update Use Case Model and state, and audit the artifacts related to each use case across every step; coverage remains 18/18"
+summary: "Elaboration E9 step 1 in progress: Iteration Plan for fully dressed conversion of 16 briefs, Use Case Model/state alignment and per-step UC artifact audit; coverage 18/18 full, phase in_progress."
+journal: "journal/E9"
 
 # --- Artifact Lifecycle Tracking ---
 # Populated from schema.yaml at phase start.

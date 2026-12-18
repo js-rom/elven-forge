@@ -1,0 +1,13 @@
+{
+  "chars": 817,
+  "date": "2026-12-18",
+  "domain": "elven-forge",
+  "iteration": "E9",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "Transicion E8 -> E9 en fase elaboration tras evaluacion de PASO 19: cobertura E1-E8 18/18 UCs full y E8 cerrada (10 commits, 2 dias efectivos, include_in_average false); el navegador decide mantener la fase abierta y definir E9 para deuda documental de casos de uso: convertir los 16 briefs a fully dressed, actualizar Use Case Model y estado, y hacer un barrido por cada paso de los artefactos relacionados con cada caso de uso. Alcance y estimacion se detallan en PASO 1. E8 permanece cerrada en ledger/history/flow audit. State: phase elaboration, iteration E9, status in_progress, current_step 1, last_approved_step 0, approved_steps [], pending_steps [1, 2, 3, 4, 5, 6, 7, 8, 9A, 9B, 10, 11, 12, 13, 14A, 14B, 14C, 14D, 15, 16, 17, 18, 19], journal journal/E9. Se conservan los artefactos heredados en persisted.",
+  "source": "state.yaml + user scope decision",
+  "step": "0",
+  "token": "",
+  "type": "step-note"
+}

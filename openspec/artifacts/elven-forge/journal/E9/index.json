@@ -1,0 +1,19 @@
+{
+  "domain": "elven-forge",
+  "entries": [
+    {
+      "chars": 817,
+      "date": "2026-12-18",
+      "file": "notes/000-transition-2026-12-18.json",
+      "step": "0",
+      "type": "step-note"
+    },
+    {
+      "chars": 863,
+      "date": "2026-12-18",
+      "file": "notes/001-scope-2026-12-18.json",
+      "step": "0",
+      "type": "step-note"
+    }
+  ]
+}
