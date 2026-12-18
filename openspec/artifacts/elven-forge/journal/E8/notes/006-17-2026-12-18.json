@@ -1,0 +1,13 @@
+{
+  "chars": 1835,
+  "date": "2026-12-18",
+  "domain": "elven-forge",
+  "iteration": "E8",
+  "order_newest_first": 1,
+  "phase": "elaboration",
+  "raw": "PASO 17 cerrado por instruccion explicita del navegador 'Cierra la iteracion' (iteracion E8, Cycle Close; token canonico OK 17). Todos los artefactos aprobados del ciclo estan persistidos bajo openspec/artifacts/elven-forge/; no hay persistencia pendiente, no se creo openspec/iterations/ y no se ejecuto delta-merge. Ficheros del alcance E8 actualizados en el ciclo (git diff 3fcc248..dfb5e7b en .agents): 01 Business Modeling 3 (Domain Model, Domain Semantics, Domain Invariants, con Trazabilidad/TrazabilidadArtefactos, invariantes I57-I62 y datamodel documental), 03 Design/Data Model 10 (data-model maestro, process/documentation/traceability, jpa-mapping y 5 diagramas artifacts-* con 202 tablas de detalle), 03 Design/Logical View 41 (common + 40 diagramas de clases por artefacto con subpaquetes y cross-references package.name), 03 Design/SW Architecture Document 1 (enlaces a los 41 diagramas), 08 Project Management 3 (08 E8 Plan, Elaboration Iterations Ledger, Requirements Ranking), journal/E8 y state.yaml. El rango git tambien contiene commits concurrentes no-E8 (efcfd5f docs README y 52343c1 construction phase flow) y los commits de refinamiento E8 ddfd696, bb1e1bf y dfb5e7b usaron prefijo E25 por el estado activo del host; se documenta para el flow audit. Validacion: validate_step --phase elaboration --step 2 --domain elven-forge OK; PlantUML checkonly 41/41 Logical View y 9/9 Data Model; design-consistency errors=0 warnings=0 dcds=608; jpa-mapping links 0 roteros; git diff --check OK. Snapshot: phase elaboration, iteration E8, status in_progress, current_step 18, last_approved_step 17, approved_steps [1, 2, 12, 17], pending_steps [18, 19]; cobertura global 18/18 UCs full; E8 es refactor/soporte y no computa media. No se cierra la fase. Se solicita OK 18 para cerrar ledger/history/flow audit y metricas.",
+  "source": "state.yaml + git diff 3fcc248..dfb5e7b + validaciones E8",
+  "step": "17",
+  "token": "OK 17",
+  "type": "step-note"
+}
