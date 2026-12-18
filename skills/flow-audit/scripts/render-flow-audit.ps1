@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory = $true)][string]$LedgerPath,
-    [string]$OutputPath
+    [string]$OutputPath,
+    [string]$Title = "Auditoria de Flujo de Elaboracion"
 )
 
 $ErrorActionPreference = "Stop"
@@ -39,7 +40,7 @@ $dates = @($dateSet | Sort-Object)
 $topSteps = @($steps | Sort-Object @{Expression={$_.commit_day_count};Descending=$true}, @{Expression={$_.commit_count};Descending=$true} | Select-Object -First 8)
 
 $sb = New-Object System.Text.StringBuilder
-[void]$sb.AppendLine("# Auditoria de Flujo de Elaboracion")
+[void]$sb.AppendLine("# $Title")
 [void]$sb.AppendLine("")
 [void]$sb.AppendLine("<!-- BEGIN GENERATED:flow-audit -->")
 [void]$sb.AppendLine("")

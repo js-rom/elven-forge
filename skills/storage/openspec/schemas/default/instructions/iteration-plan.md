@@ -4,7 +4,7 @@ The Unified Process is use case driven. Work is organized around completing use 
 
 ## Instructions for the Agent
 
-- Produce one Iteration Plan artifact per elaboration iteration.
+- Produce one Iteration Plan artifact per elaboration or construction iteration.
 - Persist the approved artifact under `08 Project Management/{{#}} {Iteration} Plan.md`.
 - In that file name, `{{#}}` is the zero-padded numeric part of `{Iteration}` (`E1 -> 01`, `E11 -> 11`).
 
@@ -23,6 +23,8 @@ The Unified Process is use case driven. Work is organized around completing use 
 - Prefer planning around a **use case scenario** or a thin vertical slice.
 - A full use case may be selected only when it is realistically deliverable within the iteration.
 - Features not tied to a single use case may also be selected when they are necessary for architecture, infrastructure, or cross-cutting concerns.
+- In construction, the iteration plans one fully dressed use case (`S1`) plus one mandatory deployment/environment task (`D1`, a `D-xx` row of the `Deployment Backlog`); the deployment task may be `N/A` only with an explicit approved rationale.
+- Construction `History Tracking` uses the same delivery types plus `deployment`; deployment tasks never count for the average of days per use case.
 
 ### 4. Scope Clarification
 
@@ -40,7 +42,7 @@ The Unified Process is use case driven. Work is organized around completing use 
 
 ### 6. Historical Calibration
 
-- Load `Elaboration Iterations History` and the `Elaboration Iterations Ledger`.
+- Load `Elaboration Iterations History` and `Elaboration Iterations Ledger` in elaboration, or `Construction Iterations History` and `Construction Iterations Ledger` in construction.
 - Use only high-confidence iterations and `full` or `slice` UCs.
 - Record the sample size and confidence.
 - Use the median effective days per UC as the primary reference, the weighted average as a secondary reference, and the min-max range as the uncertainty band.

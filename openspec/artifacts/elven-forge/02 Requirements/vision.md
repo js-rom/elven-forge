@@ -142,7 +142,7 @@ Los requisitos no funcionales, restricciones de diseño, fiabilidad, portabilida
 
 ## Scope Boundary (v1)
 
-**Dentro:** inception y elaboración completas; construcción y transición con manifiestos, contratos y gates (hoy no implementadas); varios dominios activos con `--domain`; open source con paridad verificada; adaptador de referencia más contrato de adaptación; validación declarativa; auditoría de flujo.
+**Dentro:** inception, elaboración y construcción completas; transición con manifiestos, contratos y gates (pendiente); varios dominios activos con `--domain`; open source con paridad verificada; adaptador de referencia más contrato de adaptación; validación declarativa; auditoría de flujo.
 
 **Fuera:** UI propia, SaaS, hosting o cuentas; multi-tenant y ejecución distribuida; integraciones con proveedores de LLM más allá del CLI anfitrión; localización del flujo a otros idiomas; certificaciones formales de cumplimiento.
 

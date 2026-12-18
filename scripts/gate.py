@@ -255,7 +255,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--token")
     parser.add_argument("--state", type=Path)
     parser.add_argument("--domain")
-    parser.add_argument("--phase", choices=["elaboration", "inception"])
+    parser.add_argument("--phase", choices=["elaboration", "inception", "construction"])
     parser.add_argument("--draft", type=Path)
     parser.add_argument("--expect-hash")
     parser.add_argument("--check-order", action="store_true", default=True)
@@ -415,7 +415,11 @@ def main(argv: list[str] | None = None) -> int:
                 result["ok"] = False
                 result["errors"].append(f"persisted content differs from the approved draft ({approved_hash})")
 
-    if args.guard and phase == "elaboration" and str(result["step"]) in {"14B", "14C", "14D"}:
+    guard_steps = {
+        "elaboration": {"14B", "14C", "14D"},
+        "construction": {"14B", "14C", "15"},
+    }
+    if args.guard and str(result["step"]) in guard_steps.get(phase, set()):
         for kind in ("features", "tests"):
             command = [
                 sys.executable,

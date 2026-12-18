@@ -85,4 +85,4 @@
 - Letting a new `MINOR`/`INFO` finding of the four strict types pass under blocking policy, or allowlisting a different line/rule than the finding.
 - Closing a UI slice with structural tests (`role`, class, component exists) that never assert the mapped `DOM marker` or the mock regions.
 - Deferring a `component_states.id` without a `DEBT-E##-UI-##` and an owner.
-- Aligning the view in 14D: a visual deviation is a 14B defect and routes back to the TDD loop.
+- Aligning the view during Iteration Verification: a visual deviation is a 14B defect and routes back to the TDD loop.

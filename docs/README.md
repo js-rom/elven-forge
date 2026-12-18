@@ -52,6 +52,7 @@ Estos seis ficheros los produce [`scripts/build_docs.py`](../scripts/build_docs.
 
 - [Pasos de inception](flow/steps-inception.md)
 - [Pasos de elaboración](flow/steps-elaboration.md)
+- [Pasos de construcción](flow/steps-construction.md)
 - [Artefactos y rutas](flow/artifacts.md)
 - [Gates, checks y presupuestos](flow/gates.md)
 - [Contratos](reference/contracts.md)
@@ -59,7 +60,7 @@ Estos seis ficheros los produce [`scripts/build_docs.py`](../scripts/build_docs.
 
 ### Fases
 
-- [Construcción](flow/construction.md) — no implementada en el flujo actual.
+- [Construcción](flow/construction.md) — implementada en el flujo actual.
 - [Transición](flow/transition.md) — no implementada en el flujo actual.
 
 ### Rutas de lectura
@@ -99,7 +100,7 @@ inception → elaboration → construction → transition
 | **Construcción** | Implementar el resto del sistema sobre la arquitectura estabilizada. | Múltiples iteraciones |
 | **Transición** | Entrega, migración, formación y estabilización. | 1-2 iteraciones |
 
-El sistema implementa hoy **inception** y **elaboración** completas.
+El sistema implementa hoy **inception**, **elaboración** y **construcción** completas; transición queda pendiente.
 
 ### Dentro de cada fase: pasos con gates de aprobación
 
@@ -139,6 +140,35 @@ Step 16 — Use Case fully dressed (10%)
 Step 17 — Cycle close
 Step 18 — Elaboration history + flow audit
 Step 19 — Phase close
+```
+
+Pasos actuales de la fase de construcción (iteraciones `C1..Cn`):
+
+```
+Step 0  — Glossary (on demand)
+Step 1  — Construction Iteration Plan (1 caso de uso + 1 tarea de despliegue/entorno)
+Step 2  — Domain Model (delta)
+Step 3  — System Sequence Diagrams
+Step 4  — Operation Contracts
+Step 5  — UI Design
+Step 6  — Reports Design (TBD)
+Step 7  — Architectural Analysis (delta)
+Step 8  — Logical View (packages delta)
+Step 9A — Domain-to-Design Transition
+Step 9B — Scenario Design (sequence + class)
+Step 10 — Use Case Realization
+Step 11 — Reviewer pass (Logical View)
+Step 12 — Data Model + JPA Mapping (delta)
+Step 13 — SW Architecture Document (delta)
+Step 14A — Acceptance tests (ATDD)
+Step 14B — TDD (code + tests)
+Step 14C — Acceptance execution (GREEN)
+Step 14D — Deployment & Environment Increment
+Step 15 — Iteration Verification (incluye Deployability)
+Step 16 — Refine Requirements Ranking
+Step 17 — Cycle close
+Step 18 — Construction history + flow audit
+Step 19 — Phase close & handoff to transition
 ```
 
 Cada paso consume artefactos de los pasos anteriores y produce los suyos, siempre con trazabilidad entre ellos.
@@ -207,10 +237,10 @@ Cada disciplina de diseño tiene su skill, que el orquestador carga bajo demanda
 
 | Familia | Skills |
 |---|---|
-| **Flujo** | `up-inception`, `up-elaboration`, `init`, `storage`, `skill-registry`, `up-commit` |
+| **Flujo** | `up-inception`, `up-elaboration`, `up-construction`, `init`, `storage`, `skill-registry`, `up-commit` |
 | **Diseño** | `architectural-analysis`, `architectural-design`, `packages-logical-view`, `design-principles`, `sequence-diagram`, `class-diagram`, `data-model`, `jpa-mapping`, `ui-design`, `ui-dsl`, `software-architecture-document`, `vaadin-orchestrator` |
 | **Testing** | `tdd`, `test-cases`, `unit-testing`, `mocks`, `java-junit` |
-| **Setup** | `java-springboot`, `create-spring-boot-java-project`, `create-spring-boot-vaadin-project`, `set-development-enviroment` |
+| **Setup** | `java-springboot`, `create-spring-boot-java-project`, `create-spring-boot-vaadin-project`, `set-development-enviroment`, `deployment-readiness` |
 | **Métricas** | `elaboration-history`, `flow-audit` |
 | **Investigación** | `investigacion-cientifica` |
 

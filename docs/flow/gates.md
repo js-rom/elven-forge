@@ -45,6 +45,30 @@ Canonical form: `OK <STEP>[.<SUBGATE>]`. Phase resolution: `phase_from_state`.
 | elaboration | 17 | `OK 17` |
 | elaboration | 18 | `OK 18` |
 | elaboration | 19 | `OK 19` |
+| construction | 0 | `OK 0` |
+| construction | 1 | `OK 1` |
+| construction | 2 | `OK 2` |
+| construction | 3 | `OK 3` |
+| construction | 4 | `OK 4` |
+| construction | 5 | `OK 5`, `OK 5.SYSTEM`, `OK 5.VISUAL`, `OK 5.INTERACTION`, `OK 5.VAADIN` |
+| construction | 6 | `OK 6` |
+| construction | 7 | `OK 7` |
+| construction | 8 | `OK 8` |
+| construction | 9A | `OK 9A` |
+| construction | 9B | `OK 9B` |
+| construction | 10 | `OK 10` |
+| construction | 11 | `OK 11` |
+| construction | 12 | `OK 12` |
+| construction | 13 | `OK 13` |
+| construction | 14A | `OK 14A` |
+| construction | 14B | `OK 14B`, `OK 14B.IMPL`, `OK 14B.UI`, `OK 14B.CASES` |
+| construction | 14C | `OK 14C` |
+| construction | 14D | `OK 14D` |
+| construction | 15 | `OK 15` |
+| construction | 16 | `OK 16` |
+| construction | 17 | `OK 17` |
+| construction | 18 | `OK 18` |
+| construction | 19 | `OK 19` |
 
 ## Subgates
 
@@ -57,6 +81,13 @@ Canonical form: `OK <STEP>[.<SUBGATE>]`. Phase resolution: `phase_from_state`.
 | elaboration | 14B | `IMPL` | `OK 14B.IMPL` |
 | elaboration | 14B | `UI` | `OK 14B.UI` |
 | elaboration | 14B | `CASES` | `OK 14B.CASES` |
+| construction | 5 | `SYSTEM` | `OK 5.SYSTEM` |
+| construction | 5 | `VISUAL` | `OK 5.VISUAL` |
+| construction | 5 | `INTERACTION` | `OK 5.INTERACTION` |
+| construction | 5 | `VAADIN` | `OK 5.VAADIN` |
+| construction | 14B | `IMPL` | `OK 14B.IMPL` |
+| construction | 14B | `UI` | `OK 14B.UI` |
+| construction | 14B | `CASES` | `OK 14B.CASES` |
 
 ## Aliases
 
@@ -103,6 +134,25 @@ Canonical form: `OK <STEP>[.<SUBGATE>]`. Phase resolution: `phase_from_state`.
 | 14D | Iteration Verification | `headings` level=2; require=Design Conformance (14D), UI Conformance (14D), Iteration Plan Coverage (14D), Iteration Exit Criteria (14D), Build Evidence, Verdict<br>`table_columns` require=Scope ID, Implementation, Test IDs, Evidence, Verdict<br>`table_rows` section=Iteration Plan Coverage (14D); columns=Scope ID, Evidence, Verdict; allow_dash=Implementation, Test IDs, A-IDs<br>`allowed_values` section=Iteration Plan Coverage (14D); column=Verdict; values=COVERED, DEFERRED<br>`table_rows` section=Iteration Exit Criteria (14D); columns=Criterion, Evidence, Verdict<br>`allowed_values` section=Iteration Exit Criteria (14D); column=Verdict; values=MET<br>`optional_section` heading=Test Quality (Mutation); section=Test Quality (Mutation); columns=Slice, Score, Target, Killed, Survived, No coverage, Trend, Verdict; column=Verdict; values=PASS, IMPROVE, REINFORCE, REGRESSION, BLIND_SPOTS, CRITICAL, ACCEPT<br>`optional_section` heading=Code Quality; section=Code Quality; columns=Gate, Coverage, Duplication, Issues, Critical, Verdict; column=Verdict; values=PASS, IMPROVE, BLOCK, REGRESSION, ACCEPT, BASELINE<br>`row_value` section=Verdict; key_column=Check; key_value=Overall; value_column=Verdict; equals=READY<br>`reconcile_table` source={"column": "Scope ID", "file": "{Iteration Plan}", "section": "Selected Scope Summary"}; target={"column": "Scope ID", "section": "Iteration Plan Coverage (14D)"}; direction=equal; allow_missing=EP-DPIA-01<br>`ui_fidelity` section=UI Conformance (14D); columns=State, Component state, Mock, Implementation, Evidence, Verdict; verdicts=MATCH; require_visual_evidence=true; require_visual_review={"artifact": "Acceptance Test Plan", "section": "UI Visual Review (14C)"}<br>rubric: [`rubrics/conformance.md`](../../rubrics/conformance.md) |
 | 15 | Requirements Ranking | use `Requirements Ranking` |
 
+### Construction
+
+| Step | Artifact | Checks |
+|---|---|---|
+| 2 | Domain Model | use `Domain Model` (bind `Domain Model`)<br>use `Domain Semantics` (bind `Domain Semantics`)<br>use `Domain Invariants` (bind `Domain Invariants`) |
+| 3 | System Sequence Diagram | `headings` level=2; require=Traceability<br>`plantuml` min=1 |
+| 4 | Operation Contracts | `headings` level=2; require=Validation Checklist<br>`pattern` regex=(?m)^## Scenario\b; min=1<br>`pattern` regex=(?m)^## Operation Contract:; min=1 |
+| 5 | — | `ui_design`<br>rubric: [`rubrics/ui-fidelity.md`](../../rubrics/ui-fidelity.md) |
+| 7 | Architectural Analysis | use `Architectural Analysis` (bind `Architectural Analysis`)<br>use `Architectural Decisions` (bind `Architectural Decisions`)<br>use `Architectural Analysis History` (bind `Architectural Analysis History`) |
+| 10 | Use Case Realization | `headings` level=2; require=Revision History, Goal, Inputs and References, Scenario Mapping, Scenario Realizations, Consolidated Design Class View (Use Case Level), Validation Checklist<br>`links`<br>rubric: [`rubrics/use-case-realization.md`](../../rubrics/use-case-realization.md) |
+| 11 | — | `evidence` regex=design-consistency.*0\s*ERROR<br>rubric: [`rubrics/logical-view.md`](../../rubrics/logical-view.md) |
+| 13 | SW Architecture Document | use `SW Architecture Document` (bind `SW Architecture Document`)<br>use `Design Decisions` (bind `Design Decisions`)<br>use `Process Views` (bind `Process Views`)<br>use `Architecture Delta` (bind `Architecture Delta`) |
+| 14A | Acceptance Test Plan | `headings` level=2; require=Scenario List (Agreed Acceptance List — 14A Output), Invariant Coverage Matrix, Domain Rules Compliance Matrix<br>`table_columns` require=Scenario ID, Scope ID, Feature file, Planned execution |
+| 14B | Test Plan | `headings` level=2; require=Agreed Test List (Step 1 Output), Deferred Items, Traceability<br>`table_columns` require=Test ID, Scope IDs, Status, Test file, Evidence<br>`table_rows` section=Agreed Test List (Step 1 Output); columns=Test ID, Status, Evidence; allow_dash=Test file, Scope IDs<br>`allowed_values` section=Agreed Test List (Step 1 Output); column=Status; values=implemented, deferred<br>`forbid_values` section=Agreed Test List (Step 1 Output); column=Status; values=planned, pending, <br>`trace` from=Iteration Plan; to=Test Plan; strict=false<br>`ui_fidelity` section=UI Fidelity (14B); columns=State, Component state, DOM marker, Test ID, Evidence, Verdict, Debt, Route; verdicts=COVERED, DEFERRED<br>rubric: [`rubrics/test-plan.md`](../../rubrics/test-plan.md) |
+| 14C | Acceptance Test Plan | `headings` level=2; require=Scenario Reconciliation (14C), Execution Evidence (14C)<br>`table_columns` require=Scenario ID, Feature file, Executed, Result<br>`forbid_values` section=Scenario Reconciliation (14C); column=Executed; values=no, skip, <br>`forbid_values` section=Scenario Reconciliation (14C); column=Result; values=RED, not run, <br>`reconcile_table` source={"column": "Scenario ID", "section": "Scenario List (Agreed Acceptance List — 14A Output)"}; target={"column": "Scenario ID", "section": "Scenario Reconciliation (14C)"}; direction=equal<br>`ui_visual_review` section=UI Visual Review (14C); columns=State, Mock, Capture, Mock size, Capture size, Verdict, Reviewer, Date, Notes; verdicts=MATCH, DIVERGENT; require_all_match=true<br>rubric: [`rubrics/acceptance-execution.md`](../../rubrics/acceptance-execution.md) |
+| 14D | Deployment Backlog | use `Deployment Backlog` (bind `Deployment Backlog`)<br>rubric: [`rubrics/deployment-readiness.md`](../../rubrics/deployment-readiness.md) |
+| 15 | Iteration Verification | `headings` level=2; require=Design Conformance (14D), UI Conformance (14D), Iteration Plan Coverage (14D), Iteration Exit Criteria (14D), Deployability (15), Build Evidence, Verdict<br>`table_columns` require=Scope ID, Implementation, Test IDs, Evidence, Verdict<br>`table_rows` section=Iteration Plan Coverage (14D); columns=Scope ID, Evidence, Verdict; allow_dash=Implementation, Test IDs, A-IDs, Design, UC/Scenario<br>`allowed_values` section=Iteration Plan Coverage (14D); column=Verdict; values=COVERED, DEFERRED<br>`table_rows` section=Iteration Exit Criteria (14D); columns=Criterion, Evidence, Verdict<br>`allowed_values` section=Iteration Exit Criteria (14D); column=Verdict; values=MET<br>`table_rows` section=Deployability (15); columns=Scope ID, Task, Evidence, Verdict<br>`allowed_values` section=Deployability (15); column=Verdict; values=DONE, DEFERRED<br>`forbid_values` section=Deployability (15); column=Verdict; values=MISSING, pending, not run, <br>`optional_section` heading=Test Quality (Mutation); section=Test Quality (Mutation); columns=Slice, Score, Target, Killed, Survived, No coverage, Trend, Verdict; column=Verdict; values=PASS, IMPROVE, REINFORCE, REGRESSION, BLIND_SPOTS, CRITICAL, ACCEPT<br>`optional_section` heading=Code Quality; section=Code Quality; columns=Gate, Coverage, Duplication, Issues, Critical, Verdict; column=Verdict; values=PASS, IMPROVE, BLOCK, REGRESSION, ACCEPT, BASELINE<br>`row_value` section=Verdict; key_column=Check; key_value=Overall; value_column=Verdict; equals=READY<br>`reconcile_table` source={"column": "Scope ID", "file": "{Iteration Plan}", "section": "Selected Scope Summary"}; target={"column": "Scope ID", "section": "Iteration Plan Coverage (14D)"}; direction=equal<br>`ui_fidelity` section=UI Conformance (14D); columns=State, Component state, Mock, Implementation, Evidence, Verdict; verdicts=MATCH; require_visual_evidence=true; require_visual_review={"artifact": "Acceptance Test Plan", "section": "UI Visual Review (14C)"}<br>rubric: [`rubrics/conformance.md`](../../rubrics/conformance.md) |
+| 16 | Requirements Ranking | use `Requirements Ranking` |
+
 ## Budgets
 
 Steps without an override use the defaults: tokens `60000`, tool calls `40`, wall-clock minutes `30`.
@@ -122,3 +172,13 @@ Steps without an override use the defaults: tokens `60000`, tool calls `40`, wal
 | elaboration | 14C | 60000 | 40 | 30 |
 | elaboration | 14D | 80000 | 50 | 40 |
 | elaboration | 18 | 60000 | 40 | 30 |
+| construction | 1 | 50000 | 30 | 25 |
+| construction | 5 | 80000 | 50 | 40 |
+| construction | 9B | 80000 | 50 | 40 |
+| construction | 11 | 60000 | 40 | 30 |
+| construction | 14A | 60000 | 40 | 30 |
+| construction | 14B | 120000 | 80 | 60 |
+| construction | 14C | 60000 | 40 | 30 |
+| construction | 14D | 60000 | 40 | 30 |
+| construction | 15 | 80000 | 50 | 40 |
+| construction | 18 | 60000 | 40 | 30 |

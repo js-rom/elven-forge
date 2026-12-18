@@ -75,7 +75,7 @@ UC03 ..> UC11 : <<include>>
 - [UC03 Ejecutar una iteración de elaboración](./use-cases/UC03%20Ejecutar%20una%20iteraci%C3%B3n%20de%20elaboraci%C3%B3n.md)
     - System Sequence Diagrams: pending
     - Operation Contracts: pending
-- [UC04 Ejecutar una iteración de construcción](./use-cases/UC04%20Ejecutar%20una%20iteraci%C3%B3n%20de%20construcci%C3%B3n.md) — v1 pending
+- [UC04 Ejecutar una iteración de construcción](./use-cases/UC04%20Ejecutar%20una%20iteraci%C3%B3n%20de%20construcci%C3%B3n.md) — fully dressed
     - System Sequence Diagrams: pending
     - Operation Contracts: pending
 - [UC05 Ejecutar la transición](./use-cases/UC05%20Ejecutar%20la%20transici%C3%B3n.md) — v1 pending

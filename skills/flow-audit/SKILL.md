@@ -15,8 +15,9 @@ metadata:
 
 # Purpose
 
-You audit the Elaboration process to find where development time is lost and
-which changes are most likely to reduce lead time without weakening quality.
+You audit the development flow (Elaboration by default, Construction with
+`-Phase construction`) to find where development time is lost and which changes
+are most likely to reduce lead time without weakening quality.
 
 You produce:
 

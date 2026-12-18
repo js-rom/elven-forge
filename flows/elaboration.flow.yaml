@@ -13,7 +13,7 @@ persist:
 steps:
   - id: "0"
     title: Glossary (on demand)
-    contract: steps/elaboration/00-glossary.md
+    contract: steps/shared/00-glossary.md
     produces: [Glossary]
     gates: []
     persist: on_demand
@@ -65,7 +65,7 @@ steps:
 
   - id: "6"
     title: Reports Design (TBD)
-    contract: steps/elaboration/06-reports-design.md
+    contract: steps/shared/06-reports-design.md
     produces: []
     gates: []
     status: tbd
@@ -157,7 +157,7 @@ steps:
 
   - id: "14A"
     title: Acceptance tests (ATDD)
-    contract: steps/elaboration/14a-acceptance-atdd.md
+    contract: steps/shared/14a-acceptance-atdd.md
     produces: [Acceptance Test Plan]
     gates: ["OK 14A"]
     writes_code: true
@@ -170,7 +170,7 @@ steps:
 
   - id: "14B"
     title: TDD (code + tests)
-    contract: steps/elaboration/14b-tdd.md
+    contract: steps/shared/14b-tdd.md
     produces: [Test Plan]
     gates: ["OK 14B", "OK 14B.IMPL", "OK 14B.UI", "OK 14B.CASES"]
     writes_code: true
@@ -186,7 +186,7 @@ steps:
 
   - id: "14C"
     title: Acceptance execution (GREEN)
-    contract: steps/elaboration/14c-acceptance-green.md
+    contract: steps/shared/14c-acceptance-green.md
     produces: [Acceptance Test Plan]
     gates: ["OK 14C"]
     writes_code: true

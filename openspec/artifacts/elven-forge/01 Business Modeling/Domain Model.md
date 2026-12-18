@@ -21,6 +21,7 @@
 | E6 draft | 2026-12-17 | E6 delta scoped to S1-S2: ProcessStatus and ApprovalEvidence added for UC17 and UC18; trace rows for UC17 and UC18 added; slice upgrades reuse existing concepts. | js-rom |
 | E7 draft | 2026-12-17 | E7 delta scoped to S1-S4: QualityFinding, QualityPolicy, QualityGate and QualityAllowlistEntry added for early quality feedback; support/tooling iteration, no new use cases. | js-rom |
 | E8 draft | 2026-12-17 | E8 delta scoped to S1-S4: General Model centered on Proceso with package.name cross-references, per-subdomain cross-references, Trazabilidad subdomain and documentation data metamodel (03 Design/Data Model) with .md artifact instances. | js-rom |
+| C1 implementation | 2026-12-18 | Construction phase implemented (manifest, step contracts, gates, Deployment Backlog, Construction history): adds Decision C1-1 and marks E3-3 superseded. | js-rom |
 
 ## Modeling Goal
 
@@ -51,7 +52,7 @@ are listed with their evidence.
 | E2-3 | Starting a project registers the domain in the router and initializes its state before the first step is offered. | `scripts/paths.py`; `scripts/session_domain.py`; `templates/state.template.yaml` |
 | E3-1 | Current step resolution: `current_step` while still pending, otherwise the first pending step; only the active step's contract is loaded. | `skills/up-elaboration/SKILL.md`; `skills/up-inception/SKILL.md`; `scripts/gate.py` |
 | E3-2 | Recovery resolves the active domain, reads its working memory and latest journal entries, treats indexes as derived and stays read-only over state, approvals, artifacts and journal. | `docs/03-how-it-runs.md`; `skills/storage/SKILL.md`; `skills/storage/openspec-convention.md`; `scripts/build_index.py` |
-| E3-3 | Construction is declared as a phase but v1 defines no construction manifest or step contracts; its flow stays TBD (EP-005). | `docs/flow/construction.md`; `flows/*.json`; `02 Requirements/Architectural Analysis/Architectural Analysis.md` |
+| E3-3 | Superseded by C1-1: construction was declared as a phase without manifest or step contracts in v1; its flow stayed TBD until the construction phase was implemented (EP-005). | `docs/flow/construction.md`; `flows/construction.checks.json`; `02 Requirements/Architectural Analysis/Architectural Decisions.md` |
 | E4-1 | Flow extension is declarative: a new step, skill or rubric updates its contract, the readable FlowMap and the machine FlowManifest/Gates while keeping identifiers aligned with the active Schema. | `flows/elaboration.flow.yaml`; `flows/elaboration.checks.json`; `scripts/check_parity.py` `check_phase`; `docs/flow/steps-elaboration.md` |
 | E4-2 | Parity compares the host schema and flow data with the seed mirror shipped in the submodule: missing/content differences are errors, EOL/BOM differences are format warnings, and findings are reported per path and kind. | `scripts/check_parity.py` `check_schema_mirror`; `docs/03-how-it-runs.md` |
 | E4-3 | Installation and update use a pinned git submodule revision; moving to a method revision changes method and execution without rewriting domain artifacts, and the installed revision can be checked against the declared one. | `docs/git-submodules.md`; `README.md`; `docs/03-how-it-runs.md` |
@@ -67,6 +68,7 @@ are listed with their evidence.
 | E8-2 | Every subdomain diagram shows its complete own classes and its incoming/outgoing cross-references to other subdomains using `package.name` aliases. | `01 Business Modeling/Domain Model.md`; `01 Business Modeling/Domain Semantics.md` |
 | E8-3 | `Trazabilidad` is a new subdomain modeling the end-to-end chain from `ProblemIdea` through requirements, domain/invariants/rules, Iteration Plan tasks, contracts/scenarios/design, tests and code, with `TraceNode` and `TraceLink` as core concepts. | `01 Business Modeling/Domain Model.md`; `01 Business Modeling/Domain Semantics.md`; `01 Business Modeling/Domain Invariants.md` |
 | E8-4 | `03 Design/Data Model` is modeled as the self-describing documentation data-layer metamodel: `DocumentationMetamodel` and `DocumentArtifact` distinguish metamodel and instance levels; `.md` artifacts are traceable instances and the Data Model includes itself as self-referential instance, not as the product database schema. | `01 Business Modeling/Domain Model.md`; `01 Business Modeling/Domain Invariants.md` |
+| C1-1 | Construction declares its own FlowMap, FlowManifest, step contracts and gates: each iteration designs and verifies one fully dressed use case (`S1`) plus one deployment/environment task (`D1`) as a delta over the architecture baseline, with deployability checked before iteration close. | `flows/construction.flow.yaml`; `flows/construction.checks.json`; `steps/construction/`; `skills/up-construction/SKILL.md`; `skills/deployment-readiness/SKILL.md`; `docs/flow/construction.md` |
 
 ## General Model
 

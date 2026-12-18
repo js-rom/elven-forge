@@ -2,7 +2,7 @@
 
 # Inception steps
 
-Source manifest: [`flows/inception.checks.json`](../../flows/inception.checks.json). Step contracts live under [`steps/inception/`](../../steps/inception/).
+Source manifest: [`flows/inception.checks.json`](../../flows/inception.checks.json). Step contracts live under [`steps/inception/`](../../steps/inception/) and shared contracts under [`steps/shared/`](../../steps/shared/).
 
 | Step | Title | Produces | Gates | Contract |
 |---|---|---|---|---|

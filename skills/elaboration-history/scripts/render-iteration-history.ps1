@@ -1,7 +1,8 @@
 param(
     [Parameter(Mandatory = $true)][string]$LedgerPath,
     [string]$OutputPath,
-    [string]$Title = "Historico de Iteraciones de Elaboracion"
+    [string]$Title = "Historico de Iteraciones de Elaboracion",
+    [string]$LedgerName = "Elaboration Iterations Ledger.json"
 )
 
 $ErrorActionPreference = "Stop"
@@ -125,7 +126,7 @@ $sb = New-Object System.Text.StringBuilder
 [void]$sb.AppendLine("")
 [void]$sb.AppendLine("## Metodologia")
 [void]$sb.AppendLine("")
-[void]$sb.AppendLine("- **Fuente de verdad:** ``Elaboration Iterations Ledger.json``.")
+[void]$sb.AppendLine("- **Fuente de verdad:** ``$LedgerName``.")
 [void]$sb.AppendLine("- **Dias transcurridos:** dias naturales inclusivos entre inicio y fin reales.")
 [void]$sb.AppendLine("- **Dias efectivos:** fechas unicas con al menos un commit dentro de ``start_ref..end_ref``, usando fecha de autor.")
 [void]$sb.AppendLine("- **Rango de commits:** solo commits alcanzables desde ``end_ref``; no se usa ``git log --all``.")
@@ -159,6 +160,24 @@ foreach ($iteration in $iterations) {
     [void]$sb.AppendLine("| $(Format-Text $iteration.iteration) | $(Format-Text $iteration.start_ref) | $(Format-Text $iteration.end_ref) | $(Format-Text $iteration.commit_count) | $(Format-Text $iteration.effective_days) | $dayText |")
 }
 [void]$sb.AppendLine("")
+$hasDeployment = @($iterations | Where-Object { $_.PSObject.Properties.Name -contains 'deployment_tasks' }).Count -gt 0
+if ($hasDeployment) {
+    [void]$sb.AppendLine("## Tareas de despliegue")
+    [void]$sb.AppendLine("")
+    [void]$sb.AppendLine("| Iteracion | D-ID | Tarea | Estado | Evidencia |")
+    [void]$sb.AppendLine("| :--- | :--- | :--- | :--- | :--- |")
+    foreach ($iteration in $iterations) {
+        $tasks = @($iteration.deployment_tasks)
+        if ($tasks.Count -eq 0) {
+            [void]$sb.AppendLine("| $(Format-Text $iteration.iteration) | - | - | - | - |")
+            continue
+        }
+        foreach ($task in $tasks) {
+            [void]$sb.AppendLine("| $(Format-Text $iteration.iteration) | $(Format-Text $task.id) | $(Format-Text $task.task) | $(Format-Text $task.status) | $(Format-Text $task.evidence) |")
+        }
+    }
+    [void]$sb.AppendLine("")
+}
 [void]$sb.AppendLine("## Media de dias efectivos por caso de uso")
 [void]$sb.AppendLine("")
 [void]$sb.AppendLine("Solo se incluyen iteraciones cerradas, con alcance de casos de uso identificable, referencias git validas y arbol limpio al cierre.")

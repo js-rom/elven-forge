@@ -40,9 +40,12 @@
 | <S1> | High | <Scenario \| Use Case \| Feature> | <Use case, scenario, or feature name> | <Risk, coverage, or criticality reason> | <What should be demonstrated or completed this iteration> |
 | <S2> | High | <Scenario \| Use Case \| Feature> | <Name> | <Reason> | <Outcome> |
 | <S3> | Medium | <Scenario \| Use Case \| Feature> | <Name> | <Reason> | <Outcome> |
+| <D1> | High | <Deployment> | <D-xx deployment/environment task> | <Deployment readiness gap> | <Deployable increment prepared and verified> |
 | ... | ... | ... | ... | ... | ... |
 
 The `Scope ID` is stable for the iteration. The Test Plan, the Acceptance Test Plan and the Iteration Verification use it as the traceability key.
+
+In construction, `S1` is the selected fully dressed use case (or a justified slice) and `D1` is the mandatory deployment/environment task from the `Deployment Backlog`. `D1` may be `N/A` only with an explicit approved rationale.
 
 ---
 
@@ -85,7 +88,7 @@ When `off`, 14B and 14D do not run Sonar and the section does not appear in the 
 
 | Scope ID | Scope Item | UC ID | Delivery Type | Counts for average |
 | :--- | :--- | :--- | :--- | :--- |
-| <S1> | <Use case, scenario, slice, or feature> | <UCxx or empty> | <full \| slice \| refactor \| support \| retired> | <Yes \| No> |
+| <S1> | <Use case, scenario, slice, or feature> | <UCxx or empty> | <full \| slice \| refactor \| support \| deployment \| retired> | <Yes \| No> |
 | ... | ... | ... | ... | ... |
 
 ---

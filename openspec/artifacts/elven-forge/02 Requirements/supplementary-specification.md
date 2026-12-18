@@ -12,6 +12,7 @@
 | E5 refinement | 2026-12-17 | Adds F-09 (transition capability boundary), R-06 (publication gate) and S-05 (CLI porting conformance), refines F-03 and U-01 with transition/porting/publication results and adds EP-011. | js-rom |
 | E6 refinement | 2026-12-17 | Adds F-10 (read-only process status query), R-07 (consultable approval evidence) and S-06 (slice-to-full upgrade preserving contracts) and adds EP-012 to open issues. | js-rom |
 | E7 refinement | 2026-12-17 | Adds F-11 (early quality feedback loop), R-08 (strict new-code blocking policy and exact allowlist), S-07 (local Sonar MCP bridge preserving final server gate) and EP-013 to open issues. | js-rom |
+| C1 refinement | 2026-12-18 | Implements F-07 (construction manifest, iteration model and deployability gate), keeps the constructionNotAvailable guard for missing manifests and narrows EP-005 to transition. | js-rom |
 
 ## Introduction
 
@@ -35,7 +36,7 @@ This document captures all requirements for **Elven-Forge** that are not fully e
 | F-04 Inception batch closure and handoff | Scenario: inception closes only when every approved artifact of its batch is persisted and `batchComplete=true`; an incomplete batch blocks the handoff and reports pending artifacts. | Varies by phase batch policy | Protects the inception-to-elaboration handoff | Critical | Medium - batch consistency |
 | F-05 Deterministic project bootstrap | Scenario: `startProject` registers one domain entry, copies the seed and initializes state before returning the first step; duplicate domain or unknown stack rejects without side effects. | Varies by repository stack | First-run trust; prevents partial setup | High | Medium - stack detection profile |
 | F-06 Active-step resolution | Scenario: resolving state returns `current_step` while pending, otherwise the first pending step, and `noPendingStep` when `pending_steps` is empty; only that step's contract is loaded. | Varies by state shape and tailoring | Bounds context and gives every step one routing rule | Critical | Low - rule over state (I30) |
-| F-07 Construction capability boundary | Scenario: starting construction without manifest or step contracts returns `constructionNotAvailable(phase)` and creates no Step, Approval, Artifact or JournalEntry; construction contracts stay TBD. | Varies per phase manifest availability | Keeps the phase map honest until EP-005; costs a documented gap | High | Medium - manifests pending (EP-005) |
+| F-07 Construction phase flow and deployability gate | Scenario: construction declares its own manifest and step contracts; each iteration designs and verifies one fully dressed use case plus one deployment/environment task, and its iteration verification accepts only READY with every D task DONE or approved DEFERRED; a phase without manifest returns `constructionNotAvailable(phase)` without creating Step, Approval, Artifact or JournalEntry. | Varies by phase manifest availability and project tailoring | Turns the documented construction gap into an executable, evidence-gated phase; costs a new manifest, contracts and verification section | High | Medium - construction manifest and tests (AD-029, I56) |
 | F-08 Revision-pinned installation and update | Scenario: install pins the submodule to a MethodRevision bringing method and execution in the same revision; update preserves existing domain artifacts; verifyInstallation reports consistent or mismatch. | Varies by consumer project and pinned revision | Adoption path; protects consumer domain history | Critical | Medium - install automation pending (EP-010) |
 | F-11 Early quality feedback loop | Scenario: `runEarlyQualityCheck(changedPaths)` returns early findings for changed test and production lines via the read-only local MCP/IDE bridge; a blocking finding repeats the microcycle until fixed or exact-allowlisted; an unavailable bridge is skip/warning and never PASS. | Varies by changed files, editor binding and port | Corrects issues while changes are small; keeps final server gate authoritative | High | Medium - local MCP/IDE dependency (AD-026, I49, I51) |
 
@@ -93,7 +94,7 @@ This document captures all requirements for **Elven-Forge** that are not fully e
 - R4 batch persistence has no rollback; idempotent retry is assumed sufficient (AD-004, EP-006).
 - R5 inception approvals carry `draft_hash: null`; aggregate hash is EP-004 (AD-010).
 - State structural validation: duplicate keys are read silently (EP-003).
-- Construction and transition manifests are pending (EP-005).
+- Transition manifests are pending (EP-005); the construction manifest, contracts and gates are implemented (AD-029, I56).
 - Automated recovery and active-step resolution helper is not a script (EP-009).
 - Flow-extension scaffolding, install/update automation and release governance are pending (EP-010).
 - Adapter porting descriptor and conformance checker are pending (EP-011).

@@ -34,7 +34,7 @@ El agente es el **driver** (propone, redacta y ejecuta) y la persona es el **nav
 - No se escriben ni actualizan artefactos del proyecto hasta recibir la aprobación del paso.
 - Tras el gate se permite como máximo un batch de escritura de artefactos para ese paso.
 - Solo se persiste contenido aprobado; si el borrador cambia después de aprobar, hay que volver a pasar el gate.
-- Excepciones explícitas: los pasos automáticos de cierre de fase y la escritura de código/tests en `14A–14C`, que se rige por `OK 14A`, `OK 14B.IMPL`, etc.
+- Excepciones explícitas: los pasos automáticos de cierre de fase y la escritura de código/tests/configuración en `14A–14D` (en construcción `14D` es el incremento de despliegue), que se rige por `OK 14A`, `OK 14B.IMPL`, `OK 14D`, etc.
 
 El motivo es reducir incertidumbre antes de fijar decisiones: la velocidad del agente no debe convertir supuestos plausibles en artefactos aprobados. El gate también ata la aprobación al contenido en fases con persistencia por paso: `gate.py --record --draft <borrador>` guarda el hash del borrador y `--persist` comprueba que lo persistido coincide con lo aprobado. En inception (persistencia en batch en el paso 10) la aprobación por paso no ata hash; el batch se persiste una vez aprobado `OK 9`.
 
@@ -129,7 +129,7 @@ El flujo es agnóstico al runtime: viven en `flows/` (manifiestos y mapas), `ste
 En OpenCode, lo específico del runtime es [`adapters/opencode.md`](../adapters/opencode.md) y los ficheros de `.opencode/agents/*` y `.opencode/commands/*`; los subagentes, permisos y comandos están mapeados ahí. Para portar a otro CLI:
 
 1. Implementa los roles abstractos de [`contracts/roles.yaml`](../contracts/roles.yaml) con los mecanismos del nuevo runtime (sesión orquestadora, subagentes, scripts).
-2. Mapea los comandos `/up-init`, `/up-inception`, `/up-elaboration` a la sintaxis del nuevo CLI.
+2. Mapea los comandos `/up-init`, `/up-inception`, `/up-elaboration`, `/up-construction` a la sintaxis del nuevo CLI.
 3. Conserva el protocolo de contexto y compact rules al lanzar subagentes.
 4. **No dupliques ni bifurques** `flows/`, `steps/`, `contracts/`, `rubrics/` ni `scripts/`: si algo del flujo cambia, se cambia en la fuente normativa y todos los adaptadores lo heredan.
 5. Verifica la paridad del método con `python .agents/scripts/check_parity.py` y la documentación con `python .agents/scripts/build_docs.py --check`.

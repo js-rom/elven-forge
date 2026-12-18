@@ -11,8 +11,8 @@
 - Keep vocabulary aligned with the Use Case Model and the Domain Model.
 
 ## Preconditions
-- `state.phase: elaboration`.
-- Domain config and active schema resolved.
+- Active UP phase (elaboration or construction) and domain config resolved.
+- Active schema resolved.
 
 ## Rubric
 - Every new concept introduced by the iteration has a definition.

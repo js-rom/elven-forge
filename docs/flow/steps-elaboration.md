@@ -2,17 +2,17 @@
 
 # Elaboration steps
 
-Source manifest: [`flows/elaboration.checks.json`](../../flows/elaboration.checks.json). Step contracts live under [`steps/elaboration/`](../../steps/elaboration/).
+Source manifest: [`flows/elaboration.checks.json`](../../flows/elaboration.checks.json). Step contracts live under [`steps/elaboration/`](../../steps/elaboration/) and shared contracts under [`steps/shared/`](../../steps/shared/).
 
 | Step | Title | Produces | Gates | Contract |
 |---|---|---|---|---|
-| 0 | Glossary (on demand) | Glossary | — | [`steps/elaboration/00-glossary.md`](../../steps/elaboration/00-glossary.md) |
+| 0 | Glossary (on demand) | Glossary | — | [`steps/shared/00-glossary.md`](../../steps/shared/00-glossary.md) |
 | 1 | Iteration Plan | Requirements Ranking, Iteration Plan, Elaboration Iterations Ledger | `OK 1` | [`steps/elaboration/01-iteration-plan.md`](../../steps/elaboration/01-iteration-plan.md) |
 | 2 | Domain Model | Domain Model | `OK 2` | [`steps/elaboration/02-domain-model.md`](../../steps/elaboration/02-domain-model.md) |
 | 3 | System Sequence Diagrams | System Sequence Diagram | `OK 3` | [`steps/elaboration/03-ssd.md`](../../steps/elaboration/03-ssd.md) |
 | 4 | Operation Contracts | Operation Contracts | `OK 4` | [`steps/elaboration/04-operation-contracts.md`](../../steps/elaboration/04-operation-contracts.md) |
 | 5 | UI Design | Design System, Visual Specs, Interaction Spec, UI Technology Mapping | `OK 5`, `OK 5.SYSTEM`, `OK 5.VISUAL`, `OK 5.INTERACTION`, `OK 5.VAADIN` | [`steps/elaboration/05-ui-design.md`](../../steps/elaboration/05-ui-design.md) |
-| 6 | Reports Design (TBD) | — | — | [`steps/elaboration/06-reports-design.md`](../../steps/elaboration/06-reports-design.md) |
+| 6 | Reports Design (TBD) | — | — | [`steps/shared/06-reports-design.md`](../../steps/shared/06-reports-design.md) |
 | 7 | Architectural Analysis | Architectural Analysis, Technical Memo, Supplementary Specification | `OK 7` | [`steps/elaboration/07-architectural-analysis.md`](../../steps/elaboration/07-architectural-analysis.md) |
 | 8 | Logical View (packages) | Logical View Package Diagram | `OK 8` | [`steps/elaboration/08-logical-view-packages.md`](../../steps/elaboration/08-logical-view-packages.md) |
 | 9A | Domain-to-Design Transition | Domain-to-Design Transition Map | `OK 9A` | [`steps/elaboration/09a-domain-to-design.md`](../../steps/elaboration/09a-domain-to-design.md) |
@@ -21,9 +21,9 @@ Source manifest: [`flows/elaboration.checks.json`](../../flows/elaboration.check
 | 11 | Reviewer Pass (Logical View) | — | `OK 11` | [`steps/elaboration/11-reviewer-pass.md`](../../steps/elaboration/11-reviewer-pass.md) |
 | 12 | Data Model + JPA Mapping | Data Model, JPA Mapping | `OK 12` | [`steps/elaboration/12-data-model-jpa.md`](../../steps/elaboration/12-data-model-jpa.md) |
 | 13 | SW Architecture Document | SW Architecture Document | `OK 13` | [`steps/elaboration/13-sw-architecture-document.md`](../../steps/elaboration/13-sw-architecture-document.md) |
-| 14A | Acceptance Tests (ATDD) | Acceptance Test Plan | `OK 14A` | [`steps/elaboration/14a-acceptance-atdd.md`](../../steps/elaboration/14a-acceptance-atdd.md) |
-| 14B | TDD (code + tests) | Test Plan | `OK 14B`, `OK 14B.IMPL`, `OK 14B.UI`, `OK 14B.CASES` | [`steps/elaboration/14b-tdd.md`](../../steps/elaboration/14b-tdd.md) |
-| 14C | Acceptance Execution (GREEN) | Acceptance Test Plan | `OK 14C` | [`steps/elaboration/14c-acceptance-green.md`](../../steps/elaboration/14c-acceptance-green.md) |
+| 14A | Acceptance Tests (ATDD) | Acceptance Test Plan | `OK 14A` | [`steps/shared/14a-acceptance-atdd.md`](../../steps/shared/14a-acceptance-atdd.md) |
+| 14B | TDD (code + tests) | Test Plan | `OK 14B`, `OK 14B.IMPL`, `OK 14B.UI`, `OK 14B.CASES` | [`steps/shared/14b-tdd.md`](../../steps/shared/14b-tdd.md) |
+| 14C | Acceptance Execution (GREEN) | Acceptance Test Plan | `OK 14C` | [`steps/shared/14c-acceptance-green.md`](../../steps/shared/14c-acceptance-green.md) |
 | 14D | Iteration Verification | Iteration Verification | `OK 14D` | [`steps/elaboration/14d-conformance.md`](../../steps/elaboration/14d-conformance.md) |
 | 15 | Refine Requirements Ranking | Requirements Ranking | `OK 15` | [`steps/elaboration/15-requirements-ranking.md`](../../steps/elaboration/15-requirements-ranking.md) |
 | 16 | Use Case Fully Dressed (10%) | Use Case fully dressed | `OK 16` | [`steps/elaboration/16-fully-dressed.md`](../../steps/elaboration/16-fully-dressed.md) |
@@ -395,7 +395,7 @@ Source manifest: [`flows/elaboration.checks.json`](../../flows/elaboration.check
 - Invariant coverage matrix: every in-scope invariant recorded with a decision (acceptance scenario or unit-only + rationale).
 - Rules compliance matrix: `Cubierto`, `Pendiente` or `N-A`, with evidence. Organizational rules are traced, never faked as tests.
 - RED evidence when the slice modifies existing code; for brand-new functionality, document the RED and materialize it in 14B.
-- When the Iteration Plan enables `Code Quality`, run an optional early preflight on changed test definitions and glue files through the read-only local MCP/SonarQube for IDE bridge; it reports findings for the changed lines and never replaces the 14B/14D server gate.
+- When the Iteration Plan enables `Code Quality`, run an optional early preflight on changed test definitions and glue files through the read-only local MCP/SonarQube for IDE bridge; it reports findings for the changed lines and never replaces the 14B/Iteration Verification server gate.
 - The step definitions bind the features to the system; they do not change the approved scenarios.
 - After `OK 14A`, run `python .agents/scripts/test_guard.py --features --record` to freeze the feature files.
 
@@ -484,7 +484,7 @@ Source manifest: [`flows/elaboration.checks.json`](../../flows/elaboration.check
   - `Verdict` is `MATCH` or `DIVERGENT`; `Reviewer` and `Date` (`YYYY-MM-DD`) are mandatory.
   - `MATCH` requires the capture to match the approved shell, composition, regions, tokens and state behaviour. Seed-data differences or frozen-contract deviations are recorded in `Notes` and do not by themselves make the state `DIVERGENT`. A layout, missing-region, token, action or responsive difference is `DIVERGENT`, routes to 14B, and blocks `OK 14C` until the implementation is corrected, re-captured and re-reviewed.
 - RED scenarios are defects: route each one through the 14B TDD loop (failing test -> fix -> green), then re-run the suite.
-- When the Iteration Plan enables `Code Quality` and 14C changes production or test glue files, repeat the read-only early changed-file check (`analyze_file_list`) for the touched files, filter to changed lines and block any new non-allowlisted `BUG`, `VULNERABILITY`, `SECURITY_HOTSPOT` or `CODE_SMELL` regardless of severity before `OK 14C`; if no code changed, record that the early check was not required. The final server gate remains mandatory at 14B/14D.
+- When the Iteration Plan enables `Code Quality` and 14C changes production or test glue files, repeat the read-only early changed-file check (`analyze_file_list`) for the touched files, filter to changed lines and block any new non-allowlisted `BUG`, `VULNERABILITY`, `SECURITY_HOTSPOT` or `CODE_SMELL` regardless of severity before `OK 14C`; if no code changed, record that the early check was not required. The final server gate remains mandatory at 14B and Iteration Verification.
 - Update `Acceptance Test Plan` with defects found (RED evidence + resolution) and final execution evidence: acceptance command and full unit suite.
 - Verify the feature baseline with `test_guard.py --features --verify`; any change blocks.
 - Do not change an approved scenario to make it pass.

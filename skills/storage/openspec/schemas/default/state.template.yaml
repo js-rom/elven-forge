@@ -228,6 +228,13 @@ artifacts:
       refined_at_steps: []
       depends_on: [Release Plan, Deployment View, Data Migration Plan]
 
+    - id: Deployment Backlog
+      path: 06 Deployment/deployment-backlog.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Requirements Ranking, Use Case Model]
+
   07 Configuration & CM:
     - id: Configuration Management Plan
       path: 07 Configuration & CM/cm-plan.md
@@ -278,6 +285,20 @@ artifacts:
       created_at_step: null
       refined_at_steps: []
       depends_on: [Elaboration Iterations Ledger]
+
+    - id: Construction Iterations Ledger
+      path: 08 Project Management/Construction Iterations Ledger.json
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Iteration Plan, Requirements Ranking, Use Case Model]
+
+    - id: Construction Iterations History
+      path: 08 Project Management/Construction Iterations History.md
+      status: not_started
+      created_at_step: null
+      refined_at_steps: []
+      depends_on: [Construction Iterations Ledger]
 
     - id: Flow Audit Ledger
       path: 08 Project Management/Flow Audit Ledger.json

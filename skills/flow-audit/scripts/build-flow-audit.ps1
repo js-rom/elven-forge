@@ -1,6 +1,7 @@
 ﻿param(
     [Parameter(Mandatory = $true)][string]$LedgerPath,
-    [string]$Repository = "."
+    [string]$Repository = ".",
+    [string]$Phase = "elaboration"
 )
 
 $ErrorActionPreference = "Stop"
@@ -16,6 +17,28 @@ function Resolve-TimeZone {
 
 function Get-StepFromMessage {
     param([string]$Message)
+    if ($Phase -eq "construction") {
+        if ($Message -match '(?i)(?:PASO|STEP)\s*(9[AB]|1[0-9][A-D]?|[1-9])') { return $Matches[1].ToUpperInvariant() }
+        if ($Message -match '(?i)deployment|despliegue|environment|entorno|ci\b|pipeline') { return "14D" }
+        if ($Message -match '(?i)verification|conformance|verificacion') { return "15" }
+        if ($Message -match '(?i)requirements ranking') { return "16" }
+        if ($Message -match '(?i)cycle close|cierre de ciclo') { return "17" }
+        if ($Message -match '(?i)construction history|historial de construccion') { return "18" }
+        if ($Message -match '(?i)acceptance plan|\b14A\b') { return "14A" }
+        if ($Message -match '(?i)\btdd\b|\b14B\b') { return "14B" }
+        if ($Message -match '(?i)acceptance test|\b14C\b') { return "14C" }
+        if ($Message -match '(?i)iteration plan') { return "1" }
+        if ($Message -match '(?i)domain model') { return "2" }
+        if ($Message -match '(?i)\bssd\b') { return "3" }
+        if ($Message -match '(?i)operation contract|\boc\b') { return "4" }
+        if ($Message -match '(?i)\buid\b|ui design|visual spec|interaction spec|vaadin') { return "5" }
+        if ($Message -match '(?i)architectural analysis') { return "7" }
+        if ($Message -match '(?i)reviewer pass') { return "11" }
+        if ($Message -match '(?i)data model|jpa mapping') { return "12" }
+        if ($Message -match '(?i)\bswa\b|sw architecture') { return "13" }
+        if ($Message -match '(?i)\bucr\b|use case realization') { return "10" }
+        return $null
+    }
     if ($Message -match '(?i)(?:PASO|STEP)\s*(9[AB]|1[0-9][A-D]?|[1-9])') { return $Matches[1].ToUpperInvariant() }
     if ($Message -match '(?i)\b(14[ABCD])\b') { return $Matches[1].ToUpperInvariant() }
     if ($Message -match '(?i)\b(9[AB])\b') { return $Matches[1].ToUpperInvariant() }
@@ -75,6 +98,37 @@ $rules = @(
     [pscustomobject]@{ Step = "16"; Pattern = '02 Requirements/use-cases/UC.*\.md$'; Priority = 60 },
     [pscustomobject]@{ Step = "18"; Pattern = '08 Project Management/Elaboration Iterations'; Priority = 80 }
 )
+if ($Phase -eq "construction") {
+    $stepNames = @{
+        "1" = "Construction Iteration Plan"; "2" = "Domain Model"; "3" = "SSDs"; "4" = "Operation Contracts";
+        "5" = "UI Design"; "7" = "Architectural Analysis"; "8" = "Logical View packages";
+        "9A" = "Domain-to-Design"; "9B" = "Scenario design"; "10" = "Use Case Realization";
+        "11" = "Reviewer pass"; "12" = "Data Model"; "13" = "SW Architecture";
+        "14A" = "Acceptance plan"; "14B" = "TDD"; "14C" = "Acceptance execution";
+        "14D" = "Deployment increment"; "15" = "Iteration Verification"; "16" = "Requirements Ranking";
+        "17" = "Cycle close"; "18" = "Construction history"; "19" = "Phase close"
+    }
+    $rules = @(
+        [pscustomobject]@{ Step = "1"; Pattern = '08 Project Management/[^/]*Plan\.md$'; Priority = 90 },
+        [pscustomobject]@{ Step = "2"; Pattern = '01 Business Modeling/Domain Model\.md$'; Priority = 80 },
+        [pscustomobject]@{ Step = "3"; Pattern = '02 Requirements/SSDs/'; Priority = 80 },
+        [pscustomobject]@{ Step = "4"; Pattern = '02 Requirements/Operation Contracts/'; Priority = 80 },
+        [pscustomobject]@{ Step = "5"; Pattern = '03 Design/UI/'; Priority = 70 },
+        [pscustomobject]@{ Step = "7"; Pattern = '02 Requirements/(Architectural Analysis\.md|Technical memos/|supplementary-specification\.md)'; Priority = 70 },
+        [pscustomobject]@{ Step = "8"; Pattern = '03 Design/Logical View/.*\.packageDiagram\.plantuml$'; Priority = 60 },
+        [pscustomobject]@{ Step = "9A"; Pattern = 'domain-to-design-transition'; Priority = 75 },
+        [pscustomobject]@{ Step = "9B"; Pattern = '03 Design/Logical View/.*(sequenceDiagram|classDiagram)\.plantuml$'; Priority = 65 },
+        [pscustomobject]@{ Step = "10"; Pattern = '03 Design/Use Case Realization/'; Priority = 70 },
+        [pscustomobject]@{ Step = "12"; Pattern = '03 Design/Data Model/'; Priority = 70 },
+        [pscustomobject]@{ Step = "13"; Pattern = '03 Design/SW Architecture Document\.md$'; Priority = 70 },
+        [pscustomobject]@{ Step = "14D"; Pattern = '06 Deployment/|09 Enviroment/|\.github/|Dockerfile|compose'; Priority = 75 },
+        [pscustomobject]@{ Step = "14A"; Pattern = '05 Test/.*Acceptance plan\.md$'; Priority = 60 },
+        [pscustomobject]@{ Step = "14B"; Pattern = '05 Test/.*Test plan\.md$|src/test/|src/main/'; Priority = 50 },
+        [pscustomobject]@{ Step = "15"; Pattern = '08 Project Management/.*Verification\.md$'; Priority = 75 },
+        [pscustomobject]@{ Step = "16"; Pattern = '08 Project Management/Requirements Ranking\.md$'; Priority = 70 },
+        [pscustomobject]@{ Step = "18"; Pattern = '08 Project Management/Construction Iterations'; Priority = 80 }
+    )
+}
 $toolingPattern = '(^|/)(todo|out)/|src/main/frontend/generated/|^\.agents$|openspec/schemas/|compose\.yaml|Flow Audit|/todo/'
 
 $stepMap = @{}

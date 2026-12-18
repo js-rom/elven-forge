@@ -415,7 +415,7 @@ FOLDER_PROFILES = {
         "plantuml": 1,
     },
     "architecture-delta": {
-        "title": r"(?m)^# E\d+ Architecture Delta",
+        "title": r"(?m)^# [EC]\d+ Architecture Delta",
         "require": [
             "Scope and Architecture Drivers",
             "Significant Decisions",
@@ -474,15 +474,19 @@ def check_history_folder(folder: Path) -> list[str]:
     errors: list[str] = []
     for path in files:
         text = path.read_text(encoding="utf-8")
-        titles = re.findall(r"(?m)^# E(\d+) Architectural Analysis", text)
+        titles = re.findall(r"(?m)^# ([EC])(\d+) Architectural Analysis", text)
         if len(titles) != 1:
             errors.append(
-                f"{path.name}: expected exactly one '# E## Architectural Analysis' title, found {len(titles)}"
+                f"{path.name}: expected exactly one '# E##/C## Architectural Analysis' title, found {len(titles)}"
             )
             continue
-        match = re.match(r"^E0*(\d+) ", path.name)
-        if not match or int(match.group(1)) != int(titles[0]):
-            errors.append(f"{path.name}: filename iteration does not match the title E{titles[0]}")
+        title_prefix, title_number = titles[0]
+        match = re.match(r"^([EC])0*(\d+) ", path.name)
+        if not match or match.group(1) != title_prefix or int(match.group(2)) != int(title_number):
+            errors.append(
+                f"{path.name}: filename iteration does not match the title "
+                f"{title_prefix}{title_number}"
+            )
         for label, pattern in required:
             if not re.search(pattern, text):
                 errors.append(f"{path.name}: missing subsection '{label}'")
@@ -1110,7 +1114,7 @@ def check_row_value(text: str, spec: dict) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Validate a step artifact against its checks.")
     parser.add_argument("--step", required=True)
-    parser.add_argument("--phase", choices=["elaboration", "inception"])
+    parser.add_argument("--phase", choices=["elaboration", "inception", "construction"])
     parser.add_argument("--file", action="append", default=[], help="artifact file to validate (repeatable)")
     parser.add_argument("--from-file", type=Path, help="trace source override")
     parser.add_argument("--to-file", type=Path, help="trace target override")

@@ -36,6 +36,7 @@ instead of restating the constraint.
 | E6 draft | 2026-12-17 | Added I47-I48 for read-only process status and consultable approval evidence; no ids renumbered or retired. | js-rom |
 | E7 draft | 2026-12-17 | Added I49-I51 for early quality scope, strict blocking policy and read-only bridge/final gate boundary; no ids renumbered or retired. | js-rom |
 | E8 draft | 2026-12-17 | Added I52-I55 for cross-references, documentation metamodel and end-to-end traceability; no ids renumbered or retired. | js-rom |
+| C1 implementation | 2026-12-18 | Construction phase implemented: retires I31 (superseded by I56) and adds I56 for the construction flow and deployability gate; no other ids renumbered. | js-rom |
 
 ## Invariants
 
@@ -71,7 +72,6 @@ instead of restating the constraint.
 | I28 | An inception iteration closes only after every approved artifact of its batch is verified persisted; an incomplete batch blocks the handover. | UC02 | Decision E2-2 | integration | Active |
 | I29 | Starting a project registers the domain in the router and initializes its state before the first step is offered. | UC01, UC02 | Decision E2-3 | integration | Active |
 | I30 | An active step is `current_step` while it remains in `pending_steps`; otherwise it is the first step in `pending_steps`; when `pending_steps` is empty, no step is active. | UC09, UC03, UC02 | Decision E3-1 | integration | Active |
-| I31 | Construction has no declared manifest or step contracts in v1, so it offers no executable steps and cannot approve gates. | UC04 | Decision E3-3 | static | Active |
 | I32 | Recovery resolves the active domain through the router and session binding before reading memory; an ambiguous or unknown binding fails and no other domain's state, journal or artifacts are read. | UC07, UC08 | Decision E3-2 | integration | Active |
 | I33 | Recovery does not modify domain state, approvals, artifacts or journal; only the derived artifact index may be regenerated. | UC07 | Decision E3-2 | integration | Active |
 | I34 | Recovery reports the active step, pending and approved steps, the latest approvals and the last two journal entries, or all entries when fewer exist. | UC07 | Decision E3-2 | integration | Active |
@@ -96,12 +96,13 @@ instead of restating the constraint.
 | I53 | Every DocumentArtifact declares its type/format in the documentation metamodel and its path; all `.md` artifacts, including those under `03 Design/Data Model`, are traceable documentation instances when present. | E8-S2, E8-S4 | Decision E8-4 | static | Active |
 | I54 | DocumentationMetamodel distinguishes metamodel level (ArtifactDefinition/Schema/Discipline and metamodel definitions) from instance level (Artifact/DocumentArtifact/.md documents); the Data Model includes itself as a self-referential instance without level ambiguity. | E8-S4 | Decision E8-4 | static | Active |
 | I55 | In the covered scope every design, test or code TraceNode has at least one upward TraceLink to a requirement or ProblemIdea, and every requirement has at least one downward link to design/test/code or an explicit deferral rationale. | E8-S3 | Decision E8-3 | static | Active |
+| I56 | Construction declares its own manifest and step contracts: every iteration designs and verifies one fully dressed use case plus one deployment/environment task as a master-only delta over the architecture baseline, and its iteration verification accepts only READY with every deployment task DONE or approved DEFERRED. | UC04 | Decision C1-1 | static | Active |
 
 ## Retired or Unassigned Identifiers
 
 | # | Status | Note |
 | :--- | :--- | :--- |
-| - | Unassigned | No identifier has been retired and there are no gaps in E1, E2, E3, E4, E5, E6, E7 or E8. |
+| I31 | Retired | Superseded by I56 (Decision C1-1): construction now has a declared manifest, step contracts and gates. |
 
 ## Validation Checklist
 

@@ -33,6 +33,16 @@ Scope IDs: {{list of Scope IDs from the Iteration Plan}}
 
 ---
 
+## UI Conformance (14D)
+
+Keep the section and its table in every iteration. When the iteration has no UI scope, leave the table header and record `not applicable` with the rationale. When the iteration has UI scope, add one row per `(state, component_states.id)` pair declared in `Implementation Non-Negotiables`; `MATCH` requires visual evidence and a matching `MATCH` row in the 14C `UI Visual Review`.
+
+| State | Component state | Mock | Implementation | Evidence | Verdict |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| <state_id> | <component_states.id> | <mock path> | <implementation> | <evidence path> | <MATCH \| MISSING \| DIVERGENT> |
+
+---
+
 ## Iteration Plan Coverage (14D)
 
 | Scope ID | UC/Scenario | Design | Implementation | Test IDs | A-IDs | Evidence | Verdict |
@@ -106,6 +116,22 @@ Rules:
 
 ---
 
+## Deployability (15)
+
+Required in construction iterations; in elaboration record the deployment scope evidence when the iteration prepares deployment, or `not applicable` with the rationale.
+
+| Scope ID | Task | Evidence | Verdict |
+| :--- | :--- | :--- | :--- |
+| <D1> | <D-xx task> | <command, output, path or pipeline run> | <DONE \| DEFERRED \| MISSING> |
+
+Rules:
+
+- `DONE` requires executed verification evidence from the deployment increment step (14D in construction).
+- `DEFERRED` requires an approved row in Uncovered and Deferred.
+- `MISSING` blocks the gate.
+
+---
+
 ## Build Evidence
 
 - **Compile command:** `<command>`
@@ -128,4 +154,5 @@ Rules:
 | Design Conformance | <MATCH \| MISSING> |
 | Iteration Plan Coverage | <COVERED \| MISSING> |
 | Iteration Exit Criteria | <MET \| NOT MET> |
+| Deployability | <DONE \| MISSING> |
 | Overall | <READY \| NOT READY> |

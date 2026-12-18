@@ -71,6 +71,16 @@ PHASES = {
         "baseline": AGENTS_DIR / "flows" / "baseline" / "up-inception.SKILL.pre-split.md",
         "bootstrap_steps": ["0"],
     },
+    "construction": {
+        "skill_rel": "skills/up-construction/SKILL.md",
+        "section": "Step contracts",
+        "checks": AGENTS_DIR / "flows" / "construction.checks.json",
+        "flow": AGENTS_DIR / "flows" / "construction.flow.yaml",
+        "steps": AGENTS_DIR / "steps" / "construction",
+        "baseline": None,
+        "bootstrap_steps": [],
+        "structural": True,
+    },
 }
 
 PARITY_OVERRIDES = {
@@ -203,10 +213,7 @@ def check_phase(name: str, cfg: dict, schema_ids: set[str], gates: dict, args) -
     warnings: list[str] = []
     phase_cfg = gates["phases"][name]
 
-    old_text = load_old_skill(args.repo, cfg["skill_rel"], args.rev, args.base_file or (
-        cfg["baseline"] if cfg["baseline"].is_file() else None
-    ))
-    old_mapping = parse_old_mapping(old_text, cfg["section"])
+    structural = bool(cfg.get("structural"))
     manifest = load_json(cfg["checks"])
     new_steps = manifest["steps"]
 
@@ -215,30 +222,39 @@ def check_phase(name: str, cfg: dict, schema_ids: set[str], gates: dict, args) -
             if normalize(artifact) not in schema_ids:
                 errors.append(f"step {step}: produced artifact '{artifact}' is not a schema id")
 
-    old_ids = set(old_mapping) | set(cfg["bootstrap_steps"])
     new_ids = set(new_steps)
-    if old_ids != new_ids:
-        errors.append(
-            f"step ids differ: missing in new {sorted(old_ids - new_ids)}, "
-            f"extra in new {sorted(new_ids - old_ids)}"
-        )
+    if structural:
+        old_mapping = {}
+        old_ids = new_ids
+    else:
+        baseline = cfg.get("baseline")
+        baseline_file = args.base_file or (baseline if baseline and Path(baseline).is_file() else None)
+        old_text = load_old_skill(args.repo, cfg["skill_rel"], args.rev, baseline_file)
+        old_mapping = parse_old_mapping(old_text, cfg["section"])
+        old_ids = set(old_mapping) | set(cfg["bootstrap_steps"])
+        if old_ids != new_ids:
+            errors.append(
+                f"step ids differ: missing in new {sorted(old_ids - new_ids)}, "
+                f"extra in new {sorted(new_ids - old_ids)}"
+            )
 
     for step in sorted(old_ids & new_ids):
-        old_artifacts = artifacts_in_cell(old_mapping.get(step, ""), schema_ids, ALIASES)
-        new_artifacts = {normalize(item) for item in new_steps[step].get("produces", [])}
-        override = PARITY_OVERRIDES.get(name, {}).get(step)
-        if override:
-            old_artifacts = set(old_artifacts)
-            for item in override.get("drop", []):
-                old_artifacts.discard(item)
-            for item in override.get("add", []):
-                old_artifacts.add(item)
-            warnings.append(f"step {step}: parity override applied ({override})")
-        if old_artifacts != new_artifacts:
-            errors.append(
-                f"step {step}: artifacts differ; missing {sorted(old_artifacts - new_artifacts)}, "
-                f"extra {sorted(new_artifacts - old_artifacts)}"
-            )
+        if not structural:
+            old_artifacts = artifacts_in_cell(old_mapping.get(step, ""), schema_ids, ALIASES)
+            new_artifacts = {normalize(item) for item in new_steps[step].get("produces", [])}
+            override = PARITY_OVERRIDES.get(name, {}).get(step)
+            if override:
+                old_artifacts = set(old_artifacts)
+                for item in override.get("drop", []):
+                    old_artifacts.discard(item)
+                for item in override.get("add", []):
+                    old_artifacts.add(item)
+                warnings.append(f"step {step}: parity override applied ({override})")
+            if old_artifacts != new_artifacts:
+                errors.append(
+                    f"step {step}: artifacts differ; missing {sorted(old_artifacts - new_artifacts)}, "
+                    f"extra {sorted(new_artifacts - old_artifacts)}"
+                )
 
         contract = AGENTS_DIR / new_steps[step]["contract"]
         if not contract.is_file():
@@ -279,11 +295,19 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Check parity between the old SKILL.md and the split.")
     parser.add_argument("--repo", type=Path, default=AGENTS_DIR, help="git repo containing the old skills")
     parser.add_argument("--rev", default="HEAD")
-    parser.add_argument("--phase", choices=["both", "elaboration", "inception"], default="both")
+    parser.add_argument(
+        "--phase",
+        choices=["both", "all", "elaboration", "inception", "construction"],
+        default="both",
+    )
     parser.add_argument("--base-file", type=Path, help="read the old skill from a file (single phase only)")
     args = parser.parse_args(argv)
 
-    selected = ["elaboration", "inception"] if args.phase == "both" else [args.phase]
+    selected = (
+        ["elaboration", "inception", "construction"]
+        if args.phase in ("both", "all")
+        else [args.phase]
+    )
     if args.base_file and len(selected) > 1:
         parser.error("--base-file requires a single --phase")
 

@@ -2,7 +2,7 @@
 
 **No implementado.**
 
-El flujo actual solo implementa `inception` y `elaboration`; así lo declara el [`README.md`](../README.md) del sistema. No existe `flows/transition.flow.yaml`, ni `flows/transition.checks.json`, ni contratos de paso bajo `steps/transition/`.
+El flujo actual implementa `inception`, `elaboration` y `construction`; así lo declara el [`README.md`](../README.md) del sistema. No existe `flows/transition.flow.yaml`, ni `flows/transition.checks.json`, ni contratos de paso bajo `steps/transition/`. Construction deja el relevo preparado en [`contracts/handoff-construction-transition.md`](../../contracts/handoff-construction-transition.md).
 
 ## Qué tendría que existir
 

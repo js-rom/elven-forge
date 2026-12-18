@@ -154,6 +154,18 @@ artifacts:
     template: elaboration-iterations-history.md
     instruction: INVOKE this link -> "./instructions/elaboration-iterations-history.md"
     requires: [elaboration-iterations-ledger]
+  - id: Construction Iterations Ledger
+    path: 08 Project Management/Construction Iterations Ledger.json
+    description: Machine-readable source of truth for construction iteration dates, git evidence, effective days, use case classification, deployment task status, reliability, and average eligibility.
+    template: construction-iterations-ledger.json
+    instruction: INVOKE this link -> "./instructions/construction-iterations-history.md"
+    requires: [iteration-plan, requirements-ranking, use-case-model]
+  - id: Construction Iterations History
+    path: 08 Project Management/Construction Iterations History.md
+    description: Generated Markdown report of all construction iterations with dates, effective days, use cases, deployment tasks, confidence, exclusions, and effective-days-per-use-case average.
+    template: construction-iterations-history.md
+    instruction: INVOKE this link -> "./instructions/construction-iterations-history.md"
+    requires: [construction-iterations-ledger]
   - id: Flow Audit Ledger
     path: 08 Project Management/Flow Audit Ledger.json
     description: Machine-readable flow audit evidence with commit days per step, sources, manual findings, tooling, and unclassified commits.
@@ -316,6 +328,12 @@ artifacts:
     template: deployment-plan.md
     instruction: INVOKE this link -> "./instructions/deployment-plan.md"
     requires: [release-plan, deployment-view, data-migration-plan]
+  - id: Deployment Backlog
+    path: 06 Deployment/deployment-backlog.md
+    description: Master queue of deployment and environment preparation tasks (D-xx) selected one per construction iteration, with status, evidence and N/A rationale.
+    template: deployment-backlog.md
+    instruction: INVOKE this link -> "./instructions/deployment-backlog.md"
+    requires: [requirements-ranking, use-case-model]
   - id: Configuration Management Plan
     path: 07 Configuration & CM/cm-plan.md
     description: Versioning, branching, baselines, auditing, and what artifacts are under configuration control.

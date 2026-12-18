@@ -76,6 +76,46 @@ artifacts:
     return write(directory / "state-elab.yaml", text)
 
 
+def state_construction(directory: Path, current: str) -> Path:
+    text = f"""phase: construction
+iteration: C1
+domain: test
+status: in_progress
+date: 2026-12-18
+current_step: {current}
+last_approved_step: 14C
+approved_steps: [1, 2, 3, 4, 5, 7, 8, 9A, 9B, 10, 11, 12, 13, 14A, 14B, 14C]
+pending_steps: [{current}]
+scope: "test"
+summary: "test"
+journal: journal/C1
+approvals: []
+
+artifacts:
+  08 Project Management:
+    - id: Iteration Plan
+      path: 08 Project Management/01 C1 Plan.md
+      status: persisted
+      created_at_step: 1
+      refined_at_steps: []
+      depends_on: []
+    - id: Iteration Verification
+      path: 08 Project Management/01 C1 Verification.md
+      status: approved
+      created_at_step: 15
+      refined_at_steps: []
+      depends_on: []
+  06 Deployment:
+    - id: Deployment Backlog
+      path: 06 Deployment/deployment-backlog.md
+      status: approved
+      created_at_step: 1
+      refined_at_steps: []
+      depends_on: []
+"""
+    return write(directory / "state-construction.yaml", text)
+
+
 def state_inception(directory: Path, current: str) -> Path:
     text = f"""phase: inception
 iteration: I9
@@ -1150,6 +1190,154 @@ approvals:
     if multi_state.read_text(encoding="utf-8").count("- phase: elaboration") != 2:
         cases[-1]["ok"] = False
         cases[-1]["note"] = "entry appended without its - phase marker"
+
+    # ---- construction flow ----
+    cbase = base / "construction"
+    construction_state = state_construction(cbase, "14D")
+    record(
+        "construction valid gate",
+        0,
+        run("gate.py", "--state", str(construction_state), "--token", "OK 14D"),
+    )
+    record(
+        "construction out of order",
+        1,
+        run("gate.py", "--state", str(construction_state), "--token", "OK 15"),
+    )
+    record(
+        "construction unknown step rejected",
+        1,
+        run("gate.py", "--state", str(construction_state), "--token", "OK 14E"),
+    )
+
+    backlog_ok = write(
+        cbase / "deployment-backlog.md",
+        """# Deployment Backlog
+
+## Revision History
+
+| Version | Date | Description | Author |
+| :--- | :--- | :--- | :--- |
+| v1 | 2026-12-18 | initial | test |
+
+## Deployment Context
+
+- Release: R1
+
+## Backlog
+
+| ID | Task | Category | Target iteration | Status | Evidence | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| D-01 | CI workflow | CI/CD | C1 | done | pipeline run | - |
+| D-02 | Container image | Container | C2 | pending | - | - |
+
+## Validation Checklist
+
+- [x] every iteration selects one D-xx
+""",
+    )
+    record(
+        "construction 14D deployment backlog valid",
+        0,
+        run("validate_step.py", "--phase", "construction", "--step", "14D",
+            "--file", str(backlog_ok), "--state", str(construction_state)),
+    )
+    backlog_bad = write(
+        cbase / "deployment-backlog-bad.md",
+        backlog_ok.read_text(encoding="utf-8").replace("| done |", "| blocked |"),
+    )
+    record(
+        "construction 14D invalid status",
+        1,
+        run("validate_step.py", "--phase", "construction", "--step", "14D",
+            "--file", str(backlog_bad), "--state", str(construction_state)),
+    )
+
+    write(
+        cbase / "08 Project Management" / "01 C1 Plan.md",
+        """# C1 Iteration Plan
+
+## Selected Scope Summary
+
+| Scope ID | Priority | Planning Unit | Scope Item | Why Selected | Planned Outcome |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| S1 | High | Use Case | UC01 | ranking | implemented |
+| D1 | High | Deployment | D-01 CI workflow | readiness | pipeline verified |
+""",
+    )
+    verification_construction = """# C1 Iteration Verification
+
+## Design Conformance (14D)
+
+| Element | Source | Implementation | Verdict | Action |
+| :--- | :--- | :--- | :--- | :--- |
+| e | s | i | MATCH | none |
+
+## UI Conformance (14D)
+
+| State | Component state | Mock | Implementation | Evidence | Verdict |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+
+not applicable (non-UI domain)
+
+## Iteration Plan Coverage (14D)
+
+| Scope ID | UC/Scenario | Design | Implementation | Test IDs | A-IDs | Evidence | Verdict |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| S1 | UC01 | d | i | T-01 | A-01 | cmd | COVERED |
+| D1 | n/a | n/a | CI workflow | n/a | n/a | pipeline run | COVERED |
+
+## Iteration Exit Criteria (14D)
+
+| Criterion | Evidence | Verdict |
+| :--- | :--- | :--- |
+| c | e | MET |
+
+## Deployability (15)
+
+| Scope ID | Task | Evidence | Verdict |
+| :--- | :--- | :--- | :--- |
+| D1 | D-01 CI workflow | cmd output | DONE |
+
+## Build Evidence
+
+- ok
+
+## Verdict
+
+| Check | Verdict |
+| :--- | :--- |
+| Design Conformance | MATCH |
+| Iteration Plan Coverage | COVERED |
+| Iteration Exit Criteria | MET |
+| Deployability | DONE |
+| Overall | READY |
+"""
+    verification_c_ok = write(cbase / "verification-c1-ok.md", verification_construction)
+    record(
+        "construction 15 verification ready",
+        0,
+        run("validate_step.py", "--phase", "construction", "--step", "15",
+            "--file", str(verification_c_ok), "--state", str(construction_state)),
+    )
+    verification_c_bad = write(
+        cbase / "verification-c1-missing-deploy.md",
+        verification_construction.replace("| D1 | D-01 CI workflow | cmd output | DONE |",
+                                          "| D1 | D-01 CI workflow | cmd output | MISSING |"),
+    )
+    record(
+        "construction 15 deployability missing blocks",
+        1,
+        run("validate_step.py", "--phase", "construction", "--step", "15",
+            "--file", str(verification_c_bad), "--state", str(construction_state)),
+    )
+
+    construction_ui_state = state_construction(cbase, "5")
+    record(
+        "construction 5 UI subgate accepted",
+        0,
+        run("gate.py", "--state", str(construction_ui_state), "--token", "OK 5.SYSTEM"),
+    )
 
     failed = [case for case in cases if not case["ok"]]
     print(json.dumps({"ok": not failed, "cases": cases}, indent=2, ensure_ascii=False))

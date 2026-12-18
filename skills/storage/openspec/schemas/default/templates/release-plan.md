@@ -15,6 +15,7 @@
 - **Phase:** {{phase}}
 - **Target Date:** {{target-date}}
 - **Release Manager:** {{owner}}
+- **Deployment Backlog:** `06 Deployment/deployment-backlog.md`
 
 > A release groups one or more completed iterations into a coherent, shippable increment. Its scope must trace to use cases and iterations already completed.
 

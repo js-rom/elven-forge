@@ -1,6 +1,6 @@
 # Iteration Verification — instruction
 
-Produce the iteration-level verification at step 14D. This artifact answers one question: **was everything planned for this iteration actually implemented and demonstrated, regardless of whether it has a test?**
+Produce the iteration-level verification at step 14D (elaboration) or step 15 (construction). This artifact answers one question: **was everything planned for this iteration actually implemented and demonstrated, regardless of whether it has a test?**
 
 ## Inputs
 
@@ -24,7 +24,8 @@ Produce the iteration-level verification at step 14D. This artifact answers one 
 3. **Iteration Exit Criteria:** one row per criterion in the plan. Evidence must be a command, report or inspection, not a claim.
 4. **Test Quality (Mutation):** only when the Iteration Plan enables it. Copy the score row and the survivor triage from the `mutation_report.py` output. Do not invent a verdict: the script computes it. Omit the section when mutation is off.
 5. **Code Quality:** only when the Iteration Plan enables it. Copy the gate and the scorecard from the `quality_report.py` output, and triage every finding. Omit the section when quality is off.
-6. **Verdict:** `READY` only when Design Conformance is all `MATCH`, Plan Coverage has no `MISSING`/`PARTIAL`, and every criterion is `MET`.
+6. **Deployability:** required in construction iterations. One row per deployment Scope ID (`D1` / `D-xx`) with the executed evidence from the deployment increment step (`DONE`) or an approved deferral (`DEFERRED`); `MISSING` blocks the gate. In elaboration, record deployment evidence when the iteration prepares deployment or `not applicable` with the rationale.
+7. **Verdict:** `READY` only when Design Conformance is all `MATCH`, Plan Coverage has no `MISSING`/`PARTIAL`, every criterion is `MET`, and Deployability has no `MISSING` or unapproved `DEFERRED` row.
 
 ## Rules
 
@@ -36,6 +37,8 @@ Produce the iteration-level verification at step 14D. This artifact answers one 
 - Omit the Test Quality section when mutation is off. A high score with high `No coverage` is `BLIND_SPOTS`, not `PASS`.
 - Do not re-run Sonar here; 14B owns the quality run. A first `BASELINE` is a debt record, not a pass; legacy debt is not a gate.
 - If a design element is stale, route it to 9B; if a package or layer is wrong, route it to 8.
+- Do not mark a deployment task `DONE` from documentation alone; require the executed 14D verification command or check.
+- In construction, iteration verification is step 15; step 14D is the Deployment & Environment Increment.
 
 ## Anti-patterns
 

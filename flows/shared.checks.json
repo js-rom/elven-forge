@@ -269,7 +269,7 @@
     "Architectural Analysis History": {
       "checks": [
         { "kind": "headings", "level": 2, "require": ["Revision History"] },
-        { "kind": "pattern", "regex": "(?m)^# E\\d+ Architectural Analysis", "min": 1, "max": 1 },
+        { "kind": "pattern", "regex": "(?m)^# [EC]\\d+ Architectural Analysis", "min": 1, "max": 1 },
         { "kind": "pattern", "regex": "(?m)^## .*FURPS\\+", "min": 1 },
         { "kind": "pattern", "regex": "(?m)^## .*Over/Under Engineering Check", "min": 1 },
         { "kind": "history_folder" },
@@ -329,6 +329,25 @@
     },
     "Architecture Delta": {
       "checks": [{ "kind": "folder", "profile": "architecture-delta" }]
+    },
+    "Deployment Backlog": {
+      "checks": [
+        {
+          "kind": "headings",
+          "level": 2,
+          "require": ["Revision History", "Deployment Context", "Backlog", "Validation Checklist"]
+        },
+        {
+          "kind": "table_columns",
+          "require": ["ID", "Task", "Category", "Status", "Evidence"]
+        },
+        {
+          "kind": "allowed_values",
+          "section": "Backlog",
+          "column": "Status",
+          "values": ["pending", "in_progress", "done", "n/a"]
+        }
+      ]
     }
   }
 }

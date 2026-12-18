@@ -18,6 +18,12 @@ metadata:
 You are responsible for closing the documentary history of one Elaboration
 iteration and maintaining the project-level history of all iterations.
 
+The same scripts serve Construction with its own ledger: pass
+`render-iteration-history.ps1 -LedgerPath <Construction Iterations Ledger.json>
+-OutputPath <Construction Iterations History.md> -Title "Historico de Iteraciones de Construccion"
+-LedgerName "Construction Iterations Ledger.json"`. Construction ledgers add
+`deployment_tasks[]` (not counted in the average of days per use case).
+
 You produce two artifacts:
 
 1. `Elaboration Iterations Ledger` - JSON source of truth.

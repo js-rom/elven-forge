@@ -23,6 +23,8 @@ Derived from the active schema (`schema.yaml`). Paths are relative to the domain
 | Iteration Verification | `08 Project Management/{{#}} {{Iteration}} Verification.md` | 08 Project Management | iteration-plan, test-plan, acceptance-test-plan, logical-view-class-diagram, design-sequence-diagram | `iteration-verification.md` |
 | Elaboration Iterations Ledger | `08 Project Management/Elaboration Iterations Ledger.json` | 08 Project Management | iteration-plan, requirements-ranking, use-case-model | `elaboration-iterations-ledger.json` |
 | Elaboration Iterations History | `08 Project Management/Elaboration Iterations History.md` | 08 Project Management | elaboration-iterations-ledger | `elaboration-iterations-history.md` |
+| Construction Iterations Ledger | `08 Project Management/Construction Iterations Ledger.json` | 08 Project Management | iteration-plan, requirements-ranking, use-case-model | `construction-iterations-ledger.json` |
+| Construction Iterations History | `08 Project Management/Construction Iterations History.md` | 08 Project Management | construction-iterations-ledger | `construction-iterations-history.md` |
 | Flow Audit Ledger | `08 Project Management/Flow Audit Ledger.json` | 08 Project Management | elaboration-iterations-ledger, iteration-plan | `flow-audit-ledger.json` |
 | Flow Audit Report | `08 Project Management/Flow Audit Report.md` | 08 Project Management | flow-audit-ledger | `flow-audit-report.md` |
 | Use Case fully dressed | `02 Requirements/use-cases/UC{{#}} {{use-case.name}}.md` | 02 Requirements | vision | `use-case-fully-dressed.md` |
@@ -50,6 +52,7 @@ Derived from the active schema (`schema.yaml`). Paths are relative to the domain
 | Release Plan | `06 Deployment/release-plan.md` | 06 Deployment | requirements-ranking, use-case-model | `release-plan.md` |
 | Data Migration Plan | `06 Deployment/data-migration-plan.md` | 06 Deployment | data-model, jpa-mapping | `data-migration-plan.md` |
 | Deployment Plan | `06 Deployment/deployment-plan.md` | 06 Deployment | release-plan, deployment-view, data-migration-plan | `deployment-plan.md` |
+| Deployment Backlog | `06 Deployment/deployment-backlog.md` | 06 Deployment | requirements-ranking, use-case-model | `deployment-backlog.md` |
 | Configuration Management Plan | `07 Configuration & CM/cm-plan.md` | 07 Configuration & CM | vision | `cm-plan.md` |
 | Change Control | `07 Configuration & CM/change-control.md` | 07 Configuration & CM | vision | `change-control.md` |
 | Environment Setup | `09 Enviroment/environment-setup.md` | 09 Enviroment | — | `environment-setup.md` |
