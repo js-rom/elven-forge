@@ -1,0 +1,117 @@
+@startuml artifacts_common_data_model
+title Elven-Forge - Artifact Structure Data Model (Common Detail)
+hide circle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+legend top
+<<Physical Data Model>>
+<<Relational Database>>
+Shared artifact structure and artifact dependency tables.
+ArtifactMetadata maps to documentation.artifacts (artifact_id, title,
+path, format, iteration, discipline and status).
+end legend
+
+package "artifacts_common" as artifactsCommonPkg {
+  class revision_history <<Table>> {
+    revision_history_id : string <<PK>> <<Not Null>>
+    entry_count : int <<Not Null>>
+  }
+  class revision_entry <<Table>> {
+    revision_entry_id : string <<PK>> <<Not Null>>
+    revision_history_id : string <<FK>> <<Not Null>>
+    version : string <<Not Null>>
+    date : string
+    description : string
+    author : string
+  }
+  class validation_checklist <<Table>> {
+    validation_checklist_id : string <<PK>> <<Not Null>>
+    item_count : int <<Not Null>>
+  }
+  class checklist_item <<Table>> {
+    checklist_item_id : string <<PK>> <<Not Null>>
+    validation_checklist_id : string <<FK>> <<Not Null>>
+    statement : string <<Not Null>>
+    checked : boolean <<Not Null>>
+  }
+  class source_reference <<Table>> {
+    source_reference_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    label : string
+    path : string
+    status : string
+  }
+  class trace_reference <<Table>> {
+    trace_reference_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    owner_kind : string
+    owner_id : string
+    relation : string <<Not Null>>
+    source : string
+    target : string
+    rationale : text <<Nullable>>
+  }
+  class artifact_type <<Table>> {
+    artifact_type_id : string <<PK>> <<Not Null>>
+    subdomain : string <<Not Null>>
+    artifact_package : string <<Not Null>>
+    artifact_class : string <<Not Null>>
+    discipline : string
+    phase : string
+  }
+  class artifact_dependency <<Table>> {
+    dependency_id : string <<PK>> <<Not Null>>
+    source_artifact_type_id : string <<FK>> <<Not Null>>
+    target_artifact_type_id : string <<FK>> <<Not Null>>
+    relation : string <<Not Null>>
+    target_cardinality : string <<Not Null>>
+    rationale : text <<Nullable>>
+  }
+  class dependency_evidence <<Table>> {
+    evidence_id : string <<PK>> <<Not Null>>
+    dependency_id : string <<FK>> <<Not Null>>
+    reference : string <<Not Null>>
+    locator : string
+    evidence_kind : string <<Not Null>>
+  }
+}
+
+revision_history "1" *-- "0..*" revision_entry : entries
+validation_checklist "1" *-- "0..*" checklist_item : items
+artifact_type "1" *-- "0..*" artifact_dependency : source
+artifact_type "1" *-- "0..*" artifact_dependency : target
+artifact_dependency "1" *-- "1..*" dependency_evidence : justified_by
+
+note right of revision_history
+Referenced by documentation.artifacts.revision_history_id (nullable, unique).
+Entries are dependent child rows.
+end note
+note right of validation_checklist
+Referenced by documentation.artifacts.validation_checklist_id (nullable, unique).
+Items are dependent child rows.
+end note
+note right of source_reference
+artifact_id references documentation.artifacts.artifact_id.
+Each artifact owns zero or more source references.
+end note
+note right of trace_reference
+artifact_id references documentation.artifacts.artifact_id.
+owner_kind + owner_id identify the owning artifact or structural part
+(e.g. ssd_scenario, contract_entry, scenario_realization, unit_test).
+end note
+note right of artifact_type
+One row per artifact structure package/class
+(elvenforge.artefactos.<subdomain>.<artifact>).
+UNIQUE (subdomain, artifact_package).
+end note
+note right of artifact_dependency
+source and target reference artifact_type.artifact_type_id.
+UNIQUE (source_artifact_type_id, target_artifact_type_id, relation).
+Mirrors the 269 directed artifact dependencies from the Domain Model.
+end note
+note right of dependency_evidence
+One or more evidence rows justify each artifact_dependency.
+Mirrors DependencyEvidence from the Domain Model.
+end note
+@enduml

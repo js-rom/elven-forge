@@ -1,0 +1,505 @@
+@startuml artifacts_negocio_data_model
+title Elven-Forge - Artifact Data Model - Negocio (Detail)
+hide circle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+legend top
+<<Physical Data Model>>
+<<Relational Database>>
+Artifact structure persistence reverse-engineered from Logical View.
+artifact_id references documentation.artifacts.artifact_id (unique).
+Shared structure and artifact dependency tables live in
+artifacts-common-data-model.plantuml.
+end legend
+
+package "artifacts_negocio" as artifacts_negocioPkg {
+  class alternative <<Table>> {
+    alternative_id : string <<PK>> <<Not Null>>
+    description : string
+    rejected_reason : string
+    technical_memo_id : string <<FK>> <<Not Null>>
+  }
+  class analysis_risk <<Table>> {
+    analysis_risk_id : string <<PK>> <<Not Null>>
+    description : string
+    kind : string
+    impact : string
+    architectural_analysis_id : string <<FK>> <<Not Null>>
+  }
+  class architectural_analysis <<Table>> {
+    architectural_analysis_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    scope_and_objectives : string
+  }
+  class architectural_decision_entry <<Table>> {
+    architectural_decision_entry_id : string <<PK>> <<Not Null>>
+    id : string
+    decision : string
+    rationale : string
+    tradeoffs : string
+    rejected_alternatives : string
+    iteration : string
+    status : string
+    superseded_by : string
+    references : string
+    architectural_decisions_id : string <<FK>> <<Not Null>>
+  }
+  class architectural_decisions <<Table>> {
+    architectural_decisions_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+  }
+  class architectural_decisions_decision_lineage <<Table>> {
+    architectural_decisions_decision_lineage_id : string <<PK>> <<Not Null>>
+    note : string
+    architectural_decisions_id : string <<FK>> <<Not Null>>
+  }
+  class architecture_driver <<Table>> {
+    architecture_driver_id : string <<PK>> <<Not Null>>
+    id : string
+    factor : string
+    measure : string
+    priority : string
+    iteration : string
+    status : string
+    architectural_analysis_id : string <<FK>> <<Not Null>>
+  }
+  class contract_entry <<Table>> {
+    contract_entry_id : string <<PK>> <<Not Null>>
+    scenario : string
+    signature : string
+    operation_contract_id : string <<FK>> <<Not Null>>
+  }
+  class domain_invariants <<Table>> {
+    domain_invariants_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    purpose : string
+    table_guide : string
+  }
+  class domain_model <<Table>> {
+    domain_model_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    modeling_goal : string
+  }
+  class domain_rule_entry <<Table>> {
+    domain_rule_entry_id : string <<PK>> <<Not Null>>
+    id : string
+    statement : string
+    changeability : string
+    source : string
+    domain_rules_id : string <<FK>> <<Not Null>>
+  }
+  class domain_rules <<Table>> {
+    domain_rules_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+  }
+  class domain_semantics <<Table>> {
+    domain_semantics_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    purpose : string
+  }
+  class evolution_point <<Table>> {
+    evolution_point_id : string <<PK>> <<Not Null>>
+    id : string
+    description : string
+    status : string
+    architectural_decisions_id : string <<FK>> <<Not Null>>
+  }
+  class exit_criterion <<Table>> {
+    exit_criterion_id : string <<PK>> <<Not Null>>
+    criterion : string
+    status : string
+    iteration_plan_id : string <<FK>> <<Not Null>>
+  }
+  class extension_flow <<Table>> {
+    extension_flow_id : string <<PK>> <<Not Null>>
+    condition : string
+    steps : string
+    use_case_id : string <<FK>> <<Not Null>>
+  }
+  class feature_summary <<Table>> {
+    feature_summary_id : string <<PK>> <<Not Null>>
+    name : string
+    description : string
+    vision_id : string <<FK>> <<Not Null>>
+  }
+  class furps_factor <<Table>> {
+    furps_factor_id : string <<PK>> <<Not Null>>
+    name : string
+    value : string
+    technical_memo_id : string <<FK>> <<Not Null>>
+  }
+  class general_model <<Table>> {
+    general_model_id : string <<PK>> <<Not Null>>
+    diagram_source : string
+    summary : string
+    domain_model_id : string <<FK>> <<Not Null>>
+  }
+  class glossary <<Table>> {
+    glossary_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+  }
+  class glossary_term <<Table>> {
+    glossary_term_id : string <<PK>> <<Not Null>>
+    term : string
+    definition : string
+    format : string
+    validation_rules : string
+    aliases : string
+    glossary_id : string <<FK>> <<Not Null>>
+  }
+  class invariant_row <<Table>> {
+    invariant_row_id : string <<PK>> <<Not Null>>
+    id : string
+    statement : string
+    scope : string
+    source : string
+    verification : string
+    status : string
+    domain_invariants_id : string <<FK>> <<Not Null>>
+  }
+  class iteration_context <<Table>> {
+    iteration_context_id : string <<PK>> <<Not Null>>
+    iteration : string
+    phase : string
+    goal : string
+    start_date : string
+    end_date : string
+    iteration_plan_id : string <<FK>> <<Not Null>>
+  }
+  class iteration_index_entry <<Table>> {
+    iteration_index_entry_id : string <<PK>> <<Not Null>>
+    iteration : string
+    artifact_path : string
+    status : string
+    architectural_analysis_id : string <<FK>> <<Not Null>>
+  }
+  class iteration_plan <<Table>> {
+    iteration_plan_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    time_box : string
+    capacity_check : string
+    history_tracking : string
+    calibration : string
+  }
+  class open_issue <<Table>> {
+    open_issue_id : string <<PK>> <<Not Null>>
+    id : string
+    description : string
+    follow_up : string
+    supplementary_specification_id : string <<FK>> <<Not Null>>
+  }
+  class operation_contract <<Table>> {
+    operation_contract_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    title : string
+    use_case_id : string
+  }
+  class operation_specification <<Table>> {
+    operation_specification_id : string <<PK>> <<Not Null>>
+    operation : string
+    parameters : string
+    contract_entry_id : string <<FK>> <<Not Null>>
+  }
+  class positioning <<Table>> {
+    positioning_id : string <<PK>> <<Not Null>>
+    business_opportunity : string
+    problem_statement : string
+    product_position_statement : string
+    alternatives_and_competition : string
+    vision_id : string <<FK>> <<Not Null>>
+  }
+  class postcondition <<Table>> {
+    postcondition_id : string <<PK>> <<Not Null>>
+    statement : string
+    contract_entry_id : string <<FK>> <<Not Null>>
+  }
+  class precondition <<Table>> {
+    precondition_id : string <<PK>> <<Not Null>>
+    statement : string
+    contract_entry_id : string <<FK>> <<Not Null>>
+  }
+  class prioritized_driver <<Table>> {
+    prioritized_driver_id : string <<PK>> <<Not Null>>
+    driver_id : string
+    priority : string
+    architectural_analysis_id : string <<FK>> <<Not Null>>
+  }
+  class product_overview <<Table>> {
+    product_overview_id : string <<PK>> <<Not Null>>
+    perspective : string
+    benefits : string
+    vision_id : string <<FK>> <<Not Null>>
+  }
+  class quality_target <<Table>> {
+    quality_target_id : string <<PK>> <<Not Null>>
+    quality_area : string
+    target : string
+    policy : string
+    iteration_plan_id : string <<FK>> <<Not Null>>
+  }
+  class ranked_candidate <<Table>> {
+    ranked_candidate_id : string <<PK>> <<Not Null>>
+    rank : int
+    use_case_id : string
+    risk : string
+    coverage : string
+    criticality : string
+    selected : boolean
+    requirements_ranking_id : string <<FK>> <<Not Null>>
+  }
+  class ranking_criterion <<Table>> {
+    ranking_criterion_id : string <<PK>> <<Not Null>>
+    name : string
+    weight : string
+    requirements_ranking_id : string <<FK>> <<Not Null>>
+  }
+  class related_invariant_group <<Table>> {
+    related_invariant_group_id : string <<PK>> <<Not Null>>
+    section : string
+    invariants : string
+    domain_semantics_id : string <<FK>> <<Not Null>>
+  }
+  class requirements_ranking <<Table>> {
+    requirements_ranking_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+  }
+  class retired_identifier_row <<Table>> {
+    retired_identifier_row_id : string <<PK>> <<Not Null>>
+    id : string
+    status : string
+    note : string
+    domain_invariants_id : string <<FK>> <<Not Null>>
+  }
+  class risk_dependency <<Table>> {
+    risk_dependency_id : string <<PK>> <<Not Null>>
+    description : string
+    kind : string
+    level : string
+    mitigation : string
+    iteration_plan_id : string <<FK>> <<Not Null>>
+  }
+  class scenario_step <<Table>> {
+    scenario_step_id : string <<PK>> <<Not Null>>
+    order : int
+    actor_action : string
+    system_response : string
+    use_case_id : string <<FK>> <<Not Null>>
+  }
+  class semantic_section <<Table>> {
+    semantic_section_id : string <<PK>> <<Not Null>>
+    title : string
+    statements : string
+    domain_semantics_id : string <<FK>> <<Not Null>>
+  }
+  class special_requirement <<Table>> {
+    special_requirement_id : string <<PK>> <<Not Null>>
+    statement : string
+    category : string
+    use_case_id : string <<FK>> <<Not Null>>
+  }
+  class specification_section <<Table>> {
+    specification_section_id : string <<PK>> <<Not Null>>
+    code : string
+    title : string
+    requirements : string
+    supplementary_specification_id : string <<FK>> <<Not Null>>
+  }
+  class ssd <<Table>> {
+    ssd_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    title : string
+    use_case_id : string
+  }
+  class ssd_scenario <<Table>> {
+    ssd_scenario_id : string <<PK>> <<Not Null>>
+    scenario_number : string
+    name : string
+    diagram_source : string
+    steps : string
+    ssd_id : string <<FK>> <<Not Null>>
+  }
+  class stakeholder_description <<Table>> {
+    stakeholder_description_id : string <<PK>> <<Not Null>>
+    name : string
+    kind : string
+    demographics : string
+    goals : string
+    environment : string
+    vision_id : string <<FK>> <<Not Null>>
+  }
+  class stakeholder_interest <<Table>> {
+    stakeholder_interest_id : string <<PK>> <<Not Null>>
+    stakeholder : string
+    interest : string
+    use_case_id : string <<FK>> <<Not Null>>
+  }
+  class subdomain_diagram <<Table>> {
+    subdomain_diagram_id : string <<PK>> <<Not Null>>
+    subdomain_name : string
+    diagram_source : string
+    domain_model_id : string <<FK>> <<Not Null>>
+  }
+  class supplementary_specification <<Table>> {
+    supplementary_specification_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    introduction : string
+    table_conventions : string
+  }
+  class team_availability <<Table>> {
+    team_availability_id : string <<PK>> <<Not Null>>
+    member : string
+    role : string
+    available_hours : int
+    notes : string
+    iteration_plan_id : string <<FK>> <<Not Null>>
+  }
+  class technical_memo <<Table>> {
+    technical_memo_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    issue : string
+    solution_summary : string
+    solution : string
+    motivation : string
+  }
+  class technology_variation <<Table>> {
+    technology_variation_id : string <<PK>> <<Not Null>>
+    statement : string
+    use_case_id : string <<FK>> <<Not Null>>
+  }
+  class trace_to_use_case <<Table>> {
+    trace_to_use_case_id : string <<PK>> <<Not Null>>
+    use_case_id : string
+    concept_list : string
+    invariants : string
+    semantics : string
+    domain_model_id : string <<FK>> <<Not Null>>
+  }
+  class unresolved_issue <<Table>> {
+    unresolved_issue_id : string <<PK>> <<Not Null>>
+    id : string
+    description : string
+    status : string
+    architectural_analysis_id : string <<FK>> <<Nullable>>
+    technical_memo_id : string <<FK>> <<Nullable>>
+  }
+  class use_case <<Table>> {
+    use_case_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    title : string
+    goal : string
+    scope : string
+    level : string
+    primary_actor : string
+    preconditions : string
+    success_guarantee : string
+    frequency : string
+    miscellaneous : string
+  }
+  class use_case_catalog_entry <<Table>> {
+    use_case_catalog_entry_id : string <<PK>> <<Not Null>>
+    use_case_id : string
+    name : string
+    format : string
+    use_case_model_id : string <<FK>> <<Not Null>>
+  }
+  class use_case_diagram <<Table>> {
+    use_case_diagram_id : string <<PK>> <<Not Null>>
+    diagram_source : string
+    use_case_model_id : string <<FK>> <<Not Null>>
+  }
+  class use_case_model <<Table>> {
+    use_case_model_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+  }
+  class variation_point <<Table>> {
+    variation_point_id : string <<PK>> <<Not Null>>
+    id : string
+    description : string
+    status : string
+    architectural_decisions_id : string <<FK>> <<Not Null>>
+  }
+  class vision <<Table>> {
+    vision_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    introduction : string
+    summary_of_benefits : string
+  }
+  class vision_constraint <<Table>> {
+    vision_constraint_id : string <<PK>> <<Not Null>>
+    statement : string
+    vision_id : string <<FK>> <<Not Null>>
+  }
+  class work_item <<Table>> {
+    work_item_id : string <<PK>> <<Not Null>>
+    task_id : string
+    area : string
+    title : string
+    scope_id : string
+    estimate_hours : decimal
+    owner : string
+    status : string
+    iteration_plan_id : string <<FK>> <<Not Null>>
+  }
+  class workflow_step <<Table>> {
+    workflow_step_id : string <<PK>> <<Not Null>>
+    order : int
+    description : string
+    domain_model_id : string <<FK>> <<Not Null>>
+  }
+}
+
+architectural_analysis "1" *-- "0..*" architecture_driver : drivers
+architectural_analysis "1" *-- "0..*" prioritized_driver : prioritizedDrivers
+architectural_analysis "1" *-- "0..*" analysis_risk : risks
+architectural_analysis "1" *-- "0..*" unresolved_issue : unresolvedIssues
+architectural_analysis "1" *-- "0..*" iteration_index_entry : iterationIndex
+architectural_decisions "1" *-- "0..*" architectural_decision_entry : decisions
+architectural_decisions "1" *-- "0..1" architectural_decisions_decision_lineage : lineage
+architectural_decisions "1" *-- "0..*" variation_point : variationPoints
+architectural_decisions "1" *-- "0..*" evolution_point : evolutionPoints
+domain_invariants "1" *-- "0..*" invariant_row : invariants
+domain_invariants "1" *-- "0..*" retired_identifier_row : retiredOrUnassigned
+domain_model "1" *-- "1" general_model : generalModel
+domain_model "1" *-- "0..*" workflow_step : workflowTrace
+domain_model "1" *-- "0..*" subdomain_diagram : subdomainDiagrams
+domain_model "1" *-- "0..*" trace_to_use_case : traceToUseCases
+domain_rules "1" *-- "0..*" domain_rule_entry : rules
+domain_semantics "1" *-- "0..*" semantic_section : semantics
+domain_semantics "1" *-- "0..*" related_invariant_group : relatedInvariants
+glossary "1" *-- "0..*" glossary_term : definitions
+iteration_plan "1" *-- "1" iteration_context : context
+iteration_plan "1" *-- "0..*" team_availability : team
+iteration_plan "1" *-- "0..*" work_item : selectedWork
+iteration_plan "1" *-- "0..*" quality_target : qualityTargets
+iteration_plan "1" *-- "0..*" risk_dependency : risks
+iteration_plan "1" *-- "0..*" exit_criterion : exitCriteria
+operation_contract "1" *-- "0..*" contract_entry : contracts
+contract_entry "1" *-- "1" operation_specification : operation
+contract_entry "1" *-- "0..*" precondition : preconditions
+contract_entry "1" *-- "1..*" postcondition : postconditions
+requirements_ranking "1" *-- "0..*" ranking_criterion : criteria
+requirements_ranking "1" *-- "0..*" ranked_candidate : candidates
+ssd "1" *-- "1..*" ssd_scenario : scenarios
+supplementary_specification "1" *-- "0..6" specification_section : sections
+supplementary_specification "1" *-- "0..*" open_issue : openIssues
+technical_memo "1" *-- "0..*" furps_factor : factors
+technical_memo "1" *-- "0..*" alternative : alternatives
+technical_memo "1" *-- "0..*" unresolved_issue : unresolvedIssues
+use_case "1" *-- "0..*" stakeholder_interest : stakeholders
+use_case "1" *-- "1..*" scenario_step : mainSuccessScenario
+use_case "1" *-- "0..*" extension_flow : extensions
+use_case "1" *-- "0..*" special_requirement : specialRequirements
+use_case "1" *-- "0..*" technology_variation : technologyAndDataVariations
+use_case_model "1" *-- "0..*" use_case_catalog_entry : catalog
+use_case_model "1" *-- "0..1" use_case_diagram : diagram
+vision "1" *-- "1" positioning : positioning
+vision "1" *-- "0..*" stakeholder_description : stakeholders
+vision "1" *-- "1" product_overview : productOverview
+vision "1" *-- "0..*" feature_summary : features
+vision "1" *-- "0..*" vision_constraint : constraints
+
+note right of unresolved_issue
+  CHECK exactly one owner FK is not null: architectural_analysis_id, technical_memo_id
+end note
+@enduml

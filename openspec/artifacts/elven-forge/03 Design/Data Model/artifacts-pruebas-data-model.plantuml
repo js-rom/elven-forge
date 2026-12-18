@@ -1,0 +1,498 @@
+@startuml artifacts_pruebas_data_model
+title Elven-Forge - Artifact Data Model - Pruebas (Detail)
+hide circle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+legend top
+<<Physical Data Model>>
+<<Relational Database>>
+Artifact structure persistence reverse-engineered from Logical View.
+artifact_id references documentation.artifacts.artifact_id (unique).
+Shared structure and artifact dependency tables live in
+artifacts-common-data-model.plantuml.
+end legend
+
+package "artifacts_pruebas" as artifacts_pruebasPkg {
+  class acceptance_plan <<Table>> {
+    acceptance_plan_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    iteration : string
+    phase : string
+  }
+  class acceptance_scenario <<Table>> {
+    acceptance_scenario_id : string <<PK>> <<Not Null>>
+    scenario_id : string
+    scope_id : string
+    gherkin : string
+    use_case_step : string
+    domain_invariant : string
+    interaction_spec : string
+    feature_file : string
+    planned_execution : string
+    priority : string
+    acceptance_plan_id : string <<FK>> <<Not Null>>
+  }
+  class acceptance_test <<Table>> {
+    acceptance_test_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    glue_class : string
+    feature_path : string
+  }
+  class agreed_test <<Table>> {
+    agreed_test_id : string <<PK>> <<Not Null>>
+    test_id : string
+    scope_ids : string
+    scenario_slice : string
+    preconditions : string
+    trigger : string
+    expected_result : string
+    rationale : string
+    priority : string
+    status : string
+    test_file : string
+    evidence : string
+    test_plan_id : string <<FK>> <<Not Null>>
+  }
+  class assertion <<Table>> {
+    assertion_id : string <<PK>> <<Not Null>>
+    expected : string
+    matcher : string
+    message : string
+    acceptance_test_id : string <<FK>> <<Nullable>>
+    integration_test_id : string <<FK>> <<Nullable>>
+    unit_test_id : string <<FK>> <<Nullable>>
+  }
+  class boundary_value <<Table>> {
+    boundary_value_id : string <<PK>> <<Not Null>>
+    variable : string
+    boundary : string
+    below : string
+    at_boundary : string
+    above : string
+    rationale : string
+    test_plan_id : string <<FK>> <<Not Null>>
+  }
+  class build_evidence <<Table>> {
+    build_evidence_id : string <<PK>> <<Not Null>>
+    command : string
+    result : string
+    log_path : string
+    iteration_verification_id : string <<FK>> <<Not Null>>
+  }
+  class code_dependency <<Table>> {
+    code_dependency_id : string <<PK>> <<Not Null>>
+    source : string
+    target : string
+    kind : string
+    implementation_code_id : string <<FK>> <<Not Null>>
+  }
+  class code_member <<Table>> {
+    code_member_id : string <<PK>> <<Not Null>>
+    name : string
+    kind : string
+    signature : string
+    code_type_id : string <<FK>> <<Not Null>>
+  }
+  class code_package <<Table>> {
+    code_package_id : string <<PK>> <<Not Null>>
+    name : string
+    path : string
+    layer : string
+    implementation_code_id : string <<FK>> <<Not Null>>
+  }
+  class code_quality_report <<Table>> {
+    code_quality_report_id : string <<PK>> <<Not Null>>
+    metric : string
+    value : string
+    gate : string
+    verdict : string
+    iteration_verification_id : string <<FK>> <<Not Null>>
+  }
+  class code_reference <<Table>> {
+    code_reference_id : string <<PK>> <<Not Null>>
+    target : string
+    kind : string
+    acceptance_test_id : string <<FK>> <<Nullable>>
+    integration_test_id : string <<FK>> <<Nullable>>
+    unit_test_id : string <<FK>> <<Nullable>>
+  }
+  class code_type <<Table>> {
+    code_type_id : string <<PK>> <<Not Null>>
+    name : string
+    kind : string
+    visibility : string
+    code_package_id : string <<FK>> <<Not Null>>
+  }
+  class conformance_row <<Table>> {
+    conformance_row_id : string <<PK>> <<Not Null>>
+    element : string
+    source : string
+    implementation : string
+    verdict : string
+    action : string
+    iteration_verification_id : string <<FK>> <<Not Null>>
+  }
+  class defect_record <<Table>> {
+    defect_record_id : string <<PK>> <<Not Null>>
+    defect_id : string
+    scenario_id : string
+    description : string
+    resolution : string
+    status : string
+    acceptance_plan_id : string <<FK>> <<Not Null>>
+  }
+  class deferred_item <<Table>> {
+    deferred_item_id : string <<PK>> <<Not Null>>
+    test_id : string
+    reason : string
+    planned_step : string
+    test_plan_id : string <<FK>> <<Not Null>>
+  }
+  class deployability_assessment <<Table>> {
+    deployability_assessment_id : string <<PK>> <<Not Null>>
+    area : string
+    status : string
+    evidence : string
+    iteration_verification_id : string <<FK>> <<Not Null>>
+  }
+  class equivalence_class <<Table>> {
+    equivalence_class_id : string <<PK>> <<Not Null>>
+    class_id : string
+    factor_id : string
+    kind : string
+    representative : string
+    rationale : string
+    test_plan_id : string <<FK>> <<Not Null>>
+  }
+  class evidence_record <<Table>> {
+    evidence_record_id : string <<PK>> <<Not Null>>
+    test_id : string
+    result : string
+    log_path : string
+    environment : string
+    timestamp : string
+    test_evidence_id : string <<FK>> <<Not Null>>
+  }
+  class execution_evidence <<Table>> {
+    execution_evidence_id : string <<PK>> <<Not Null>>
+    scenario_id : string
+    result : string
+    log_path : string
+    timestamp : string
+    acceptance_plan_id : string <<FK>> <<Not Null>>
+  }
+  class execution_policy <<Table>> {
+    execution_policy_id : string <<PK>> <<Not Null>>
+    policy : string
+    acceptance_plan_id : string <<FK>> <<Nullable>>
+    test_plan_id : string <<FK>> <<Nullable>>
+  }
+  class execution_summary <<Table>> {
+    execution_summary_id : string <<PK>> <<Not Null>>
+    total : int
+    passed : int
+    failed : int
+    skipped : int
+    test_evidence_id : string <<FK>> <<Not Null>>
+  }
+  class exit_criterion_result <<Table>> {
+    exit_criterion_result_id : string <<PK>> <<Not Null>>
+    criterion : string
+    result : string
+    evidence : string
+    iteration_verification_id : string <<FK>> <<Not Null>>
+  }
+  class factor <<Table>> {
+    factor_id : string <<PK>> <<Not Null>>
+    name : string
+    values : string
+    risk : string
+    test_plan_id : string <<FK>> <<Not Null>>
+  }
+  class follow_up <<Table>> {
+    follow_up_id : string <<PK>> <<Not Null>>
+    description : string
+    risk : string
+    test_plan_id : string <<FK>> <<Not Null>>
+  }
+  class gherkin_feature <<Table>> {
+    gherkin_feature_id : string <<PK>> <<Not Null>>
+    path : string
+    tags : string
+    acceptance_test_id : string <<FK>> <<Not Null>>
+  }
+  class gherkin_scenario <<Table>> {
+    gherkin_scenario_id : string <<PK>> <<Not Null>>
+    scenario_id : string
+    title : string
+    tags : string
+    steps : string
+    gherkin_feature_id : string <<FK>> <<Not Null>>
+  }
+  class implementation_code <<Table>> {
+    implementation_code_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    module : string
+    path : string
+    language : string
+  }
+  class integration_resource <<Table>> {
+    integration_resource_id : string <<PK>> <<Not Null>>
+    name : string
+    kind : string
+    contract : string
+    integration_test_id : string <<FK>> <<Not Null>>
+  }
+  class integration_test <<Table>> {
+    integration_test_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    test_class : string
+    framework : string
+    target_boundary : string
+  }
+  class invariant_coverage_row <<Table>> {
+    invariant_coverage_row_id : string <<PK>> <<Not Null>>
+    invariant : string
+    legal_rule : string
+    tdd_coverage : string
+    acceptance_coverage : string
+    decision : string
+    acceptance_plan_id : string <<FK>> <<Not Null>>
+  }
+  class iteration_verification <<Table>> {
+    iteration_verification_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    iteration : string
+  }
+  class plan_coverage_row <<Table>> {
+    plan_coverage_row_id : string <<PK>> <<Not Null>>
+    scope_id : string
+    scope_item : string
+    evidence : string
+    verdict : string
+    iteration_verification_id : string <<FK>> <<Not Null>>
+  }
+  class planning_context <<Table>> {
+    planning_context_id : string <<PK>> <<Not Null>>
+    iteration : string
+    phase : string
+    scope_ids : string
+    execution_mode : string
+    acceptance_plan_id : string <<FK>> <<Nullable>>
+    test_plan_id : string <<FK>> <<Nullable>>
+  }
+  class rule_compliance_row <<Table>> {
+    rule_compliance_row_id : string <<PK>> <<Not Null>>
+    rule : string
+    status : string
+    evidence : string
+    acceptance_plan_id : string <<FK>> <<Not Null>>
+  }
+  class scenario_reconciliation_row <<Table>> {
+    scenario_reconciliation_row_id : string <<PK>> <<Not Null>>
+    scenario_id : string
+    scope_id : string
+    feature_file : string
+    executed : boolean
+    result : string
+    evidence : string
+    acceptance_plan_id : string <<FK>> <<Not Null>>
+  }
+  class scope_and_inputs <<Table>> {
+    scope_and_inputs_id : string <<PK>> <<Not Null>>
+    scope : string
+    inputs : string
+    iteration_verification_id : string <<FK>> <<Not Null>>
+  }
+  class scope_intent <<Table>> {
+    scope_intent_id : string <<PK>> <<Not Null>>
+    objective : string
+    in_scope : string
+    out_of_scope : string
+    assumptions : string
+    test_plan_id : string <<FK>> <<Not Null>>
+  }
+  class step_definition <<Table>> {
+    step_definition_id : string <<PK>> <<Not Null>>
+    pattern : string
+    glue_class : string
+    action : string
+    acceptance_test_id : string <<FK>> <<Not Null>>
+  }
+  class technology_stack <<Table>> {
+    technology_stack_id : string <<PK>> <<Not Null>>
+    component : string
+    version : string
+    purpose : string
+    acceptance_plan_id : string <<FK>> <<Not Null>>
+  }
+  class test_case <<Table>> {
+    test_case_id : string <<PK>> <<Not Null>>
+    test_id : string
+    name : string
+    target : string
+    integration_test_id : string <<FK>> <<Nullable>>
+    unit_test_id : string <<FK>> <<Nullable>>
+  }
+  class test_combination <<Table>> {
+    test_combination_id : string <<PK>> <<Not Null>>
+    combination_id : string
+    inputs : string
+    risk : string
+    included : boolean
+    rationale : string
+    test_plan_id : string <<FK>> <<Not Null>>
+  }
+  class test_double <<Table>> {
+    test_double_id : string <<PK>> <<Not Null>>
+    name : string
+    kind : string
+    collaborator : string
+    integration_test_id : string <<FK>> <<Nullable>>
+    unit_test_id : string <<FK>> <<Nullable>>
+  }
+  class test_evidence <<Table>> {
+    test_evidence_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    evidence_id : string
+  }
+  class test_fixture <<Table>> {
+    test_fixture_id : string <<PK>> <<Not Null>>
+    name : string
+    setup : string
+    teardown : string
+    acceptance_test_id : string <<FK>> <<Nullable>>
+    integration_test_id : string <<FK>> <<Nullable>>
+    unit_test_id : string <<FK>> <<Nullable>>
+  }
+  class test_plan <<Table>> {
+    test_plan_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    iteration : string
+    execution_mode : string
+  }
+  class test_quality_report <<Table>> {
+    test_quality_report_id : string <<PK>> <<Not Null>>
+    metric : string
+    value : string
+    target : string
+    verdict : string
+    iteration_verification_id : string <<FK>> <<Not Null>>
+  }
+  class test_traceability <<Table>> {
+    test_traceability_id : string <<PK>> <<Not Null>>
+    architecture_references : string
+    persistence_references : string
+    ui_references : string
+    test_plan_id : string <<FK>> <<Not Null>>
+  }
+  class traceability_to_use_case_row <<Table>> {
+    traceability_to_use_case_row_id : string <<PK>> <<Not Null>>
+    scenario_id : string
+    use_case_step : string
+    ucr_scenario : string
+    rule_constraint : string
+    notes : string
+    acceptance_plan_id : string <<FK>> <<Not Null>>
+  }
+  class uncovered_deferred_item <<Table>> {
+    uncovered_deferred_item_id : string <<PK>> <<Not Null>>
+    item : string
+    reason : string
+    owner : string
+    iteration_verification_id : string <<FK>> <<Not Null>>
+  }
+  class unit_test <<Table>> {
+    unit_test_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    test_class : string
+    framework : string
+    target_type : string
+  }
+  class verdict <<Table>> {
+    verdict_id : string <<PK>> <<Not Null>>
+    status : string
+    rationale : string
+    iteration_verification_id : string <<FK>> <<Not Null>>
+  }
+}
+
+acceptance_plan "1" *-- "1" planning_context : planningContext
+acceptance_plan "1" *-- "0..*" technology_stack : technologyStack
+acceptance_plan "1" *-- "0..*" acceptance_scenario : scenarios
+acceptance_plan "1" *-- "0..*" invariant_coverage_row : invariantCoverage
+acceptance_plan "1" *-- "0..*" rule_compliance_row : ruleCompliance
+acceptance_plan "1" *-- "0..*" defect_record : defects
+acceptance_plan "1" *-- "0..*" scenario_reconciliation_row : scenarioReconciliation
+acceptance_plan "1" *-- "0..*" execution_evidence : executionEvidence
+acceptance_plan "1" *-- "0..*" traceability_to_use_case_row : traceabilityToUseCase
+acceptance_plan "1" *-- "0..1" execution_policy : executionPolicy
+acceptance_test "1" *-- "0..*" gherkin_feature : features
+gherkin_feature "1" *-- "0..*" gherkin_scenario : scenarios
+acceptance_test "1" *-- "0..*" step_definition : stepDefinitions
+acceptance_test "1" *-- "0..*" test_fixture : glueFixtures
+acceptance_test "1" *-- "0..*" assertion : assertions
+acceptance_test "1" *-- "0..*" code_reference : targetCode
+implementation_code "1" *-- "0..*" code_package : packages
+implementation_code "1" *-- "0..*" code_dependency : dependencies
+code_package "1" *-- "0..*" code_type : types
+code_type "1" *-- "0..*" code_member : members
+integration_test "1" *-- "0..*" test_case : testCases
+integration_test "1" *-- "0..*" test_fixture : fixtures
+integration_test "1" *-- "0..*" test_double : doubles
+integration_test "1" *-- "0..*" assertion : assertions
+integration_test "1" *-- "0..*" code_reference : targetCode
+integration_test "1" *-- "0..*" integration_resource : resources
+iteration_verification "1" *-- "1" scope_and_inputs : scopeAndInputs
+iteration_verification "1" *-- "0..*" conformance_row : designConformance
+iteration_verification "1" *-- "0..*" conformance_row : uiConformance
+iteration_verification "1" *-- "0..*" plan_coverage_row : planCoverage
+iteration_verification "1" *-- "0..*" exit_criterion_result : exitCriteria
+iteration_verification "1" *-- "0..*" test_quality_report : testQuality
+iteration_verification "1" *-- "0..*" code_quality_report : codeQuality
+iteration_verification "1" *-- "0..*" deployability_assessment : deployability
+iteration_verification "1" *-- "0..*" build_evidence : buildEvidence
+iteration_verification "1" *-- "0..*" uncovered_deferred_item : uncoveredAndDeferred
+iteration_verification "1" *-- "1" verdict : verdict
+test_evidence "1" *-- "0..1" execution_summary : summary
+test_evidence "1" *-- "0..*" evidence_record : records
+test_plan "1" *-- "1" planning_context : planningContext
+test_plan "1" *-- "1" scope_intent : scopeAndIntent
+test_plan "1" *-- "0..*" factor : factors
+test_plan "1" *-- "0..*" equivalence_class : equivalenceClasses
+test_plan "1" *-- "0..*" boundary_value : boundaryValues
+test_plan "1" *-- "0..*" test_combination : combinatorialReduction
+test_plan "1" *-- "0..*" agreed_test : agreedTests
+test_plan "1" *-- "0..*" deferred_item : deferredItems
+test_plan "1" *-- "0..1" execution_policy : executionPolicy
+test_plan "1" *-- "0..1" test_traceability : traceability
+test_plan "1" *-- "0..*" follow_up : risksAndFollowUps
+unit_test "1" *-- "0..*" test_case : testCases
+unit_test "1" *-- "0..*" test_fixture : fixtures
+unit_test "1" *-- "0..*" test_double : doubles
+unit_test "1" *-- "0..*" assertion : assertions
+unit_test "1" *-- "0..*" code_reference : targetCode
+
+note right of assertion
+  CHECK exactly one owner FK is not null: acceptance_test_id, integration_test_id, unit_test_id
+end note
+note right of code_reference
+  CHECK exactly one owner FK is not null: acceptance_test_id, integration_test_id, unit_test_id
+end note
+note right of execution_policy
+  CHECK exactly one owner FK is not null: acceptance_plan_id, test_plan_id
+end note
+note right of planning_context
+  CHECK exactly one owner FK is not null: acceptance_plan_id, test_plan_id
+end note
+note right of test_case
+  CHECK exactly one owner FK is not null: integration_test_id, unit_test_id
+end note
+note right of test_double
+  CHECK exactly one owner FK is not null: integration_test_id, unit_test_id
+end note
+note right of test_fixture
+  CHECK exactly one owner FK is not null: acceptance_test_id, integration_test_id, unit_test_id
+end note
+@enduml

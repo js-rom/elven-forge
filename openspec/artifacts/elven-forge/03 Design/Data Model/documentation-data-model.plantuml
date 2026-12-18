@@ -41,10 +41,13 @@ package "documentation" as documentationPkg {
     artifact_def_id : string <<FK>> <<Not Null>>
     iteration_id : string <<FK>> <<Nullable>>
     created_at_step_id : string <<FK>> <<Nullable>>
+    title : string <<Nullable>>
     path : string <<Not Null>>
     status : string <<Not Null>>
     content_hash : string <<Nullable>>
     format : string <<Not Null>>
+    revision_history_id : string <<FK>> <<Nullable>>
+    validation_checklist_id : string <<FK>> <<Nullable>>
   }
   class document_artifacts <<Table>> {
     document_id : string <<PK>> <<Not Null>>
@@ -82,7 +85,13 @@ artifact_definitions "1" -- "0..*" metamodel_artifact_types : typed_as
 documentation_metamodels "0..1" -- "0..*" documentation_metamodels : parent_model
 
 note right of artifacts
-UNIQUE (domain_id, path); index (artifact_def_id, iteration_id);
+UNIQUE (domain_id, path); UNIQUE (revision_history_id) where not null;
+UNIQUE (validation_checklist_id) where not null;
+index (artifact_def_id, iteration_id).
+title, revision_history_id and validation_checklist_id extend the
+ArtifactMetadata contract; revision_history_id and validation_checklist_id
+reference artifacts_common tables in the master overview; discipline is
+derived through artifact_definitions.discipline_id.
 created_at_step_id and iteration_id are cross-domain references to
 process-domain tables in the master overview.
 end note

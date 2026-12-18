@@ -1,0 +1,522 @@
+@startuml artifacts_diseno_data_model
+title Elven-Forge - Artifact Data Model - Diseno (Detail)
+hide circle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+legend top
+<<Physical Data Model>>
+<<Relational Database>>
+Artifact structure persistence reverse-engineered from Logical View.
+artifact_id references documentation.artifacts.artifact_id (unique).
+Shared structure and artifact dependency tables live in
+artifacts-common-data-model.plantuml.
+end legend
+
+package "artifacts_diseno" as artifacts_disenoPkg {
+  class architecture_delta <<Table>> {
+    architecture_delta_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    iteration : string
+    scope : string
+  }
+  class architecture_overview <<Table>> {
+    architecture_overview_id : string <<PK>> <<Not Null>>
+    processing_elements : string
+    data_elements : string
+    connectors : string
+    architecture_delta_id : string <<FK>> <<Nullable>>
+    sw_architecture_document_id : string <<FK>> <<Nullable>>
+  }
+  class architecture_to_design_mapping <<Table>> {
+    architecture_to_design_mapping_id : string <<PK>> <<Not Null>>
+    architecture_decision : string
+    design_decision : string
+    mapping : string
+    design_decisions_id : string <<FK>> <<Not Null>>
+  }
+  class class_diagram <<Table>> {
+    class_diagram_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    title : string
+    diagram_source : string
+  }
+  class class_member <<Table>> {
+    class_member_id : string <<PK>> <<Not Null>>
+    name : string
+    kind : string
+    signature : string
+    class_node_id : string <<FK>> <<Not Null>>
+  }
+  class class_node <<Table>> {
+    class_node_id : string <<PK>> <<Not Null>>
+    name : string
+    stereotype : string
+    visibility : string
+    class_diagram_id : string <<FK>> <<Nullable>>
+    scenario_realization_id : string <<FK>> <<Nullable>>
+  }
+  class class_relationship <<Table>> {
+    class_relationship_id : string <<PK>> <<Not Null>>
+    kind : string
+    source : string
+    target : string
+    multiplicity : string
+    class_diagram_id : string <<FK>> <<Not Null>>
+  }
+  class column <<Table>> {
+    column_id : string <<PK>> <<Not Null>>
+    name : string
+    data_type : string
+    primary_key : boolean
+    foreign_key : boolean
+    nullable : boolean
+    unique : boolean
+    table_id : string <<FK>> <<Not Null>>
+  }
+  class consolidated_design_class_view <<Table>> {
+    consolidated_design_class_view_id : string <<PK>> <<Not Null>>
+    class_diagram_reference : string
+    notes : string
+    use_case_realization_id : string <<FK>> <<Not Null>>
+  }
+  class data_model <<Table>> {
+    data_model_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    title : string
+    database_target : string
+    diagram_source : string
+  }
+  class delta_decision <<Table>> {
+    delta_decision_id : string <<PK>> <<Not Null>>
+    id : string
+    decision : string
+    rationale : string
+    architecture_delta_id : string <<FK>> <<Not Null>>
+  }
+  class delta_scope <<Table>> {
+    delta_scope_id : string <<PK>> <<Not Null>>
+    scope : string
+    architecture_drivers : string
+    architecture_delta_id : string <<FK>> <<Not Null>>
+  }
+  class dependency_rule <<Table>> {
+    dependency_rule_id : string <<PK>> <<Not Null>>
+    source : string
+    target : string
+    allowed : boolean
+    rationale : string
+    logical_packages_id : string <<FK>> <<Not Null>>
+  }
+  class design_decision_entry <<Table>> {
+    design_decision_entry_id : string <<PK>> <<Not Null>>
+    id : string
+    title : string
+    decision : string
+    rationale : string
+    consequences : string
+    rejected_alternatives : string
+    iteration : string
+    status : string
+    superseded_by : string
+    architecture_decision_refs : string
+    design_decisions_id : string <<FK>> <<Not Null>>
+  }
+  class design_decisions <<Table>> {
+    design_decisions_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+  }
+  class design_decisions_decision_lineage <<Table>> {
+    design_decisions_decision_lineage_id : string <<PK>> <<Not Null>>
+    note : string
+    design_decisions_id : string <<FK>> <<Not Null>>
+  }
+  class design_sequence_diagram <<Table>> {
+    design_sequence_diagram_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    title : string
+    diagram_source : string
+  }
+  class diagram_package <<Table>> {
+    diagram_package_id : string <<PK>> <<Not Null>>
+    name : string
+    stereotype : string
+    class_diagram_id : string <<FK>> <<Not Null>>
+  }
+  class domain_to_design_transition <<Table>> {
+    domain_to_design_transition_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    iteration : string
+  }
+  class entity_mapping <<Table>> {
+    entity_mapping_id : string <<PK>> <<Not Null>>
+    entity : string
+    table : string
+    strategy : string
+    rationale : string
+    jpa_mapping_id : string <<FK>> <<Not Null>>
+  }
+  class index_definition <<Table>> {
+    index_definition_id : string <<PK>> <<Not Null>>
+    name : string
+    columns : string
+    unique : boolean
+    table_id : string <<FK>> <<Not Null>>
+  }
+  class jpa_mapping <<Table>> {
+    jpa_mapping_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    scope : string
+    target_type : string
+  }
+  class logical_packages <<Table>> {
+    logical_packages_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    iteration : string
+    scope : string
+  }
+  class mapping_constraint <<Table>> {
+    mapping_constraint_id : string <<PK>> <<Not Null>>
+    kind : string
+    expression : string
+    rationale : string
+    jpa_mapping_id : string <<FK>> <<Not Null>>
+  }
+  class mvc_presentation_architecture <<Table>> {
+    mvc_presentation_architecture_id : string <<PK>> <<Not Null>>
+    model : string
+    view : string
+    controller : string
+    architecture_delta_id : string <<FK>> <<Nullable>>
+    sw_architecture_document_id : string <<FK>> <<Nullable>>
+  }
+  class package_catalog_entry <<Table>> {
+    package_catalog_entry_id : string <<PK>> <<Not Null>>
+    name : string
+    layer : string
+    responsibility : string
+    change : string
+    logical_packages_id : string <<FK>> <<Not Null>>
+  }
+  class package_dependency <<Table>> {
+    package_dependency_id : string <<PK>> <<Not Null>>
+    source : string
+    target : string
+    allowed : boolean
+    rationale : string
+    package_diagram_id : string <<FK>> <<Not Null>>
+  }
+  class package_diagram <<Table>> {
+    package_diagram_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    title : string
+    diagram_source : string
+  }
+  class package_node <<Table>> {
+    package_node_id : string <<PK>> <<Not Null>>
+    name : string
+    layer : string
+    responsibility : string
+    package_diagram_id : string <<FK>> <<Not Null>>
+  }
+  class package_principle <<Table>> {
+    package_principle_id : string <<PK>> <<Not Null>>
+    principle : string
+    rule : string
+    architecture_delta_id : string <<FK>> <<Nullable>>
+    sw_architecture_document_id : string <<FK>> <<Nullable>>
+  }
+  class pattern_candidate <<Table>> {
+    pattern_candidate_id : string <<PK>> <<Not Null>>
+    name : string
+    purpose : string
+    rationale : string
+    domain_to_design_transition_id : string <<FK>> <<Not Null>>
+  }
+  class persistence_rationale <<Table>> {
+    persistence_rationale_id : string <<PK>> <<Not Null>>
+    topic : string
+    decision : string
+    rationale : string
+    jpa_mapping_id : string <<FK>> <<Not Null>>
+  }
+  class postcondition_traceability_row <<Table>> {
+    postcondition_traceability_row_id : string <<PK>> <<Not Null>>
+    scenario : string
+    postcondition : string
+    realization : string
+    domain_to_design_transition_id : string <<FK>> <<Nullable>>
+    scenario_realization_id : string <<FK>> <<Nullable>>
+  }
+  class process_diagram <<Table>> {
+    process_diagram_id : string <<PK>> <<Not Null>>
+    diagram_source : string
+    process_view_id : string <<FK>> <<Not Null>>
+  }
+  class process_note <<Table>> {
+    process_note_id : string <<PK>> <<Not Null>>
+    order : int
+    text : string
+    process_view_id : string <<FK>> <<Not Null>>
+  }
+  class process_view <<Table>> {
+    process_view_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    name : string
+  }
+  class quality_scenario <<Table>> {
+    quality_scenario_id : string <<PK>> <<Not Null>>
+    id : string
+    stimulus : string
+    response : string
+    measure : string
+    architecture_delta_id : string <<FK>> <<Nullable>>
+    sw_architecture_document_id : string <<FK>> <<Nullable>>
+  }
+  class responsibility_assignment <<Table>> {
+    responsibility_assignment_id : string <<PK>> <<Not Null>>
+    responsibility : string
+    design_element : string
+    pattern : string
+    domain_to_design_transition_id : string <<FK>> <<Not Null>>
+  }
+  class risk_tradeoff <<Table>> {
+    risk_tradeoff_id : string <<PK>> <<Not Null>>
+    description : string
+    tradeoff : string
+    mitigation : string
+    architecture_delta_id : string <<FK>> <<Nullable>>
+    sw_architecture_document_id : string <<FK>> <<Nullable>>
+  }
+  class scenario_mapping_entry <<Table>> {
+    scenario_mapping_entry_id : string <<PK>> <<Not Null>>
+    scenario : string
+    use_case_steps : string
+    ssd_reference : string
+    operation_contract : string
+    key_postconditions : string
+    supplementary_notes : string
+    status : string
+    use_case_realization_id : string <<FK>> <<Not Null>>
+  }
+  class scenario_queue_entry <<Table>> {
+    scenario_queue_entry_id : string <<PK>> <<Not Null>>
+    order : int
+    use_case_id : string
+    scenario : string
+    ssd_reference : string
+    operation_contract_reference : string
+    domain_to_design_transition_id : string <<FK>> <<Not Null>>
+  }
+  class scenario_realization <<Table>> {
+    scenario_realization_id : string <<PK>> <<Not Null>>
+    scenario : string
+    requirement_traceability : string
+    design_sequence_diagram : string
+    design_class_diagram_slice : string
+    postcondition_satisfaction : string
+    supplementary_glossary_alignment : string
+    use_case_realization_id : string <<FK>> <<Not Null>>
+    design_sequence_diagram_id : string <<FK>> <<Nullable>>
+  }
+  class scope_and_drivers <<Table>> {
+    scope_and_drivers_id : string <<PK>> <<Not Null>>
+    scope : string
+    key_drivers : string
+    sw_architecture_document_id : string <<FK>> <<Not Null>>
+  }
+  class sequence_message <<Table>> {
+    sequence_message_id : string <<PK>> <<Not Null>>
+    order : int
+    source : string
+    target : string
+    name : string
+    kind : string
+    design_sequence_diagram_id : string <<FK>> <<Not Null>>
+  }
+  class sequence_participant <<Table>> {
+    sequence_participant_id : string <<PK>> <<Not Null>>
+    alias : string
+    label : string
+    package_name : string
+    design_sequence_diagram_id : string <<FK>> <<Not Null>>
+  }
+  class significant_decision <<Table>> {
+    significant_decision_id : string <<PK>> <<Not Null>>
+    id : string
+    rationale : string
+    sw_architecture_document_id : string <<FK>> <<Not Null>>
+  }
+  class style_pattern_decision <<Table>> {
+    style_pattern_decision_id : string <<PK>> <<Not Null>>
+    style : string
+    patterns : string
+    rationale : string
+    architecture_delta_id : string <<FK>> <<Nullable>>
+    sw_architecture_document_id : string <<FK>> <<Nullable>>
+  }
+  class sw_architecture_document <<Table>> {
+    sw_architecture_document_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    iteration : string
+  }
+  class table <<Table>> {
+    table_id : string <<PK>> <<Not Null>>
+    name : string
+    aggregate : string
+    note : string
+    data_model_id : string <<FK>> <<Not Null>>
+  }
+  class table_constraint <<Table>> {
+    table_constraint_id : string <<PK>> <<Not Null>>
+    kind : string
+    expression : string
+    columns : string
+    table_id : string <<FK>> <<Not Null>>
+  }
+  class table_relationship <<Table>> {
+    table_relationship_id : string <<PK>> <<Not Null>>
+    source_table : string
+    target_table : string
+    cardinality : string
+    foreign_key : string
+    data_model_id : string <<FK>> <<Not Null>>
+  }
+  class traceability_matrix_row <<Table>> {
+    traceability_matrix_row_id : string <<PK>> <<Not Null>>
+    driver_or_scenario : string
+    view : string
+    decision : string
+    artifact : string
+    architecture_delta_id : string <<FK>> <<Nullable>>
+    sw_architecture_document_id : string <<FK>> <<Nullable>>
+  }
+  class transformation_rationale <<Table>> {
+    transformation_rationale_id : string <<PK>> <<Not Null>>
+    topic : string
+    decision : string
+    rationale : string
+    domain_to_design_transition_id : string <<FK>> <<Not Null>>
+  }
+  class transformation_row <<Table>> {
+    transformation_row_id : string <<PK>> <<Not Null>>
+    domain_element : string
+    software_element : string
+    responsibility : string
+    rationale : string
+    domain_to_design_transition_id : string <<FK>> <<Not Null>>
+  }
+  class use_case_realization <<Table>> {
+    use_case_realization_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    use_case_id : string
+    goal : string
+  }
+  class validation_evolution_plan <<Table>> {
+    validation_evolution_plan_id : string <<PK>> <<Not Null>>
+    validation : string
+    evolution : string
+    architecture_delta_id : string <<FK>> <<Nullable>>
+    sw_architecture_document_id : string <<FK>> <<Nullable>>
+  }
+  class view_section <<Table>> {
+    view_section_id : string <<PK>> <<Not Null>>
+    view_name : string
+    content : string
+    architecture_delta_id : string <<FK>> <<Nullable>>
+    sw_architecture_document_id : string <<FK>> <<Nullable>>
+  }
+}
+
+architecture_delta "1" *-- "1" delta_scope : scopeAndDrivers
+architecture_delta "1" *-- "0..*" delta_decision : decisions
+architecture_delta "1" *-- "1" architecture_overview : architectureOverview
+architecture_delta "1" *-- "0..*" view_section : deltaViews
+architecture_delta "1" *-- "0..*" style_pattern_decision : styleAndPatterns
+architecture_delta "1" *-- "0..1" mvc_presentation_architecture : mvcAndPresentation
+architecture_delta "1" *-- "0..*" package_principle : packagePrinciples
+architecture_delta "1" *-- "0..*" quality_scenario : qualityScenarios
+architecture_delta "1" *-- "0..*" risk_tradeoff : risksAndTradeoffs
+architecture_delta "1" *-- "0..1" validation_evolution_plan : validationAndEvolution
+architecture_delta "1" *-- "0..*" traceability_matrix_row : traceability
+class_diagram "1" *-- "0..*" diagram_package : packages
+class_diagram "1" *-- "0..*" class_node : classes
+class_diagram "1" *-- "0..*" class_relationship : relationships
+class_node "1" *-- "0..*" class_member : members
+data_model "1" *-- "0..*" table : tables
+table "1" *-- "0..*" column : columns
+table "1" *-- "0..*" table_constraint : constraints
+table "1" *-- "0..*" index_definition : indexes
+data_model "1" *-- "0..*" table_relationship : relationships
+design_decisions "1" *-- "0..*" design_decision_entry : decisions
+design_decisions "1" *-- "0..1" design_decisions_decision_lineage : lineage
+design_decisions "1" *-- "0..*" architecture_to_design_mapping : architectureToDesignMapping
+design_sequence_diagram "1" *-- "0..*" sequence_participant : participants
+design_sequence_diagram "1" *-- "0..*" sequence_message : messages
+domain_to_design_transition "1" *-- "1..*" scenario_queue_entry : scenarioQueue
+domain_to_design_transition "1" *-- "0..*" transformation_row : transformationMap
+domain_to_design_transition "1" *-- "0..*" responsibility_assignment : responsibilityMatrix
+domain_to_design_transition "1" *-- "0..*" postcondition_traceability_row : postconditionTraceability
+domain_to_design_transition "1" *-- "0..*" pattern_candidate : patternCandidates
+domain_to_design_transition "1" *-- "0..*" transformation_rationale : rationale
+jpa_mapping "1" *-- "0..*" entity_mapping : mappings
+jpa_mapping "1" *-- "0..*" mapping_constraint : constraints
+jpa_mapping "1" *-- "0..*" persistence_rationale : rationale
+logical_packages "1" *-- "0..*" package_catalog_entry : packageCatalog
+logical_packages "1" *-- "0..*" dependency_rule : dependencyRules
+package_diagram "1" *-- "0..*" package_node : packages
+package_diagram "1" *-- "0..*" package_dependency : dependencies
+process_view "1" *-- "0..1" process_diagram : diagram
+process_view "1" *-- "0..*" process_note : notes
+sw_architecture_document "1" *-- "1" scope_and_drivers : scopeAndDrivers
+sw_architecture_document "1" *-- "0..*" significant_decision : decisions
+sw_architecture_document "1" *-- "1" architecture_overview : architectureOverview
+sw_architecture_document "1" *-- "0..*" view_section : views
+sw_architecture_document "1" *-- "0..*" style_pattern_decision : styleAndPatterns
+sw_architecture_document "1" *-- "0..1" mvc_presentation_architecture : mvcAndPresentation
+sw_architecture_document "1" *-- "0..*" package_principle : packagePrinciples
+sw_architecture_document "1" *-- "0..*" quality_scenario : qualityScenarios
+sw_architecture_document "1" *-- "0..*" risk_tradeoff : risksAndTradeoffs
+sw_architecture_document "1" *-- "0..1" validation_evolution_plan : validationAndEvolution
+sw_architecture_document "1" *-- "0..*" traceability_matrix_row : traceabilityMatrix
+use_case_realization "1" *-- "0..*" scenario_mapping_entry : scenarioMapping
+use_case_realization "1" *-- "0..*" scenario_realization : scenarioRealizations
+use_case_realization "1" *-- "0..1" consolidated_design_class_view : consolidatedDesignClassView
+scenario_realization "1" *-- "0..*" class_node : designClassDiagramSlice
+scenario_realization "1" *-- "0..*" postcondition_traceability_row : postconditionSatisfaction
+scenario_realization "0..*" -- "0..1" design_sequence_diagram : designSequenceDiagram
+
+note right of architecture_overview
+  CHECK exactly one owner FK is not null: architecture_delta_id, sw_architecture_document_id
+end note
+note right of class_node
+  CHECK exactly one owner FK is not null: class_diagram_id, scenario_realization_id
+end note
+note right of mvc_presentation_architecture
+  CHECK exactly one owner FK is not null: architecture_delta_id, sw_architecture_document_id
+end note
+note right of package_principle
+  CHECK exactly one owner FK is not null: architecture_delta_id, sw_architecture_document_id
+end note
+note right of postcondition_traceability_row
+  CHECK exactly one owner FK is not null: domain_to_design_transition_id, scenario_realization_id
+end note
+note right of quality_scenario
+  CHECK exactly one owner FK is not null: architecture_delta_id, sw_architecture_document_id
+end note
+note right of risk_tradeoff
+  CHECK exactly one owner FK is not null: architecture_delta_id, sw_architecture_document_id
+end note
+note right of style_pattern_decision
+  CHECK exactly one owner FK is not null: architecture_delta_id, sw_architecture_document_id
+end note
+note right of traceability_matrix_row
+  CHECK exactly one owner FK is not null: architecture_delta_id, sw_architecture_document_id
+end note
+note right of validation_evolution_plan
+  CHECK exactly one owner FK is not null: architecture_delta_id, sw_architecture_document_id
+end note
+note right of view_section
+  CHECK exactly one owner FK is not null: architecture_delta_id, sw_architecture_document_id
+end note
+@enduml

@@ -8,11 +8,16 @@ legend top
 <<Physical Data Model>>
 <<Documentation Data Layer>>
 This overview links the core tables of the Unified Process documentation
-data model across process, documentation and traceability domains.
+data model across process, documentation, traceability and artifacts domains.
 Full columns, constraints and intra-domain relationships live in:
 - process-data-model.plantuml
 - documentation-data-model.plantuml
 - traceability-data-model.plantuml
+- artifacts-common-data-model.plantuml
+- artifacts-negocio-data-model.plantuml
+- artifacts-diseno-data-model.plantuml
+- artifacts-ui-data-model.plantuml
+- artifacts-pruebas-data-model.plantuml
 Storage target: versioned documentation repository (Markdown, YAML,
 PlantUML, JSON journal, git history).
 end legend
@@ -64,6 +69,9 @@ package "documentation" as documentationPkg {
     artifact_def_id : string <<FK>> <<Not Null>>
     iteration_id : string <<FK>> <<Nullable>>
     created_at_step_id : string <<FK>> <<Nullable>>
+    title : string <<Nullable>>
+    revision_history_id : string <<FK>> <<Nullable>>
+    validation_checklist_id : string <<FK>> <<Nullable>>
   }
   class document_artifacts <<Table>> {
     document_id : string <<PK>> <<Not Null>>
@@ -110,6 +118,51 @@ package "traceability" as traceabilityPkg {
   }
 }
 
+package "artifacts" as artifactsPkg {
+  class revision_history <<Table>> {
+    revision_history_id : string <<PK>> <<Not Null>>
+    entry_count : int <<Not Null>>
+  }
+  class revision_entry <<Table>> {
+    revision_entry_id : string <<PK>> <<Not Null>>
+    revision_history_id : string <<FK>> <<Not Null>>
+  }
+  class validation_checklist <<Table>> {
+    validation_checklist_id : string <<PK>> <<Not Null>>
+    item_count : int <<Not Null>>
+  }
+  class checklist_item <<Table>> {
+    checklist_item_id : string <<PK>> <<Not Null>>
+    validation_checklist_id : string <<FK>> <<Not Null>>
+  }
+  class source_reference <<Table>> {
+    source_reference_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+  }
+  class trace_reference <<Table>> {
+    trace_reference_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    owner_kind : string
+    owner_id : string
+  }
+  class artifact_type <<Table>> {
+    artifact_type_id : string <<PK>> <<Not Null>>
+    subdomain : string <<Not Null>>
+    artifact_package : string <<Not Null>>
+    artifact_class : string <<Not Null>>
+  }
+  class artifact_dependency <<Table>> {
+    dependency_id : string <<PK>> <<Not Null>>
+    source_artifact_type_id : string <<FK>> <<Not Null>>
+    target_artifact_type_id : string <<FK>> <<Not Null>>
+    relation : string <<Not Null>>
+  }
+  class dependency_evidence <<Table>> {
+    evidence_id : string <<PK>> <<Not Null>>
+    dependency_id : string <<FK>> <<Not Null>>
+  }
+}
+
 phases "1" *-- "0..*" iterations : contains
 phases "1" *-- "0..*" steps : orders
 iterations "1" *-- "0..*" plan_tasks : plans
@@ -138,4 +191,14 @@ trace_links "0..*" --> "1" trace_nodes : target
 problem_ideas "1" -- "0..*" trace_nodes : originates
 test_cases "1" -- "0..*" trace_nodes : represented_by
 code_units "1" -- "0..*" trace_nodes : represented_by
+
+artifacts "1" *-- "0..1" revision_history : records
+artifacts "1" *-- "0..1" validation_checklist : checks
+artifacts "1" *-- "0..*" source_reference : references
+artifacts "1" *-- "0..*" trace_reference : traces
+revision_history "1" *-- "0..*" revision_entry : entries
+validation_checklist "1" *-- "0..*" checklist_item : items
+artifact_type "1" *-- "0..*" artifact_dependency : source
+artifact_type "1" *-- "0..*" artifact_dependency : target
+artifact_dependency "1" *-- "1..*" dependency_evidence : justified_by
 @enduml

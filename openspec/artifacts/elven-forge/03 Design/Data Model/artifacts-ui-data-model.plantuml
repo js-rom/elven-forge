@@ -1,0 +1,262 @@
+@startuml artifacts_ui_data_model
+title Elven-Forge - Artifact Data Model - Ui (Detail)
+hide circle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+legend top
+<<Physical Data Model>>
+<<Relational Database>>
+Artifact structure persistence reverse-engineered from Logical View.
+artifact_id references documentation.artifacts.artifact_id (unique).
+Shared structure and artifact dependency tables live in
+artifacts-common-data-model.plantuml.
+end legend
+
+package "artifacts_ui" as artifacts_uiPkg {
+  class accessibility_mapping <<Table>> {
+    accessibility_mapping_id : string <<PK>> <<Not Null>>
+    rule : string
+    component : string
+    implementation : string
+    ui_technology_mapping_id : string <<FK>> <<Not Null>>
+  }
+  class accessibility_rule <<Table>> {
+    accessibility_rule_id : string <<PK>> <<Not Null>>
+    rule : string
+    requirement : string
+    design_system_id : string <<FK>> <<Not Null>>
+  }
+  class backend_interaction_mapping <<Table>> {
+    backend_interaction_mapping_id : string <<PK>> <<Not Null>>
+    operation : string
+    boundary : string
+    recommendation : string
+    ui_technology_mapping_id : string <<FK>> <<Not Null>>
+  }
+  class component_mapping <<Table>> {
+    component_mapping_id : string <<PK>> <<Not Null>>
+    element_id : string
+    vaadin_component : string
+    behavior : string
+    rationale : string
+    ui_technology_mapping_id : string <<FK>> <<Not Null>>
+  }
+  class component_rule <<Table>> {
+    component_rule_id : string <<PK>> <<Not Null>>
+    component : string
+    variants : string
+    states : string
+    token_rules : string
+    accessibility : string
+    design_system_id : string <<FK>> <<Not Null>>
+  }
+  class component_state <<Table>> {
+    component_state_id : string <<PK>> <<Not Null>>
+    component_id : string
+    role : string
+    visible : boolean
+    enabled : boolean
+    status : string
+    message : string
+    focused : boolean
+    visual_spec_id : string <<FK>> <<Not Null>>
+  }
+  class design_system <<Table>> {
+    design_system_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    name : string
+    asset : string
+    version : string
+    revision : string
+    display_name : string
+    style_guidelines : string
+  }
+  class design_token <<Table>> {
+    design_token_id : string <<PK>> <<Not Null>>
+    name : string
+    category : string
+    value : string
+    alias_of : string
+    design_system_id : string <<FK>> <<Not Null>>
+  }
+  class field_validation <<Table>> {
+    field_validation_id : string <<PK>> <<Not Null>>
+    field : string
+    rule : string
+    message : string
+    interaction_spec_id : string <<FK>> <<Not Null>>
+  }
+  class implementation_non_negotiable <<Table>> {
+    implementation_non_negotiable_id : string <<PK>> <<Not Null>>
+    rule : string
+    detail : string
+    ui_technology_mapping_id : string <<FK>> <<Not Null>>
+  }
+  class interaction_spec <<Table>> {
+    interaction_spec_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    view_id : string
+    use_case : string
+  }
+  class interaction_state <<Table>> {
+    interaction_state_id : string <<PK>> <<Not Null>>
+    state_id : string
+    interaction_spec_id : string <<FK>> <<Not Null>>
+  }
+  class interactive_element <<Table>> {
+    interactive_element_id : string <<PK>> <<Not Null>>
+    element_id : string
+    type : string
+    interaction_spec_id : string <<FK>> <<Not Null>>
+  }
+  class layout_pattern <<Table>> {
+    layout_pattern_id : string <<PK>> <<Not Null>>
+    name : string
+    description : string
+    regions : string
+    design_system_id : string <<FK>> <<Not Null>>
+  }
+  class recommended_class <<Table>> {
+    recommended_class_id : string <<PK>> <<Not Null>>
+    name : string
+    responsibility : string
+    ui_technology_mapping_id : string <<FK>> <<Not Null>>
+  }
+  class responsive_rule <<Table>> {
+    responsive_rule_id : string <<PK>> <<Not Null>>
+    breakpoint : string
+    behavior : string
+    design_system_id : string <<FK>> <<Not Null>>
+  }
+  class source_transition <<Table>> {
+    source_transition_id : string <<PK>> <<Not Null>>
+    transition_id : string
+    visual_spec_id : string <<FK>> <<Not Null>>
+  }
+  class state_ui_mapping <<Table>> {
+    state_ui_mapping_id : string <<PK>> <<Not Null>>
+    state_id : string
+    components : string
+    ui_technology_mapping_id : string <<FK>> <<Not Null>>
+  }
+  class theme_definition <<Table>> {
+    theme_definition_id : string <<PK>> <<Not Null>>
+    mode : string
+    description : string
+    design_system_id : string <<FK>> <<Not Null>>
+  }
+  class theming_mapping <<Table>> {
+    theming_mapping_id : string <<PK>> <<Not Null>>
+    token : string
+    selector : string
+    rule : string
+    ui_technology_mapping_id : string <<FK>> <<Not Null>>
+  }
+  class transition_definition <<Table>> {
+    transition_definition_id : string <<PK>> <<Not Null>>
+    transition_id : string
+    from_states : string
+    trigger_component : string
+    trigger_event : string
+    server_operation : string
+    operation_contract : string
+    during_state : string
+    success_state : string
+    success_effects : string
+    error_state : string
+    error_effects : string
+    interaction_spec_id : string <<FK>> <<Not Null>>
+  }
+  class transition_mapping <<Table>> {
+    transition_mapping_id : string <<PK>> <<Not Null>>
+    transition_id : string
+    handler : string
+    effect : string
+    ui_technology_mapping_id : string <<FK>> <<Not Null>>
+  }
+  class ui_technology_mapping <<Table>> {
+    ui_technology_mapping_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    title : string
+    target_framework : string
+    view_id : string
+  }
+  class validation_mapping <<Table>> {
+    validation_mapping_id : string <<PK>> <<Not Null>>
+    field : string
+    rule : string
+    component : string
+    ui_technology_mapping_id : string <<FK>> <<Not Null>>
+  }
+  class view_composition <<Table>> {
+    view_composition_id : string <<PK>> <<Not Null>>
+    route : string
+    main_class : string
+    top_level_layout : string
+    layout_rules : string
+    ui_technology_mapping_id : string <<FK>> <<Not Null>>
+  }
+  class view_rule <<Table>> {
+    view_rule_id : string <<PK>> <<Not Null>>
+    view : string
+    layout : string
+    regions : string
+    constraints : string
+    design_system_id : string <<FK>> <<Not Null>>
+  }
+  class view_state_management <<Table>> {
+    view_state_management_id : string <<PK>> <<Not Null>>
+    state : string
+    owner : string
+    note : string
+    ui_technology_mapping_id : string <<FK>> <<Not Null>>
+  }
+  class visual_asset <<Table>> {
+    visual_asset_id : string <<PK>> <<Not Null>>
+    screenshot_path : string
+    html_mock_path : string
+    visual_spec_id : string <<FK>> <<Not Null>>
+  }
+  class visual_spec <<Table>> {
+    visual_spec_id : string <<PK>> <<Not Null>>
+    artifact_id : string <<FK>> <<Not Null>>
+    view_id : string
+    use_case : string
+    state_id : string
+    state_type : string
+    intent : string
+    layout_notes : string
+    token_expectations : string
+    accessibility_notes : string
+    delta_from_base : string
+  }
+}
+
+design_system "1" *-- "0..1" theme_definition : theme
+design_system "1" *-- "0..*" design_token : tokens
+design_system "1" *-- "0..*" layout_pattern : layoutPatterns
+design_system "1" *-- "0..*" component_rule : componentRules
+design_system "1" *-- "0..*" view_rule : viewRules
+design_system "1" *-- "0..*" responsive_rule : responsiveRules
+design_system "1" *-- "0..*" accessibility_rule : accessibilityRules
+interaction_spec "1" *-- "1..*" interaction_state : states
+interaction_spec "1" *-- "0..*" interactive_element : interactiveElements
+interaction_spec "1" *-- "0..*" transition_definition : transitions
+interaction_spec "1" *-- "0..*" field_validation : validations
+ui_technology_mapping "1" *-- "1" view_composition : viewComposition
+ui_technology_mapping "1" *-- "0..*" component_mapping : componentMappings
+ui_technology_mapping "1" *-- "0..*" state_ui_mapping : stateMappings
+ui_technology_mapping "1" *-- "0..*" transition_mapping : transitionMappings
+ui_technology_mapping "1" *-- "0..*" validation_mapping : validationMappings
+ui_technology_mapping "1" *-- "0..*" backend_interaction_mapping : backendMappings
+ui_technology_mapping "1" *-- "0..*" view_state_management : viewStateManagement
+ui_technology_mapping "1" *-- "0..*" theming_mapping : themingMappings
+ui_technology_mapping "1" *-- "0..*" accessibility_mapping : accessibilityMappings
+ui_technology_mapping "1" *-- "0..*" recommended_class : recommendedClasses
+ui_technology_mapping "1" *-- "0..*" implementation_non_negotiable : implementationNonNegotiables
+visual_spec "1" *-- "0..*" source_transition : sourceTransitions
+visual_spec "1" *-- "0..1" visual_asset : assets
+visual_spec "1" *-- "0..*" component_state : componentStates
+
+@enduml
