@@ -37,6 +37,7 @@ instead of restating the constraint.
 | E7 draft | 2026-12-17 | Added I49-I51 for early quality scope, strict blocking policy and read-only bridge/final gate boundary; no ids renumbered or retired. | js-rom |
 | E8 draft | 2026-12-17 | Added I52-I55 for cross-references, documentation metamodel and end-to-end traceability; no ids renumbered or retired. | js-rom |
 | C1 implementation | 2026-12-18 | Construction phase implemented: retires I31 (superseded by I56) and adds I56 for the construction flow and deployability gate; no other ids renumbered. | js-rom |
+| E8 refinement | 2026-12-18 | Added I57-I62 for the concrete artifact-type dependency graph and its projection to generic TraceNode/TraceLink; no ids renumbered or retired. | opencode + User |
 
 ## Invariants
 
@@ -97,6 +98,12 @@ instead of restating the constraint.
 | I54 | DocumentationMetamodel distinguishes metamodel level (ArtifactDefinition/Schema/Discipline and metamodel definitions) from instance level (Artifact/DocumentArtifact/.md documents); the Data Model includes itself as a self-referential instance without level ambiguity. | E8-S4 | Decision E8-4 | static | Active |
 | I55 | In the covered scope every design, test or code TraceNode has at least one upward TraceLink to a requirement or ProblemIdea, and every requirement has at least one downward link to design/test/code or an explicit deferral rationale. | E8-S3 | Decision E8-3 | static | Active |
 | I56 | Construction declares its own manifest and step contracts: every iteration designs and verifies one fully dressed use case plus one deployment/environment task as a master-only delta over the architecture baseline, and its iteration verification accepts only READY with every deployment task DONE or approved DEFERRED. | UC04 | Decision C1-1 | static | Active |
+| I57 | Every ArtifactType has a unique name and belongs to exactly one discipline and one phase. | E8-S3 | Decision E8-5 | static | Active |
+| I58 | Every ArtifactDependency connects two existing ArtifactType instances with source and target; no dependency points to a missing type. | E8-S3 | Decision E8-5 | static | Active |
+| I59 | Every ArtifactDependency is directed from the consumer artifact type to the provider artifact type and is backed by at least one DependencyEvidence record. | E8-S3 | Decision E8-5 | audit | Active |
+| I60 | Every ArtifactDependency declares targetCardinality ONE or MANY; a single evidence instance never establishes cardinality ONE. | E8-S3 | Decision E8-5 | static | Active |
+| I61 | Self-dependencies and cycles in the artifact dependency graph are preserved when supported by evidence; traversal never discards or rewrites them as a strict tree. | E8-S3 | Decision E8-5 | static | Active |
+| I62 | Every ArtifactType projects to one generic TraceNode and every ArtifactDependency projects to one generic TraceLink, preserving source, target and relation. | E8-S3 | Decision E8-5 | static | Active |
 
 ## Retired or Unassigned Identifiers
 

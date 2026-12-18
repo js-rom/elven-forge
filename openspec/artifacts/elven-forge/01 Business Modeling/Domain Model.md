@@ -21,6 +21,9 @@
 | E6 draft | 2026-12-17 | E6 delta scoped to S1-S2: ProcessStatus and ApprovalEvidence added for UC17 and UC18; trace rows for UC17 and UC18 added; slice upgrades reuse existing concepts. | js-rom |
 | E7 draft | 2026-12-17 | E7 delta scoped to S1-S4: QualityFinding, QualityPolicy, QualityGate and QualityAllowlistEntry added for early quality feedback; support/tooling iteration, no new use cases. | js-rom |
 | E8 draft | 2026-12-17 | E8 delta scoped to S1-S4: General Model centered on Proceso with package.name cross-references, per-subdomain cross-references, Trazabilidad subdomain and documentation data metamodel (03 Design/Data Model) with .md artifact instances. | js-rom |
+| E8 refinement | 2026-12-18 | Split generic `Trazabilidad` from concrete `TrazabilidadArtefactos`: artifact-type dependency tree, evidence, and ProblemIdea/PlanTask moved to the concrete subdomain; generic TraceNode/TraceLink reused. | opencode + User |
+| E8 refinement 2 | 2026-12-18 | Split the artifact dependency graph into four subdomains by discipline (`ArtefactosNegocio`, `ArtefactosDiseno`, `ArtefactosUI`, `ArtefactosPruebas`); cross-domain edges are mirrored with `package.name` aliases. | opencode + User |
+| E8 refinement 3 | 2026-12-18 | Artifact subdomain diagrams now keep only outgoing cross-references to other artifact subdomains; incoming cross-reference classes and edges were removed. | opencode + User |
 | C1 implementation | 2026-12-18 | Construction phase implemented (manifest, step contracts, gates, Deployment Backlog, Construction history): adds Decision C1-1 and marks E3-3 superseded. | js-rom |
 
 ## Modeling Goal
@@ -65,9 +68,11 @@ are listed with their evidence.
 | E7-2 | Under blocking quality policy, any new non-allowlisted finding of type BUG, VULNERABILITY, SECURITY_HOTSPOT or CODE_SMELL blocks progression regardless of severity; allowlist entries are exact-location false-positive or reviewed-safe evidence records. | `contracts/quality.md`; `scripts/quality_report.py`; `scripts/test_gates.py` |
 | E7-3 | Early quality feedback is read-only local analysis through SonarQube MCP Server official + SonarQube for IDE Connected Mode (`analyze_file_list`); it never replaces the final server quality gate at 14B/14D and an unavailable bridge is never recorded as a pass. | `contracts/quality.md`; `steps/elaboration/14b-tdd.md`; `steps/elaboration/14d-conformance.md` |
 | E8-1 | The General Model is centered on the `Proceso` module; references to other subdomains are cross-references with `package.name` aliases (`Memoria.Domain`, `Validacion.Contract`, `Extension.Publication`, `Trazabilidad.TraceLink`, etc.) and do not duplicate external attributes. | `01 Business Modeling/Domain Model.md`; `skills/packages-logical-view` |
-| E8-2 | Every subdomain diagram shows its complete own classes and its incoming/outgoing cross-references to other subdomains using `package.name` aliases. | `01 Business Modeling/Domain Model.md`; `01 Business Modeling/Domain Semantics.md` |
-| E8-3 | `Trazabilidad` is a new subdomain modeling the end-to-end chain from `ProblemIdea` through requirements, domain/invariants/rules, Iteration Plan tasks, contracts/scenarios/design, tests and code, with `TraceNode` and `TraceLink` as core concepts. | `01 Business Modeling/Domain Model.md`; `01 Business Modeling/Domain Semantics.md`; `01 Business Modeling/Domain Invariants.md` |
+| E8-2 | Every subdomain diagram shows its complete own classes and the cross-references it declares to other subdomains using `package.name` aliases; concrete artifact subdomains show only outgoing cross-references (E8-6). | `01 Business Modeling/Domain Model.md`; `01 Business Modeling/Domain Semantics.md` |
+| E8-3 | `Trazabilidad` is the generic traceability subdomain: `TraceNode`, `TraceLink`, `DocumentArtifact` and `DocumentationMetamodel` define the vocabulary for nodes, directed links, documentation instances and metamodel self-description; concrete artifact types do not live here. | `01 Business Modeling/Domain Model.md`; `01 Business Modeling/Domain Semantics.md`; `01 Business Modeling/Domain Invariants.md` |
 | E8-4 | `03 Design/Data Model` is modeled as the self-describing documentation data-layer metamodel: `DocumentationMetamodel` and `DocumentArtifact` distinguish metamodel and instance levels; `.md` artifacts are traceable instances and the Data Model includes itself as self-referential instance, not as the product database schema. | `01 Business Modeling/Domain Model.md`; `01 Business Modeling/Domain Invariants.md` |
+| E8-5 | `TrazabilidadArtefactos` is the concrete traceability implementation: `ArtifactType`, `ArtifactDependency` and `DependencyEvidence` model the directed artifact-type dependency graph; `ProblemIdea` and `PlanTask` move here from generic `Trazabilidad`; concrete nodes and edges project to generic `TraceNode` and `TraceLink`. | `01 Business Modeling/Domain Model.md`; `01 Business Modeling/Domain Semantics.md`; `01 Business Modeling/Domain Invariants.md`; E23 artifact dependency survey |
+| E8-6 | The artifact dependency graph is split into four artifact subdomains by discipline (`ArtefactosNegocio`, `ArtefactosDiseno`, `ArtefactosUI`, `ArtefactosPruebas`); each diagram contains its local dependencies plus outgoing cross-references to other artifact subdomains using `package.name` aliases; incoming cross-references are not duplicated in the target diagram. | `01 Business Modeling/Domain Model.md`; `01 Business Modeling/Domain Semantics.md` |
 | C1-1 | Construction declares its own FlowMap, FlowManifest, step contracts and gates: each iteration designs and verifies one fully dressed use case (`S1`) plus one deployment/environment task (`D1`) as a delta over the architecture baseline, with deployability checked before iteration close. | `flows/construction.flow.yaml`; `flows/construction.checks.json`; `steps/construction/`; `skills/up-construction/SKILL.md`; `skills/deployment-readiness/SKILL.md`; `docs/flow/construction.md` |
 
 ## General Model
@@ -150,7 +155,7 @@ class "Validacion.Rubric" as Validacion_Rubric <<crossref>>
 class "Validacion.Contract" as Validacion_Contract <<crossref>>
 class "Validacion.ParityCheck" as Validacion_ParityCheck <<crossref>>
 class "Extension.Publication" as Extension_Publication <<crossref>>
-class "Trazabilidad.PlanTask" as Trazabilidad_PlanTask <<crossref>>
+class "TrazabilidadArtefactos.PlanTask" as TrazabilidadArtefactos_PlanTask <<crossref>>
 class "Trazabilidad.TraceNode" as Trazabilidad_TraceNode <<crossref>>
 
 ' Asociaciones internas de Proceso
@@ -179,7 +184,7 @@ ProcessStatus "*" --> "1" Memoria_Domain : describe
 ProcessStatus "1" -- "0..*" Memoria_Artifact : pendientes
 Iteration "1" *-- "0..1" Memoria_JournalIndex : resume
 FlowManifest "0..1" -- "0..*" Validacion_ParityCheck : se valida con
-Iteration "1" *-- "0..*" Trazabilidad_PlanTask : planifica
+Iteration "1" *-- "0..*" TrazabilidadArtefactos_PlanTask : planifica
 
 ' Entradas a Proceso desde otros subdominios (cross-references entrantes)
 Memoria_Domain "1" *-- "0..1" Transition : ejecuta
@@ -197,7 +202,7 @@ Trazabilidad_TraceNode "*" --> "0..1" Step : representa
    `check_parity.py`, `build_index.py`), the contracts and the skill front matter.
 2. UML classes drawn with attributes only; no software classes, no methods.
 3. Associations and attributes added with multiplicities and a label on every cross-concept relation.
-4. E8 keeps the General Model centered on the `Proceso` module and renders references to other subdomains as `package.name` cross-reference aliases; each subdomain diagram mirrors its incoming and outgoing cross-references, and the new `Trazabilidad` subdomain models the documentation data metamodel, `.md` artifacts and the end-to-end trace chain.
+4. E8 keeps the General Model centered on the `Proceso` module and renders references to other subdomains as `package.name` cross-reference aliases; each subdomain diagram mirrors the cross-references it owns, and concrete artifact subdomains show only outgoing cross-references. `Trazabilidad` keeps generic nodes, links and documentation metamodel concepts, `TrazabilidadArtefactos` owns `ProblemIdea`, `PlanTask` and the artifact-type projection, and the real artifact dependency graph is split across `ArtefactosNegocio`, `ArtefactosDiseno`, `ArtefactosUI` and `ArtefactosPruebas` with outgoing cross-domain aliases.
 
 ## Sub-domain Diagrams
 
@@ -278,7 +283,7 @@ class "Validacion.Rubric" as Validacion_Rubric <<crossref>>
 class "Validacion.Contract" as Validacion_Contract <<crossref>>
 class "Validacion.ParityCheck" as Validacion_ParityCheck <<crossref>>
 class "Extension.Publication" as Extension_Publication <<crossref>>
-class "Trazabilidad.PlanTask" as Trazabilidad_PlanTask <<crossref>>
+class "TrazabilidadArtefactos.PlanTask" as TrazabilidadArtefactos_PlanTask <<crossref>>
 class "Trazabilidad.TraceNode" as Trazabilidad_TraceNode <<crossref>>
 
 Phase "1" *-- "1..*" Iteration
@@ -306,7 +311,7 @@ ProcessStatus "*" --> "1" Memoria_Domain : describe
 ProcessStatus "1" -- "0..*" Memoria_Artifact : pendientes
 Iteration "1" *-- "0..1" Memoria_JournalIndex : resume
 FlowManifest "0..1" -- "0..*" Validacion_ParityCheck : se valida con
-Iteration "1" *-- "0..*" Trazabilidad_PlanTask : planifica
+Iteration "1" *-- "0..*" TrazabilidadArtefactos_PlanTask : planifica
 
 ' Cross-references entrantes a Proceso
 Memoria_Domain "1" *-- "0..1" Transition : ejecuta
@@ -627,11 +632,6 @@ skinparam class {
   BackgroundColor<<crossref>> #F7F7F7
 }
 package "Trazabilidad" {
-  class ProblemIdea {
-    + id
-    + statement
-    + source
-  }
   class TraceNode {
     + id
     + kind
@@ -644,12 +644,6 @@ package "Trazabilidad" {
     + id
     + relation
     + rationale
-  }
-  class PlanTask {
-    + id
-    + scopeId
-    + estimateHours
-    + status
   }
   class DocumentArtifact {
     + path
@@ -666,7 +660,6 @@ package "Trazabilidad" {
 }
 
 class "Proceso.Step" as Proceso_Step <<crossref>>
-class "Proceso.Iteration" as Proceso_Iteration <<crossref>>
 class "Memoria.Artifact" as Memoria_Artifact <<crossref>>
 class "Memoria.ArtifactDefinition" as Memoria_ArtifactDefinition <<crossref>>
 class "Memoria.JournalEntry" as Memoria_JournalEntry <<crossref>>
@@ -674,18 +667,23 @@ class "Memoria.Discipline" as Memoria_Discipline <<crossref>>
 class "Memoria.Schema" as Memoria_Schema <<crossref>>
 class "Validacion.Contract" as Validacion_Contract <<crossref>>
 class "Extension.Publication" as Extension_Publication <<crossref>>
+class "TrazabilidadArtefactos.ProblemIdea" as TrazabilidadArtefactos_ProblemIdea <<crossref>>
+class "TrazabilidadArtefactos.PlanTask" as TrazabilidadArtefactos_PlanTask <<crossref>>
+class "TrazabilidadArtefactos.ArtifactType" as TrazabilidadArtefactos_ArtifactType <<crossref>>
+class "TrazabilidadArtefactos.ArtifactDependency" as TrazabilidadArtefactos_ArtifactDependency <<crossref>>
 
 ' Asociaciones internas de Trazabilidad
-ProblemIdea "1" -- "0..*" TraceNode : origina
 TraceLink "*" --> "1" TraceNode : origen
 TraceLink "*" --> "1" TraceNode : destino
 DocumentArtifact "*" --> "1" DocumentationMetamodel : instancia de
 DocumentationMetamodel "1" --> "1" DocumentationMetamodel : se describe a si mismo
 DocumentArtifact "0..1" -- "1" TraceNode : se traza como
-PlanTask "1" -- "0..*" TraceNode : se traza en
 
 ' Cross-references entrantes a Trazabilidad
-Proceso_Iteration "1" *-- "0..*" PlanTask : planifica
+TrazabilidadArtefactos_ProblemIdea "1" -- "0..*" TraceNode : origina
+TrazabilidadArtefactos_PlanTask "1" -- "0..*" TraceNode : se traza en
+TrazabilidadArtefactos_ArtifactType "1" -- "1" TraceNode : se representa como
+TrazabilidadArtefactos_ArtifactDependency "1" -- "1" TraceLink : se representa como
 
 ' Cross-references salientes de Trazabilidad
 TraceNode "*" --> "0..1" Proceso_Step : representa
@@ -697,6 +695,571 @@ DocumentationMetamodel "*" --> "1" Memoria_Schema : describe
 DocumentationMetamodel "*" --> "0..*" Memoria_Discipline : organiza
 TraceNode "*" --> "0..1" Validacion_Contract : referencia
 TraceNode "*" --> "0..1" Extension_Publication : referencia
+@enduml
+```
+
+### Sub-domain TrazabilidadArtefactos
+
+#### Artifact Dependency Metamodel
+
+The concrete artifact dependency graph is split across the four artifact subdomains below (`ArtefactosNegocio`, `ArtefactosDiseno`, `ArtefactosUI`, `ArtefactosPruebas`). Every cross-domain edge is rendered only as an outgoing cross-reference from the consumer subdomain using a `package.name` alias; the target diagram does not duplicate it.
+
+```plantuml
+@startuml
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor<<crossref>> #F7F7F7
+}
+package "TrazabilidadArtefactos" {
+  class ArtifactType {
+    + id
+    + name
+    + discipline
+    + phase
+  }
+  class ArtifactDependency {
+    + id
+    + relation
+    + targetCardinality
+    + rationale
+  }
+  class DependencyEvidence {
+    + reference
+    + locator
+    + evidenceKind
+  }
+  class ProblemIdea {
+    + id
+    + statement
+    + source
+  }
+  class PlanTask {
+    + id
+    + scopeId
+    + estimateHours
+    + status
+  }
+}
+
+class "Trazabilidad.TraceNode" as Trazabilidad_TraceNode <<crossref>>
+class "Trazabilidad.TraceLink" as Trazabilidad_TraceLink <<crossref>>
+class "Trazabilidad.DocumentArtifact" as Trazabilidad_DocumentArtifact <<crossref>>
+class "Proceso.Iteration" as Proceso_Iteration <<crossref>>
+
+' Asociaciones internas de TrazabilidadArtefactos
+ArtifactDependency "*" --> "1" ArtifactType : origen
+ArtifactDependency "*" --> "1" ArtifactType : destino
+ArtifactDependency "1" *-- "1..*" DependencyEvidence : justificada por
+
+' Cross-references salientes de TrazabilidadArtefactos
+ArtifactType "1" -- "1" Trazabilidad_TraceNode : se representa como
+ArtifactDependency "1" -- "1" Trazabilidad_TraceLink : se representa como
+DependencyEvidence "*" --> "0..1" Trazabilidad_DocumentArtifact : evidencia en
+ProblemIdea "1" -- "0..*" Trazabilidad_TraceNode : origina
+PlanTask "1" -- "0..*" Trazabilidad_TraceNode : se traza en
+
+' Cross-references entrantes a TrazabilidadArtefactos
+Proceso_Iteration "1" *-- "0..*" PlanTask : planifica
+@enduml
+```
+
+#### Artifact Dependency Evidence
+
+
+Each row is a directed dependency `source ArtifactType -> target ArtifactType`; all targets have cardinality `MANY` unless another value is explicit. Evidence names the observed citations, links, mappings or executable references; families are listed without turning each identifier into a model class.
+
+| Source artifact type | Depends on (target artifact types) | Card. | Evidence |
+| :--- | :--- | :--- | :--- |
+| `Vision` | - (root) | - | vision statement |
+| `DomainRules` | - (root) | - | legal and regulatory rules |
+| `RequirementsRanking` | `UseCaseModel`, `UseCase`, `DomainInvariants`, `DomainRules`, `AcceptancePlan` | MANY | UC, I, RULE and A references |
+| `Glossary` | `UseCase`, `DomainInvariants`, `DomainRules` | MANY | UC, I and RULE references; link to Domain Invariants |
+| `SupplementarySpecification` | `UseCase`, `DomainInvariants`, `DomainRules` | MANY | UC, I and RULE references |
+| `UseCaseModel` | `UseCase`, `SSD`, `OperationContract` | MANY | 45 direct links to use cases, SSDs and operation contracts |
+| `UseCase` | `UseCase`, `DomainInvariants`, `DomainRules` | MANY | cross-UC references, I and RULE references |
+| `IterationPlan` | `RequirementsRanking`, `UseCaseModel`, `UseCase`, `DomainInvariants`, `DomainRules` | MANY | plan scope, UC, I and RULE references |
+| `DomainModel` | `IterationPlan`, `UseCase`, `DomainInvariants`, `DomainSemantics` | MANY | UC and I citations; links to iteration plan, domain semantics and invariants |
+| `DomainSemantics` | `DomainSemantics`, `UseCase`, `DomainInvariants`, `DomainModel`, `Glossary` | MANY | self-reference, UC and I citations; links to domain model, invariants and glossary |
+| `DomainInvariants` | `UseCase`, `DomainRules` | MANY | `Scope` column (UC) and `Source` column (RULE) |
+| `SSD` | `UseCase`, `DomainModel`, `DomainInvariants`, `DomainRules`, `SupplementarySpecification`, `IterationPlan`, `SSD` | MANY | scenario and UC/I/RULE citations; links to use case, domain model, supplementary spec and iteration plan |
+| `OperationContract` | `UseCase`, `SSD`, `DomainInvariants`, `DomainRules`, `SupplementarySpecification`, `IterationPlan`, `OperationContract` | MANY | PC, UC, I and RULE references; links to use case, SSD, supplementary spec and iteration plan |
+| `ArchitecturalAnalysis` | `Vision`, `UseCase`, `SupplementarySpecification`, `DomainModel`, `DomainSemantics`, `DomainInvariants`, `ArchitecturalDecisions`, `TechnicalMemo` | MANY | source table and driver/UC/I/AD references |
+| `ArchitecturalDecisions` | `ArchitecturalAnalysis`, `UseCase`, `DomainInvariants`, `DomainRules`, `ArchitecturalDecisions` | MANY | AD, UC, I and RULE references; link to architectural analysis |
+| `TechnicalMemo` | `ArchitecturalAnalysis`, `ArchitecturalDecisions`, `DomainModel`, `DomainSemantics`, `DomainInvariants`, `DomainRules`, `UseCase`, `OperationContract`, `SupplementarySpecification`, `TechnicalMemo`, `UITechnologyMapping` | MANY | memo links, UC/I/RULE/AD/DD references |
+| `DomainToDesignTransition` | `IterationPlan`, `DomainModel`, `DomainInvariants`, `UseCase`, `SSD`, `OperationContract`, `ArchitecturalAnalysis`, `ArchitecturalDecisions`, `DesignDecisions`, `LogicalPackages` | MANY | scenario queue, PC, UC/I/AD/DD references and links |
+| `UseCaseRealization` | `UseCase`, `UseCaseModel`, `DomainModel`, `DomainInvariants`, `Glossary`, `SSD`, `OperationContract`, `SupplementarySpecification`, `ArchitecturalDecisions`, `DomainToDesignTransition`, `LogicalPackages`, `DesignSequenceDiagram`, `ClassDiagram`, `PackageDiagram`, `IterationPlan`, `UseCaseRealization` | MANY | input links, traceability matrices and design links |
+| `DesignSequenceDiagram` | `SSD`, `OperationContract`, `UseCase`, `DomainModel`, `DomainInvariants`, `ClassDiagram` | MANY | scenario and PC references; design class participants |
+| `ClassDiagram` | `DomainModel`, `ArchitecturalDecisions`, `DesignDecisions` | MANY | domain classes and design decisions |
+| `PackageDiagram` | `LogicalPackages`, `DesignDecisions`, `ArchitectureDelta` | MANY | package catalog and design decisions |
+| `LogicalPackages` | `DomainModel`, `UseCase`, `SSD`, `OperationContract`, `ArchitecturalAnalysis`, `ArchitecturalDecisions`, `DesignDecisions`, `UseCaseRealization`, `ClassDiagram`, `PackageDiagram` | MANY | source list and UC/I/AD/DD references |
+| `DataModel` | `DomainModel`, `UseCase`, `UseCaseRealization`, `OperationContract`, `DomainInvariants`, `DomainRules`, `DesignDecisions` | MANY | UC/I/RULE references and domain/design inputs |
+| `JPAMapping` | `DataModel`, `DomainModel`, `UseCase`, `UseCaseRealization`, `OperationContract`, `DomainInvariants`, `DomainRules`, `ArchitecturalDecisions`, `DesignDecisions`, `SupplementarySpecification` | MANY | data-model links, UC/I/RULE/AD/DD references and source inputs |
+| `SWArchitectureDocument` | `ArchitecturalAnalysis`, `ArchitecturalDecisions`, `DomainModel`, `DomainSemantics`, `DomainInvariants`, `UseCase`, `UseCaseRealization`, `DataModel`, `JPAMapping`, `DesignDecisions`, `ProcessView`, `ArchitectureDelta`, `LogicalPackages`, `PackageDiagram`, `TechnicalMemo` | MANY | source table, view links and UC/I/AD/DD references |
+| `DesignDecisions` | `ArchitecturalAnalysis`, `ArchitecturalDecisions`, `SWArchitectureDocument`, `UseCase`, `DomainInvariants`, `DomainRules` | MANY | AD refs, UC/I/RULE references and source links |
+| `ArchitectureDelta` | `SWArchitectureDocument`, `DesignDecisions`, `ProcessView`, `LogicalPackages`, `ArchitecturalAnalysis`, `ArchitecturalDecisions`, `DomainModel`, `DomainInvariants`, `UseCase`, `SSD` | MANY | delta context, links and UC/I/AD/DD references |
+| `ProcessView` | `SWArchitectureDocument`, `DesignDecisions`, `UseCaseRealization`, `UseCase`, `DomainModel`, `DomainInvariants`, `OperationContract`, `ProcessView` | MANY | view links, flow references and UC/I references |
+| `DesignSystem` | `Vision`, `SupplementarySpecification` | MANY | design-system scope and requirements |
+| `VisualSpec` | `DesignSystem`, `UseCaseModel`, `UseCase`, `SSD` | MANY | state bundles, UC and SSD references |
+| `InteractionSpec` | `VisualSpec`, `DesignSystem`, `SSD`, `OperationContract` | MANY | interaction state and contract references |
+| `UITechnologyMapping` | `DesignSystem`, `VisualSpec`, `InteractionSpec`, `UseCase`, `SSD`, `OperationContract` | MANY | design and analysis input lists |
+| `ImplementationCode` | `DomainInvariants`, `DomainRules`, `UseCase`, `ClassDiagram`, `PackageDiagram`, `DataModel`, `JPAMapping`, `DesignDecisions`, `UseCaseRealization` | MANY | code comments/annotations, package imports and persistence/design bindings |
+| `TestPlan` | `IterationPlan`, `UseCaseRealization`, `DomainModel`, `DomainSemantics`, `DomainInvariants`, `DomainRules`, `UseCase`, `SSD`, `OperationContract`, `ArchitecturalDecisions`, `DesignDecisions`, `AcceptancePlan`, `DataModel`, `JPAMapping`, `SWArchitectureDocument`, `DesignSystem`, `InteractionSpec`, `UITechnologyMapping`, `TestPlan` | MANY | input baseline, T/A/PC/UC/I/RULE/AD/DD refs and links |
+| `AcceptancePlan` | `IterationPlan`, `UseCase`, `SSD`, `OperationContract`, `DomainModel`, `DomainInvariants`, `DomainRules`, `ArchitecturalAnalysis`, `ArchitecturalDecisions`, `DesignDecisions`, `UseCaseRealization`, `DomainToDesignTransition`, `DataModel`, `JPAMapping`, `SWArchitectureDocument`, `ArchitectureDelta`, `DesignSystem`, `InteractionSpec`, `UITechnologyMapping`, `AcceptancePlan` | MANY | source-artifact list, A/PC/UC/I/RULE/AD/DD references and matrices |
+| `UnitTest` | `DomainInvariants`, `TestPlan`, `ImplementationCode` | MANY | invariant mappings, T-IDs and production imports |
+| `IntegrationTest` | `DomainInvariants`, `TestPlan`, `AcceptancePlan`, `DataModel`, `JPAMapping`, `ImplementationCode` | MANY | invariant mappings, T/A refs, persistence schema and production imports |
+| `AcceptanceTest` | `DomainInvariants`, `AcceptancePlan`, `UseCase`, `ImplementationCode` | MANY | feature tags, A/UC refs and glue imports |
+| `TestEvidence` | `TestPlan`, `AcceptancePlan`, `UseCase`, `ArchitecturalDecisions` | MANY | evidence rows and test/acceptance references |
+| `IterationVerification` | `IterationPlan`, `TestPlan`, `AcceptancePlan`, `DomainModel`, `DomainInvariants`, `UseCase`, `ArchitecturalDecisions`, `DesignDecisions`, `SWArchitectureDocument`, `ArchitectureDelta`, `UseCaseRealization`, `DataModel`, `JPAMapping`, `DesignSystem`, `InteractionSpec`, `UITechnologyMapping`, `TestEvidence`, `ImplementationCode` | MANY | scope/input list, conformance rows and test quality evidence |
+
+### Sub-domain ArtefactosNegocio
+
+```plantuml
+@startuml
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor<<ArtifactType>> #F7F7F7
+  BackgroundColor<<crossref>> #F7F7F7
+}
+package "ArtefactosNegocio" {
+  class "Vision" as Vision <<ArtifactType>>
+  class "DomainRules" as DomainRules <<ArtifactType>>
+  class "RequirementsRanking" as RequirementsRanking <<ArtifactType>>
+  class "Glossary" as Glossary <<ArtifactType>>
+  class "SupplementarySpecification" as SupplementarySpecification <<ArtifactType>>
+  class "UseCaseModel" as UseCaseModel <<ArtifactType>>
+  class "UseCase" as UseCase <<ArtifactType>>
+  class "IterationPlan" as IterationPlan <<ArtifactType>>
+  class "DomainModel" as DomainModel <<ArtifactType>>
+  class "DomainSemantics" as DomainSemantics <<ArtifactType>>
+  class "DomainInvariants" as DomainInvariants <<ArtifactType>>
+  class "SSD" as SSD <<ArtifactType>>
+  class "OperationContract" as OperationContract <<ArtifactType>>
+  class "ArchitecturalAnalysis" as ArchitecturalAnalysis <<ArtifactType>>
+  class "ArchitecturalDecisions" as ArchitecturalDecisions <<ArtifactType>>
+  class "TechnicalMemo" as TechnicalMemo <<ArtifactType>>
+}
+
+' Outgoing cross-references to other subdomains: package.name aliases
+class "ArtefactosUI.UITechnologyMapping" as ArtefactosUI_UITechnologyMapping <<crossref>>
+
+' Local artifact dependencies: A --> B means A depends on B
+DomainModel --> DomainSemantics
+DomainModel --> DomainInvariants
+DomainModel --> IterationPlan
+DomainModel --> UseCase
+DomainSemantics --> DomainSemantics
+DomainSemantics --> UseCase
+DomainSemantics --> DomainInvariants
+DomainSemantics --> DomainModel
+DomainSemantics --> Glossary
+DomainInvariants --> UseCase
+DomainInvariants --> DomainRules
+UseCase --> UseCase
+UseCase --> DomainInvariants
+UseCase --> DomainRules
+UseCaseModel --> UseCase
+UseCaseModel --> SSD
+UseCaseModel --> OperationContract
+SSD --> UseCase
+SSD --> DomainModel
+SSD --> DomainInvariants
+SSD --> DomainRules
+SSD --> SupplementarySpecification
+SSD --> IterationPlan
+SSD --> SSD
+OperationContract --> UseCase
+OperationContract --> SSD
+OperationContract --> DomainInvariants
+OperationContract --> DomainRules
+OperationContract --> SupplementarySpecification
+OperationContract --> IterationPlan
+OperationContract --> OperationContract
+Glossary --> DomainInvariants
+Glossary --> DomainRules
+Glossary --> UseCase
+SupplementarySpecification --> UseCase
+SupplementarySpecification --> DomainInvariants
+SupplementarySpecification --> DomainRules
+IterationPlan --> RequirementsRanking
+IterationPlan --> UseCaseModel
+IterationPlan --> UseCase
+IterationPlan --> DomainInvariants
+IterationPlan --> DomainRules
+ArchitecturalAnalysis --> Vision
+ArchitecturalAnalysis --> UseCase
+ArchitecturalAnalysis --> SupplementarySpecification
+ArchitecturalAnalysis --> DomainModel
+ArchitecturalAnalysis --> DomainSemantics
+ArchitecturalAnalysis --> DomainInvariants
+ArchitecturalAnalysis --> ArchitecturalDecisions
+ArchitecturalAnalysis --> TechnicalMemo
+ArchitecturalDecisions --> ArchitecturalAnalysis
+ArchitecturalDecisions --> UseCase
+ArchitecturalDecisions --> DomainInvariants
+ArchitecturalDecisions --> DomainRules
+ArchitecturalDecisions --> ArchitecturalDecisions
+TechnicalMemo --> ArchitecturalAnalysis
+TechnicalMemo --> ArchitecturalDecisions
+TechnicalMemo --> DomainModel
+TechnicalMemo --> DomainSemantics
+TechnicalMemo --> DomainInvariants
+TechnicalMemo --> DomainRules
+TechnicalMemo --> UseCase
+TechnicalMemo --> OperationContract
+TechnicalMemo --> SupplementarySpecification
+TechnicalMemo --> TechnicalMemo
+' Outgoing cross-references
+TechnicalMemo --> ArtefactosUI_UITechnologyMapping
+legend bottom
+A --> B : A depends on B
+Outgoing cross-references use package.name aliases.
+end legend
+@enduml
+```
+
+### Sub-domain ArtefactosDiseno
+
+```plantuml
+@startuml
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor<<ArtifactType>> #F7F7F7
+  BackgroundColor<<crossref>> #F7F7F7
+}
+package "ArtefactosDiseno" {
+  class "DomainToDesignTransition" as DomainToDesignTransition <<ArtifactType>>
+  class "UseCaseRealization" as UseCaseRealization <<ArtifactType>>
+  class "DesignSequenceDiagram (DSD)" as DSD <<ArtifactType>>
+  class "ClassDiagram" as ClassDiagram <<ArtifactType>>
+  class "PackageDiagram" as PackageDiagram <<ArtifactType>>
+  class "LogicalPackages" as LogicalPackages <<ArtifactType>>
+  class "DataModel" as DataModel <<ArtifactType>>
+  class "JPAMapping" as JPAMapping <<ArtifactType>>
+  class "SWArchitectureDocument" as SWArchitectureDocument <<ArtifactType>>
+  class "DesignDecisions" as DesignDecisions <<ArtifactType>>
+  class "ArchitectureDelta" as ArchitectureDelta <<ArtifactType>>
+  class "ProcessView" as ProcessView <<ArtifactType>>
+}
+
+' Outgoing cross-references to other subdomains: package.name aliases
+class "ArtefactosNegocio.ArchitecturalAnalysis" as ArtefactosNegocio_ArchitecturalAnalysis <<crossref>>
+class "ArtefactosNegocio.ArchitecturalDecisions" as ArtefactosNegocio_ArchitecturalDecisions <<crossref>>
+class "ArtefactosNegocio.DomainInvariants" as ArtefactosNegocio_DomainInvariants <<crossref>>
+class "ArtefactosNegocio.DomainModel" as ArtefactosNegocio_DomainModel <<crossref>>
+class "ArtefactosNegocio.DomainRules" as ArtefactosNegocio_DomainRules <<crossref>>
+class "ArtefactosNegocio.DomainSemantics" as ArtefactosNegocio_DomainSemantics <<crossref>>
+class "ArtefactosNegocio.Glossary" as ArtefactosNegocio_Glossary <<crossref>>
+class "ArtefactosNegocio.IterationPlan" as ArtefactosNegocio_IterationPlan <<crossref>>
+class "ArtefactosNegocio.OperationContract" as ArtefactosNegocio_OperationContract <<crossref>>
+class "ArtefactosNegocio.SSD" as ArtefactosNegocio_SSD <<crossref>>
+class "ArtefactosNegocio.SupplementarySpecification" as ArtefactosNegocio_SupplementarySpecification <<crossref>>
+class "ArtefactosNegocio.TechnicalMemo" as ArtefactosNegocio_TechnicalMemo <<crossref>>
+class "ArtefactosNegocio.UseCase" as ArtefactosNegocio_UseCase <<crossref>>
+class "ArtefactosNegocio.UseCaseModel" as ArtefactosNegocio_UseCaseModel <<crossref>>
+
+' Local artifact dependencies: A --> B means A depends on B
+DomainToDesignTransition --> DesignDecisions
+DomainToDesignTransition --> LogicalPackages
+UseCaseRealization --> DomainToDesignTransition
+UseCaseRealization --> LogicalPackages
+UseCaseRealization --> DSD
+UseCaseRealization --> ClassDiagram
+UseCaseRealization --> PackageDiagram
+UseCaseRealization --> UseCaseRealization
+DSD --> ClassDiagram
+ClassDiagram --> DesignDecisions
+PackageDiagram --> LogicalPackages
+PackageDiagram --> DesignDecisions
+PackageDiagram --> ArchitectureDelta
+LogicalPackages --> DesignDecisions
+LogicalPackages --> UseCaseRealization
+LogicalPackages --> ClassDiagram
+LogicalPackages --> PackageDiagram
+DataModel --> UseCaseRealization
+DataModel --> DesignDecisions
+JPAMapping --> DataModel
+JPAMapping --> UseCaseRealization
+JPAMapping --> DesignDecisions
+SWArchitectureDocument --> UseCaseRealization
+SWArchitectureDocument --> DataModel
+SWArchitectureDocument --> JPAMapping
+SWArchitectureDocument --> DesignDecisions
+SWArchitectureDocument --> ProcessView
+SWArchitectureDocument --> ArchitectureDelta
+SWArchitectureDocument --> LogicalPackages
+SWArchitectureDocument --> PackageDiagram
+DesignDecisions --> SWArchitectureDocument
+ArchitectureDelta --> SWArchitectureDocument
+ArchitectureDelta --> DesignDecisions
+ArchitectureDelta --> ProcessView
+ArchitectureDelta --> LogicalPackages
+ProcessView --> SWArchitectureDocument
+ProcessView --> DesignDecisions
+ProcessView --> UseCaseRealization
+ProcessView --> ProcessView
+' Outgoing cross-references
+DomainToDesignTransition --> ArtefactosNegocio_IterationPlan
+DomainToDesignTransition --> ArtefactosNegocio_DomainModel
+DomainToDesignTransition --> ArtefactosNegocio_DomainInvariants
+DomainToDesignTransition --> ArtefactosNegocio_UseCase
+DomainToDesignTransition --> ArtefactosNegocio_SSD
+DomainToDesignTransition --> ArtefactosNegocio_OperationContract
+DomainToDesignTransition --> ArtefactosNegocio_ArchitecturalAnalysis
+DomainToDesignTransition --> ArtefactosNegocio_ArchitecturalDecisions
+UseCaseRealization --> ArtefactosNegocio_UseCase
+UseCaseRealization --> ArtefactosNegocio_UseCaseModel
+UseCaseRealization --> ArtefactosNegocio_DomainModel
+UseCaseRealization --> ArtefactosNegocio_DomainInvariants
+UseCaseRealization --> ArtefactosNegocio_Glossary
+UseCaseRealization --> ArtefactosNegocio_SSD
+UseCaseRealization --> ArtefactosNegocio_OperationContract
+UseCaseRealization --> ArtefactosNegocio_SupplementarySpecification
+UseCaseRealization --> ArtefactosNegocio_ArchitecturalDecisions
+UseCaseRealization --> ArtefactosNegocio_IterationPlan
+DSD --> ArtefactosNegocio_SSD
+DSD --> ArtefactosNegocio_OperationContract
+DSD --> ArtefactosNegocio_UseCase
+DSD --> ArtefactosNegocio_DomainModel
+DSD --> ArtefactosNegocio_DomainInvariants
+ClassDiagram --> ArtefactosNegocio_DomainModel
+ClassDiagram --> ArtefactosNegocio_ArchitecturalDecisions
+LogicalPackages --> ArtefactosNegocio_DomainModel
+LogicalPackages --> ArtefactosNegocio_UseCase
+LogicalPackages --> ArtefactosNegocio_SSD
+LogicalPackages --> ArtefactosNegocio_OperationContract
+LogicalPackages --> ArtefactosNegocio_ArchitecturalAnalysis
+LogicalPackages --> ArtefactosNegocio_ArchitecturalDecisions
+DataModel --> ArtefactosNegocio_DomainModel
+DataModel --> ArtefactosNegocio_UseCase
+DataModel --> ArtefactosNegocio_OperationContract
+DataModel --> ArtefactosNegocio_DomainInvariants
+DataModel --> ArtefactosNegocio_DomainRules
+JPAMapping --> ArtefactosNegocio_DomainModel
+JPAMapping --> ArtefactosNegocio_UseCase
+JPAMapping --> ArtefactosNegocio_OperationContract
+JPAMapping --> ArtefactosNegocio_DomainInvariants
+JPAMapping --> ArtefactosNegocio_DomainRules
+JPAMapping --> ArtefactosNegocio_ArchitecturalDecisions
+JPAMapping --> ArtefactosNegocio_SupplementarySpecification
+SWArchitectureDocument --> ArtefactosNegocio_ArchitecturalAnalysis
+SWArchitectureDocument --> ArtefactosNegocio_ArchitecturalDecisions
+SWArchitectureDocument --> ArtefactosNegocio_DomainModel
+SWArchitectureDocument --> ArtefactosNegocio_DomainSemantics
+SWArchitectureDocument --> ArtefactosNegocio_DomainInvariants
+SWArchitectureDocument --> ArtefactosNegocio_UseCase
+SWArchitectureDocument --> ArtefactosNegocio_TechnicalMemo
+DesignDecisions --> ArtefactosNegocio_ArchitecturalAnalysis
+DesignDecisions --> ArtefactosNegocio_ArchitecturalDecisions
+DesignDecisions --> ArtefactosNegocio_UseCase
+DesignDecisions --> ArtefactosNegocio_DomainInvariants
+DesignDecisions --> ArtefactosNegocio_DomainRules
+ArchitectureDelta --> ArtefactosNegocio_ArchitecturalAnalysis
+ArchitectureDelta --> ArtefactosNegocio_ArchitecturalDecisions
+ArchitectureDelta --> ArtefactosNegocio_DomainModel
+ArchitectureDelta --> ArtefactosNegocio_DomainInvariants
+ArchitectureDelta --> ArtefactosNegocio_UseCase
+ArchitectureDelta --> ArtefactosNegocio_SSD
+ProcessView --> ArtefactosNegocio_UseCase
+ProcessView --> ArtefactosNegocio_DomainModel
+ProcessView --> ArtefactosNegocio_DomainInvariants
+ProcessView --> ArtefactosNegocio_OperationContract
+legend bottom
+A --> B : A depends on B
+Outgoing cross-references use package.name aliases.
+end legend
+@enduml
+```
+
+### Sub-domain ArtefactosUI
+
+```plantuml
+@startuml
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor<<ArtifactType>> #F7F7F7
+  BackgroundColor<<crossref>> #F7F7F7
+}
+package "ArtefactosUI" {
+  class "DesignSystem" as DesignSystem <<ArtifactType>>
+  class "VisualSpec" as VisualSpec <<ArtifactType>>
+  class "InteractionSpec" as InteractionSpec <<ArtifactType>>
+  class "UITechnologyMapping" as UITechnologyMapping <<ArtifactType>>
+}
+
+' Outgoing cross-references to other subdomains: package.name aliases
+class "ArtefactosNegocio.OperationContract" as ArtefactosNegocio_OperationContract <<crossref>>
+class "ArtefactosNegocio.SSD" as ArtefactosNegocio_SSD <<crossref>>
+class "ArtefactosNegocio.SupplementarySpecification" as ArtefactosNegocio_SupplementarySpecification <<crossref>>
+class "ArtefactosNegocio.UseCase" as ArtefactosNegocio_UseCase <<crossref>>
+class "ArtefactosNegocio.UseCaseModel" as ArtefactosNegocio_UseCaseModel <<crossref>>
+class "ArtefactosNegocio.Vision" as ArtefactosNegocio_Vision <<crossref>>
+
+' Local artifact dependencies: A --> B means A depends on B
+VisualSpec --> DesignSystem
+InteractionSpec --> VisualSpec
+InteractionSpec --> DesignSystem
+UITechnologyMapping --> DesignSystem
+UITechnologyMapping --> VisualSpec
+UITechnologyMapping --> InteractionSpec
+' Outgoing cross-references
+DesignSystem --> ArtefactosNegocio_Vision
+DesignSystem --> ArtefactosNegocio_SupplementarySpecification
+VisualSpec --> ArtefactosNegocio_UseCaseModel
+VisualSpec --> ArtefactosNegocio_UseCase
+VisualSpec --> ArtefactosNegocio_SSD
+InteractionSpec --> ArtefactosNegocio_SSD
+InteractionSpec --> ArtefactosNegocio_OperationContract
+UITechnologyMapping --> ArtefactosNegocio_UseCase
+UITechnologyMapping --> ArtefactosNegocio_SSD
+UITechnologyMapping --> ArtefactosNegocio_OperationContract
+legend bottom
+A --> B : A depends on B
+Outgoing cross-references use package.name aliases.
+end legend
+@enduml
+```
+
+### Sub-domain ArtefactosPruebas
+
+```plantuml
+@startuml
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor<<ArtifactType>> #F7F7F7
+  BackgroundColor<<crossref>> #F7F7F7
+}
+package "ArtefactosPruebas" {
+  class "TestPlan" as TestPlan <<ArtifactType>>
+  class "AcceptancePlan" as AcceptancePlan <<ArtifactType>>
+  class "UnitTest" as UnitTest <<ArtifactType>>
+  class "IntegrationTest" as IntegrationTest <<ArtifactType>>
+  class "AcceptanceTest" as AcceptanceTest <<ArtifactType>>
+  class "TestEvidence" as TestEvidence <<ArtifactType>>
+  class "ImplementationCode" as ImplementationCode <<ArtifactType>>
+  class "IterationVerification" as IterationVerification <<ArtifactType>>
+}
+
+' Outgoing cross-references to other subdomains: package.name aliases
+class "ArtefactosDiseno.ArchitectureDelta" as ArtefactosDiseno_ArchitectureDelta <<crossref>>
+class "ArtefactosDiseno.ClassDiagram" as ArtefactosDiseno_ClassDiagram <<crossref>>
+class "ArtefactosDiseno.DataModel" as ArtefactosDiseno_DataModel <<crossref>>
+class "ArtefactosDiseno.DesignDecisions" as ArtefactosDiseno_DesignDecisions <<crossref>>
+class "ArtefactosDiseno.DomainToDesignTransition" as ArtefactosDiseno_DomainToDesignTransition <<crossref>>
+class "ArtefactosDiseno.JPAMapping" as ArtefactosDiseno_JPAMapping <<crossref>>
+class "ArtefactosDiseno.PackageDiagram" as ArtefactosDiseno_PackageDiagram <<crossref>>
+class "ArtefactosDiseno.SWArchitectureDocument" as ArtefactosDiseno_SWArchitectureDocument <<crossref>>
+class "ArtefactosDiseno.UseCaseRealization" as ArtefactosDiseno_UseCaseRealization <<crossref>>
+class "ArtefactosNegocio.ArchitecturalAnalysis" as ArtefactosNegocio_ArchitecturalAnalysis <<crossref>>
+class "ArtefactosNegocio.ArchitecturalDecisions" as ArtefactosNegocio_ArchitecturalDecisions <<crossref>>
+class "ArtefactosNegocio.DomainInvariants" as ArtefactosNegocio_DomainInvariants <<crossref>>
+class "ArtefactosNegocio.DomainModel" as ArtefactosNegocio_DomainModel <<crossref>>
+class "ArtefactosNegocio.DomainRules" as ArtefactosNegocio_DomainRules <<crossref>>
+class "ArtefactosNegocio.DomainSemantics" as ArtefactosNegocio_DomainSemantics <<crossref>>
+class "ArtefactosNegocio.IterationPlan" as ArtefactosNegocio_IterationPlan <<crossref>>
+class "ArtefactosNegocio.OperationContract" as ArtefactosNegocio_OperationContract <<crossref>>
+class "ArtefactosNegocio.SSD" as ArtefactosNegocio_SSD <<crossref>>
+class "ArtefactosNegocio.UseCase" as ArtefactosNegocio_UseCase <<crossref>>
+class "ArtefactosUI.DesignSystem" as ArtefactosUI_DesignSystem <<crossref>>
+class "ArtefactosUI.InteractionSpec" as ArtefactosUI_InteractionSpec <<crossref>>
+class "ArtefactosUI.UITechnologyMapping" as ArtefactosUI_UITechnologyMapping <<crossref>>
+
+' Local artifact dependencies: A --> B means A depends on B
+TestPlan --> AcceptancePlan
+TestPlan --> TestPlan
+AcceptancePlan --> AcceptancePlan
+UnitTest --> TestPlan
+UnitTest --> ImplementationCode
+IntegrationTest --> TestPlan
+IntegrationTest --> AcceptancePlan
+IntegrationTest --> ImplementationCode
+AcceptanceTest --> AcceptancePlan
+AcceptanceTest --> ImplementationCode
+TestEvidence --> TestPlan
+TestEvidence --> AcceptancePlan
+IterationVerification --> TestPlan
+IterationVerification --> AcceptancePlan
+IterationVerification --> TestEvidence
+IterationVerification --> ImplementationCode
+' Outgoing cross-references
+TestPlan --> ArtefactosNegocio_IterationPlan
+TestPlan --> ArtefactosDiseno_UseCaseRealization
+TestPlan --> ArtefactosNegocio_DomainModel
+TestPlan --> ArtefactosNegocio_DomainSemantics
+TestPlan --> ArtefactosNegocio_DomainInvariants
+TestPlan --> ArtefactosNegocio_DomainRules
+TestPlan --> ArtefactosNegocio_UseCase
+TestPlan --> ArtefactosNegocio_SSD
+TestPlan --> ArtefactosNegocio_OperationContract
+TestPlan --> ArtefactosNegocio_ArchitecturalDecisions
+TestPlan --> ArtefactosDiseno_DesignDecisions
+TestPlan --> ArtefactosDiseno_DataModel
+TestPlan --> ArtefactosDiseno_JPAMapping
+TestPlan --> ArtefactosDiseno_SWArchitectureDocument
+TestPlan --> ArtefactosUI_DesignSystem
+TestPlan --> ArtefactosUI_InteractionSpec
+TestPlan --> ArtefactosUI_UITechnologyMapping
+AcceptancePlan --> ArtefactosNegocio_IterationPlan
+AcceptancePlan --> ArtefactosNegocio_UseCase
+AcceptancePlan --> ArtefactosNegocio_SSD
+AcceptancePlan --> ArtefactosNegocio_OperationContract
+AcceptancePlan --> ArtefactosNegocio_DomainModel
+AcceptancePlan --> ArtefactosNegocio_DomainInvariants
+AcceptancePlan --> ArtefactosNegocio_DomainRules
+AcceptancePlan --> ArtefactosNegocio_ArchitecturalAnalysis
+AcceptancePlan --> ArtefactosNegocio_ArchitecturalDecisions
+AcceptancePlan --> ArtefactosDiseno_DesignDecisions
+AcceptancePlan --> ArtefactosDiseno_UseCaseRealization
+AcceptancePlan --> ArtefactosDiseno_DomainToDesignTransition
+AcceptancePlan --> ArtefactosDiseno_DataModel
+AcceptancePlan --> ArtefactosDiseno_JPAMapping
+AcceptancePlan --> ArtefactosDiseno_SWArchitectureDocument
+AcceptancePlan --> ArtefactosDiseno_ArchitectureDelta
+AcceptancePlan --> ArtefactosUI_DesignSystem
+AcceptancePlan --> ArtefactosUI_InteractionSpec
+AcceptancePlan --> ArtefactosUI_UITechnologyMapping
+UnitTest --> ArtefactosNegocio_DomainInvariants
+IntegrationTest --> ArtefactosNegocio_DomainInvariants
+IntegrationTest --> ArtefactosDiseno_DataModel
+IntegrationTest --> ArtefactosDiseno_JPAMapping
+AcceptanceTest --> ArtefactosNegocio_DomainInvariants
+AcceptanceTest --> ArtefactosNegocio_UseCase
+TestEvidence --> ArtefactosNegocio_UseCase
+TestEvidence --> ArtefactosNegocio_ArchitecturalDecisions
+ImplementationCode --> ArtefactosNegocio_DomainInvariants
+ImplementationCode --> ArtefactosNegocio_DomainRules
+ImplementationCode --> ArtefactosNegocio_UseCase
+ImplementationCode --> ArtefactosDiseno_ClassDiagram
+ImplementationCode --> ArtefactosDiseno_PackageDiagram
+ImplementationCode --> ArtefactosDiseno_DataModel
+ImplementationCode --> ArtefactosDiseno_JPAMapping
+ImplementationCode --> ArtefactosDiseno_DesignDecisions
+ImplementationCode --> ArtefactosDiseno_UseCaseRealization
+IterationVerification --> ArtefactosNegocio_IterationPlan
+IterationVerification --> ArtefactosNegocio_DomainModel
+IterationVerification --> ArtefactosNegocio_DomainInvariants
+IterationVerification --> ArtefactosNegocio_UseCase
+IterationVerification --> ArtefactosNegocio_ArchitecturalDecisions
+IterationVerification --> ArtefactosDiseno_DesignDecisions
+IterationVerification --> ArtefactosDiseno_SWArchitectureDocument
+IterationVerification --> ArtefactosDiseno_ArchitectureDelta
+IterationVerification --> ArtefactosDiseno_UseCaseRealization
+IterationVerification --> ArtefactosDiseno_DataModel
+IterationVerification --> ArtefactosDiseno_JPAMapping
+IterationVerification --> ArtefactosUI_DesignSystem
+IterationVerification --> ArtefactosUI_InteractionSpec
+IterationVerification --> ArtefactosUI_UITechnologyMapping
+legend bottom
+A --> B : A depends on B
+Outgoing cross-references use package.name aliases.
+end legend
 @enduml
 ```
 
@@ -725,8 +1288,8 @@ TraceNode "*" --> "0..1" Extension_Publication : referencia
 | E7-S1 | QualityFinding, QualityPolicy, QualityGate, QualityAllowlistEntry, Check, Contract, Evidence | I49, I50, I51 | Validación Semantics |
 | E7-S3 | QualityFinding, QualityPolicy, QualityGate, QualityAllowlistEntry, Check, Evidence | I49, I50, I51 | Validación Semantics |
 | E8-S1 | Phase, Iteration, Step, FlowMap, FlowManifest, Gate, Approval, Budget, Transition, DeliveryStep, ProcessStatus | I1-I8, I30, I47 | Proceso Semantics |
-| E8-S2 | Cross-references Proceso/Memoria/Validacion/Extension/Trazabilidad via package.name aliases | I52, I53 | Proceso Semantics, Trazabilidad Semantics |
-| E8-S3 | ProblemIdea, TraceNode, TraceLink, PlanTask | I52, I55 | Trazabilidad Semantics |
+| E8-S2 | Cross-references Proceso/Memoria/Validacion/Extension/Trazabilidad/TrazabilidadArtefactos/ArtefactosNegocio/ArtefactosDiseno/ArtefactosUI/ArtefactosPruebas via package.name aliases | I52, I53, I62 | Proceso Semantics, Trazabilidad Semantics, Trazabilidad de Artefactos Semantics |
+| E8-S3 | TraceNode, TraceLink, ArtifactType, ArtifactDependency, DependencyEvidence, ProblemIdea, PlanTask | I52, I55, I57, I58, I59, I60, I61, I62 | Trazabilidad Semantics, Trazabilidad de Artefactos Semantics |
 | E8-S4 | DocumentArtifact, DocumentationMetamodel | I53, I54 | Trazabilidad Semantics |
 
 ## Validation Checklist
@@ -735,6 +1298,10 @@ TraceNode "*" --> "0..1" Extension_Publication : referencia
 - [x] No software classes or methods in diagrams
 - [x] Out-of-scope concepts excluded
 - [x] General Model is present in first section
-- [x] One diagram per sub-domain after General Model
+- [x] Each sub-domain has its diagram after General Model; `TrazabilidadArtefactos` carries the metamodel and evidence
 - [x] Cross-sub-domain associations outside local package
+- [x] Generic Trazabilidad and concrete TrazabilidadArtefactos split with cross-references
+- [x] Artifact dependency graph split into `ArtefactosNegocio`, `ArtefactosDiseno`, `ArtefactosUI` and `ArtefactosPruebas`
+- [x] Cross-domain artifact dependencies shown only as outgoing `package.name` cross-references
+- [x] Evidence table records cardinality and evidence for the artifact dependency edges
 - [x] No semantics or invariants restated here
