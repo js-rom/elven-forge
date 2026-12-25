@@ -73,6 +73,7 @@ SKILL_FAMILIES = {
         "data-model",
         "jpa-mapping",
         "ui-design",
+        "ui-design-figma",
         "ui-dsl",
         "software-architecture-document",
         "vaadin-orchestrator",

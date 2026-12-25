@@ -28,6 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import paths  # noqa: E402
 from migrate_state import parse_artifacts, parse_scalar, read_state, read_state_fields  # noqa: E402
 from _metrics import record_event  # noqa: E402
+import ui_figma  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 AGENTS_DIR = REPO_ROOT / ".agents"
@@ -553,17 +554,18 @@ def load_visual_specs(ui_root: Path) -> list[dict]:
         return specs
     for path in sorted(root.rglob("*.yaml")):
         text = read_ui_text(path)
-        state = re.search(r"(?m)^\s*state_id:\s*([A-Za-z0-9_\-]+)", text)
-        view = re.search(r"(?m)^\s*view_id:\s*([A-Za-z0-9_\-]+)", text)
-        use_case = re.search(r"(?m)^\s*use_case:\s*.*?\b(UC\d{2})\b", text)
+        summary = ui_figma.parse_spec_summary(text)
         specs.append(
             {
                 "path": path,
                 "text": text,
-                "state_id": state.group(1) if state else path.stem,
-                "view_id": view.group(1) if view else "",
-                "use_case": use_case.group(1) if use_case else "",
-                "component_ids": re.findall(r"(?m)^\s*-\s*\{\s*id:\s*([A-Za-z0-9_\-]+)", text),
+                "state_id": summary["state_id"] or path.stem,
+                "view_id": summary["view_id"],
+                "use_case": summary["use_case"],
+                "component_ids": summary["component_ids"],
+                "v2": ui_figma.is_v2_text(text),
+                "figma_node": summary["figma_node"],
+                "assets": summary["assets"],
             }
         )
     return specs
@@ -582,6 +584,7 @@ def mapping_rows(path: Path) -> tuple[list[dict], list[str], bool]:
     state_col = column_index(header, "State")
     component_col = column_index(header, "Component state")
     marker_col = column_index(header, "DOM marker")
+    figma_col = column_index(header, "Figma node")
     if state_col is None or component_col is None or marker_col is None:
         return [], [
             f"{path.name}: 'Implementation Non-Negotiables' needs columns "
@@ -594,6 +597,9 @@ def mapping_rows(path: Path) -> tuple[list[dict], list[str], bool]:
         state = row[state_col].strip() if state_col < len(row) else ""
         component = row[component_col].strip() if component_col < len(row) else ""
         marker = row[marker_col].strip() if marker_col < len(row) else ""
+        figma_node = (
+            row[figma_col].strip() if figma_col is not None and figma_col < len(row) else ""
+        )
         if not state or not component or not marker:
             errors.append(f"{path.name}: row {index} has an empty state, component or DOM marker")
             continue
@@ -604,6 +610,7 @@ def mapping_rows(path: Path) -> tuple[list[dict], list[str], bool]:
                 "state": state,
                 "component": component,
                 "marker": marker,
+                "figma_node": figma_node,
             }
         )
     return rows, errors, True
@@ -630,6 +637,7 @@ def ui_mapping_rows(ui_root: Path) -> tuple[list[dict], list[str]]:
 
 def ui_design_check(ui_root: Path, mappings: list[Path]) -> list[str]:
     errors: list[str] = []
+    figma_root = ui_root / UI_ROOT
     design_system = ui_root / UI_DESIGN_SYSTEM
     if not design_system.is_file():
         errors.append(f"missing Design System: {design_system}")
@@ -638,6 +646,8 @@ def ui_design_check(ui_root: Path, mappings: list[Path]) -> list[str]:
         for key in UI_DESIGN_KEYS:
             if not re.search(rf"(?m)^{re.escape(key)}:", text):
                 errors.append(f"design-system.yaml: missing key '{key}'")
+        if ui_figma.is_v2_text(text):
+            errors.extend(ui_figma.validate_design_system(figma_root, text))
 
     if not mappings:
         return errors + ["pass --file with the UI Technology Mapping being approved"]
@@ -650,6 +660,37 @@ def ui_design_check(ui_root: Path, mappings: list[Path]) -> list[str]:
         if not selected:
             errors.append(f"{mapping.name}: no Visual Specs for {use_case or 'this mapping'}")
             continue
+        v2_specs = [spec for spec in selected if spec.get("v2")]
+        manifest: dict | None = None
+        token_refs: dict[str, dict] = {}
+        if v2_specs:
+            manifest_path, manifest_errors = ui_figma.find_manifest(figma_root, use_case)
+            errors.extend(manifest_errors)
+            token_refs, token_errors = ui_figma.load_tokens(figma_root)
+            errors.extend(token_errors)
+            if manifest_path is None:
+                errors.append(
+                    f"{use_case}: missing {ui_figma.MANIFEST_NAME} for Figma Visual Specs"
+                )
+            else:
+                loaded, shape_errors = ui_figma.load_manifest_file(manifest_path)
+                errors.extend(shape_errors)
+                if loaded is not None:
+                    manifest = loaded
+                    errors.extend(
+                        ui_figma.validate_manifest_assets(figma_root, manifest_path, manifest)
+                    )
+                    manifest_states = set((manifest.get("states") or {}).keys())
+                    spec_states = {spec["state_id"] for spec in v2_specs}
+                    for state in sorted(spec_states - manifest_states):
+                        errors.append(
+                            f"{use_case}: state '{state}' has a Visual Spec but no manifest entry"
+                        )
+                    for state in sorted(manifest_states - spec_states):
+                        errors.append(
+                            f"{use_case}: manifest state '{state}' has no Visual Spec"
+                        )
+
         for spec in selected:
             name = spec["path"].name
             for key in UI_SPEC_KEYS:
@@ -657,6 +698,24 @@ def ui_design_check(ui_root: Path, mappings: list[Path]) -> list[str]:
                     errors.append(f"{name}: missing key '{key}'")
             if not spec["component_ids"]:
                 errors.append(f"{name}: no component_states ids")
+            if spec.get("v2"):
+                if not ui_figma.has_generated_marker(spec["text"]):
+                    errors.append(
+                        f"{name}: missing '{ui_figma.GENERATED_MARKER}' header"
+                    )
+                if manifest is not None:
+                    errors.extend(
+                        ui_figma.validate_spec_against_manifest(
+                            figma_root, spec["path"], spec, manifest, token_refs
+                        )
+                    )
+                else:
+                    screenshot = (spec.get("assets") or {}).get("screenshot", "")
+                    if screenshot:
+                        path = ui_figma.resolve_ui_path(figma_root, spec["path"], screenshot)
+                        if not path.is_file():
+                            errors.append(f"{name}: asset not found: {screenshot}")
+                continue
             for key in ("screenshot", "html_mock"):
                 match = re.search(rf"(?m)^\s*{key}:\s*\"?([^\"\n]+)\"?\s*$", spec["text"])
                 if not match:
@@ -681,6 +740,40 @@ def ui_design_check(ui_root: Path, mappings: list[Path]) -> list[str]:
             errors.append(f"{mapping.name}: no non-negotiable row for {state}/{component}")
         for state, component in sorted(mapped - expected):
             errors.append(f"{mapping.name}: unknown component state {state}/{component}")
+        if v2_specs:
+            block = section_block(read_ui_text(mapping), "Implementation Non-Negotiables")
+            table = parse_table_block(block) if block else None
+            header = table[0] if table else []
+            if column_index(header, "Figma node") is None:
+                errors.append(
+                    f"{mapping.name}: 'Implementation Non-Negotiables' needs a 'Figma node' column"
+                )
+            if manifest is not None:
+                rows_by_pair = {(row["state"], row["component"]): row for row in rows}
+                manifest_states_data = manifest.get("states") or {}
+                for spec in v2_specs:
+                    state_entry = manifest_states_data.get(spec["state_id"]) or {}
+                    layers = state_entry.get("layers") or []
+                    node_by_component = {
+                        str(layer.get("id")): str(layer.get("node_id"))
+                        for layer in layers
+                        if isinstance(layer, dict)
+                    }
+                    for component in spec["component_ids"]:
+                        row = rows_by_pair.get((spec["state_id"], component))
+                        if row is None:
+                            continue
+                        actual = str(row.get("figma_node") or "").strip()
+                        expected_node = node_by_component.get(component, "")
+                        if not actual:
+                            errors.append(
+                                f"{mapping.name}: {spec['state_id']}/{component} has no Figma node"
+                            )
+                        elif expected_node and actual != expected_node:
+                            errors.append(
+                                f"{mapping.name}: {spec['state_id']}/{component} Figma node "
+                                f"'{actual}' does not match manifest '{expected_node}'"
+                            )
     return errors
 
 

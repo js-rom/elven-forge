@@ -42,6 +42,7 @@ UI_FOLDERS = (
     UI_ROOT / "Interaction Specs",
     UI_ROOT / "Technology Mapping",
     UI_ROOT / "screens",
+    UI_ROOT / "figma",
 )
 BASELINE_NAME = "ui-baseline.json"
 
