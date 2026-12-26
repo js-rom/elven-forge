@@ -22,16 +22,22 @@ source** and **no duplicate sources of truth**:
 
 | Artifact | Single source | Local artifact |
 |---|---|---|
-| Design System (tokens, component rules, breakpoints, a11y/visual rules) | Figma library pages (`00 Foundations`, `01 Primitives`, `02 Composites`) | `design-system.yaml` + `figma/tokens.figma.json` generated snapshots |
-| State Visual Specs (frames, layers, variables, render) | Figma UC pages | generated per-state `*.yaml` + `_figma-manifest.json` + screens snapshots |
+| Design System (tokens, component rules, breakpoints, a11y/visual rules) | Figma library pages (`00 Foundations`, `01 Primitives`, `02 Patterns`) | `design-system.yaml` + `figma/tokens.figma.json` generated snapshots |
+| State Visual Specs (frames, layers, variables, render) | Figma screen pages (route/shell/tab surfaces) | generated per-state `*.yaml` + `_figma-manifest.json` + screens snapshots |
 | Interaction Spec (behavior, transitions, traceability) | SSD + Operation Contracts — authored locally | `Interaction Specs/*.yaml` |
 | Vaadin Mapping + Implementation Non-Negotiables | local implementation contract | `Technology Mapping/*.md` |
 
 The Figma project can be a **single design file** (preferred when the project
 keeps library and screens together, e.g. `Registro Horario`) or two files
 (library + screens). In both cases the library pages are `00 Foundations`
-(tokens, a11y, breakpoints, usage rules), `01 Primitives` and `02 Composites`,
-and each use case owns a page with one top-level frame per `state_id`.
+(tokens, a11y, breakpoints, usage rules), `01 Primitives` and `02 Patterns`,
+and screens live on **surface pages organized by stable navigation route, shell
+or profile tab** (named `10 <Surface>`, `11 <Surface>`, ... after the library pages
+`00`–`02`), with `Section` blocks per `view_id`, audience mode (`admin`/`self`) or
+dialog, and one frame per state inside its owning section. A use case does **not**
+need its own page: several UCs may share a page or section (e.g. clock-in and event
+correction on the same route), and included UCs without a route of their own live
+as patterns or sections reused by their callers.
 
 - Single file: `file_key`, `library_file_key` and `screens_file_key` are the
   same key.
@@ -119,6 +125,31 @@ Required turn template: draft for the current phase, open questions or
 assumptions, explicit `Escribe OK 5.<GATE> para continuar`. Do not persist
 before the gate; do not include later-phase content before its gate.
 
+## Component inclusion and promotion rules (MANDATORY)
+
+Every new component must be classified into one of three levels before it is drawn:
+
+| Level | What it contains | Examples | Figma placement |
+|---|---|---|---|
+| Design system | Generic reusable components | `Button`, `Input`, `Badge` | `01 Primitives` as `Primitive/<Name>` |
+| Patterns | Reusable compositions built from primitives or other patterns | `SearchableTable`, `FilterBar` | `02 Patterns` as `Composite/<Name>` |
+| Page-specific | Components exclusive to one feature or view | `EmployeeSummary`, `MonthlyHoursChart` | On the owning screen surface page (in its route/tab `Section`); never on the library pages |
+
+Rules:
+
+- Start **Page-specific**. A component is added to the library (`01 Primitives` or `02 Patterns`) only when **all three** promotion criteria hold:
+  1. **Reuse**: it appears (or is planned to appear) in more than one page or feature.
+  2. **Consistency**: it is important that it has exactly the same behavior and appearance across the whole application.
+  3. **Independence**: it makes sense as an autonomous element without depending on the context of a specific page.
+- If any criterion fails, keep it page-specific inside the screen that owns it. Do not promote one-off decorations, page-specific data shapes or single-use layout wrappers.
+- Choose the destination level:
+  - generic, standalone reusable element → **Design system** (`Primitive/<Name>` on `01 Primitives`);
+  - composition of primitives/patterns reused across views → **Patterns** (`Composite/<Name>` on `02 Patterns`).
+- A page-specific component may use library primitives and patterns, but the library never references it and it is never copied into the library as a template.
+- Promotion process: move (preferred — moving within the same Figma file preserves the master `node_id` and existing instances) the component to the target library page with variable-only bindings, variants and a `description`; re-export `figma/library.snapshot.json`; regenerate `design-system.yaml`; replace local duplicates in all affected screens with instances of the promoted component. Never keep two copies.
+- Never leave `Primitive/*` or `Composite/*` masters outside `01 Primitives` / `02 Patterns` (components placed on other pages are invisible to `library.snapshot.json` and `design-system.yaml`). Deduplicate overlapping masters by swapping instances (`swapComponent`) to the kept master before removing the duplicate.
+- Component names keep the tier prefix: `Primitive/<Name>` for Design system components, `Composite/<Name>` for Patterns, and a unique page-owned name (e.g. `EmployeeSummary`) for Page-specific components.
+
 ## Phase A — Design System (Figma library)
 
 1. Load constraints: Supplementary Specification (a11y, branding),
@@ -130,7 +161,7 @@ before the gate; do not include later-phase content before its gate.
    - `00 Foundations`: token documentation, breakpoints, accessibility rules;
    - `01 Primitives`: `Primitive/<Name>` — only variables and icons, never
      composite instances;
-   - `02 Composites`: `Composite/<Name>` — variables + primitive instances
+   - `02 Patterns`: `Composite/<Name>` — variables + primitive instances
      (and other composites without cycles).
 4. Create or update variables only with `use_figma`. Collections: `ds-color`,
    `ds-typography`, `ds-spacing`, `ds-radius`, `ds-elevation`, `ds-breakpoints`.
@@ -145,7 +176,7 @@ before the gate; do not include later-phase content before its gate.
    `figma/library.snapshot.json`: `pages`, `foundations` (`{heading, text}` for
    every text in the `00 Foundations` frame; headings marked with the heading
    font style), and `components` (one entry per top-level component/component
-   set on `01 Primitives` / `02 Composites`: name, page, tier, kind, variants,
+   set on `01 Primitives` / `02 Patterns`: name, page, tier, kind, variants,
    uses, description). Never write this file by hand.
 8. Generate `design-system.yaml` from both snapshots with
    `python .agents/scripts/ui_figma.py design-system --ui-root "<...>/03 Design/UI"`.
@@ -173,22 +204,40 @@ justified. Never design states that the requirements do not describe.
 1. `create_session` on `screens_file_key`; `get_libraries` confirms the library
    is subscribed (or already present in the same file);
    `search_design_system` finds the components to reuse.
-2. Work on the UC page in the screens file. Frame naming:
-   `UCxx · <view_id> / <state_id>`.
-3. Put state metadata on the frame (pluginData, or a dedicated annotation layer):
-   `state_id`, `state_type`, `intent`, `source_transitions`,
-   `layout_notes`, `token_expectations`, `accessibility_notes`,
-   `delta_from_base`.
+2. Work on the owning **surface page** (route, shell or profile tab page, e.g.
+   `10 Registro de Jornada` or `12 Perfil del Empleado`) in the screens file,
+   inside the `Section` that groups its `view_id` / audience mode / dialog.
+   Frame naming: `<view_id> / <state_id>`. Do not create `UCxx` screen pages or
+   prefix frame names with `UCxx`.
+3. Put state metadata in `figma.snapshot.json` (canonical structured form) and,
+   for human readers in Figma, in the owning `Section` header/annotation label
+   **outside the rendered frame** (so metadata never pollutes `component_states`
+   or renders). Do not rely on `setPluginData` if the Figma MCP `use_figma` runtime
+   forbids it. Metadata keys:
+   `use_case` (owning UC id `UCxx` for local manifest packaging), `related_use_cases`
+   (optional list of other UCs sharing the surface), `state_id`, `state_type`,
+   `intent`, `source_transitions`, `layout_notes`, `token_expectations`,
+   `accessibility_notes`, `delta_from_base`.
 4. Compose every frame from library instances only; bind every color,
    typography, spacing, radius and elevation to variables. Layer naming:
    - every layer that maps to a `component_states.id` is named exactly with that
-     snake_case id and gets a `node_id`;
+     snake_case id and gets a `node_id` (prefer preserving existing approved
+     `component_states.id` values so `data-testid` markers and tests stay stable);
+   - never emit generic placeholder layers (`screen`, unmapped `Div`s) just to
+     fill manifest or mapping tables;
    - `role`, `visible`, `enabled`, `status`, optional `message` and `focused`
      are stored as layer metadata.
-5. Existing screens can be seeded with `generate_figma_design` (live page
+5. Reorganize by **moving** approved frames (`appendChild` to the target page or
+   `Section` in the same file), never recreating them: moving preserves frame and
+   layer `node_id` values. Recreating a frame orphans manifest and Vaadin Mapping
+   `Figma node` references and requires full snapshot + mapping re-sync.
+   `state_id` must be unique **within its `use_case`** across all its snapshots
+   (prefix by audience/mode, e.g. `admin_*` / `self_*`, when views would collide).
+6. Existing screens can be seeded with `generate_figma_design` (live page
    capture) or `html_to_figma` (legacy mocks); once imported, convert layers to
-   library instances and replace hardcoded values with variables.
-6. Show `get_screenshot` of each created state to the user. Iterate on visual
+   library instances, rename them to their `component_states.id` and replace
+   hardcoded values with variables.
+7. Show `get_screenshot` of each created state to the user. Iterate on visual
    feedback in Figma (user refines visuals directly). Repeat until approval.
 
 ### B.3 On `OK 5.VISUAL`: export snapshots and build artifacts
@@ -211,7 +260,7 @@ For each state, after approval:
   "view_id": "employee_worktime_control",
   "state_id": "base",
   "state_type": "base",
-  "frame_name": "UC17 · employee_worktime_control / base",
+  "frame_name": "employee_worktime_control / base",
   "node_id": "10:1",
   "file_key": "<screens file key>",
   "intent": "short human description",
@@ -241,13 +290,24 @@ The build fails on unknown variables, duplicate layer ids, missing renders or
 missing metadata. Re-syncing after any change is mandatory: node ids, layer
 names, variable bindings, renders and generated specs are hash-bound.
 
+Local packaging invariants (enforced by `ui_figma.py` and `validate_step.py`):
+`ui_figma.py` groups snapshots by `use_case` (never by Figma page) and writes
+**one `_figma-manifest.json` per `use_case`** with `state_id` unique per UC; each
+generated Visual Spec YAML keeps its own snapshot's `view_id`. `validate_step.py`
+compares each UC's Vaadin Mapping against **all** `(state_id, component_states.id)`
+pairs of that UC's v2 Visual Specs (no missing or extra pairs), so keep **one
+Vaadin Mapping file per UC** even when a page hosts several UCs.
+
 ## Phase C — Interaction Spec (local, behavior truth)
 
 Same schema as v1 (`view_id`, `use_case`, `states`,
 `interactive_elements`, `transitions`). Rules:
 
-- `states` lists every approved `state_id`; every `enter_state` must exist in
-  the manifest (and therefore have a frame).
+- `states` lists every approved `state_id` of that view; every `enter_state` must
+  exist in the manifest (and therefore have a frame). For a UC with several
+  Interaction Spec files (e.g. Admin / Self / Dialog views), the union of their
+  `states` equals the manifest `states` for that `use_case` (with unique
+  `state_id`s).
 - Every transition traces to an SSD system operation and Operation Contract when
   applicable; local validation transitions have `ui_immediate`.
 - The Figma frames materialize declared states; if visual design reveals a new
@@ -293,6 +353,10 @@ python .agents/scripts/validate_step.py --step 5 --file "<mapping>"
   snapshots instead of changing Figma and re-syncing.
 - Keeping a second editable Design System or Visual Specs source in openspec.
 - Designing frames before deriving the state inventory from SSD/OC.
+- Organizing screen pages by use case (`UCxx`) instead of route/shell/tab surface,
+  or recreating approved frames to move them (breaking `node_id` bindings).
+- Synthetic `screen`/generic `Div` layers in snapshots to satisfy mapping checks
+  instead of real `component_states` layers.
 - Hardcoded colors/typography/spacing in frames or components; primitives that
   embed composites.
 - Using `get_design_context` React/HTML/Tailwind as the implementation contract.

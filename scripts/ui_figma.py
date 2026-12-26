@@ -742,7 +742,7 @@ def parse_foundations(library_doc: dict) -> dict:
     structure_lines = (by_heading.get("structure") or {}).get("lines") or []
     tier_rules: dict[str, str] = {}
     for line in structure_lines:
-        for tier, prefix in (("primitive", "01 Primitives"), ("composite", "02 Composites")):
+        for tier, prefix in (("primitive", "01 Primitives"), ("composite", "02 Patterns")):
             if line.startswith(prefix):
                 _, _, rule = line.partition(" · ")
                 if rule:
@@ -886,7 +886,7 @@ def render_design_system(ui_root: Path, tokens_doc: dict, library_doc: dict) -> 
         lines.append(f"      description: {yaml_string(component.get('description', ''))}")
 
     lines.append("componentRules:")
-    lines.append('  source: "Figma library pages 01 Primitives / 02 Composites"')
+    lines.append('  source: "Figma library pages 01 Primitives / 02 Patterns"')
     lines.append("  tiers:")
     tier_rules = parsed_foundations["tier_rules"]
     lines.append(f"    primitive: {yaml_string(tier_rules.get('primitive', 'Primitive/<Name> uses variables and icons only; never embeds composites.'))}")

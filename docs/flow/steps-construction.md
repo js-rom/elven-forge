@@ -171,8 +171,8 @@ Source manifest: [`flows/construction.checks.json`](../../flows/construction.che
 
 ### v2 — Figma
 - If the selected use case has no UI views, keep the `skipped: no UI scope` tailoring and request `OK 5`.
-- **Design System**: regenerate `design-system.yaml` + `figma/tokens.figma.json` only for a library delta (new/changed variables or primitives/composites); snapshots stay generated and hash-bound. Library pages remain `00 Foundations`, `01 Primitives`, `02 Composites`.
-- **Visual Specs**: derive states from SSD/OC, add/update frames in the UC page, sync snapshots and regenerate `_figma-manifest.json` + Visual Specs; existing prior-use-case states and node ids are preserved unless explicitly reopened (design delta).
+- **Design System**: regenerate `design-system.yaml` + `figma/tokens.figma.json` only for a library delta (new/changed variables or primitives/composites); snapshots stay generated and hash-bound. Library pages remain `00 Foundations`, `01 Primitives`, `02 Patterns`.
+- **Visual Specs**: derive states from SSD/OC, add/update frames in the **owning surface page and section** (route/shell/tab page, never a new `UCxx` page), named `<view_id> / <state_id>` with `use_case` in snapshot, sync snapshots and regenerate `_figma-manifest.json` (one per `use_case`) + Visual Specs; reorganize existing frames by moving them (preserving `node_id`s); existing prior-use-case states and node ids are preserved unless explicitly reopened (design delta).
 - **Interaction Spec**: authored locally; existing states keep their ids; new states extend the spec and the manifest without breaking prior views.
 - **UI Technology Mapping**: `Implementation Non-Negotiables` carries `Figma node` per row, matching the manifest; DOM markers remain stable for implementation and tests.
 - `html_mock` is not required in v2; `get_design_context` is reference only.
