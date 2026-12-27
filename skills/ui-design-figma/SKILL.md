@@ -206,8 +206,10 @@ justified. Never design states that the requirements do not describe.
    `search_design_system` finds the components to reuse.
 2. Work on the owning **surface page** (route, shell or profile tab page, e.g.
    `10 Registro de Jornada` or `12 Perfil del Empleado`) in the screens file,
-   inside the `Section` that groups its `view_id` / audience mode / dialog.
-   Frame naming: `<view_id> / <state_id>`. Do not create `UCxx` screen pages or
+   inside the `Section` that groups its `view_id` / audience mode / dialog
+   (`Section.name` equals the exact `view_id` string so `view_id` is read
+   unambiguously from the frame's section). Frame naming: `<view_id> / <state_id>`.
+   Do not create `UCxx` screen pages or
    prefix frame names with `UCxx`.
 3. Put state metadata in `figma.snapshot.json` (canonical structured form) and,
    for human readers in Figma, in the owning `Section` header/annotation label
